@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../data/settings_repository.dart';
 import '../models/evaluation_result.dart';
 import '../models/exam.dart';
 import '../models/reading_exercise.dart';
@@ -230,6 +231,10 @@ class AiService {
     final body = jsonEncode({
       'model': model,
       'max_tokens': maxTokens,
+      // Reasoning only slows these answers down. Not sent for other models,
+      // since some reject turning it off.
+      if (model == SettingsRepository.defaultModel)
+        'reasoning': {'effort': 'none'},
       'messages': [
         {'role': 'system', 'content': system},
         {'role': 'user', 'content': user},

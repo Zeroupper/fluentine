@@ -14,7 +14,8 @@ class SettingsRepository {
   static const keySessionSize = 'session_size';
   static const keyTextScale = 'text_scale';
   static const keyTheme = 'theme';
-  static const defaultModel = 'anthropic/claude-haiku-4.5';
+  static const defaultModel = 'openai/gpt-6-luna';
+  static const _oldDefaultModel = 'anthropic/claude-haiku-4.5';
   static const defaultSessionSize = 20;
   static const defaultTextScale = 1.15;
 
@@ -29,7 +30,12 @@ class SettingsRepository {
         conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
-  Future<String> model() async => await get(keyModel) ?? defaultModel;
+  /// Settings used to store the default just by tapping the field, so a saved
+  /// old default counts as unset.
+  Future<String> model() async {
+    final saved = await get(keyModel);
+    return saved == null || saved == _oldDefaultModel ? defaultModel : saved;
+  }
 
   /// How many cards one round contains, due and new together.
   Future<int> sessionSize() async =>

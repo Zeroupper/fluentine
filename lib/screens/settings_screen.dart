@@ -82,7 +82,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTapOutside: (_) => _saveModel(),
             decoration: const InputDecoration(
               border: OutlineInputBorder(),
-              helperText: 'e.g. anthropic/claude-haiku-4.5',
+              helperText: 'e.g. ${SettingsRepository.defaultModel}',
             ),
           ),
           const Divider(height: 32),
