@@ -141,7 +141,7 @@ class StudyController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Advance after a banner ("Tovább" for pass, "Megértettem" for wrong).
+  /// Advance after a banner ("Next" for pass, "Got it" for wrong).
   Future<void> proceed() async {
     if (_phase == StudyPhase.wrong) {
       final card = _queue[_index];

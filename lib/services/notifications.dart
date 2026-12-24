@@ -9,11 +9,11 @@ const _minute = 0;
 const _messages = [
   'A few minutes today keeps your streak alive! 💪',
   'One round of flashcards and today is done. ✅',
-  'Language learning is about consistency. Don't skip today! 🔥',
+  'Language learning is about consistency. Don’t skip today! 🔥',
   'Five minutes now beats an hour “tomorrow”. ⏱️',
   'Get one step closer to fluent English today. 🚀',
   'Your streak is waiting — come learn a little! 📚',
-  'Small steps, big results. Start today's round! 🌱',
+  'Small steps, big results. Start today’s round! 🌱',
 ];
 
 /// Today at [_hour]:[_minute], or tomorrow if that moment already passed —
@@ -33,7 +33,7 @@ tz.TZDateTime nextReminder(tz.TZDateTime now, {DateTime? lastActivity}) {
   return next;
 }
 
-/// Re-arm the reminder. Call after every completed exercise so today's pending
+/// Re-arm the reminder. Call after every completed exercise so today’s pending
 /// notification is replaced by tomorrow's.
 Future<void> scheduleDailyStreakReminder({DateTime? lastActivity}) async {
   // ponytail: a missing plugin (widget tests, unsupported platform) must not
@@ -69,7 +69,7 @@ Future<void> _schedule(DateTime? lastActivity) async {
   // rotates as long as the app gets opened now and then.
   await plugin.zonedSchedule(
     id: 0,
-    title: 'Don't break your streak! 🔥',
+    title: 'Don’t break your streak! 🔥',
     body: _messages[when.day % _messages.length],
     scheduledDate: when,
     notificationDetails: const NotificationDetails(

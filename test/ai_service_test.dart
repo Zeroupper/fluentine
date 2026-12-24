@@ -76,7 +76,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.message, 'msg', contains('API kulcs'))),
+          .having((e) => e.message, 'msg', contains('Invalid API key'))),
     );
   });
 
@@ -86,7 +86,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.message, 'msg', contains('kredit'))),
+          .having((e) => e.message, 'msg', contains('credit'))),
     );
   });
 
@@ -106,7 +106,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.message, 'msg', contains('feldolgozni'))),
+          .having((e) => e.message, 'msg', contains('Could not read'))),
     );
   });
 

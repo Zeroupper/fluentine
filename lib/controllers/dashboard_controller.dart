@@ -152,7 +152,7 @@ class DashboardController {
         .length;
 
     // Only completed exercises move the streak — an abandoned half-session
-    // still logs reviews, and those count as "ismétlés" but not as a day done.
+    // still logs reviews, and those count as "reviews" but not as a day done.
     final (streak, hearts) =
         streakAndHearts(activityTimes, learnedTimes, clock);
 
