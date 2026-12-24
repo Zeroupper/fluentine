@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
@@ -52,7 +51,7 @@ class DictationButtonState extends State<DictationButton> {
   @override
   void dispose() {
     widget.focusNode.removeListener(_onFocusChange);
-    _stt.cancel();
+    cancel();
     super.dispose();
   }
 
@@ -91,8 +90,12 @@ class DictationButtonState extends State<DictationButton> {
     // its first initialize(), so claim them each time we start listening.
     _stt
       ..statusListener = _onStatus
-      ..errorListener = _onError;
+      ..errorListener = null; // every error also ends in a 'done' status
     final session = ++_session;
+    // Clears the silence timer the plugin leaves behind when the engine, not
+    // the app, ended the previous round.
+    await _stt.cancel();
+    if (session != _session) return;
     await _stt.listen(
       onResult: (r) => _onResult(r, session),
       listenOptions: SpeechListenOptions(
@@ -115,15 +118,8 @@ class DictationButtonState extends State<DictationButton> {
     }
   }
 
-  void _onError(SpeechRecognitionError e) {
-    if (!mounted) return;
-    setState(() => _listening = _stt.isListening);
-    const silence = {'error_no_match', 'error_speech_timeout'};
-    if (!silence.contains(e.errorMsg)) _restartsLeft = 0;
-  }
-
   void _onResult(SpeechRecognitionResult r, int session) {
-    if (!mounted || session != _session || r.recognizedWords.isEmpty) return;
+    if (session != _session || r.recognizedWords.isEmpty) return;
     widget.controller.value = TextEditingValue(
       text: r.recognizedWords,
       selection: TextSelection.collapsed(offset: r.recognizedWords.length),
