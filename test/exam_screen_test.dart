@@ -152,7 +152,7 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    expect(find.text('Szintvizsga'), findsWidgets);
+    expect(find.text('Level exam'), findsWidgets);
 
     // The screen resolves TtsService in dispose; looking it up that late used
     // to throw "Looking up a deactivated widget's ancestor is unsafe".
@@ -168,64 +168,64 @@ void main() {
     await tester.pumpAndSettle();
 
     // No level is passed before the first exam.
-    expect(find.text('A1 még nincs meg'), findsOneWidget);
+    expect(find.text('A1 not passed yet'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Vizsga indítása'));
+    await tester.ensureVisible(find.text('Start exam'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Vizsga indítása'));
+    await tester.tap(find.text('Start exam'));
     await tester.pumpAndSettle();
 
     // Page 1 of 3: grammar only — reading is not on this page.
-    expect(find.text('1/3 — Nyelvtan'), findsOneWidget);
+    expect(find.text('1/3 — Grammar'), findsOneWidget);
     expect(find.textContaining('She ___ a cat.'), findsOneWidget);
     expect(find.textContaining('Where did Anna go?'), findsNothing);
-    expect(find.text('0/1 megválaszolva'), findsOneWidget);
+    expect(find.text('0/1 answered'), findsOneWidget);
 
     await tester.tap(find.text('has'));
     await tester.pump();
-    expect(find.text('1/1 megválaszolva'), findsOneWidget);
+    expect(find.text('1/1 answered'), findsOneWidget);
 
-    await tester.tap(find.text('Tovább'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
     // Page 2: both reading passages share it, numbered straight through.
-    expect(find.text('2/3 — Olvasás'), findsOneWidget);
-    expect(find.text('1. szöveg'), findsOneWidget);
+    expect(find.text('2/3 — Reading'), findsOneWidget);
+    expect(find.text('Text 1'), findsOneWidget);
     expect(find.textContaining('1. Where did Anna go?'), findsOneWidget);
 
     // Back keeps the answer already given.
-    await tester.tap(find.text('Vissza'));
+    await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('1/1 megválaszolva'), findsOneWidget);
+    expect(find.text('1/1 answered'), findsOneWidget);
 
-    await tester.tap(find.text('Tovább'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('the park'));
     await tester.pump();
 
     // The second passage is further down the same page.
     await tester.scrollUntilVisible(find.text('bread'), 200);
-    expect(find.text('2. szöveg'), findsOneWidget);
+    expect(find.text('Text 2'), findsOneWidget);
     expect(find.textContaining('2. What did Bela buy?'), findsOneWidget);
     // scrollUntilVisible stops as soon as the row is built, which can still be
-    // under the nav bar — tapping there would hit "Tovább" instead.
+    // under the nav bar — tapping there would hit "Next" instead.
     await tester.ensureVisible(find.text('bread'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('bread'));
     await tester.pump();
-    expect(find.text('2/2 megválaszolva'), findsOneWidget);
+    expect(find.text('2/2 answered'), findsOneWidget);
 
-    await tester.tap(find.text('Tovább'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
     // Last page submits instead of advancing.
-    expect(find.text('3/3 — Írás'), findsOneWidget);
-    expect(find.text('Tovább'), findsNothing);
+    expect(find.text('3/3 — Writing'), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
     await tester.enterText(find.byType(TextField), 'I woke up early.');
-    await tester.tap(find.text('Beadás'));
+    await tester.tap(find.text('Submit'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Eredmény'), findsOneWidget);
+    expect(find.text('Result'), findsOneWidget);
 
     // The paper is filed with every answer given across the pages.
     // examAttempts() hits the real sqflite-ffi DB; running it in the fake-async

@@ -14,7 +14,7 @@ class HomeScreen extends StatelessWidget {
     final store = context.watch<StatsStore>();
     final s = store.stats;
     return AppShell(
-      title: 'Kezdőlap',
+      title: 'Home',
       showSettings: true,
       child: RefreshIndicator(
         onRefresh: store.refresh,
@@ -27,11 +27,11 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      _statTile(context, 'Ma', '${s.reviewsToday}', 'ismétlés'),
+                      _statTile(context, 'Today', '${s.reviewsToday}', s.reviewsToday == 1 ? 'review' : 'reviews'),
                       const SizedBox(width: 12),
-                      _statTile(context, 'Sorozat', '${s.streak}', 'nap'),
+                      _statTile(context, 'Streak', '${s.streak}', s.streak == 1 ? 'day' : 'days'),
                       const SizedBox(width: 12),
-                      _statTile(context, 'Esedékes', '${s.dueCount}', 'kártya'),
+                      _statTile(context, 'Due', '${s.dueCount}', s.dueCount == 1 ? 'card' : 'cards'),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                         MaterialPageRoute(
                             builder: (_) => const StudySetupScreen())),
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Gyakorlás'),
+                    label: const Text('Practice'),
                   ),
                 ],
               ),
@@ -78,10 +78,10 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${s.learnedWords} / ${s.totalWords} szó megtanulva',
+                  Text('${s.learnedWords} / ${s.totalWords} words learned',
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
-                  Text('Ebből ${s.masteredWords} véglegesen rögzült',
+                  Text('${s.masteredWords} of them mastered',
                       style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),

@@ -331,7 +331,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
       // Permission or engine trouble: not the learner's fault, so no attempt
       // is spent and the mic simply goes back to idle.
       setState(() => _phase = _Phase.idle);
-      _snack('A beszédfelismerő hibázott (${e.errorMsg}).');
+      _snack('Speech recognition error (${e.errorMsg}).');
     }
   }
 
@@ -371,7 +371,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
     });
     if (_streak % _promoteEvery == 0 && _nextLevel(_level) != null) {
       _levelUpPending = true;
-      _celebrate('🎉 SZINTLÉPÉS!\n${_nextLevel(_level)!.label} jön');
+      _celebrate('🎉 LEVEL UP!\nNext: ${_nextLevel(_level)!.label}');
     } else if (_streak >= 3) {
       _celebrate('🔥 $_streak');
     }
@@ -390,7 +390,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
       _phase = _Phase.idle;
     });
     _saveProgress();
-    _snack('Nehéz volt — vissza ${pl.label} szintre.');
+    _snack('That was tough — back to level ${pl.label}.');
   }
 
   /// Moves to the next sentence, applying any level-up earned on this one.
@@ -416,7 +416,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
   Future<void> _skip() async {
     setState(() => _streak = 0);
     await _next();
-    if (mounted) _snack('Kihagyva — a sorozat nullázódott.');
+    if (mounted) _snack('Skipped — streak reset.');
   }
 
   void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(
@@ -439,7 +439,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Beszéd')),
+      appBar: AppBar(title: const Text('Speaking')),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : Stack(children: [
@@ -454,12 +454,12 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                     const Padding(
                       padding: EdgeInsets.only(bottom: 16),
                       child: Text(
-                        'A beszédfelismerés nem érhető el. Engedélyezd a '
-                        'mikrofont, és telepítsd a Google beszédfelismerőt.',
+                        'Speech recognition is unavailable. Allow microphone '
+                        'access and install Google speech recognition.',
                         style: TextStyle(color: Colors.red),
                       ),
                     ),
-                  Text('Mondd ki hangosan:',
+                  Text('Say it out loud:',
                       style: Theme.of(context).textTheme.bodyMedium),
                   const SizedBox(height: 8),
                   Card(
@@ -471,7 +471,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                           Expanded(child: _sentence()),
                           IconButton(
                             icon: const Icon(Icons.volume_up),
-                            tooltip: 'Meghallgatás',
+                            tooltip: 'Listen',
                             onPressed: () => _tts.speak(_target),
                           ),
                         ],
@@ -491,38 +491,38 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                   Center(
                     child: Text(
                       _listening
-                          ? 'Beszélj most… ha kész vagy, koppints'
-                          : 'Koppints a mikrofonra',
+                          ? 'Speak now… tap when you are done'
+                          : 'Tap the microphone',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
                   if (_heard.isNotEmpty) ...[
                     const SizedBox(height: 16),
-                    Text('Ezt hallottam:',
+                    Text('I heard:',
                         style: Theme.of(context).textTheme.labelLarge),
-                    Text('„$_heard”'),
+                    Text('“$_heard”'),
                   ],
                   if (_phase == _Phase.correct) ...[
                     const SizedBox(height: 16),
-                    const _Banner(true, 'Helyes! Jól ejtetted ki.'),
+                    const _Banner(true, 'Correct! Well pronounced.'),
                     const SizedBox(height: 24),
                     FilledButton.icon(
                       onPressed: _next,
                       icon: const Icon(Icons.skip_next),
-                      label: const Text('Következő mondat'),
+                      label: const Text('Next sentence'),
                     ),
                   ],
                   if (_phase == _Phase.wrong) ...[
                     const SizedBox(height: 16),
                     _Banner(false,
-                        'Nem egyezik. Próbáld újra. ($_attempts. próbálkozás)'),
+                        'Not a match. Try again. (Attempt $_attempts)'),
                   ],
                   if (_skipAvailable) ...[
                     const SizedBox(height: 24),
                     OutlinedButton.icon(
                       onPressed: _skip,
                       icon: const Icon(Icons.skip_next),
-                      label: const Text('Kihagyom — a sorozat elszáll'),
+                      label: const Text('Skip — lose the streak'),
                     ),
                   ],
                 ],
@@ -592,7 +592,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    s == 0 ? 'Kezdj sorozatot!' : 'Zsinórban: $s',
+                    s == 0 ? 'Start a streak!' : 'In a row: $s',
                     style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -600,8 +600,8 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                   ),
                   Text(
                     atTop
-                        ? 'Rekord: $_bestStreak · Legmagasabb szint 🏆'
-                        : 'Rekord: $_bestStreak · még $toNext a szintlépésig',
+                        ? 'Best: $_bestStreak · Top level 🏆'
+                        : 'Best: $_bestStreak · $toNext to level up',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -675,7 +675,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Haladás — most ${_level.label} szint',
+                Text('Progress — level ${_level.label}',
                     style: Theme.of(context).textTheme.titleSmall),
                 Text('$overallDone / $overallTotal'),
               ],

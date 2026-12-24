@@ -27,7 +27,7 @@ explanations in Hungarian, examples in English. Original content.
 
 - **Text-to-speech** — the device's platform TTS engine via `flutter_tts`.
 - **AI sentence evaluation & reading generation** — OpenRouter (OpenAI-compatible
-  API), using a user-supplied API key provided at build time via
+  API), using a user-supplied API key set in Settings or at build time via
   `--dart-define=OPENROUTER_API_KEY`.
 
 ## Rebuilding vocabulary.json

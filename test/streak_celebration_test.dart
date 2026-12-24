@@ -77,7 +77,7 @@ void main() {
     expect(await tapAndCheck(t, await storeWith(t, 1)), isTrue);
     await t.pump(const Duration(seconds: 4)); // let the rollover land
     expect(find.text('1'), findsOneWidget); // day one of the streak
-    expect(find.text('napos sorozat indul!'), findsOneWidget);
+    expect(find.text('day streak started!'), findsOneWidget);
   });
 
   testWidgets('stays quiet on later exercises the same day', (t) async {
@@ -107,6 +107,6 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     expect(find.text('6'), findsNothing);
     expect(find.text('7'), findsOneWidget);
-    expect(find.text('napos sorozat!'), findsOneWidget);
+    expect(find.text('day streak!'), findsOneWidget);
   });
 }

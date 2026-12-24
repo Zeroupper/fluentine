@@ -76,7 +76,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.messageHu, 'msg', contains('API kulcs'))),
+          .having((e) => e.message, 'msg', contains('API kulcs'))),
     );
   });
 
@@ -86,7 +86,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.messageHu, 'msg', contains('kredit'))),
+          .having((e) => e.message, 'msg', contains('kredit'))),
     );
   });
 
@@ -106,7 +106,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.messageHu, 'msg', contains('feldolgozni'))),
+          .having((e) => e.message, 'msg', contains('feldolgozni'))),
     );
   });
 
@@ -124,7 +124,7 @@ void main() {
     expect(
       () => svc.evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.messageHu, 'msg', contains('Beállításokban'))),
+          .having((e) => e.message, 'msg', contains('Settings'))),
     );
     expect(called, false);
   });
@@ -166,7 +166,7 @@ void main() {
       () => service(client)
           .evaluateSentence(topic: 't', level: 'a1', sentence: 's'),
       throwsA(isA<AiException>()
-          .having((e) => e.messageHu, 'msg', contains('túl hosszú'))),
+          .having((e) => e.message, 'msg', contains('too long'))),
     );
   });
 }

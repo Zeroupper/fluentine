@@ -5,8 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 import 'app.dart';
-import 'config.dart';
 import 'controllers/dashboard_controller.dart';
+import 'data/api_key_store.dart';
 import 'data/app_database.dart';
 import 'data/grammar_repository.dart';
 import 'data/settings_repository.dart';
@@ -26,6 +26,7 @@ Future<void> main() async {
   final srs = SrsRepository(db);
   final textScale = TextScale(settings, await settings.textScale());
   final theme = ThemeChoice(settings, AppTheme.byName(await settings.themeName()));
+  final apiKey = await ApiKeyStore.load();
   final activity = await settings.activityTimes();
   unawaited(scheduleDailyStreakReminder(
     lastActivity: activity.isEmpty
@@ -41,6 +42,7 @@ Future<void> main() async {
         Provider<SettingsRepository>.value(value: settings),
         ChangeNotifierProvider<TextScale>.value(value: textScale),
         ChangeNotifierProvider<ThemeChoice>.value(value: theme),
+        ChangeNotifierProvider<ApiKeyStore>.value(value: apiKey),
         ChangeNotifierProvider<StatsStore>(
           create: (_) => StatsStore(vocab, srs, settings),
         ),
@@ -52,7 +54,7 @@ Future<void> main() async {
         Provider<AiService>(
           create: (ctx) => AiService(
             client: http.Client(),
-            getApiKey: () async => openRouterApiKey,
+            getApiKey: () async => apiKey.value,
             getModel: ctx.read<SettingsRepository>().model,
           ),
         ),

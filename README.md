@@ -5,8 +5,10 @@ flashcards, offline grammar lessons, and AI sentence practice + reading.
 
 ## Run
 
-The OpenRouter API key is provided at build time (never stored on device).
-Copy `.env.example` to `.env` and paste your key:
+The OpenRouter API key can be set any time in the app under Settings; it is kept
+in the device's encrypted storage. A build can also ship with a default key,
+which a key saved in Settings overrides. Copy `.env.example` to `.env` and paste
+your key:
 
 ```bash
 cp .env.example .env

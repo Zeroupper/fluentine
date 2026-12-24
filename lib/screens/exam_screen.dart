@@ -92,7 +92,7 @@ class _ExamScreenState extends State<ExamScreen> {
       final exam = await context.read<AiService>().generateExam(level: _level);
       if (!mounted) return;
       if (exam.parts.isEmpty || exam.allQuestions.isEmpty) {
-        throw AiException('A vizsga üresen érkezett. Próbáld újra.');
+        throw AiException('The exam came back empty. Try again.');
       }
       setState(() {
         _exam = exam;
@@ -101,7 +101,7 @@ class _ExamScreenState extends State<ExamScreen> {
     } on AiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.messageHu;
+        _error = e.message;
         _phase = _Phase.setup;
       });
     }
@@ -150,7 +150,7 @@ class _ExamScreenState extends State<ExamScreen> {
     } on AiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.messageHu;
+        _error = e.message;
         _phase = _Phase.filling;
       });
     }
@@ -160,16 +160,16 @@ class _ExamScreenState extends State<ExamScreen> {
     final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Beadod így?'),
-        content: Text('$count kérdés még üres. Az üres válasz 0 pontot ér.'),
+        title: const Text('Submit anyway?'),
+        content: Text('Unanswered questions: $count. Blank answers score 0.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Vissza'),
+            child: const Text('Back'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Beadás'),
+            child: const Text('Submit'),
           ),
         ],
       ),
@@ -182,21 +182,21 @@ class _ExamScreenState extends State<ExamScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(switch (_phase) {
-          _Phase.result => 'Eredmény',
-          _Phase.filling || _Phase.grading => '${_level.toUpperCase()} vizsga',
-          _ => 'Szintvizsga',
+          _Phase.result => 'Result',
+          _Phase.filling || _Phase.grading => '${_level.toUpperCase()} exam',
+          _ => 'Level exam',
         }),
       ),
       body: switch (_phase) {
         _Phase.setup => _setup(),
         _Phase.generating => _busy(
-          'Vizsga összeállítása…',
-          'Ez fél percig is eltarthat, az AI most írja a feladatokat.',
+          'Creating your exam…',
+          'The AI is writing the questions. This can take half a minute.',
         ),
         _Phase.filling => _filling(),
         _Phase.grading => _busy(
-          'Javítás folyamatban…',
-          'Az AI átnézi a válaszaidat és megindokolja a hibákat.',
+          'Marking your exam…',
+          'The AI is checking your answers and explaining the mistakes.',
         ),
         _Phase.result => _resultView(),
       },
@@ -223,16 +223,16 @@ class _ExamScreenState extends State<ExamScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Szintvizsga', style: Theme.of(context).textTheme.headlineSmall),
+        Text('Level exam', style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 8),
         const Text(
-          'Öt rész, mindegyik külön képernyőn: 20 nyelvtan, 20 szókincs, két '
-          'olvasott szöveg, két hangfelvétel és két írásbeli feladat. A '
-          'képernyők között oda-vissza lépkedhetsz, a végén adod be az '
-          'egészet. Az AI kijavítja, és minden hibát megindokol.',
+          'Five parts, each on its own screen: 20 grammar, 20 vocabulary, two '
+          'reading texts, two recordings and two writing tasks. You can move '
+          'back and forth between screens and submit everything at the end. '
+          'The AI marks it and explains every mistake.',
         ),
         const SizedBox(height: 24),
-        Text('Szint', style: Theme.of(context).textTheme.titleMedium),
+        Text('Level', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         SegmentedButton<String>(
           segments: [
@@ -252,16 +252,16 @@ class _ExamScreenState extends State<ExamScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Megfeleléshez',
+                  'To pass',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  '• Minden részben legalább '
-                  '${ExamResult.minimumPercent}%',
+                  '• At least '
+                  '${ExamResult.minimumPercent}% in every part',
                 ),
                 const Text(
-                  '• Átlagban legalább '
+                  '• An average of at least '
                   '${ExamResult.passAveragePercent}%',
                 ),
               ],
@@ -279,16 +279,16 @@ class _ExamScreenState extends State<ExamScreen> {
         FilledButton.icon(
           onPressed: _start,
           icon: const Icon(Icons.play_arrow),
-          label: const Text('Vizsga indítása'),
+          label: const Text('Start exam'),
         ),
         if (_history.isNotEmpty) ...[
           const Divider(height: 40),
           Text(
-            'Korábbi vizsgák',
+            'Past exams',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 4),
-          const Text('Nyisd meg bármelyiket a kijavított válaszokért.'),
+          const Text('Open one to see the marked answers.'),
           for (final attempt in _history) _historyTile(attempt),
         ],
         const SizedBox(height: 32),
@@ -314,7 +314,7 @@ class _ExamScreenState extends State<ExamScreen> {
             ),
             label: Text(
               '${level.toUpperCase()} '
-              '${passed.contains(level) ? 'teljesítve' : 'még nincs meg'}',
+              '${passed.contains(level) ? 'passed' : 'not passed yet'}',
             ),
           ),
       ],
@@ -349,7 +349,7 @@ class _ExamScreenState extends State<ExamScreen> {
   /// ponytail: one date format, so no intl dependency.
   static String _dateHu(DateTime d) {
     String two(int n) => '$n'.padLeft(2, '0');
-    return '${d.year}. ${two(d.month)}. ${two(d.day)}. '
+    return '${d.year}-${two(d.month)}-${two(d.day)} '
         '${two(d.hour)}:${two(d.minute)}';
   }
 
@@ -426,12 +426,12 @@ class _ExamScreenState extends State<ExamScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            '${step + 1}/${sections.length} — ${sections[step].labelHu}',
+            '${step + 1}/${sections.length} — ${sections[step].label}',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           if (choices.isNotEmpty)
             Text(
-              '$answered/${choices.length} megválaszolva',
+              '$answered/${choices.length} answered',
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
         ],
@@ -461,7 +461,7 @@ class _ExamScreenState extends State<ExamScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _goTo(step - 1),
                       icon: const Icon(Icons.arrow_back),
-                      label: const Text('Vissza'),
+                      label: const Text('Back'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -471,13 +471,13 @@ class _ExamScreenState extends State<ExamScreen> {
                       ? FilledButton.icon(
                           onPressed: _submit,
                           icon: const Icon(Icons.check),
-                          label: const Text('Beadás'),
+                          label: const Text('Submit'),
                         )
                       : FilledButton.icon(
                           onPressed: () => _goTo(step + 1),
                           icon: const Icon(Icons.arrow_forward),
                           iconAlignment: IconAlignment.end,
-                          label: const Text('Tovább'),
+                          label: const Text('Next'),
                         ),
                 ),
               ],
@@ -505,7 +505,7 @@ class _ExamScreenState extends State<ExamScreen> {
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 4),
           child: Text(
-            listening ? '${index + 1}. hangfelvétel' : '${index + 1}. szöveg',
+            listening ? 'Recording ${index + 1}' : 'Text ${index + 1}',
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
@@ -527,11 +527,11 @@ class _ExamScreenState extends State<ExamScreen> {
                 const Icon(Icons.headphones),
                 const SizedBox(width: 12),
                 const Expanded(
-                  child: Text('Hallgasd meg, ahányszor csak szeretnéd.'),
+                  child: Text('Listen as many times as you like.'),
                 ),
                 FilledButton.tonal(
                   onPressed: () => _tts.speak(part.passage),
-                  child: const Text('Lejátszás'),
+                  child: const Text('Play'),
                 ),
               ],
             ),
@@ -580,7 +580,7 @@ class _ExamScreenState extends State<ExamScreen> {
                 minLines: 3,
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
-                  hintText: 'Írd ide a válaszod angolul…',
+                  hintText: 'Write your answer in English…',
                 ),
               )
             else
@@ -630,13 +630,13 @@ class _ExamScreenState extends State<ExamScreen> {
                 const SizedBox(height: 8),
                 Text(
                   result.passed
-                      ? 'Sikeres vizsga! ${result.level.toUpperCase()} szint teljesítve.'
-                      : 'Még nem sikerült — de közel vagy.',
+                      ? 'You passed! ${result.level.toUpperCase()} level complete.'
+                      : 'Not passed yet — keep practising.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),
-                Text('Átlag: ${result.averagePercent}%'),
+                Text('Average: ${result.averagePercent}%'),
               ],
             ),
           ),
@@ -656,7 +656,7 @@ class _ExamScreenState extends State<ExamScreen> {
                       const Icon(Icons.school_outlined, size: 20),
                       const SizedBox(width: 8),
                       Text(
-                        'Értékelés',
+                        'Feedback',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ],
@@ -676,7 +676,7 @@ class _ExamScreenState extends State<ExamScreen> {
               s.meetsMinimum ? Icons.check_circle : Icons.error_outline,
               color: s.meetsMinimum ? Colors.green : scheme.error,
             ),
-            title: Text(s.section.labelHu),
+            title: Text(s.section.label),
             subtitle: LinearProgressIndicator(value: s.percent / 100),
             trailing: Text(
               '${s.percent}%',
@@ -687,15 +687,15 @@ class _ExamScreenState extends State<ExamScreen> {
           const SizedBox(height: 8),
           Text(
             result.failedSections.isEmpty
-                ? 'Az átlagod ${result.averagePercent}%, '
-                      '${ExamResult.passAveragePercent}% kell a továbblépéshez.'
-                : 'Ezekben a részekben nem érted el a '
-                      '${ExamResult.minimumPercent}%-ot: '
-                      '${result.failedSections.map((s) => s.section.labelHu).join(', ')}.',
+                ? 'Your average is ${result.averagePercent}%, '
+                      'you need ${ExamResult.passAveragePercent}% to pass.'
+                : 'You scored below '
+                      '${ExamResult.minimumPercent}% in: '
+                      '${result.failedSections.map((s) => s.section.label).join(', ')}.',
           ),
         ],
         const Divider(height: 32),
-        Text('Válaszok', style: Theme.of(context).textTheme.titleMedium),
+        Text('Answers', style: Theme.of(context).textTheme.titleMedium),
         for (final part in exam.parts)
           for (final q in part.questions)
             _markCard(q, marks[q.id], _answers[q.id] ?? ''),
@@ -712,7 +712,7 @@ class _ExamScreenState extends State<ExamScreen> {
             }
           }),
           icon: const Icon(Icons.refresh),
-          label: const Text('Új vizsga'),
+          label: const Text('New exam'),
         ),
         const SizedBox(height: 32),
       ],
@@ -747,13 +747,13 @@ class _ExamScreenState extends State<ExamScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'A válaszod: ${given.isEmpty ? '(üres)' : given}',
+              'Your answer: ${given.isEmpty ? '(blank)' : given}',
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
             if (!correct && (mark?.expected.isNotEmpty ?? false)) ...[
               const SizedBox(height: 4),
               Text(
-                'Helyes: ${mark!.expected}',
+                'Correct answer: ${mark!.expected}',
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ],

@@ -24,9 +24,9 @@ class AnswerFeedbackBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (kind, title, icon) = switch (phase) {
-      StudyPhase.correct => (FeedbackKind.correct, 'Helyes!', Icons.check_circle),
-      StudyPhase.almost => (FeedbackKind.almost, 'Majdnem!', Icons.info),
-      StudyPhase.wrong => (FeedbackKind.wrong, 'Nem helyes', Icons.cancel),
+      StudyPhase.correct => (FeedbackKind.correct, 'Correct!', Icons.check_circle),
+      StudyPhase.almost => (FeedbackKind.almost, 'Almost!', Icons.info),
+      StudyPhase.wrong => (FeedbackKind.wrong, 'Incorrect', Icons.cancel),
       _ => (FeedbackKind.neutral, '', Icons.help),
     };
     final (:bg, :fg) = feedbackColors(context, kind);
@@ -52,7 +52,7 @@ class AnswerFeedbackBanner extends StatelessWidget {
           ]),
           const SizedBox(height: 8),
           if (phase == StudyPhase.almost)
-            Text('Helyesen: ${prompt.answerText}',
+            Text('Correct answer: ${prompt.answerText}',
                 style: TextStyle(color: fg, fontWeight: FontWeight.bold)),
           if (isWrong) ...[
             Text(userAnswer,
@@ -97,7 +97,7 @@ class AnswerFeedbackBanner extends StatelessWidget {
             width: double.infinity,
             child: FilledButton(
               onPressed: onProceed,
-              child: Text(isWrong ? 'Megértettem' : 'Tovább'),
+              child: Text(isWrong ? 'Got it' : 'Next'),
             ),
           ),
         ],

@@ -65,9 +65,9 @@ void main() {
   testWidgets('shows title, both counters and the settings gear', (t) async {
     final store = await loadedStore(t, withReview: true);
     await pump(t, store,
-        const AppShell(title: 'Kezdőlap', showSettings: true, child: SizedBox()));
+        const AppShell(title: 'Home', showSettings: true, child: SizedBox()));
 
-    expect(find.text('Kezdőlap'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
     expect(find.text('1'), findsNWidgets(2)); // streak: 1 day, learned: 1 word
     expect(find.byIcon(Icons.local_fire_department), findsOneWidget);
     expect(find.byIcon(Icons.menu_book), findsOneWidget);

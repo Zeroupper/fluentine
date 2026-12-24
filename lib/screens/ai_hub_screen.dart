@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../config.dart';
+import '../data/api_key_store.dart';
 import 'exam_screen.dart';
 import 'listening_screen.dart';
 import 'reading_screen.dart';
@@ -14,7 +15,7 @@ class AiHubScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppShell(
-      title: 'AI gyakorlás',
+      title: 'AI practice',
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -22,17 +23,17 @@ class AiHubScreen extends StatelessWidget {
           _tile(
             context,
             icon: Icons.mic,
-            title: 'Beszéd',
-            subtitle: 'Mondd ki a mondatot, a telefon ellenőrzi a kiejtést.',
+            title: 'Speaking',
+            subtitle: 'Say the sentence and your phone checks your pronunciation.',
             builder: (_) => const SpeakingScreen(),
           ),
           const Divider(height: 24),
-          if (!hasApiKey)
+          if (!context.watch<ApiKeyStore>().hasKey)
             const Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'A többi AI funkcióhoz add meg az OpenRouter API kulcsot '
-                'fordításkor: --dart-define=OPENROUTER_API_KEY=…',
+                'To use the other AI features, add your OpenRouter API key '
+                'in Settings.',
                 textAlign: TextAlign.center,
               ),
             )
@@ -40,30 +41,30 @@ class AiHubScreen extends StatelessWidget {
             _tile(
               context,
               icon: Icons.edit_note,
-              title: 'Mondatgyakorlás',
-              subtitle: 'Írj angol mondatokat, az AI kijavítja és értékeli.',
+              title: 'Sentence practice',
+              subtitle: 'Write English sentences; the AI corrects and scores them.',
               builder: (_) => const SentencePracticeScreen(),
             ),
             _tile(
               context,
               icon: Icons.menu_book,
-              title: 'Olvasás',
-              subtitle: 'Kérj egy szintednek megfelelő szöveget kérdésekkel.',
+              title: 'Reading',
+              subtitle: 'Get a text at your level, with questions.',
               builder: (_) => const ReadingScreen(),
             ),
             _tile(
               context,
               icon: Icons.headphones,
-              title: 'Hallás utáni értés',
-              subtitle: 'Csak hallgatod a szöveget, majd kérdésekre válaszolsz.',
+              title: 'Listening',
+              subtitle: 'Listen to a text, then answer questions.',
               builder: (_) => const ListeningScreen(),
             ),
             const Divider(height: 24),
             _tile(
               context,
               icon: Icons.workspace_premium,
-              title: 'Szintvizsga',
-              subtitle: 'Teljes A1/A2/B1 vizsga öt részből, AI javítással.',
+              title: 'Level exam',
+              subtitle: 'Full five-part A1/A2/B1 exam, marked by AI.',
               builder: (_) => const ExamScreen(),
             ),
           ],

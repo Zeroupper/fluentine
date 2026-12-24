@@ -8,12 +8,12 @@ import '../models/exam.dart';
 import '../models/reading_exercise.dart';
 import 'exam_prompts.dart';
 
-/// A user-facing error with a Hungarian message.
+/// A user-facing error with a displayable message.
 class AiException implements Exception {
-  final String messageHu;
-  AiException(this.messageHu);
+  final String message;
+  AiException(this.message);
   @override
-  String toString() => messageHu;
+  String toString() => message;
 }
 
 /// OpenRouter (OpenAI-compatible) chat client. The [http.Client] and the
@@ -42,10 +42,10 @@ class AiService {
       system:
           'You are an English teacher for Hungarian learners. Write ONE short, '
           'clear writing prompt in ENGLISH at CEFR ${level.toUpperCase()} level '
-          'about the given topic (topic is in Hungarian). The student will '
+          'about the given topic. The student will '
           'answer it in English with a few sentences or a short paragraph. '
           'Return JSON only: {"prompt": "..."}.',
-      user: 'Topic (in Hungarian): $topic\nLevel: $level',
+      user: 'Topic: $topic\nLevel: $level',
       schema: const {
         'type': 'object',
         'additionalProperties': false,
@@ -107,7 +107,7 @@ class AiService {
     final json = await _chat(
       system:
           'You are an English teacher creating English reading practice for '
-          'Hungarian learners. The topic is given in Hungarian, but you MUST '
+          'Hungarian learners. You MUST '
           'write everything in ENGLISH except where noted.\n'
           '- "title": a short ENGLISH title.\n'
           '- "text": the reading passage, written entirely in ENGLISH, at CEFR '
@@ -118,7 +118,7 @@ class AiService {
           '- "glossary": the 8-12 hardest ENGLISH words from the text; "en" is the '
           'English word, "hu" is its Hungarian translation.\n'
           'Return JSON only.',
-      user: 'Topic (in Hungarian): $topic\nLevel: $level',
+      user: 'Topic: $topic\nLevel: $level',
       schema: ReadingExercise.schema,
       schemaName: 'reading',
       maxTokens: 4096,
@@ -224,7 +224,7 @@ class AiService {
   }) async {
     final key = await getApiKey();
     if (key == null || key.isEmpty) {
-      throw AiException('Adj meg egy OpenRouter API kulcsot a Beállításokban.');
+      throw AiException('Add an OpenRouter API key in Settings.');
     }
     final model = await getModel();
     final body = jsonEncode({
@@ -254,20 +254,20 @@ class AiService {
                 body: body)
             .timeout(timeout ?? _timeout);
       } on TimeoutException {
-        throw AiException('Időtúllépés. Ellenőrizd az internetet és próbáld újra.');
+        throw AiException('Timed out. Check your internet and try again.');
       } on AiException {
         rethrow;
       } catch (_) {
-        throw AiException('Hálózati hiba. Ellenőrizd az internetkapcsolatot.');
+        throw AiException('Network error. Check your internet connection.');
       }
 
       final code = resp.statusCode;
       if (code == 200) return _parse(resp.body);
       if (code == 401) {
-        throw AiException('Érvénytelen API kulcs. Ellenőrizd a Beállításokban.');
+        throw AiException('Invalid API key. Check it in Settings.');
       }
       if (code == 402) {
-        throw AiException('Nincs elég OpenRouter kredit a fiókodban.');
+        throw AiException('Not enough OpenRouter credit in your account.');
       }
       if (code == 429 && attempt <= 2) {
         final wait = int.tryParse(resp.headers['retry-after'] ?? '') ?? 2;
@@ -278,7 +278,7 @@ class AiService {
         await Future<void>.delayed(Duration(seconds: 1 << (attempt - 1)));
         continue;
       }
-      throw AiException('Szerverhiba ($code). Próbáld újra később.');
+      throw AiException('Server error ($code). Try again later.');
     }
   }
 
@@ -287,24 +287,24 @@ class AiService {
     try {
       root = jsonDecode(responseBody) as Map<String, dynamic>;
     } catch (_) {
-      throw AiException('Nem sikerült feldolgozni a választ, próbáld újra.');
+      throw AiException('Could not read the response, try again.');
     }
     final choices = root['choices'] as List?;
     if (choices == null || choices.isEmpty) {
-      throw AiException('Üres válasz érkezett, próbáld újra.');
+      throw AiException('Got an empty response, try again.');
     }
     final choice = choices.first as Map<String, dynamic>;
     if (choice['finish_reason'] == 'length') {
-      throw AiException('A válasz túl hosszú lett. Próbáld újra.');
+      throw AiException('The response was too long. Try again.');
     }
     final content = (choice['message'] as Map<String, dynamic>?)?['content'];
     if (content is! String || content.trim().isEmpty) {
-      throw AiException('A modell nem adott választ, próbáld újra.');
+      throw AiException('The model gave no answer, try again.');
     }
     try {
       return jsonDecode(_stripFences(content)) as Map<String, dynamic>;
     } catch (_) {
-      throw AiException('Nem sikerült feldolgozni a választ, próbáld újra.');
+      throw AiException('Could not read the response, try again.');
     }
   }
 

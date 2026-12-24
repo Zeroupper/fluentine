@@ -8,7 +8,7 @@ import '../services/ai_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/mc_question_card.dart';
 
-const _topics = ['Utazás', 'Étel', 'Munka', 'Család', 'Hobbi', 'Természet', 'Sport'];
+const _topics = ['Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Nature', 'Sports'];
 const _levels = ['a1', 'a2', 'b1'];
 
 class ReadingScreen extends StatefulWidget {
@@ -47,7 +47,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
           .generateReading(topic: _topic, level: _level);
       if (mounted) setState(() => _result = r);
     } on AiException catch (e) {
-      if (mounted) setState(() => _error = e.messageHu);
+      if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -83,7 +83,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
               ),
             ]),
             const SizedBox(height: 8),
-            Text(hu ?? 'Nincs találat',
+            Text(hu ?? 'No match found',
                 style: TextStyle(
                     fontSize: 16,
                     color: hu == null ? Colors.grey : null)),
@@ -117,11 +117,11 @@ class _ReadingScreenState extends State<ReadingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Olvasás')),
+      appBar: AppBar(title: const Text('Reading')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Téma'),
+          const Text('Topic'),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -135,7 +135,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          const Text('Szint'),
+          const Text('Level'),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -157,7 +157,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
                     height: 16,
                     child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.auto_stories),
-            label: Text(_loading ? 'Generálás…' : 'Szöveg kérése'),
+            label: Text(_loading ? 'Generating…' : 'Get a text'),
           ),
           if (_error != null) ...[
             const SizedBox(height: 16),
@@ -182,13 +182,13 @@ class _ReadingScreenState extends State<ReadingScreen> {
                     style: Theme.of(context).textTheme.titleLarge)),
             IconButton(
               icon: const Icon(Icons.volume_up),
-              tooltip: 'Szöveg felolvasása',
+              tooltip: 'Read aloud',
               onPressed: () => tts.speak(r.text),
             ),
           ],
         ),
         const SizedBox(height: 8),
-        Text('Koppints egy szóra a fordításért.',
+        Text('Tap a word to see its translation.',
             style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 8),
         Text.rich(
@@ -197,7 +197,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
         ),
         if (r.questions.isNotEmpty) ...[
           const Divider(height: 32),
-          Text('Kérdések', style: Theme.of(context).textTheme.titleLarge),
+          Text('Questions', style: Theme.of(context).textTheme.titleLarge),
           for (final q in r.questions) McQuestionCard(q),
         ],
       ],

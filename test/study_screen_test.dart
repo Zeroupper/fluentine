@@ -68,30 +68,30 @@ void main() {
 
     // Wrong answer.
     await tester.enterText(find.byType(TextField), 'cat');
-    await tester.tap(find.text('Ellenőrzés'));
+    await tester.tap(find.text('Check'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Nem helyes'), findsOneWidget);
-    expect(find.text('Megértettem'), findsOneWidget);
-    expect(find.text('Tovább'), findsNothing); // must acknowledge, not skip
+    expect(find.text('Incorrect'), findsOneWidget);
+    expect(find.text('Got it'), findsOneWidget);
+    expect(find.text('Next'), findsNothing); // must acknowledge, not skip
 
     // Acknowledge -> the failed card is re-queued and shown again.
-    await tester.tap(find.text('Megértettem'));
+    await tester.tap(find.text('Got it'));
     await tester.pumpAndSettle();
     expect(find.text('dog'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
 
     // Correct this time.
     await tester.enterText(find.byType(TextField), 'kutya');
-    await tester.tap(find.text('Ellenőrzés'));
+    await tester.tap(find.text('Check'));
     await tester.pumpAndSettle();
-    expect(find.text('Helyes!'), findsOneWidget);
+    expect(find.text('Correct!'), findsOneWidget);
 
     // Proceed -> session summary. runAsync because finishing a session writes
     // its completion marker and reloads stats through the real database.
-    await tester.runAsync(() => tester.tap(find.text('Tovább')));
+    await tester.runAsync(() => tester.tap(find.text('Next')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Kész!'), findsOneWidget);
+    expect(find.text('Done!'), findsOneWidget);
   });
 }

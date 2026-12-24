@@ -171,7 +171,7 @@ class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
                   const SizedBox(height: 8),
                   _StreakRollover(to: streak),
                   Text(
-                    streak == 1 ? 'napos sorozat indul!' : 'napos sorozat!',
+                    streak == 1 ? 'day streak started!' : 'day streak!',
                     style: const TextStyle(fontSize: 22, color: Colors.white),
                   ),
                   const SizedBox(height: 24),
@@ -179,8 +179,8 @@ class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
                     delay: const Duration(milliseconds: 1400),
                     child: Text(
                       streak == 1
-                          ? 'Szép kezdés. Holnap is gyere vissza! 💪'
-                          : 'Ma is megvolt. Így tovább! 💪',
+                          ? 'Nice start. Come back tomorrow! 💪'
+                          : 'Done for today. Keep it up! 💪',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -201,7 +201,7 @@ class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
                         ),
                         onPressed: () => Navigator.of(context).pop(),
                         child: const Text(
-                          'Folytatás',
+                          'Continue',
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),

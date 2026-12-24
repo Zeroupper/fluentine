@@ -24,6 +24,8 @@ class StudyScreen extends StatefulWidget {
 class _StudyScreenState extends State<StudyScreen> {
   final _input = TextEditingController();
   final _focus = FocusNode();
+  final _mic = GlobalKey<DictationButtonState>();
+  bool _micMode = true;
 
   StudyController get c => widget.controller;
   TtsService get _tts => context.read<TtsService>();
@@ -44,6 +46,16 @@ class _StudyScreenState extends State<StudyScreen> {
 
   void _onChange() => setState(() {});
 
+  /// Mutes the mic while the word is spoken, so it doesn't hear the app.
+  void _speakPrompt(String text) {
+    _mic.currentState?.cancel();
+    _tts.speak(text, onDone: () {
+      if (mounted && _micMode && !_focus.hasFocus && _input.text.isEmpty) {
+        _mic.currentState?.listen();
+      }
+    });
+  }
+
   Future<void> _submit() async {
     if (_input.text.trim().isEmpty || c.phase != StudyPhase.prompting) return;
     _focus.unfocus(); // hide the keyboard to reveal the result banner
@@ -55,6 +67,7 @@ class _StudyScreenState extends State<StudyScreen> {
 
   Future<void> _proceed() async {
     _input.clear();
+    unawaited(_tts.stop()); // the next card's mic must not hear it
     await c.proceed();
     if (!mounted) return;
     if (c.isFinished) {
@@ -64,8 +77,6 @@ class _StudyScreenState extends State<StudyScreen> {
       if (!mounted) return;
       await context.read<StatsStore>().refresh();
       if (mounted) await maybeCelebrateStreak(context);
-    } else {
-      _focus.requestFocus();
     }
   }
 
@@ -101,8 +112,8 @@ class _StudyScreenState extends State<StudyScreen> {
                 Center(
                   child: Chip(
                     label: Text(p.direction == Direction.enToHu
-                        ? 'Angol → Magyar'
-                        : 'Magyar → Angol'),
+                        ? 'English → Hungarian'
+                        : 'Hungarian → English'),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -121,7 +132,7 @@ class _StudyScreenState extends State<StudyScreen> {
                     if (p.direction == Direction.enToHu)
                       IconButton(
                         icon: const Icon(Icons.volume_up),
-                        onPressed: () => _tts.speak(p.englishText),
+                        onPressed: () => _speakPrompt(p.englishText),
                       ),
                   ],
                 ),
@@ -134,20 +145,14 @@ class _StudyScreenState extends State<StudyScreen> {
                 TextField(
                   controller: _input,
                   focusNode: _focus,
-                  autofocus: true,
                   enabled: !checked,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _submit(),
                   decoration: InputDecoration(
                     border: const OutlineInputBorder(),
                     hintText: p.direction == Direction.enToHu
-                        ? 'Írd be magyarul'
+                        ? 'Type in Hungarian'
                         : 'Type in English',
-                    suffixIcon: DictationButton(
-                      controller: _input,
-                      localeId: p.targetIsHu ? 'hu_HU' : 'en_US',
-                      enabled: !checked,
-                    ),
                   ),
                 ),
               ],
@@ -165,12 +170,23 @@ class _StudyScreenState extends State<StudyScreen> {
         else
           Padding(
             padding: const EdgeInsets.all(16),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _submit,
-                child: const Text('Ellenőrzés'),
-              ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    onPressed: _submit,
+                    child: const Text('Check'),
+                  ),
+                ),
+                DictationButton(
+                  key: _mic,
+                  controller: _input,
+                  focusNode: _focus,
+                  localeId: p.targetIsHu ? 'hu_HU' : 'en_US',
+                  autoListen: _micMode,
+                  onAutoListenChanged: (on) => _micMode = on,
+                ),
+              ],
             ),
           ),
       ],
@@ -184,13 +200,13 @@ class _StudyScreenState extends State<StudyScreen> {
         children: [
           const Icon(Icons.emoji_events, size: 72, color: Colors.amber),
           const SizedBox(height: 16),
-          Text('Kész!', style: Theme.of(context).textTheme.headlineMedium),
+          Text('Done!', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 8),
-          Text('Helyes: ${c.correctCount}   Hibás: ${c.wrongCount}'),
+          Text('Correct: ${c.correctCount}   Wrong: ${c.wrongCount}'),
           const SizedBox(height: 24),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Vissza'),
+            child: const Text('Back'),
           ),
         ],
       ),
@@ -201,15 +217,15 @@ class _StudyScreenState extends State<StudyScreen> {
     final quit = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Kilépsz?'),
-        content: const Text('A gyakorlás megszakad.'),
+        title: const Text('Leave practice?'),
+        content: const Text('This session will end.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Mégse')),
+              child: const Text('Cancel')),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Kilépés')),
+              child: const Text('Leave')),
         ],
       ),
     );

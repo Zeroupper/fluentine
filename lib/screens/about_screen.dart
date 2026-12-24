@@ -6,40 +6,40 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Névjegy és licencek')),
+      appBar: AppBar(title: const Text('About and licences')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Angol tanulás magyaroknak',
+          Text('English for Hungarian speakers',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           const Text(
-              'Személyes nyelvtanuló alkalmazás A1–B1 szinten: szókártyák '
-              'ismétléssel, nyelvtani leckék és AI-gyakorlás.'),
+              'Personal language learning app for levels A1–B1: spaced-repetition '
+              'flashcards, grammar lessons and AI practice.'),
           const Divider(height: 32),
-          Text('Adatforrások', style: Theme.of(context).textTheme.titleMedium),
+          Text('Data sources', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           const _Attribution(
             title: 'CEFR-J Wordlist',
-            body: 'Szólista és CEFR szintek. © CEFR-J, CC BY-SA 4.0.',
+            body: 'Word list and CEFR levels. © CEFR-J, CC BY-SA 4.0.',
           ),
           const _Attribution(
             title: 'Wiktionary',
             body:
-                'Magyar fordítások egy Wiktionary-alapú szótárból. Szöveg: CC BY-SA 4.0, '
-                'Wikimedia Foundation és közreműködők.',
+                'Hungarian translations from a Wiktionary-based dictionary. Text: CC BY-SA 4.0, '
+                'Wikimedia Foundation and contributors.',
           ),
           const _Attribution(
             title: 'wordfreq',
-            body: 'Gyakorisági rangsor a szóválogatáshoz. CC BY-SA 4.0.',
+            body: 'Frequency ranking for word selection. CC BY-SA 4.0.',
           ),
           const _Attribution(
             title: 'Google TTS (flutter_tts)',
-            body: 'Szövegfelolvasás az eszköz beszédmotorjával.',
+            body: 'Text-to-speech using the device speech engine.',
           ),
           const _Attribution(
             title: 'OpenRouter',
-            body: 'AI mondatértékelés és szöveggenerálás (saját API kulccsal).',
+            body: 'AI writing feedback and text generation (with your own API key).',
           ),
         ],
       ),

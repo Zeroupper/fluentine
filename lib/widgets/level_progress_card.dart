@@ -20,7 +20,7 @@ class LevelProgressCard extends StatelessWidget {
                 Text(stat.level.label,
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
-                Text('${stat.learned} / ${stat.total} megtanulva'),
+                Text('${stat.learned} / ${stat.total} learned'),
               ],
             ),
             const SizedBox(height: 8),
@@ -32,7 +32,7 @@ class LevelProgressCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text('${stat.mastered} véglegesen rögzült',
+            Text('${stat.mastered} mastered',
                 style: Theme.of(context).textTheme.bodySmall),
           ],
         ),

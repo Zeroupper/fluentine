@@ -62,7 +62,7 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
     if (!mounted) return;
     if (queue.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Nincs gyakorolható kártya ehhez a beállításhoz.')));
+          content: Text('No cards to practise with these settings.')));
       return;
     }
     final vocab = context.read<VocabRepository>();
@@ -82,25 +82,25 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
   @override
   Widget build(BuildContext context) {
     return AppShell(
-      title: 'Kártyák',
+      title: 'Cards',
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Irány', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Direction', style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             SegmentedButton<_DirChoice>(
               segments: const [
                 ButtonSegment(value: _DirChoice.enToHu, label: Text('EN→HU')),
                 ButtonSegment(value: _DirChoice.huToEn, label: Text('HU→EN')),
-                ButtonSegment(value: _DirChoice.mixed, label: Text('Vegyes')),
+                ButtonSegment(value: _DirChoice.mixed, label: Text('Mixed')),
               ],
               selected: {_dir},
               onSelectionChanged: (s) => setState(() => _dir = s.first),
             ),
             const SizedBox(height: 24),
-            const Text('Szint', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Level', style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -127,7 +127,7 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
               child: FilledButton.icon(
                 onPressed: _start,
                 icon: const Icon(Icons.play_arrow),
-                label: const Text('Kezdés'),
+                label: const Text('Start'),
               ),
             ),
           ],
@@ -148,7 +148,7 @@ class _CountsRow extends StatelessWidget {
       future: buildQueue(),
       builder: (context, snap) {
         final n = snap.data?.length ?? 0;
-        return Text('Kártyák ebben a körben: $n',
+        return Text('Cards in this session: $n',
             style: Theme.of(context).textTheme.bodyLarge);
       },
     );

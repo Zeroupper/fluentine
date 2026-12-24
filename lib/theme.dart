@@ -4,8 +4,8 @@ import 'data/settings_repository.dart';
 
 /// Selectable app themes.
 enum AppTheme {
-  classic('Alap', 'Tiszta, semleges indigó'),
-  rock70('Rock \'70', 'Égetett narancs, arany, avokádó');
+  classic('Classic', 'Clean, neutral indigo'),
+  rock70('Rock \'70', 'Burnt orange, gold, avocado');
 
   const AppTheme(this.label, this.blurb);
 

@@ -5,15 +5,15 @@ part 'exam.g.dart';
 
 /// The five parts of a level exam. Order here is the order they are sat in.
 enum ExamSection {
-  grammar('Nyelvtan'),
-  vocabulary('Szókincs'),
-  reading('Olvasás'),
-  listening('Hallás utáni értés'),
-  writing('Írás');
+  grammar('Grammar'),
+  vocabulary('Vocabulary'),
+  reading('Reading'),
+  listening('Listening'),
+  writing('Writing');
 
-  const ExamSection(this.labelHu);
+  const ExamSection(this.label);
 
-  final String labelHu;
+  final String label;
 }
 
 /// One exam question. [options] empty means a free-text answer, and then

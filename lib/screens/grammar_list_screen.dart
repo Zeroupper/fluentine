@@ -28,7 +28,7 @@ class _GrammarListScreenState extends State<GrammarListScreen> {
   Widget build(BuildContext context) {
     final settings = context.read<SettingsRepository>();
     return AppShell(
-      title: 'Nyelvtan',
+      title: 'Grammar',
       child: FutureBuilder<List<GrammarLessonMeta>>(
         future: _index,
         builder: (context, snap) {

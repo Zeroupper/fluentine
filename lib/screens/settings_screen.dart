@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../config.dart';
 import '../controllers/dashboard_controller.dart';
+import '../data/api_key_store.dart';
 import '../data/settings_repository.dart';
 import '../services/ai_service.dart';
 import '../text_scale.dart';
@@ -21,7 +21,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final _model = TextEditingController();
   final _cap = TextEditingController();
-  bool _testing = false;
 
   @override
   void initState() {
@@ -43,22 +42,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.dispose();
   }
 
-  void _snack(String msg) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-
-  Future<void> _test() async {
-    setState(() => _testing = true);
-    try {
-      await context.read<AiService>().evaluateSentence(
-          topic: 'test', level: 'a1', sentence: 'This is a test.');
-      if (mounted) _snack('Sikeres teszt! A kulcs és a modell működik.');
-    } on AiException catch (e) {
-      if (mounted) _snack(e.messageHu);
-    } finally {
-      if (mounted) setState(() => _testing = false);
-    }
-  }
-
   Future<void> _saveModel() async {
     final m = _model.text.trim();
     if (m.isNotEmpty) {
@@ -78,45 +61,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Beállítások')),
+      appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('OpenRouter API kulcs',
+          Text('OpenRouter API key',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
-          Row(
-            children: [
-              Icon(hasApiKey ? Icons.check_circle : Icons.cancel,
-                  color: hasApiKey ? Colors.green : Colors.grey,
-                  size: 20),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  hasApiKey
-                      ? 'Beállítva (fordításkori --dart-define).'
-                      : 'Nincs megadva. Add meg fordításkor: --dart-define=OPENROUTER_API_KEY=…',
-                  style: TextStyle(color: Colors.grey.shade700),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: hasApiKey && !_testing ? _test : null,
-            child: _testing
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Kapcsolat tesztelése'),
-          ),
+          const _ApiKeySetting(),
           const Divider(height: 32),
           const _ThemeSetting(),
           const Divider(height: 32),
           const _FontScaleSetting(),
           const Divider(height: 32),
-          Text('AI modell', style: Theme.of(context).textTheme.titleMedium),
+          Text('AI model', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           TextField(
             controller: _model,
@@ -124,11 +82,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTapOutside: (_) => _saveModel(),
             decoration: const InputDecoration(
               border: OutlineInputBorder(),
-              helperText: 'pl. anthropic/claude-haiku-4.5',
+              helperText: 'e.g. anthropic/claude-haiku-4.5',
             ),
           ),
           const Divider(height: 32),
-          Text('Kártyák egy körben',
+          Text('Cards per session',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           TextField(
@@ -138,15 +96,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTapOutside: (_) => _saveCap(),
             decoration: const InputDecoration(
               border: OutlineInputBorder(),
-              helperText: 'Egy gyakorlás ennyi kártyából áll (esedékes + új)',
+              helperText: 'Number of cards in one session (due + new)',
             ),
           ),
           const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.local_fire_department,
                 color: Colors.deepOrange),
-            title: const Text('Sorozat képernyő megtekintése'),
-            subtitle: const Text('Az ünneplő képernyő napi korlát nélkül'),
+            title: const Text('View streak screen'),
+            subtitle: const Text('The celebration screen without the daily limit'),
             trailing: const Icon(Icons.chevron_right),
             contentPadding: EdgeInsets.zero,
             onTap: () {
@@ -161,7 +119,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('Névjegy és licencek'),
+            title: const Text('About and licences'),
             trailing: const Icon(Icons.chevron_right),
             contentPadding: EdgeInsets.zero,
             onTap: () => Navigator.of(context).push(
@@ -169,6 +127,118 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Saves, tests and deletes the OpenRouter key. The saved key is never shown.
+class _ApiKeySetting extends StatefulWidget {
+  const _ApiKeySetting();
+
+  @override
+  State<_ApiKeySetting> createState() => _ApiKeySettingState();
+}
+
+class _ApiKeySettingState extends State<_ApiKeySetting> {
+  final _input = TextEditingController();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  /// Runs [action] with the buttons disabled, then reports how it went.
+  Future<void> _run(Future<void> Function() action, String success) async {
+    setState(() => _busy = true);
+    var message = success;
+    try {
+      await action();
+    } on AiException catch (e) {
+      message = e.message;
+    } catch (_) {
+      message = 'Something went wrong, try again.';
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _save() => _run(() async {
+        await context.read<ApiKeyStore>().save(_input.text.trim());
+        _input.clear();
+      }, 'API key saved.');
+
+  Future<void> _delete() =>
+      _run(context.read<ApiKeyStore>().delete, 'Saved API key deleted.');
+
+  Future<void> _test() => _run(
+      () => context.read<AiService>().evaluateSentence(
+          topic: 'test', level: 'a1', sentence: 'This is a test.'),
+      'Test passed! The key and model work.');
+
+  @override
+  Widget build(BuildContext context) {
+    final apiKey = context.watch<ApiKeyStore>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(apiKey.hasKey ? Icons.check_circle : Icons.cancel,
+                color: apiKey.hasKey ? Colors.green : Colors.grey, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                apiKey.isSaved
+                    ? 'Your own key is saved.'
+                    : apiKey.hasKey
+                        ? 'Using the built-in key.'
+                        : 'Not set.',
+                style: TextStyle(color: Colors.grey.shade700),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _input,
+          obscureText: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            border: const OutlineInputBorder(),
+            hintText: 'sk-or-…',
+            helperText: apiKey.isSaved
+                ? 'Saving a new key replaces the old one.'
+                : 'Get a key at openrouter.ai/keys',
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            ValueListenableBuilder(
+              valueListenable: _input,
+              builder: (_, input, _) => FilledButton(
+                onPressed: _busy || input.text.trim().isEmpty ? null : _save,
+                child: const Text('Save'),
+              ),
+            ),
+            OutlinedButton(
+              onPressed: _busy || !apiKey.hasKey ? null : _test,
+              child: const Text('Test connection'),
+            ),
+            if (apiKey.isSaved)
+              TextButton(
+                onPressed: _busy ? null : _delete,
+                child: const Text('Delete'),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -183,7 +253,7 @@ class _ThemeSetting extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Téma', style: Theme.of(context).textTheme.titleMedium),
+        Text('Theme', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 4),
         RadioGroup<AppTheme>(
           groupValue: choice.value,
@@ -215,9 +285,9 @@ class _FontScaleSetting extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Betűméret', style: Theme.of(context).textTheme.titleMedium),
+        Text('Text size', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 4),
-        const Text('Előnézet: ekkora lesz a szöveg az alkalmazásban.'),
+        const Text('Preview: text in the app will be this size.'),
         Row(
           children: [
             const Text('A', style: TextStyle(fontSize: 12)),

@@ -30,26 +30,26 @@ class AppShell extends StatelessWidget {
             // Grey flame until the streak is actually alive.
             color: (stats?.streak ?? 0) > 0 ? Colors.deepOrange : Colors.grey,
             value: stats?.streak,
-            label: 'Sorozat (nap)',
+            label: 'Streak (days)',
           ),
           _Counter(
             icon: Icons.menu_book,
             color: Colors.blue,
             value: stats?.learnedWords,
-            label: 'Megtanult szavak',
+            label: 'Words learned',
           ),
           _Counter(
             icon: Icons.favorite,
             color: (stats?.hearts ?? 0) > 0 ? Colors.red : Colors.grey,
             value: stats?.hearts,
             label: stats == null || stats.wordsToNextHeart == 0
-                ? 'Életek — egy kihagyott nap egy életbe kerül'
-                : 'Életek — még ${stats.wordsToNextHeart} szó a következőig',
+                ? 'Hearts — each missed day costs one'
+                : 'Hearts — words to the next one: ${stats.wordsToNextHeart}',
           ),
           if (showSettings)
             IconButton(
               icon: const Icon(Icons.settings_outlined),
-              tooltip: 'Beállítások',
+              tooltip: 'Settings',
               onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const SettingsScreen())),
             )

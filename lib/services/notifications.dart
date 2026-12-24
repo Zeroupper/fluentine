@@ -7,13 +7,13 @@ const _hour = 19;
 const _minute = 0;
 
 const _messages = [
-  'Pár perc tanulás ma is — és a sorozat él tovább! 💪',
-  'Egy kör szókártya, és mehet a pipa a mai napra. ✅',
-  'A nyelvtanulás a kitartásról szól. Ne hagyd ki a mai napot! 🔥',
-  'Öt perc most többet ér, mint egy óra „majd holnap”. ⏱️',
-  'Ma is közelebb kerülhetsz a folyékony angolhoz. 🚀',
-  'A sorozatod vár rád — gyere, tanulj egy kicsit! 📚',
-  'Kis lépések, nagy eredmény. Kezdjük el a mai kört! 🌱',
+  'A few minutes today keeps your streak alive! 💪',
+  'One round of flashcards and today is done. ✅',
+  'Language learning is about consistency. Don't skip today! 🔥',
+  'Five minutes now beats an hour “tomorrow”. ⏱️',
+  'Get one step closer to fluent English today. 🚀',
+  'Your streak is waiting — come learn a little! 📚',
+  'Small steps, big results. Start today's round! 🌱',
 ];
 
 /// Today at [_hour]:[_minute], or tomorrow if that moment already passed —
@@ -69,14 +69,14 @@ Future<void> _schedule(DateTime? lastActivity) async {
   // rotates as long as the app gets opened now and then.
   await plugin.zonedSchedule(
     id: 0,
-    title: 'Ne szakadjon meg a sorozat! 🔥',
+    title: 'Don't break your streak! 🔥',
     body: _messages[when.day % _messages.length],
     scheduledDate: when,
     notificationDetails: const NotificationDetails(
       android: AndroidNotificationDetails(
         'daily_streak',
-        'Napi emlékeztető',
-        channelDescription: 'Napi emlékeztető a tanulási sorozat megtartására',
+        'Daily reminder',
+        channelDescription: 'Daily reminder to keep your learning streak',
       ),
     ),
     // ponytail: inexact avoids the SCHEDULE_EXACT_ALARM permission dance —

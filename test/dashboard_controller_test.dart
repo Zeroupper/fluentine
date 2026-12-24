@@ -141,7 +141,7 @@ void main() {
       now: DateTime(2026, 1, 9, 21),
     );
     expect(s.streak, 0);
-    expect(s.reviewsToday, 2); // they still count as "ismétlés"
+    expect(s.reviewsToday, 2); // they still count as "review"
     expect(s.activitiesToday, 0);
   });
 
@@ -156,7 +156,7 @@ void main() {
     );
     expect(s.streak, 2);
     expect(s.hearts, DashboardController.startingHearts); // nothing skipped
-    expect(s.reviewsToday, 0); // a lesson is not an "ismétlés"
+    expect(s.reviewsToday, 0); // a lesson is not an "review"
   });
 
   test('due count includes only past-due states', () {

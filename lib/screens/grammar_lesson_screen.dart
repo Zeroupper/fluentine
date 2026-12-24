@@ -59,7 +59,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
             children: [
               for (final section in lesson.sections) _section(context, section),
               const Divider(height: 32),
-              Text('Gyakorlás',
+              Text('Practice',
                   style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               for (var i = 0; i < lesson.exercises.length; i++)
@@ -71,7 +71,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
                     children: [
                       const Icon(Icons.check_circle, color: Colors.green),
                       const SizedBox(width: 8),
-                      Text('Lecke kész!',
+                      Text('Lesson complete!',
                           style: Theme.of(context).textTheme.titleMedium),
                     ],
                   ),

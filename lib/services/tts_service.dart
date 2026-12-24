@@ -36,12 +36,14 @@ class TtsService {
   /// Stops any current utterance, then speaks [text]. Optional [rate] overrides
   /// the speaking speed (0.0–1.0; ~0.45 is a clear default). Silently ignores
   /// errors (e.g. no TTS engine installed) so the UI never breaks.
-  Future<void> speak(String text, {double? rate}) async {
+  /// [onDone] runs once [text] was spoken to the end, not when it is stopped.
+  Future<void> speak(String text, {double? rate, void Function()? onDone}) async {
     if (text.trim().isEmpty) return;
     try {
       await _ensure();
       if (rate != null) await _tts.setSpeechRate(rate);
       await _tts.stop();
+      _tts.setCompletionHandler(onDone ?? () {});
       await _tts.speak(text);
     } catch (_) {
       // no-op: missing engine/voice shouldn't crash the app

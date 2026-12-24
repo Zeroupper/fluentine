@@ -8,7 +8,7 @@ import '../services/ai_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/mc_question_card.dart';
 
-const _topics = ['Utazás', 'Étel', 'Munka', 'Család', 'Hobbi', 'Természet', 'Sport'];
+const _topics = ['Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Nature', 'Sports'];
 const _levels = ['a1', 'a2', 'b1'];
 
 class ListeningScreen extends StatefulWidget {
@@ -61,7 +61,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
         if (mounted) _tts.speak(r.text, rate: _rate);
       });
     } on AiException catch (e) {
-      if (mounted) setState(() => _error = e.messageHu);
+      if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -70,11 +70,11 @@ class _ListeningScreenState extends State<ListeningScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Hallás utáni értés')),
+      appBar: AppBar(title: const Text('Listening')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Téma'),
+          const Text('Topic'),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -88,7 +88,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          const Text('Szint'),
+          const Text('Level'),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -110,7 +110,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
                     height: 16,
                     child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.headphones),
-            label: Text(_loading ? 'Generálás…' : 'Új feladat'),
+            label: Text(_loading ? 'Generating…' : 'New exercise'),
           ),
           if (_error != null) ...[
             const SizedBox(height: 16),
@@ -136,12 +136,12 @@ class _ListeningScreenState extends State<ListeningScreen> {
                 icon: const Icon(Icons.volume_up),
               ),
               const SizedBox(height: 8),
-              Text('Hallgasd meg, majd válaszolj a kérdésekre.',
+              Text('Listen, then answer the questions.',
                   style: Theme.of(context).textTheme.bodySmall),
-              Text('(A lejátszás 3 másodperc múlva indul.)',
+              Text('(Playback starts in 3 seconds.)',
                   style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 12),
-              Text('Sebesség: ${_rate.toStringAsFixed(2)}',
+              Text('Speed: ${_rate.toStringAsFixed(2)}',
                   style: Theme.of(context).textTheme.bodySmall),
               Row(
                 children: [
@@ -166,7 +166,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
         ),
         const SizedBox(height: 20),
         if (r.questions.isNotEmpty) ...[
-          Text('Kérdések', style: Theme.of(context).textTheme.titleLarge),
+          Text('Questions', style: Theme.of(context).textTheme.titleLarge),
           for (final q in r.questions) McQuestionCard(q),
         ],
         const SizedBox(height: 12),
@@ -174,7 +174,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
           OutlinedButton.icon(
             onPressed: () => setState(() => _revealed = true),
             icon: const Icon(Icons.visibility),
-            label: const Text('Szöveg felfedése'),
+            label: const Text('Reveal text'),
           )
         else ...[
           Text(r.title, style: Theme.of(context).textTheme.titleMedium),
@@ -182,7 +182,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
           Text(r.text, style: const TextStyle(fontSize: 17, height: 1.5)),
           if (r.glossary.isNotEmpty) ...[
             const Divider(height: 24),
-            Text('Szószedet', style: Theme.of(context).textTheme.titleSmall),
+            Text('Glossary', style: Theme.of(context).textTheme.titleSmall),
             for (final g in r.glossary)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),

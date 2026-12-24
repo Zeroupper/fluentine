@@ -6,7 +6,7 @@ import '../services/ai_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/feedback_style.dart';
 
-const _topics = ['Utazás', 'Étel', 'Munka', 'Család', 'Hobbi', 'Időjárás', 'Város'];
+const _topics = ['Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Weather', 'City'];
 const _levels = ['a1', 'a2', 'b1'];
 
 class SentencePracticeScreen extends StatefulWidget {
@@ -56,7 +56,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
           .generateWritingPrompt(topic: _topic, level: _level);
       if (mounted) setState(() => _prompt = p);
     } on AiException catch (e) {
-      if (mounted) setState(() => _error = e.messageHu);
+      if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _promptLoading = false);
     }
@@ -78,7 +78,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
           );
       if (mounted) setState(() => _result = r);
     } on AiException catch (e) {
-      if (mounted) setState(() => _error = e.messageHu);
+      if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -87,11 +87,11 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mondatgyakorlás')),
+      appBar: AppBar(title: const Text('Sentence practice')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Téma'),
+          const Text('Topic'),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -105,7 +105,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          const Text('Szint'),
+          const Text('Level'),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -126,7 +126,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
             maxLines: 5,
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
-              labelText: _prompt == null ? 'Írj angolul' : 'A válaszod (angolul)',
+              labelText: _prompt == null ? 'Write in English' : 'Your answer (in English)',
               hintText: 'Write your answer in English…',
               alignLabelWithHint: true,
             ),
@@ -140,7 +140,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
                     height: 16,
                     child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.check),
-            label: Text(_loading ? 'Értékelés…' : 'Értékelés kérése'),
+            label: Text(_loading ? 'Checking…' : 'Check my writing'),
           ),
           if (_error != null) ...[
             const SizedBox(height: 16),
@@ -165,7 +165,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
                 height: 16,
                 child: CircularProgressIndicator(strokeWidth: 2))
             : const Icon(Icons.quiz),
-        label: Text(_promptLoading ? 'Feladat…' : 'Kérj egy feladatot'),
+        label: Text(_promptLoading ? 'Loading task…' : 'Get a task'),
       );
     }
     final tts = context.read<TtsService>();
@@ -180,7 +180,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
               children: [
                 const Icon(Icons.quiz, size: 18),
                 const SizedBox(width: 6),
-                Text('Feladat',
+                Text('Task',
                     style: Theme.of(context).textTheme.labelLarge),
                 const Spacer(),
                 IconButton(
@@ -190,7 +190,7 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
                 ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
-                  tooltip: 'Új feladat',
+                  tooltip: 'New task',
                   icon: _promptLoading
                       ? const SizedBox(
                           width: 16,
@@ -235,12 +235,12 @@ class _ResultView extends StatelessWidget {
                       color: Colors.white, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(width: 12),
-            Text(r.isCorrect ? 'Helyes!' : 'Javításra szorul',
+            Text(r.isCorrect ? 'Correct!' : 'Needs work',
                 style: Theme.of(context).textTheme.titleMedium),
           ],
         ),
         const SizedBox(height: 16),
-        Text('Javított mondat',
+        Text('Corrected sentence',
             style: Theme.of(context).textTheme.labelLarge),
         Row(
           children: [
@@ -255,7 +255,7 @@ class _ResultView extends StatelessWidget {
         ),
         if (r.errors.isNotEmpty) ...[
           const SizedBox(height: 12),
-          Text('Hibák', style: Theme.of(context).textTheme.labelLarge),
+          Text('Mistakes', style: Theme.of(context).textTheme.labelLarge),
           for (final e in r.errors)
             Card(
               child: Padding(
