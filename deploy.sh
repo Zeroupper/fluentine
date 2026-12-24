@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a fresh APK (key from .env) and get it onto the connected device.
+# Build a fresh APK and get it onto the connected device.
 # Usage:  ./deploy.sh            # release (default)
 #         ./deploy.sh debug      # debug build
 set -euo pipefail
@@ -10,13 +10,7 @@ ADB="$(command -v adb || echo "$HOME/Library/Android/sdk/platform-tools/adb")"
 APK="build/app/outputs/flutter-apk/app-$MODE.apk"
 
 echo "▶ Building $MODE APK..."
-# Key from .env if it has one, else the shell env (e.g. ~/.zshrc). The key
-# ends up inside the APK — never publish a build made with it.
-if grep -q '^OPENROUTER_API_KEY=.' .env 2>/dev/null; then
-  flutter build apk --"$MODE" --dart-define-from-file=.env
-else
-  flutter build apk --"$MODE" --dart-define=OPENROUTER_API_KEY="${OPENROUTER_API_KEY:-}"
-fi
+flutter build apk --"$MODE"
 
 echo "▶ Installing on device..."
 if "$ADB" install -r "$APK" 2>/dev/null; then

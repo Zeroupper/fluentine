@@ -16,25 +16,18 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
 
-  test('a saved key overrides the built-in one and survives a restart',
-      () async {
-    await (await ApiKeyStore.load(builtIn: 'built-in')).save('mine');
+  test('a saved key survives a restart until it is deleted', () async {
+    await (await ApiKeyStore.load()).save('mine');
 
-    final restarted = await ApiKeyStore.load(builtIn: 'built-in');
+    final restarted = await ApiKeyStore.load();
     expect(restarted.value, 'mine');
-    expect(restarted.isSaved, isTrue);
+
+    await restarted.delete();
+    expect(restarted.hasKey, isFalse);
+    expect((await ApiKeyStore.load()).hasKey, isFalse);
   });
 
-  test('deleting the saved key falls back to the built-in one', () async {
-    final store = await ApiKeyStore.load(builtIn: 'built-in');
-    await store.save('mine');
-    await store.delete();
-
-    expect(store.value, 'built-in');
-    expect((await ApiKeyStore.load(builtIn: '')).hasKey, isFalse);
-  });
-
-  testWidgets('a build without a key can be given one in Settings',
+  testWidgets('the key can be set and deleted in Settings',
       (tester) async {
     sqfliteFfiInit();
     final settings = (await tester.runAsync(() async => SettingsRepository(
@@ -44,7 +37,7 @@ void main() {
                 version: 1, onCreate: AppDatabase.createSchema),
           ),
         )))!;
-    final store = await ApiKeyStore.load(builtIn: '');
+    final store = await ApiKeyStore.load();
 
     await tester.pumpWidget(MultiProvider(
       providers: [

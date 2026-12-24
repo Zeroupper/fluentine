@@ -5,25 +5,16 @@ flashcards, offline grammar lessons, and AI sentence practice + reading.
 
 ## Run
 
-The OpenRouter API key can be set any time in the app under Settings; it is kept
-in the device's encrypted storage. A build can also ship with a default key,
-which a key saved in Settings overrides. Copy `.env.example` to `.env` and paste
-your key:
-
 ```bash
-cp .env.example .env
-# edit .env → OPENROUTER_API_KEY=sk-or-...
+flutter run
+./deploy.sh   # release APK onto the connected phone
 ```
 
-Then build/run with the env file:
+Set the OpenRouter API key in the app under Settings; it is kept in the device's
+encrypted storage and never built into the APK. Without a key the app still
+works fully offline (flashcards + grammar); only the AI tab is disabled.
 
-```bash
-flutter run --dart-define-from-file=.env
-flutter build apk --release --dart-define-from-file=.env
-```
-
-`.env` is gitignored. Without a key the app still works fully offline
-(flashcards + grammar); only the AI tab is disabled.
+The scripts in `tool/` read the key from `.env` (gitignored, see `.env.example`).
 
 ## Tests
 

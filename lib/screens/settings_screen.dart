@@ -192,11 +192,7 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                apiKey.isSaved
-                    ? 'Your own key is saved.'
-                    : apiKey.hasKey
-                        ? 'Using the built-in key.'
-                        : 'Not set.',
+                apiKey.hasKey ? 'Your own key is saved.' : 'Not set.',
                 style: TextStyle(color: Colors.grey.shade700),
               ),
             ),
@@ -211,7 +207,7 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
           decoration: InputDecoration(
             border: const OutlineInputBorder(),
             hintText: 'sk-or-…',
-            helperText: apiKey.isSaved
+            helperText: apiKey.hasKey
                 ? 'Saving a new key replaces the old one.'
                 : 'Get a key at openrouter.ai/keys',
           ),
@@ -231,7 +227,7 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
               onPressed: _busy || !apiKey.hasKey ? null : _test,
               child: const Text('Test connection'),
             ),
-            if (apiKey.isSaved)
+            if (apiKey.hasKey)
               TextButton(
                 onPressed: _busy ? null : _delete,
                 child: const Text('Delete'),
