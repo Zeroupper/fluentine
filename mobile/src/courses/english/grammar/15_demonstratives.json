@@ -65,7 +65,7 @@
       "explanation": "Egyes szám, távoli: 'that'."
     },
     {
-      "prompt": "___ cat on my lap is very soft.",
+      "prompt": "___ cat here on my lap is very soft.",
       "options": [
         "That",
         "This",
@@ -125,7 +125,7 @@
       "explanation": "Távolabbi, többes számú főnév: 'those'."
     },
     {
-      "prompt": "___ desk is mine, and that one is yours.",
+      "prompt": "___ desk here is mine, and that one over there is yours.",
       "options": [
         "This",
         "That",
@@ -135,14 +135,14 @@
       "explanation": "Közeli, egyes számú tárgy: 'this'."
     },
     {
-      "prompt": "I don't like ___. That pizza looks better.",
+      "prompt": "I don't like ___ one here. That pizza over there looks better.",
       "options": [
         "this",
         "that",
         "these"
       ],
       "correct_index": 0,
-      "explanation": "Közeli tárgy önálló használata: 'this'."
+      "explanation": "Közeli, egyes számú dolog: 'this one'."
     },
     {
       "prompt": "___ trees in front of the house are very old.",
@@ -215,7 +215,7 @@
       "explanation": "Közeli, többes számú főnév: 'these'."
     },
     {
-      "prompt": "I can't read ___. The letters are too small.",
+      "prompt": "I can't read ___ here. It is too small.",
       "options": [
         "this",
         "these",
@@ -225,7 +225,7 @@
       "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
     },
     {
-      "prompt": "___ restaurant at the end of the street serves good food.",
+      "prompt": "___ restaurant over there at the end of the street serves good food.",
       "options": [
         "That",
         "This",
@@ -265,7 +265,7 @@
       "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
     },
     {
-      "prompt": "___ bench is comfortable. Let's sit here.",
+      "prompt": "___ bench here is comfortable. Let's sit down.",
       "options": [
         "That",
         "This",
@@ -325,7 +325,7 @@
       "explanation": "Közeli, egyes számú főnév: 'this'."
     },
     {
-      "prompt": "Do you remember ___? That happened last year.",
+      "prompt": "Do you remember our trip last year? I think ___ was great fun.",
       "options": [
         "this",
         "that",
@@ -365,7 +365,7 @@
       "explanation": "Közeli, egyes számú főnév: 'this'."
     },
     {
-      "prompt": "Which do you prefer, ___ or that one?",
+      "prompt": "Which do you prefer, ___ one here or that one over there?",
       "options": [
         "this",
         "that",

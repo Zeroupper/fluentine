@@ -53,7 +53,7 @@
       "options": [
         "going to",
         "is going to",
-        "will"
+        "will to"
       ],
       "correct_index": 1,
       "explanation": "Látható jel (sötét felhők) van a jelenben, így 'is going to'."
@@ -62,7 +62,7 @@
       "prompt": "I promise I ___ never forget you.",
       "options": [
         "will to",
-        "am going to",
+        "going to",
         "will"
       ],
       "correct_index": 2,
@@ -92,7 +92,7 @@
       "prompt": "Would you like some coffee? I ___ make you a cup.",
       "options": [
         "will to",
-        "am going to",
+        "going to",
         "will"
       ],
       "correct_index": 2,
@@ -143,7 +143,7 @@
       "options": [
         "going to",
         "am going to",
-        "will"
+        "will to"
       ],
       "correct_index": 1,
       "explanation": "Már eldöntött szándék ('I've decided'), ezért 'be going to'."
@@ -212,7 +212,7 @@
       "prompt": "Look at him! He ___ propose to his girlfriend!",
       "options": [
         "going to",
-        "will",
+        "will to",
         "is going to"
       ],
       "correct_index": 2,
@@ -263,7 +263,7 @@
       "options": [
         "will to",
         "will",
-        "am going to"
+        "going to"
       ],
       "correct_index": 1,
       "explanation": "Spontán ígéret a beszéd pillanatában, ezért 'will'."
@@ -413,7 +413,7 @@
       "options": [
         "will to",
         "will",
-        "am going to"
+        "going to"
       ],
       "correct_index": 1,
       "explanation": "Komoly ígéret, ezért 'will'."
@@ -452,7 +452,7 @@
       "prompt": "The bridge looks unstable. It ___ collapse!",
       "options": [
         "going to",
-        "will",
+        "will to",
         "is going to"
       ],
       "correct_index": 2,

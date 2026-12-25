@@ -105,7 +105,7 @@
       "explanation": "A 'manage' ige to-infinitívet vonz."
     },
     {
-      "prompt": "We stopped ___ a break after working for hours.",
+      "prompt": "We were tired, so we stopped ___ a break.",
       "options": [
         "to take",
         "taking",
@@ -398,7 +398,7 @@
       "prompt": "He attempted ___ the problem alone.",
       "options": [
         "to solve",
-        "solving",
+        "solved",
         "solve"
       ],
       "correct_index": 0,
@@ -458,7 +458,7 @@
       "prompt": "We began ___ on the project in January.",
       "options": [
         "working",
-        "work",
+        "to working",
         "worked"
       ],
       "correct_index": 0,

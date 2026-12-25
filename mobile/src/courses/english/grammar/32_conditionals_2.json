@@ -215,7 +215,7 @@
       "explanation": "Zero conditional, szabály jelen időben."
     },
     {
-      "prompt": "If he ___ taller, he might become a professional basketball player.",
+      "prompt": "He is too short. If he ___ taller, he might become a professional basketball player.",
       "options": [
         "were",
         "is",
@@ -385,7 +385,7 @@
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
     },
     {
-      "prompt": "If you ___ on a wet floor, you might slip.",
+      "prompt": "If you ___ on a wet floor, you can slip.",
       "options": [
         "walk",
         "would walk",
@@ -469,7 +469,7 @@
       "options": [
         "lose",
         "would lose",
-        "lost"
+        "will lose"
       ],
       "correct_index": 0,
       "explanation": "Zero conditional, logikai következmény jelen időben."

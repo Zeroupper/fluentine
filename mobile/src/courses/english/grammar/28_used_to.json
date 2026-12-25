@@ -519,7 +519,7 @@
       "options": [
         "used",
         "didn't use",
-        "did use"
+        "using"
       ],
       "correct_index": 0,
       "explanation": "Múltbeli szokást vagy állapotot fejez ki, amit már nem igaz, ezért 'used to'."

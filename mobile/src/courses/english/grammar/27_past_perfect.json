@@ -135,7 +135,7 @@
       "explanation": "Past perfect múltban történt cselekvésre: 'had' + seen."
     },
     {
-      "prompt": "By noon, the children ___ eaten all the cake.",
+      "prompt": "By noon yesterday, the children ___ eaten all the cake.",
       "options": [
         "have",
         "had",
@@ -165,7 +165,7 @@
       "explanation": "Past perfect: 'had' + escaped a korábban történt cselekvéshez."
     },
     {
-      "prompt": "They didn't know that I ___ finished the project.",
+      "prompt": "They didn't know that I ___ finished the project before they called.",
       "options": [
         "have",
         "had",
@@ -375,14 +375,14 @@
       "explanation": "Past perfect sorrend: 'had' + stopped."
     },
     {
-      "prompt": "The doctor said that the patient ___ improved.",
+      "prompt": "The patient ___ improved before the operation, so the doctor cancelled it.",
       "options": [
         "have",
         "had",
         "has"
       ],
       "correct_index": 1,
-      "explanation": "Múltbeli közlés: past perfect 'had' + improved."
+      "explanation": "A javulás a műtét lemondása előtt történt: past perfect 'had' + improved."
     },
     {
       "prompt": "By the time I arrived, the meeting ___ already finished.",
@@ -395,7 +395,7 @@
       "explanation": "Past perfect: 'had' + already + finished."
     },
     {
-      "prompt": "She was grateful because her friend ___ helped her.",
+      "prompt": "She was grateful because her friend ___ helped her the day before.",
       "options": [
         "have",
         "had",
@@ -405,7 +405,7 @@
       "explanation": "Az ok korábban történt: past perfect 'had' + helped."
     },
     {
-      "prompt": "The explorer claimed that he ___ discovered a new island.",
+      "prompt": "The explorer claimed that he ___ discovered a new island the year before.",
       "options": [
         "have",
         "had",

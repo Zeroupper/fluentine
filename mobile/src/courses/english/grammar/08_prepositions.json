@@ -135,7 +135,7 @@
     {
       "prompt": "The lamp stands ___ the corner of the room.",
       "options": [
-        "at",
+        "to",
         "on",
         "in"
       ],
@@ -413,7 +413,7 @@
       "explanation": "Óra előtt 'at' elöljáró."
     },
     {
-      "prompt": "The map is ___ my desk.",
+      "prompt": "The map is lying ___ top of my desk.",
       "options": [
         "at",
         "in",
@@ -435,7 +435,7 @@
     {
       "prompt": "He is standing ___ the window.",
       "options": [
-        "in",
+        "between",
         "on",
         "at"
       ],
@@ -453,7 +453,7 @@
       "explanation": "Nap és napszak kombináció 'on'."
     },
     {
-      "prompt": "I found my watch ___ the drawer.",
+      "prompt": "I opened the drawer and found my watch ___ it.",
       "options": [
         "on",
         "at",

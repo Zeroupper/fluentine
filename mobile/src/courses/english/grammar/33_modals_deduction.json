@@ -75,14 +75,14 @@
       "explanation": "Logikus következtetés: biztos, hogy tudja az választ."
     },
     {
-      "prompt": "She ___ be sleeping; I heard noise from her room.",
+      "prompt": "She ___ be sleeping; I can hear her singing in her room.",
       "options": [
         "must",
         "can't",
         "has to"
       ],
       "correct_index": 1,
-      "explanation": "Kizárt, hogy alszik, mert zajt hallottunk."
+      "explanation": "Kizárt, hogy alszik, mert halljuk, ahogy énekel."
     },
     {
       "prompt": "They ___ arrive late; there's traffic on the highway.",
@@ -225,7 +225,7 @@
       "explanation": "Logikus: biztosan értenek angolt."
     },
     {
-      "prompt": "You ___ eat all your food; you can leave some if full.",
+      "prompt": "You ___ eat all your food, but you can if you are hungry.",
       "options": [
         "don't have to",
         "mustn't",
@@ -305,7 +305,7 @@
       "explanation": "Biztos következtetés."
     },
     {
-      "prompt": "You ___ tell anyone about the surprise party.",
+      "prompt": "You ___ tell anyone about the surprise party; it's a secret!",
       "options": [
         "mustn't",
         "don't have to",
@@ -345,7 +345,7 @@
       "explanation": "Kizárt, hogy igaz."
     },
     {
-      "prompt": "I ___ stay late today; the project isn't urgent.",
+      "prompt": "I ___ stay late today, but I can if you need me.",
       "options": [
         "don't have to",
         "mustn't",

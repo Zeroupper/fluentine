@@ -77,7 +77,7 @@
       "explanation": "\"Arbejde\" becomes \"arbejdet\"."
     },
     {
-      "prompt": "Toget ___ kørt.",
+      "prompt": "Toget ___ kørt. Vi kom for sent.",
       "options": [
         "har",
         "er",
@@ -87,7 +87,7 @@
       "explanation": "It has moved away, so use \"er\"."
     },
     {
-      "prompt": "De ___ gået hjem.",
+      "prompt": "De ___ gået hjem. De er her ikke mere.",
       "options": [
         "blev",
         "har",
@@ -207,7 +207,7 @@
       "explanation": "\"Give\" becomes \"givet\"."
     },
     {
-      "prompt": "Han ___ rejst til Spanien.",
+      "prompt": "Han ___ rejst til Spanien og kommer hjem på fredag.",
       "options": [
         "har",
         "er",

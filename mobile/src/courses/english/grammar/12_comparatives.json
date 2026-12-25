@@ -51,7 +51,7 @@
     {
       "prompt": "This apple is ___ than that one.",
       "options": [
-        "more red",
+        "reder",
         "redder",
         "reddest"
       ],
@@ -273,7 +273,7 @@
       "options": [
         "busiest",
         "more busy",
-        "most busy"
+        "busyest"
       ],
       "correct_index": 0,
       "explanation": "'Busy' kétszótagú: 'y' → 'i' + 'est': 'busiest'."
@@ -402,7 +402,7 @@
       "prompt": "My room is ___ than yours.",
       "options": [
         "tidier",
-        "more tidy",
+        "more tidier",
         "tidyest"
       ],
       "correct_index": 0,
@@ -503,7 +503,7 @@
       "options": [
         "sadder",
         "most sad",
-        "more sad"
+        "sader"
       ],
       "correct_index": 0,
       "explanation": "'Sad' egy szótagú: végén 'd', duplázzuk + 'er': 'sadder'."
@@ -529,7 +529,7 @@
       "explanation": "'Difficult' hosszú melléknév: 'more difficult' + than."
     },
     {
-      "prompt": "The ___ mistake was forgetting to call.",
+      "prompt": "The ___ mistake of all was forgetting to call.",
       "options": [
         "worse",
         "worst",

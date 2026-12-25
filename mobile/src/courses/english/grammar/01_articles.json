@@ -161,7 +161,7 @@
       "explanation": "'Engineer' magánhangzó-hanggal kezdődik, ezért 'an'."
     },
     {
-      "prompt": "Where is ___ bathroom in this building?",
+      "prompt": "This flat has one bathroom and two bedrooms. Where is ___ bathroom?",
       "options": [
         "a",
         "an",
@@ -201,7 +201,7 @@
       "explanation": "'Orange' magánhangzó-hanggal kezdődik, ezért 'an'."
     },
     {
-      "prompt": "Do you know ___ answer to this question?",
+      "prompt": "This question has only one right answer. Do you know ___ answer?",
       "options": [
         "a",
         "an",
@@ -371,14 +371,14 @@
       "explanation": "Magánhangzó-hanggal kezdődő szó ('honest') előtt 'an' áll."
     },
     {
-      "prompt": "I saw ___ movie you recommended last week.",
+      "prompt": "I saw ___ first movie that you recommended.",
       "options": [
         "a",
         "an",
         "the"
       ],
       "correct_index": 2,
-      "explanation": "Már említettük a filmet, ezért határozott névelő 'the' kell."
+      "explanation": "Sorszámnév ('first') előtt határozott névelő áll: 'the first'."
     },
     {
       "prompt": "They are looking for ___ house in the city.",

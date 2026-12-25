@@ -245,7 +245,7 @@
       "explanation": "A 'sometimes' gyakorisági határozó a főige előtt helyezkedik el."
     },
     {
-      "prompt": "The sun shines ___ through the window.",
+      "prompt": "She smiled ___ at everyone in the room.",
       "options": [
         "bright",
         "brightly",
@@ -478,7 +478,7 @@
       "prompt": "We are ___ satisfied with the service.",
       "options": [
         "many",
-        "well",
+        "much",
         "very"
       ],
       "correct_index": 2,
@@ -499,7 +499,7 @@
       "options": [
         "graceful",
         "gracefully",
-        "slow"
+        "grace"
       ],
       "correct_index": 1,
       "explanation": "A módhatározó -ly végződéssel: graceful → gracefully."

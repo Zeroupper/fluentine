@@ -69,7 +69,7 @@
       "explanation": "Az 'right now' jelzi, hogy éppen most folyik a cselekvés, így folyamatos jelen."
     },
     {
-      "prompt": "She ___ to work by bus.",
+      "prompt": "She ___ to work by bus every day.",
       "options": [
         "goes",
         "is going",
@@ -119,14 +119,14 @@
       "explanation": "Általános igazság, nem időhöz kötött, ezért egyszerű jelen."
     },
     {
-      "prompt": "My sister ___ homework today.",
+      "prompt": "My sister can't come now. She ___ her homework.",
       "options": [
         "does",
         "is doing",
         "do"
       ],
       "correct_index": 1,
-      "explanation": "Az 'today' mutatja, hogy éppen zajlik a cselekvés, így folyamatos jelen."
+      "explanation": "A 'now' mutatja, hogy éppen zajlik a cselekvés, így folyamatos jelen kell."
     },
     {
       "prompt": "Dogs ___ animals.",
@@ -219,14 +219,14 @@
       "explanation": "Az 'five times a week' rendszeres szokást fejez ki, ezért egyszerű jelen."
     },
     {
-      "prompt": "I ___ my room today.",
+      "prompt": "Don't come in! I ___ my room now.",
       "options": [
         "clean",
         "am cleaning",
         "cleans"
       ],
       "correct_index": 1,
-      "explanation": "Az 'today' jelzi az éppen zajló cselekvést, így folyamatos jelen szükséges."
+      "explanation": "A 'now' jelzi, hogy éppen zajlik a cselekvés, így folyamatos jelen kell."
     },
     {
       "prompt": "Cats ___ fish.",

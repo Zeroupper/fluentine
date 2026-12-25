@@ -275,7 +275,7 @@
       "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
     },
     {
-      "prompt": "He has been ___ that question all week.",
+      "prompt": "He has been ___ us that question all week.",
       "options": [
         "ask",
         "asking",
@@ -469,7 +469,7 @@
       "options": [
         "for",
         "since",
-        "from"
+        "during"
       ],
       "correct_index": 1,
       "explanation": "'since' + kezdőpont (mióta: mikortól)."

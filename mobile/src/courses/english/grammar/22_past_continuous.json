@@ -165,7 +165,7 @@
       "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
     },
     {
-      "prompt": "He ___ not paying attention during the lesson.",
+      "prompt": "He ___ not paying attention during the lesson yesterday.",
       "options": [
         "was",
         "were",
@@ -175,7 +175,7 @@
       "explanation": "Egyes szám 3. személyhez tagadott formában is 'was' tartozik."
     },
     {
-      "prompt": "You ___ singing in the shower this morning.",
+      "prompt": "You ___ singing in the shower when I woke up this morning.",
       "options": [
         "was",
         "were",
@@ -509,7 +509,7 @@
       "options": [
         "wash",
         "was washing",
-        "washed"
+        "am washing"
       ],
       "correct_index": 1,
       "explanation": "'While' után folyamatos múlt kell: was/were + ige-ing."
