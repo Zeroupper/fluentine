@@ -14,7 +14,7 @@ import { saveExam } from "../src/data/settings";
 import { playVerdict } from "../src/device/sounds";
 import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
-import { logAnswer, restoreProgress, setLevel, switchCourse, useApp } from "../src/state/app";
+import { logAnswer, restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
 import { allChecks } from "../src/state/checks";
 import { currentWeek, writeReview } from "../src/state/week";
@@ -104,8 +104,6 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     const saved = process.env.FLUTTER_BACKUP;
     if (id === "english" && saved) restoreProgress(course, readFileSync(saved));
     else switchCourse(course);
-    // Someone who has been here before.
-    setLevel("a1");
   });
 
   test.each(routes)("%s opens", async (route) => {
@@ -410,6 +408,7 @@ describe("someone new", () => {
 
   test("is asked how good they are, and gets a plan", async () => {
     await open("/");
+    await press("Set up my tutor");
     expect(screen).toHavePathname("/level-check");
     await press("Start");
     const { answers } = useApp.getState();
@@ -431,14 +430,12 @@ describe("someone new", () => {
     expect(screen).toHavePathname("/");
   });
 
-  test("can go back without being asked again, and choose the other course", async () => {
+  test("can learn without setting up the tutor", async () => {
     await open("/");
-    await act(async () => fireEvent.press(screen.getByText(new RegExp(courses[1].title))));
-    expect(useApp.getState().course.id).toBe(courses[1].id);
-    switchCourse(english);
-    await open("/");
-    act(() => router.back());
     expect(screen).toHavePathname("/");
+    expect(screen.queryByText(tr("See my plan for the week"))).toBeNull();
+    await press("Start lesson");
+    expect(screen).toHavePathname("/today");
   });
 
   test("gets no second plan when the course changes during the review", async () => {
@@ -451,12 +448,13 @@ describe("someone new", () => {
 
   test("can say they are a beginner", async () => {
     await open("/");
+    await press("Set up my tutor");
     await press("I’m a complete beginner");
     expect(allChecks()).toEqual([expect.objectContaining({ level: "a1", scores: {} })]);
     // Saying so is no exercise.
     expect(useApp.getState().stats.exercisesToday).toBe(0);
     await open("/");
-    expect(screen).toHavePathname("/");
+    expect(screen.queryByText(tr("Set up my tutor"))).toBeNull();
   });
 });
 

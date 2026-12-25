@@ -4,7 +4,6 @@ import type { Level } from "../core/level";
 import { shuffle } from "../core/shuffle";
 import { grammarTasks, type Task } from "../core/task";
 import { courseSetting, setCourseSetting } from "../data/settings";
-import { reviewStates } from "../data/reviews";
 import { useApp } from "./app";
 import { wordChoice } from "./cards";
 import { pastExams } from "./exams";
@@ -19,19 +18,8 @@ export const allChecks = (): Check[] =>
 export const saveCheck = (check: Check) =>
   setCourseSetting(useApp.getState().db, "checks", JSON.stringify([...saved(), check]));
 
-/** Someone who has never done anything here, so there is no telling how good
- * they are. */
-export function isNew(): boolean {
-  const { answers, finishedLessons, stats, db } = useApp.getState();
-  return (
-    answers.length === 0 &&
-    stats.activeDays.length === 0 &&
-    finishedLessons.size === 0 &&
-    reviewStates(db).length === 0 &&
-    courseSetting(db, "level") === null &&
-    allChecks().length === 0
-  );
-}
+/** The tutor knows how good the learner is, so it can plan for them. */
+export const isSetUp = () => allChecks().length > 0;
 
 const counts = { words: 3, grammar: 3, listening: 2, speaking: 2 };
 

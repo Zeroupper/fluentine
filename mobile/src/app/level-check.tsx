@@ -8,15 +8,13 @@ import { passPercent, scoresOf, type Check } from "../core/check";
 import { levels, type Level } from "../core/level";
 import { levelAfter } from "../core/speaking";
 import type { Task } from "../core/task";
-import { courses } from "../courses";
 import { canListen } from "../device/microphone";
 import { tr } from "../languages/tr";
-import { setLevel, switchCourse, useApp } from "../state/app";
+import { setLevel, useApp } from "../state/app";
 import { checkTasks, saveCheck } from "../state/checks";
 import { finishExercise } from "../state/exercise";
 import { planAgain } from "../state/week";
 import { Button } from "../ui/button";
-import { Chips } from "../ui/choice";
 import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 
@@ -35,7 +33,7 @@ type Round = {
 /** Finds the level: from the lowest up, until one is too hard. */
 export default function LevelCheck() {
   const { weekly } = useLocalSearchParams<Params>();
-  const { course, level: current } = useApp();
+  const current = useApp((s) => s.level);
   const [round, setRound] = useState<Round>();
   const [isOver, setIsOver] = useState(false);
   useConfirmLeave(round !== undefined && !isOver);
@@ -101,14 +99,6 @@ export default function LevelCheck() {
           <Text variant="large" center>
             {tr("First I want to see how good you are. It starts easy and gets harder. If you don’t know something, just say so.")}
           </Text>
-          <Text variant="title">{tr("I want to learn")}</Text>
-          <Chips
-            options={courses.map((c) => ({ value: c.id, label: `${c.flag} ${c.title}` }))}
-            selected={[course.id]}
-            onPress={(id) => {
-              if (id !== course.id) switchCourse(courses.find((c) => c.id === id)!);
-            }}
-          />
         </>
       )}
       <Bottom>

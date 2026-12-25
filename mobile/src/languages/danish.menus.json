@@ -363,7 +363,6 @@
   "Hi! I’m your tutor.": "Hej! Jeg er din lærer.",
   "How to get better": "Sådan bliver du bedre",
   "I can’t speak now": "Jeg kan ikke tale nu",
-  "I want to learn": "Jeg vil lære",
   "I’m a complete beginner": "Jeg er helt begynder",
   "Let’s see what stuck this week: a few words, grammar, listening and speaking.": "Lad os se, hvad du kan huske fra ugen: et par ord, grammatik, lytning og tale.",
   "Level check": "Niveautjek",
@@ -393,5 +392,8 @@
   "Friday": "Fredag",
   "Saturday": "Lørdag",
   "Sunday": "Søndag",
-  "Lesson": "Lektion"
+  "Lesson": "Lektion",
+  "Get the most out of your tutor": "Få mest ud af din lærer",
+  "Show it how good you are. Then it plans every week for you, and you can see how you get better.": "Vis den, hvor god du er. Så planlægger den hver uge for dig, og du kan se, hvordan du bliver bedre.",
+  "Set up my tutor": "Kom i gang med min lærer"
 }
