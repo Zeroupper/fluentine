@@ -1,3 +1,4 @@
+import { toCardinal, toOrdinal } from "n2words/hu-HU";
 import { fold } from "../core/fold";
 import type { Language } from "./types";
 
@@ -38,4 +39,5 @@ export const hungarian: Language = {
         endingGroup(answer) >= 0 &&
         endingGroup(answer) === endingGroup(simplified)),
   },
+  numbers: { cardinal: toCardinal, ordinal: toOrdinal, alsoHeardAs: { 2: ["két"] } },
 };

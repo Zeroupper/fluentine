@@ -1,6 +1,7 @@
 import { useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Keyboard, type TextInput } from "react-native";
 import type { Grade } from "../core/check-answer";
+import { spellNumbers } from "../core/numbers";
 import { recognize, type Prompt } from "../core/prompt";
 import { speak } from "../device/speech";
 import { tr } from "../languages/tr";
@@ -45,7 +46,9 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
     onSubmit(answer);
   }
 
-  function hear(guesses: string[]) {
+  function hear(heard: string[]) {
+    const expected = prompt.accepted.join(", ");
+    const guesses = heard.map((g) => spellNumbers(g, prompt.answerLanguage, expected));
     // The engine's second guess may be the word that was really said.
     const answer = guesses.map((g) => recognize(g, prompt)).find((a) => a !== undefined);
     setText(answer ?? guesses[0]);

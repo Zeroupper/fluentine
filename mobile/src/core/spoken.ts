@@ -6,6 +6,15 @@ const spokenWords = (text: string): string[] =>
     .split(/\s+/)
     .filter(Boolean);
 
+/** After a pause the recognizer starts a new segment with a space, and no longer
+ * repeats what came before it. The same first word is a correction. */
+export function addHeard(segments: string[], text: string): string[] {
+  const last = segments.at(-1);
+  const isNew =
+    last !== undefined && /^\s/.test(text) && spokenWords(text)[0] !== spokenWords(last)[0];
+  return isNew ? [...segments, text] : [...segments.slice(0, -1), text];
+}
+
 /** Which words of `target` were said, in order. Extra words are ignored, and a
  * mangled one costs only itself (longest common subsequence). */
 export function matchedWords(heard: string, target: string): boolean[] {

@@ -13,7 +13,8 @@ import {
   readSpeakingProgress,
   sentencesToPromote,
 } from "../core/speaking";
-import { matchedWords, saidRight } from "../core/spoken";
+import { spellNumbers } from "../core/numbers";
+import { addHeard, matchedWords, saidRight } from "../core/spoken";
 import { courseSetting, setCourseSetting } from "../data/settings";
 import { toast } from "../device/dialogs";
 import { canListen, listen, type Listening } from "../device/microphone";
@@ -85,14 +86,16 @@ export default function Speaking() {
     stopSpeaking();
     setHeard("");
     setPhase("listening");
+    let segments: string[] = [];
     let latest = "";
     round.current = listen(course.target.locale, {
       onHeard: ([best]) => {
-        latest = best;
-        setHeard(best);
-        if (matchedWords(best, target).every(Boolean)) {
+        segments = addHeard(segments, best);
+        latest = spellNumbers(segments.join(" "), course.target, target).trim();
+        setHeard(latest);
+        if (matchedWords(latest, target).every(Boolean)) {
           round.current?.cancel();
-          judge(best);
+          judge(latest);
         }
       },
       onEnd: (error) => {

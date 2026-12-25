@@ -15,12 +15,23 @@ export type AnswerRules = {
   alsoRight?: (answer: string, simplified: string, solution: string) => boolean;
 };
 
+/** How numbers are said. */
+export type NumberWords = {
+  cardinal: (n: number) => string;
+  ordinal: (n: number) => string;
+  /** Other words that sound like a number or are a form of it. */
+  alsoHeardAs: Record<number, string[]>;
+  /** What follows a full hour, as in "seven o'clock". */
+  hour?: string;
+};
+
 export type Language = {
   /** In English, for the AI and as the key of its menu translation. */
   name: string;
   /** For speech, e.g. "da-DK". */
   locale: string;
   answers: AnswerRules;
+  numbers: NumberWords;
   /** Regular endings a word may take in a sentence, if the deck does not list
    * its forms. */
   endings?: string;
