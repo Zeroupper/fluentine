@@ -5,6 +5,7 @@ import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { ConfirmSheet } from "../components/confirm";
 import { WordSheet } from "../components/words";
 import { scheduleReminders } from "../device/reminders";
 import { useApp } from "../state/app";
@@ -41,6 +42,7 @@ export default function App() {
         <Stack.Screen name="streak" options={{ headerShown: false, animation: "fade" }} />
       </Stack>
       <WordSheet />
+      <ConfirmSheet />
     </ThemeProvider>
   );
 }

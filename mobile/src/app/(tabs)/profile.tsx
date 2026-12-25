@@ -1,9 +1,10 @@
 import { router } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable } from "react-native";
+import { confirm } from "../../components/confirm";
 import { courses } from "../../courses";
 import { setAppSetting } from "../../data/settings";
-import { confirm, toast } from "../../device/dialogs";
+import { toast } from "../../device/dialogs";
 import { pickProgress, shareProgress } from "../../device/progress-file";
 import { tr } from "../../languages/tr";
 import {

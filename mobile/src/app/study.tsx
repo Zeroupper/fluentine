@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
+import { useConfirmLeave } from "../components/confirm";
 import { WordFeedback, WordQuestion } from "../components/word-question";
 import { topics } from "../core/answers";
 import { checkAnswer, type Grade } from "../core/check-answer";
@@ -9,7 +10,6 @@ import { cardKey, type Card as StudyCard } from "../core/session";
 import { applyReview, newState, quality } from "../core/srs";
 import { answerCard, nextCard, startStudy, type Study } from "../core/study";
 import { missCounts, reviewStates, saveReview } from "../data/reviews";
-import { useConfirmLeave } from "../device/dialogs";
 import { praise, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";

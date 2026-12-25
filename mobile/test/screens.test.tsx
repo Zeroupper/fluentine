@@ -124,6 +124,10 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     await open("/exam");
     await press("Start exam");
     await press("Try again");
+    await act(async () => router.back());
+    expect(screen.getByText(tr("Leave practice?"))).toBeTruthy();
+    await press("Cancel");
+    expect(screen.queryByText(tr("Leave practice?"))).toBeNull();
     await press("yes");
     await press("Submit");
     act(() => {
