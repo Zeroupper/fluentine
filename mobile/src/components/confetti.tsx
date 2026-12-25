@@ -22,7 +22,7 @@ const pieces = Array.from({ length: 50 }, (_, i) => {
   };
 });
 
-/** Bursts from the middle of its parent: once, or again and again. */
+/** Bursts from the bottom of its parent: once, or again and again. */
 export function Confetti({ thrown, forever }: { thrown: boolean; forever: boolean }) {
   const [clock] = useState(() => new Animated.Value(0));
   useEffect(() => {
@@ -45,7 +45,7 @@ export function Confetti({ thrown, forever }: { thrown: boolean; forever: boolea
   return (
     <View
       pointerEvents="none"
-      style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center" }]}
+      style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "flex-end" }]}
     >
       {pieces.map(({ color, round, x, y, turns }, i) => (
         <Animated.View

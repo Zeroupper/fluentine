@@ -3,11 +3,11 @@ import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import LottieView from "lottie-react-native";
 import { useEffect, useState, type ReactNode } from "react";
-import { Animated, Easing, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Animated, Easing, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Confetti } from "../components/confetti";
 import { Mascot } from "../components/mascot";
-import { Thunderstorm } from "../components/thunderstorm";
+import { StarrySky } from "../components/starry-sky";
 import { scarfWords } from "../core/mascot";
 import { celebrate } from "../device/celebration";
 import { tr } from "../languages/tr";
@@ -23,17 +23,17 @@ export default function Streak() {
   );
   const weeks = streak % 7 === 0 ? streak / 7 : 0;
   const insets = useSafeAreaInsets();
-  // The panda lands on the number, which sets off everything else.
-  const { run: fall, done: landed } = useRun(600, { delay: 400, easing: easeIn });
+  // The panda lands on the button, which sets off everything else.
+  const { run: fall, done: landed } = useRun(800, { delay: 400, easing: easeIn });
   useEffect(celebrate, []);
   useEffect(() => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    if (landed) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
   }, [landed]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#0b0b14" }}>
+    <View style={{ flex: 1, backgroundColor: "#2a2f66" }}>
       <StatusBar style="light" />
-      <Thunderstorm />
+      <StarrySky />
       <View
         style={{
           flex: 1,
@@ -44,16 +44,12 @@ export default function Streak() {
         }}
       >
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 8 }}>
-          <View style={{ alignItems: "center", marginBottom: -36, zIndex: 1 }}>
-            <Fire lit={landed} />
-            <Confetti thrown={landed} forever={weeks > 0} />
-            <LandingPanda fall={fall} landed={landed} />
-          </View>
+          <Fire lit={landed} />
           <Rollover to={streak} start={landed} />
           <Text variant="heading" color="#ffffff" center>
             {streak === 1 ? tr("day streak started!") : tr("day streak!")}
           </Text>
-          <FadeIn delay={1400}>
+          <FadeIn delay={1600}>
             <Text color="#ffe0b2" center>
               {streak === 1
                 ? tr("Nice start. Come back tomorrow! 💪")
@@ -65,11 +61,10 @@ export default function Streak() {
             </Text>
           </FadeIn>
         </View>
-        <FadeIn delay={1900}>
-          <Button kind="white" label={tr("Continue")} onPress={() => router.back()} />
-        </FadeIn>
+        <Splat fall={fall} landed={landed} forever={weeks > 0}>
+          <Button label={tr("Continue")} onPress={() => router.back()} />
+        </Splat>
       </View>
-      <Flash />
     </View>
   );
 }
@@ -96,39 +91,94 @@ function useRun(duration: number, { delay = 0, easing = easeOut, start = true } 
   return { run, done };
 }
 
-const pandaSize = 220;
+const pandaSize = 190;
 
-/** Falls from the sky, lands heavily and starts to jump for joy. */
-function LandingPanda({ fall, landed }: { fall: Animated.Value; landed: boolean }) {
+type SplatProps = {
+  fall: Animated.Value;
+  landed: boolean;
+  /** The confetti keeps coming. */
+  forever: boolean;
+  children: ReactNode;
+};
+
+/** The panda falls from the sky and flops on its side over what is below it.
+ * Then it gets up and claps, as if nothing happened. */
+function Splat({ fall, landed, forever, children }: SplatProps) {
   const { height } = useWindowDimensions();
   const scarf = useApp((s) => s.stats.learned >= scarfWords);
-  const { run: squash, done: steady } = useRun(350, { easing: Easing.linear, start: landed });
-  const stretch = (heights: number[]) =>
-    squash.interpolate({ inputRange: [0, 0.3, 0.7, 1], outputRange: heights });
+  const { run: lie, done: rested } = useRun(1600, { easing: Easing.linear, start: landed });
+  const { run: push, done: pushed } = useRun(250, { start: rested });
+  const { run: rise } = useRun(450, { easing: Easing.linear, start: pushed });
+  const at = (run: Animated.Value, inputRange: number[], outputRange: number[]) =>
+    run.interpolate({ inputRange, outputRange });
+
+  const bounce = [0, 0.07, 0.17, 0.28, 1];
+  const turn = (run: Animated.Value, from: number, to: number) =>
+    run.interpolate({ inputRange: [0, 1], outputRange: [`${from}deg`, `${to}deg`] });
+  // Falls, bounces, pushes itself up and springs to sitting. It changes to
+  // sitting while squashed, where the eye does not catch it.
+  const transform = !landed
+    ? [{ translateY: at(fall, [0, 1], [-height, 0]) }, { rotate: turn(fall, -50, 0) }]
+    : !rested
+      ? [
+          { translateY: at(lie, bounce, [0, 0, -14, 0, 0]) },
+          { scaleX: at(lie, bounce, [1.04, 1.14, 0.97, 1.01, 1]) },
+          { scaleY: at(lie, bounce, [0.92, 0.75, 1.06, 0.98, 1]) },
+        ]
+      : !pushed
+        ? [
+            { rotate: turn(push, 0, 14) },
+            { scaleX: at(push, [0, 1], [1, 0.85]) },
+            { scaleY: at(push, [0, 1], [1, 0.7]) },
+          ]
+        : [
+            { scaleX: at(rise, [0, 0.4, 0.7, 1], [1.1, 0.93, 1.02, 1]) },
+            { scaleY: at(rise, [0, 0.4, 0.7, 1], [0.7, 1.12, 0.96, 1]) },
+          ];
+  const dip = at(lie, bounce, [0, 12, -4, 0, 0]);
   return (
-    <Animated.View
-      style={{
-        transformOrigin: "50% 92%",
-        transform: [
-          { translateY: fall.interpolate({ inputRange: [0, 1], outputRange: [-height, 0] }) },
-          { scaleX: stretch([0.92, 1.25, 0.95, 1]) },
-          { scaleY: stretch([1.1, 0.7, 1.06, 1]) },
-        ],
-      }}
-    >
-      <Mascot mood="excited" scarf={scarf} size={pandaSize} playing={steady} onDark />
+    <Animated.View style={{ alignSelf: "stretch", transform: [{ translateY: dip }] }}>
+      <View
+        pointerEvents="none"
+        style={{
+          alignSelf: "center",
+          // There is nothing above its ears and below its feet.
+          marginTop: -pandaSize * 0.15,
+          marginBottom: -pandaSize * 0.12,
+          zIndex: 1,
+        }}
+      >
+        <Confetti thrown={landed} forever={forever} />
+        <Animated.View
+          style={{
+            // Squashes against the button, tumbles around its middle.
+            transformOrigin: landed ? "50% 88%" : "50% 56%",
+            transform,
+          }}
+        >
+          <Mascot
+            pose={!landed ? "falling" : pushed ? "clapping" : "flat"}
+            scarf={scarf}
+            size={pandaSize}
+            playing
+          />
+        </Animated.View>
+      </View>
+      {children}
     </Animated.View>
   );
 }
 
-/** Flares up behind the panda. */
+/** Flares up above the number, smaller on a small screen. */
 function Fire({ lit }: { lit: boolean }) {
   const { run } = useRun(500, { start: lit });
   return (
     <Animated.View
       style={{
-        position: "absolute",
-        bottom: 10,
+        flexShrink: 1,
+        width: 190,
+        height: 190,
+        marginBottom: -20,
         opacity: run,
         transformOrigin: "50% 100%",
         transform: [{ scale: run }],
@@ -137,24 +187,9 @@ function Fire({ lit }: { lit: boolean }) {
       <LottieView
         source={require("../../assets/animations/fire.json")}
         autoPlay
-        style={{ width: 340, height: 340 }}
+        style={{ width: "100%", height: "100%" }}
       />
     </Animated.View>
-  );
-}
-
-/** Lightning strikes the screen into place. */
-function Flash() {
-  const { run } = useRun(600);
-  const opacity = run.interpolate({
-    inputRange: [0, 0.3, 0.35, 1],
-    outputRange: [0.9, 0.2, 1, 0],
-  });
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[StyleSheet.absoluteFill, { backgroundColor: "#ffffff", opacity }]}
-    />
   );
 }
 
@@ -171,7 +206,11 @@ function Rollover({ to, start }: { to: number; start: boolean }) {
   const translateY = run.interpolate({ inputRange: [0, 1], outputRange: [0, -digitHeight] });
   const yesterday = run.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
   return (
-    <View accessible accessibilityLabel={String(to)} style={{ height: digitHeight, overflow: "hidden" }}>
+    <View
+      accessible
+      accessibilityLabel={String(to)}
+      style={{ height: digitHeight, overflow: "hidden" }}
+    >
       <Animated.View style={{ transform: [{ translateY }] }}>
         <Digits value={to - 1} opacity={yesterday} />
         <Digits value={to} opacity={run} />

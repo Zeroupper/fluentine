@@ -63,7 +63,7 @@ export function Buddy() {
         }}
       >
         <Mascot
-          mood={pets > 0 ? "excited" : mood}
+          pose={pets > 0 ? "excited" : mood}
           scarf={stats.learned >= scarfWords}
           size={size}
           playing={playing}

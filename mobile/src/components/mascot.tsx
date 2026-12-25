@@ -1,8 +1,11 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, useLayoutEffect } from "react";
 import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from "react-native";
-import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
+import Svg, { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
 import type { Mood } from "../core/mascot";
 import { useTheme } from "../ui/theme";
+
+/** `flat` is knocked out, lying on its side. */
+export type Pose = Mood | "falling" | "flat" | "clapping";
 
 /** Everything is drawn on a square of this size. */
 const canvas = 200;
@@ -38,16 +41,25 @@ const blink: Motion = (t) => 1 - 0.9 * Math.max(0, 1 - Math.abs(t - 0.9) / 0.025
 type Moves = {
   y: Motion;
   stretch: Motion;
-  /** Degrees up from hanging; below zero, in front of the chest. */
+  /** Degrees up from hanging; below zero, in front of the chest. On its side
+   * these turn the arm and the leg. */
   leftArm: Motion;
   rightArm: Motion;
 };
 
 const hanging: Motion = () => 10;
 
-const moves: Record<Mood, Moves> = {
+const clap: Motion = (t) => -35 - 52 * Math.cos(2 * Math.PI * 10 * t);
+const still: Motion = () => 0;
+/** Swings down from where it was, a bit too far, and settles. */
+const flop =
+  (from: number): Motion =>
+  (t) =>
+    from * Math.exp(-35 * t) * Math.cos(45 * t);
+
+const moves: Record<Pose, Moves> = {
   waving: {
-    y: () => 0,
+    y: still,
     stretch: wave(1, 0.015, 1),
     leftArm: hanging,
     rightArm: wave(5, 14, 140),
@@ -59,13 +71,26 @@ const moves: Record<Mood, Moves> = {
     rightArm: (t) => 120 + 25 * air(t),
   },
   worried: {
-    y: () => 0,
+    y: still,
     stretch: wave(4, 0.012, 1),
     leftArm: wave(8, 4, -75),
     rightArm: wave(8, -4, -75),
   },
-  sad: { y: () => 0, stretch: wave(1, 0.015, 0.98), leftArm: hanging, rightArm: hanging },
-  sleepy: { y: () => 0, stretch: wave(1, 0.025, 0.98), leftArm: hanging, rightArm: hanging },
+  sad: { y: still, stretch: wave(1, 0.015, 0.98), leftArm: hanging, rightArm: hanging },
+  sleepy: { y: still, stretch: wave(1, 0.025, 0.98), leftArm: hanging, rightArm: hanging },
+  falling: {
+    y: still,
+    stretch: () => 1,
+    leftArm: wave(16, 15, -145),
+    rightArm: wave(16, -15, -140),
+  },
+  flat: { y: still, stretch: () => 1, leftArm: flop(-145), rightArm: flop(-140) },
+  clapping: {
+    y: (t) => -5 * Math.abs(Math.sin(2 * Math.PI * 5 * t)),
+    stretch: wave(10, 0.02, 1),
+    leftArm: clap,
+    rightArm: clap,
+  },
 };
 
 const samples = Array.from({ length: 121 }, (_, i) => i / 120);
@@ -77,9 +102,10 @@ const along = (clock: Animated.Value, motion: Motion) =>
 const turning = (clock: Animated.Value, motion: Motion) =>
   clock.interpolate({ inputRange: samples, outputRange: samples.map((t) => `${motion(t)}deg`) });
 
-function useClock(mood: Mood, playing: boolean) {
+function useClock(pose: Pose, playing: boolean) {
   const [clock] = useState(() => new Animated.Value(0));
-  useEffect(() => {
+  // Before it is drawn, or a new pose flashes where the last one stopped.
+  useLayoutEffect(() => {
     if (!playing) return;
     clock.setValue(0);
     const loop = Animated.loop(
@@ -92,42 +118,47 @@ function useClock(mood: Mood, playing: boolean) {
     );
     let stopped = false;
     AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
-      if (!reduced && !stopped) loop.start();
+      if (stopped) return;
+      // The end of a motion is where it comes to rest.
+      if (reduced) clock.setValue(1);
+      else loop.start();
     });
     return () => {
       stopped = true;
       loop.stop();
     };
-  }, [clock, mood, playing]);
+  }, [clock, pose, playing]);
   return clock;
 }
 
 type Props = {
-  mood: Mood;
+  pose: Pose;
   scarf: boolean;
   size: number;
   playing: boolean;
-  /** Stands on something dark whatever the theme. */
-  onDark?: boolean;
 };
 
 /** A little panda, drawn in layers that each move on their own. */
-export function Mascot({ mood, scarf, size, playing, onDark }: Props) {
-  const clock = useClock(mood, playing);
+export function Mascot({ pose, scarf, size, playing }: Props) {
+  const clock = useClock(pose, playing);
   // The black parts must stand out from a dark screen too.
-  const { dark } = useTheme();
-  const black = dark || onDark ? "#4a5070" : "#33364a";
-  const move = moves[mood];
+  const black = useTheme().dark ? "#4a5070" : "#33364a";
+  const move = moves[pose];
   const unit = size / canvas;
-  const headY = mood === "sad" ? 6 : 0;
+  const headY = pose === "sad" ? 6 : 0;
+  // Close enough for the paws to meet.
+  const shoulder = pose === "clapping" ? 28 : 36;
+  const sideways = pose === "falling" || pose === "flat";
   return (
     <View style={{ width: size, height: size }}>
-      <Layer
-        origin={[100, ground]}
-        style={{ transform: [{ scale: along(clock, (t) => 1 + move.y(t) / 60) }] }}
-      >
-        <Ellipse cx={100} cy={ground} rx={42} ry={5} fill="#000000" opacity={0.15} />
-      </Layer>
+      {!sideways && (
+        <Layer
+          origin={[100, ground]}
+          style={{ transform: [{ scale: along(clock, (t) => 1 + move.y(t) / 60) }] }}
+        >
+          <Ellipse cx={100} cy={ground} rx={42} ry={5} fill="#000000" opacity={0.15} />
+        </Layer>
+      )}
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -141,53 +172,89 @@ export function Mascot({ mood, scarf, size, playing, onDark }: Props) {
           },
         ]}
       >
-        <Layer>
-          <Ellipse cx={100} cy={150} rx={37} ry={32} fill={white} stroke={edge} strokeWidth={2.5} />
-          <Ellipse cx={76} cy={174} rx={16} ry={11} fill={black} />
-          <Ellipse cx={124} cy={174} rx={16} ry={11} fill={black} />
-          {scarf && <Scarf />}
-        </Layer>
-        <View style={[StyleSheet.absoluteFill, { transform: [{ translateY: unit * headY }] }]}>
-          <Layer>
-            <Head mood={mood} black={black} />
-          </Layer>
-          <Layer
-            origin={[100, 86]}
-            style={{ transform: [{ scaleY: along(clock, blink) }] }}
-          >
-            <Eyes mood={mood} black={black} />
-          </Layer>
-          {mood === "sad" && (
-            <Layer
-              style={{
-                opacity: along(clock, (t) => Math.min(1, 6 * t, 4 * (1 - t))),
-                transform: [{ translateY: along(clock, (t) => unit * 26 * t * t) }],
-              }}
-            >
-              <Path d="M131 102Q137 111 131 114Q125 111 131 102Z" fill="#5cc3ff" />
+        {sideways ? (
+          // Draped over an edge: the other arm and leg are behind it. Lowered to
+          // where the feet are when it sits, so both rest on the same line.
+          <View style={[StyleSheet.absoluteFill, { transform: [{ translateY: unit * 36 }] }]}>
+            <Layer>
+              <SideBody pose={pose} black={black} scarf={scarf} />
             </Layer>
-          )}
-        </View>
-        {[-1, 1].map((side) => (
-          <Layer
-            key={side}
-            origin={[100 + side * 36, 140]}
-            style={{
-              transform: [
-                {
-                  rotate: turning(
-                    clock,
-                    (t) => -side * (side < 0 ? move.leftArm : move.rightArm)(t),
-                  ),
-                },
-              ],
-            }}
-          >
-            <Ellipse cx={100 + side * 36} cy={153} rx={9.5} ry={17} fill={black} />
-          </Layer>
-        ))}
+            <Layer
+              origin={[94, 120]}
+              style={{ transform: [{ rotate: turning(clock, move.leftArm) }] }}
+            >
+              <Ellipse
+                cx={92}
+                cy={140}
+                rx={12}
+                ry={21}
+                fill={black}
+                transform="rotate(-8 92 140)"
+              />
+            </Layer>
+            <Layer
+              origin={[160, 116]}
+              style={{ transform: [{ rotate: turning(clock, move.rightArm) }] }}
+            >
+              <SideLeg black={black} />
+            </Layer>
+          </View>
+        ) : (
+          <>
+            <Layer>
+              <Ellipse
+                cx={100}
+                cy={150}
+                rx={37}
+                ry={32}
+                fill={white}
+                stroke={edge}
+                strokeWidth={2.5}
+              />
+              <Ellipse cx={76} cy={174} rx={16} ry={11} fill={black} />
+              <Ellipse cx={124} cy={174} rx={16} ry={11} fill={black} />
+              {scarf && <Scarf />}
+            </Layer>
+            <View style={[StyleSheet.absoluteFill, { transform: [{ translateY: unit * headY }] }]}>
+              <Layer>
+                <Head pose={pose} black={black} />
+              </Layer>
+              <Layer origin={[100, 86]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
+                <Eyes pose={pose} black={black} />
+              </Layer>
+              {pose === "sad" && (
+                <Layer
+                  style={{
+                    opacity: along(clock, (t) => Math.min(1, 6 * t, 4 * (1 - t))),
+                    transform: [{ translateY: along(clock, (t) => unit * 26 * t * t) }],
+                  }}
+                >
+                  <Path d="M131 102Q137 111 131 114Q125 111 131 102Z" fill="#5cc3ff" />
+                </Layer>
+              )}
+            </View>
+            {[-1, 1].map((side) => (
+              <Layer
+                key={side}
+                origin={[100 + side * shoulder, 140]}
+                style={{
+                  transform: [
+                    {
+                      rotate: turning(
+                        clock,
+                        (t) => -side * (side < 0 ? move.leftArm : move.rightArm)(t),
+                      ),
+                    },
+                  ],
+                }}
+              >
+                <Ellipse cx={100 + side * shoulder} cy={153} rx={9.5} ry={17} fill={black} />
+              </Layer>
+            ))}
+          </>
+        )}
       </Animated.View>
-      {mood === "sleepy" && (
+      {pose === "sleepy" && (
         <Layer
           style={{
             opacity: along(clock, (t) => Math.sin(Math.PI * t)),
@@ -225,15 +292,41 @@ const Layer = ({ origin: around = [100, 100], style, children }: LayerProps) => 
 
 const line = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-const mouths: Record<Mood, string> = {
+const mouths: Record<Pose, string> = {
   waving: "M94 106Q100 113 106 106",
   excited: "M91 105H109Q108 119 100 119Q92 119 91 105Z",
   worried: "M91 110Q94 105 97 109Q100 113 103 109Q106 105 109 110",
   sad: "M94 112Q100 105 106 112",
   sleepy: "M97 110A3 3 0 0 0 103 110A3 3 0 0 0 97 110Z",
+  falling: "M92 113A8 9 0 0 0 108 113A8 9 0 0 0 92 113Z",
+  flat: "M91 110Q94 105 97 109Q100 113 103 109Q106 105 109 110",
+  clapping: "M91 105H109Q108 119 100 119Q92 119 91 105Z",
 };
+const open: Pose[] = ["excited", "falling", "clapping"];
 
-const Head = ({ mood, black }: { mood: Mood; black: string }) => (
+const SideBody = ({ pose, black, scarf }: { pose: Pose; black: string; scarf: boolean }) => (
+  <>
+    <Circle cx={180} cy={108} r={9} fill={white} stroke={edge} strokeWidth={2.5} />
+    <Ellipse cx={132} cy={116} rx={50} ry={29} fill={white} stroke={edge} strokeWidth={2.5} />
+    {scarf && <Path d="M92 92Q106 118 90 142L104 144Q122 118 106 90Z" fill="#ec3b5c" />}
+    <G transform="translate(58 106) rotate(-40) scale(0.8) translate(-100 -86)">
+      <Head pose={pose} black={black} />
+      <Eyes pose={pose} black={black} />
+    </G>
+  </>
+);
+
+const SideLeg = ({ black }: { black: string }) => (
+  <G transform="rotate(8 160 137)">
+    <Ellipse cx={160} cy={137} rx={17} ry={24} fill={black} />
+    <Ellipse cx={162} cy={149} rx={7} ry={6} fill={pink} />
+    <Circle cx={154} cy={156} r={2.4} fill={pink} />
+    <Circle cx={161} cy={158} r={2.4} fill={pink} />
+    <Circle cx={168} cy={156} r={2.4} fill={pink} />
+  </G>
+);
+
+const Head = ({ pose, black }: { pose: Pose; black: string }) => (
   <>
     <Circle cx={58} cy={50} r={16} fill={black} />
     <Circle cx={142} cy={50} r={16} fill={black} />
@@ -242,9 +335,9 @@ const Head = ({ mood, black }: { mood: Mood; black: string }) => (
     <Circle cx={147} cy={104} r={7} fill={pink} />
     <Ellipse cx={100} cy={97} rx={5.5} ry={3.8} fill="#33364a" />
     <Path
-      d={mouths[mood]}
+      d={mouths[pose]}
       {...line}
-      fill={mood === "excited" ? "#f0577a" : mood === "sleepy" ? "#33364a" : "none"}
+      fill={open.includes(pose) ? "#f0577a" : pose === "sleepy" ? "#33364a" : "none"}
       stroke="#33364a"
       strokeWidth={3.2}
     />
@@ -252,11 +345,16 @@ const Head = ({ mood, black }: { mood: Mood; black: string }) => (
 );
 
 /** The patches are the eyes, with a dot of light or closed. */
-const Eyes = ({ mood, black }: { mood: Mood; black: string }) =>
+const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
   [-1, 1].map((side) => {
     const x = 100 + side * 27;
-    const tilt = -side * (mood === "sad" || mood === "worried" ? 38 : 18);
-    const closed = { excited: "M-6 2Q0 -7 6 2", sleepy: "M-6 0Q0 6 6 0" }[mood as string];
+    const tilt = -side * (pose === "sad" || pose === "worried" ? 38 : 18);
+    const closed = {
+      excited: "M-6 2Q0 -7 6 2",
+      clapping: "M-6 2Q0 -7 6 2",
+      sleepy: "M-6 0Q0 6 6 0",
+      flat: "M-6 0Q0 6 6 0",
+    }[pose as string];
     return [
       <Ellipse
         key={`patch${side}`}
