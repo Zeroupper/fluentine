@@ -17,6 +17,7 @@ export default function Reading() {
   const level = useApp((s) => s.level);
   const [topic, setTopic] = useState(textTopics[0]);
   const [exercise, setExercise] = useState<ReadingExercise>();
+  const [round, setRound] = useState(0);
   const request = useRequest();
   useEffect(() => stopSpeaking, []);
 
@@ -27,7 +28,7 @@ export default function Reading() {
   }
 
   return (
-    <Screen scrollKey={exercise?.text}>
+    <Screen scrollKey={exercise && round}>
       <Stack.Screen options={{ title: tr("Reading") }} />
       {exercise ? (
         <>
@@ -42,14 +43,12 @@ export default function Reading() {
           <Words size={20} onPress={show} onLongPress={show}>
             {exercise.text}
           </Words>
-          <QuestionSet skill="reading" questions={exercise.questions} />
-          <Button
-            kind="outlined"
-            label={tr("New text")}
-            onPress={() => {
-              stopSpeaking();
-              setExercise(undefined);
-            }}
+          <QuestionSet
+            key={round}
+            skill="reading"
+            questions={exercise.questions}
+            isReplay={round > 0}
+            onAgain={() => setRound(round + 1)}
           />
         </>
       ) : (

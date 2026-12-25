@@ -25,19 +25,22 @@ type Result = { grade: Grade; question: string; given: string; correct: string; 
 type Props = {
   skill: Skill;
   tasks: Task[];
+  /** The answers are known, so nothing counts as a first try. */
+  isReplay?: boolean;
   /** Gets the ones right first time. */
   onDone: (right: Task[]) => void;
 };
 
 /** Asks the tasks one at a time and logs every answer. One that goes wrong
  * comes back once at the end. */
-export function TaskRunner({ skill, tasks, onDone }: Props) {
+export function TaskRunner({ skill, tasks, isReplay = false, onDone }: Props) {
   const [queue, setQueue] = useState(tasks);
   const [right, setRight] = useState<Task[]>([]);
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
   const task = queue[index];
   const isRepeat = index >= tasks.length;
+  const firstTry = !isRepeat && !isReplay;
 
   useEffect(() => stopSpeaking, []);
 
@@ -52,8 +55,8 @@ export function TaskRunner({ skill, tasks, onDone }: Props) {
       setQueue([...queue, task]);
     }
     const { topic, item, card } = task;
-    if (card && !isRepeat) saveFirstTry(card, grade);
-    logAnswer({ skill, topic, item, note, ...given, right: isRight, firstTry: !isRepeat });
+    if (card && firstTry) saveFirstTry(card, grade);
+    logAnswer({ skill, topic, item, note, ...given, right: isRight, firstTry });
   }
 
   function next() {

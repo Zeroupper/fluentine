@@ -1,7 +1,8 @@
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { useConfirmLeave } from "../components/confirm";
+import { TaskEnd } from "../components/task-end";
 import { WordFeedback, WordQuestion } from "../components/word-question";
 import { topics } from "../core/answers";
 import { checkAnswer } from "../core/check-answer";
@@ -14,11 +15,10 @@ import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
 import { readCards, saveFirstTry } from "../state/cards";
 import { finishExercise } from "../state/exercise";
-import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
 import { SpeakButton } from "../ui/icon";
 import { ProgressBar, ProgressRing } from "../ui/progress";
-import { Bottom, Screen } from "../ui/screen";
+import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 
@@ -35,7 +35,7 @@ export default function StudyScreen() {
       key={round.number}
       cards={round.cards}
       isPractice={round.number > 0}
-      onAgain={(missed) => setRound({ number: round.number + 1, cards: missed })}
+      onAgain={(again) => setRound({ number: round.number + 1, cards: again })}
     />
   );
 }
@@ -43,7 +43,7 @@ export default function StudyScreen() {
 type RoundProps = {
   cards: StudyCard[];
   isPractice: boolean;
-  onAgain: (missed: StudyCard[]) => void;
+  onAgain: (cards: StudyCard[]) => void;
 };
 
 function Round({ cards, isPractice, onAgain }: RoundProps) {
@@ -54,7 +54,11 @@ function Round({ cards, isPractice, onAgain }: RoundProps) {
   const card = study.queue.at(0);
   useConfirmLeave(card !== undefined);
 
-  if (!card) return <Summary study={study} before={before} onAgain={onAgain} />;
+  if (!card) {
+    const { missed } = study;
+    const again = missed.length > 0 ? missed.map((m) => m.card) : cards;
+    return <Summary study={study} before={before} onAgain={() => onAgain(again)} />;
+  }
 
   const prompt = ask(card);
   function submit(text: string) {
@@ -116,7 +120,7 @@ function Round({ cards, isPractice, onAgain }: RoundProps) {
 type SummaryProps = {
   study: Study;
   before: { learned: number; mastered: number };
-  onAgain: (missed: StudyCard[]) => void;
+  onAgain: () => void;
 };
 
 /** What the round was worth, and the words to work on. */
@@ -155,20 +159,16 @@ function Summary({ study: { total, missed }, before, onAgain }: SummaryProps) {
           </Fill>
         </Row>
       </Card>
-      <Bottom>
-        {missed.length === 0 ? (
-          <Button label={tr("Back")} onPress={() => router.back()} />
-        ) : (
-          <Button
-            label={
-              missed.length === 1
-                ? tr("Practise this word again")
-                : tr("Practise these {0} again", missed.length)
-            }
-            onPress={() => onAgain(missed.map((m) => m.card))}
-          />
-        )}
-      </Bottom>
+      <TaskEnd
+        onAgain={onAgain}
+        again={
+          missed.length === 0
+            ? undefined
+            : missed.length === 1
+              ? tr("Practise this word again")
+              : tr("Practise these {0} again", missed.length)
+        }
+      />
       {missed.length > 0 && (
         <>
           <Text variant="heading" style={{ marginTop: 8 }}>

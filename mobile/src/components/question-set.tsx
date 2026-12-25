@@ -4,10 +4,18 @@ import { playVerdict } from "../device/sounds";
 import { logAnswer } from "../state/app";
 import { finishExercise } from "../state/exercise";
 import { ChoiceQuestion } from "./choice-question";
+import { TaskEnd } from "./task-end";
+
+type Props = {
+  skill: "reading" | "listening";
+  questions: Question[];
+  /** The answers are known, so nothing counts as a first try. */
+  isReplay: boolean;
+  onAgain: () => void;
+};
 
 /** The questions about a text. Counts as an exercise once all are answered. */
-export function QuestionSet(props: { skill: "reading" | "listening"; questions: Question[] }) {
-  const { skill, questions } = props;
+export function QuestionSet({ skill, questions, isReplay, onAgain }: Props) {
   const [chosen, setChosen] = useState<Record<number, number>>({});
 
   function choose(i: number, option: number) {
@@ -22,20 +30,25 @@ export function QuestionSet(props: { skill: "reading" | "listening"; questions: 
       given: options[option],
       correct: options[correct_index],
       right,
-      firstTry: true,
+      firstTry: !isReplay,
     });
     playVerdict(right);
     if (Object.keys(next).length === questions.length) finishExercise();
   }
 
-  return questions.map((q, i) => (
-    <ChoiceQuestion
-      key={i}
-      question={q.question}
-      options={q.options}
-      correctIndex={q.correct_index}
-      chosen={chosen[i]}
-      onChoose={(option) => choose(i, option)}
-    />
-  ));
+  return (
+    <>
+      {questions.map((q, i) => (
+        <ChoiceQuestion
+          key={i}
+          question={q.question}
+          options={q.options}
+          correctIndex={q.correct_index}
+          chosen={chosen[i]}
+          onChoose={(option) => choose(i, option)}
+        />
+      ))}
+      {Object.keys(chosen).length === questions.length && <TaskEnd onAgain={onAgain} />}
+    </>
+  );
 }

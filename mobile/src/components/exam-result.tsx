@@ -9,13 +9,13 @@ import {
   type Section,
 } from "../core/exam";
 import { tr } from "../languages/tr";
-import { Button } from "../ui/button";
 import { Card, Divider, Fill, Row } from "../ui/card";
 import { Icon } from "../ui/icon";
 import { ProgressBar } from "../ui/progress";
-import { Bottom, Screen } from "../ui/screen";
+import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
+import { TaskEnd } from "./task-end";
 import { Words } from "./words";
 
 const labels: Record<Section, string> = {
@@ -28,7 +28,7 @@ const labels: Record<Section, string> = {
 export const sectionLabel = (section: Section) => tr(labels[section]);
 
 /** A marked exam. */
-export function ExamResult({ attempt, onNew }: { attempt: ExamAttempt; onNew: () => void }) {
+export function ExamResult({ attempt, onAgain }: { attempt: ExamAttempt; onAgain: () => void }) {
   const { verdicts } = useTheme();
   const { exam, answers, marks, feedback } = attempt;
   const { sections, average, failed, passed } = examResult(attempt);
@@ -85,9 +85,7 @@ export function ExamResult({ attempt, onNew }: { attempt: ExamAttempt; onNew: ()
         .map((q) => (
           <MarkCard key={q.id} question={q} mark={markOf.get(q.id)} given={answers[q.id] ?? ""} />
         ))}
-      <Bottom>
-        <Button kind="outlined" icon="refresh" label={tr("New exam")} onPress={onNew} />
-      </Bottom>
+      <TaskEnd onAgain={onAgain} />
     </Screen>
   );
 }

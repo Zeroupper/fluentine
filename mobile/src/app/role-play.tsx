@@ -5,6 +5,7 @@ import { Line } from "../components/answer-card";
 import { useConfirmLeave } from "../components/confirm";
 import { RoundResult } from "../components/round-result";
 import { Correction, SentenceBuilder } from "../components/sentence-builder";
+import { TaskEnd } from "../components/task-end";
 import { useRequest } from "../components/use-request";
 import { Words } from "../components/words";
 import { topics } from "../core/answers";
@@ -41,7 +42,6 @@ export default function RolePlayScreen() {
           play={game.play}
           isReplay={game.round > 0}
           onAgain={() => setGame({ ...game, round: game.round + 1 })}
-          onNew={() => setGame(undefined)}
         />
       ) : (
         <Setup onPlay={(play) => setGame({ play, round: 0 })} />
@@ -129,10 +129,9 @@ type PlayProps = {
   /** The answers are known, so nothing counts as a first try. */
   isReplay: boolean;
   onAgain: () => void;
-  onNew: () => void;
 };
 
-function Play({ play: { turns }, isReplay, onAgain, onNew }: PlayProps) {
+function Play({ play: { turns }, isReplay, onAgain }: PlayProps) {
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<ReadonlySet<number>>(new Set());
   useConfirmLeave(index < turns.length);
@@ -153,10 +152,7 @@ function Play({ play: { turns }, isReplay, onAgain, onNew }: PlayProps) {
             text={`${word.target} – ${word.known[0]}`}
           />
         ))}
-        <Bottom>
-          <Button label={tr("Play again")} onPress={onAgain} />
-          <Button kind="text" label={tr("New role-play")} onPress={onNew} />
-        </Bottom>
+        <TaskEnd onAgain={onAgain} />
       </Screen>
     );
   }

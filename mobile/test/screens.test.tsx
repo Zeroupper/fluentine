@@ -1,12 +1,14 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { router } from "expo-router";
+import { router, Stack } from "expo-router";
 import { renderRouter } from "expo-router/testing-library";
 import { act } from "react";
 import { readFileSync } from "node:fs";
 import { courses } from "../src/courses";
 import { markExam, writeExam } from "../src/ai/exam";
 import { SentenceBuilder } from "../src/components/sentence-builder";
+import { TaskRunner } from "../src/components/task-runner";
 import { promptFor } from "../src/core/prompt";
+import type { Task } from "../src/core/task";
 import { reviewStates } from "../src/data/reviews";
 import { saveExam } from "../src/data/settings";
 import { playVerdict } from "../src/device/sounds";
@@ -267,8 +269,10 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
       if (screen.queryByText("Well done.") === null) router.back(); // The streak is on top.
     });
     expect(screen.getByText("Well done.")).toBeTruthy();
-    await press("New exam");
-    expect(screen.getByText(tr("Start exam"))).toBeTruthy();
+    jest.mocked(writeExam).mockClear().mockRejectedValueOnce(new Error("offline"));
+    await press("Try again");
+    expect(writeExam).toHaveBeenCalledWith("a1");
+    expect(screen.getByText(tr("Something went wrong, try again."))).toBeTruthy();
   });
 
   test("a link can't start an exam", async () => {
@@ -309,6 +313,55 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     );
     expect(state!.lastReviewedAt).toBeGreaterThan(Date.now() - 60_000);
     expect(playVerdict).toHaveBeenLastCalledWith(true);
+  });
+
+  test("a finished task can be done again, or left", async () => {
+    const [card] = sessionCards({ answerIn: "toKnown", levels: ["a1"] });
+    const { book, course } = useApp.getState();
+    const prompt = promptFor(book.byId(card.wordId)!, card.direction, { course, book });
+    const press = (label: string) =>
+      act(async () => fireEvent.press(screen.getAllByText(tr(label)).at(-1)!));
+    const answer = async () => {
+      const input = screen.getByPlaceholderText(/./);
+      await act(async () => fireEvent.changeText(input, prompt.accepted[0]));
+      await act(async () => fireEvent(input, "submitEditing"));
+      await press("Next");
+      act(() => {
+        if (screen.queryByText(tr("Finish")) === null) router.back(); // The streak is on top.
+      });
+    };
+    await open("/practice");
+    await act(async () => router.push("/vocabulary"));
+    await act(async () =>
+      router.push({ pathname: "/study", params: { cards: writeCards([card]) } }),
+    );
+    await answer();
+    await press("Try again");
+    await answer();
+    expect(useApp.getState().answers.at(-1)).toMatchObject({ right: true, firstTry: false });
+    await press("Finish");
+    expect(screen).toHavePathname("/practice");
+  });
+
+  test("a lesson done again does not count as a first try", async () => {
+    const task: Task = {
+      kind: "choice",
+      topic: "t",
+      item: "",
+      question: "Pick",
+      options: ["yes", "no"],
+      correctIndex: 0,
+      explanation: "",
+    };
+    const onDone = jest.fn();
+    await renderRouter({
+      _layout: () => <Stack />,
+      index: () => <TaskRunner skill="lesson" tasks={[task]} isReplay onDone={onDone} />,
+    });
+    await act(async () => fireEvent.press(screen.getByText("yes")));
+    expect(useApp.getState().answers.at(-1)).toMatchObject({ right: true, firstTry: false });
+    await act(async () => fireEvent.press(screen.getByText(tr("Next"))));
+    expect(onDone.mock.lastCall![0]).toHaveLength(1);
   });
 
   test("a wrong answer has its own sound", async () => {

@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { RoundResult } from "../../components/round-result";
 import { Rule } from "../../components/rule";
+import { TaskEnd } from "../../components/task-end";
 import { TaskRunner } from "../../components/task-runner";
 import { isLearned, topics } from "../../core/answers";
 import type { Task } from "../../core/task";
@@ -50,14 +51,7 @@ export default function GrammarLessonScreen() {
       ) : (
         <Screen>
           <RoundResult right={step.right} total={step.total} />
-          <Bottom>
-            <Button label={tr("{0} more", roundSize)} onPress={practise} />
-            <Button
-              kind="outlined"
-              label={tr("Read the rule again")}
-              onPress={() => setStep({ is: "rule" })}
-            />
-          </Bottom>
+          <TaskEnd onAgain={practise} />
         </Screen>
       )}
     </>

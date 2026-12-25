@@ -19,6 +19,7 @@ export default function ListeningPractice() {
   const [exercise, setExercise] = useState<ReadingExercise>();
   const [rate, setRate] = useState<number>(speeds.normal);
   const [shown, setShown] = useState(false);
+  const [round, setRound] = useState(0);
   const request = useRequest();
   useEffect(() => stopSpeaking, []);
 
@@ -29,7 +30,7 @@ export default function ListeningPractice() {
   }
 
   return (
-    <Screen scrollKey={exercise?.text}>
+    <Screen scrollKey={exercise && round}>
       <Stack.Screen options={{ title: tr("Listening") }} />
       {exercise ? (
         <>
@@ -51,7 +52,16 @@ export default function ListeningPractice() {
               speak(exercise.text, { rate: next });
             }}
           />
-          <QuestionSet skill="listening" questions={exercise.questions} />
+          <QuestionSet
+            key={round}
+            skill="listening"
+            questions={exercise.questions}
+            isReplay={round > 0}
+            onAgain={() => {
+              setRound(round + 1);
+              begin(exercise);
+            }}
+          />
           {shown ? (
             <>
               <Words variant="heading">{exercise.title}</Words>
@@ -65,14 +75,6 @@ export default function ListeningPractice() {
           ) : (
             <Button kind="outlined" label={tr("Show the text")} onPress={() => setShown(true)} />
           )}
-          <Button
-            kind="outlined"
-            label={tr("New exercise")}
-            onPress={() => {
-              stopSpeaking();
-              setExercise(undefined);
-            }}
-          />
         </>
       ) : (
         <TopicPicker

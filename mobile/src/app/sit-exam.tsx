@@ -1,4 +1,4 @@
-import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
+import { Redirect, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { markExam, writeExam } from "../ai/exam";
@@ -7,6 +7,7 @@ import { ExamPaper } from "../components/exam-paper";
 import { ExamResult } from "../components/exam-result";
 import { useRequest } from "../components/use-request";
 import { isRight, type Exam, type ExamAttempt } from "../core/exam";
+import type { Level } from "../core/level";
 import { saveExam } from "../data/settings";
 import { stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
@@ -25,7 +26,7 @@ type Params = {
 
 export default function SitExam() {
   const { taken } = useLocalSearchParams<Params>();
-  const [level] = useState(startedExam.get);
+  const [level, setLevel] = useState(startedExam.get);
   const [exam, setExam] = useState<Exam>();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [attempt, setAttempt] = useState<ExamAttempt | undefined>(() =>
@@ -34,14 +35,22 @@ export default function SitExam() {
   const request = useRequest();
   useConfirmLeave(exam !== undefined);
 
-  const write = () => request.run(() => writeExam(level!), setExam);
+  const write = (of: Level) => request.run(() => writeExam(of), setExam);
   useEffect(() => {
     startedExam.set(undefined);
-    if (level) write();
+    if (level) write(level);
     return stopSpeaking;
     // Once, when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /** With new questions: the answers to these have been shown. */
+  function again({ level }: Exam) {
+    setLevel(level);
+    setAnswers({});
+    setAttempt(undefined);
+    write(level);
+  }
 
   async function submit(paper: Exam) {
     const blank = paper.parts
@@ -87,7 +96,7 @@ export default function SitExam() {
     <>
       <Stack.Screen options={{ title }} />
       {attempt ? (
-        <ExamResult attempt={attempt} onNew={() => router.back()} />
+        <ExamResult attempt={attempt} onAgain={() => again(attempt.exam)} />
       ) : exam && !request.busy ? (
         <ExamPaper
           exam={exam}
@@ -100,7 +109,7 @@ export default function SitExam() {
         <Screen>
           <ErrorBox message={request.error} />
           <Bottom>
-            <Button label={tr("Try again")} onPress={write} />
+            <Button label={tr("Try again")} onPress={() => write(level!)} />
           </Bottom>
         </Screen>
       ) : exam ? (

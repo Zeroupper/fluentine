@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
 import { MicButton } from "../components/mic-button";
+import { leaveTask } from "../components/task-end";
 import { showWord, Words } from "../components/words";
 import { topics } from "../core/answers";
 import { levels } from "../core/level";
@@ -277,6 +278,14 @@ export default function Speaking() {
             <>
               <Result right text={tr("Correct! Well pronounced.")} />
               <Button icon="skip-next" label={tr("Next sentence")} onPress={next} />
+              <Button
+                kind="outlined"
+                label={tr("Finish")}
+                onPress={() => {
+                  next(); // or this sentence would be asked again
+                  leaveTask();
+                }}
+              />
             </>
           ) : (
             <>

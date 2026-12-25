@@ -1,4 +1,4 @@
-import { router, Stack } from "expo-router";
+import { Stack } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator } from "react-native";
 import { patternLesson, type PatternLesson } from "../ai/pattern-lesson";
@@ -6,6 +6,7 @@ import { AnswerCard } from "../components/answer-card";
 import { RoundResult } from "../components/round-result";
 import { Rule } from "../components/rule";
 import { skillHues, skillIcons } from "../components/skills";
+import { TaskEnd } from "../components/task-end";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
 import { isLearned, taskId } from "../core/answers";
@@ -32,6 +33,7 @@ export default function Lesson() {
   const [index, setIndex] = useState<number | null>(null);
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [results, setResults] = useState<{ part: LessonPart; right: number; total: number }[]>([]);
+  const [isReplay, setIsReplay] = useState(false);
   const [pattern, setPattern] = useState<PatternLesson>();
   const request = useRequest();
 
@@ -53,6 +55,12 @@ export default function Lesson() {
     if (next === parts.length && done.length > 0) finishExercise();
   }
 
+  function again() {
+    setIsReplay(true);
+    setResults([]);
+    setIndex(0);
+  }
+
   const part = index === null ? undefined : parts[index];
   const title = (
     <Stack.Screen
@@ -68,9 +76,10 @@ export default function Lesson() {
           key={index}
           skill="lesson"
           tasks={tasks}
+          isReplay={isReplay}
           onDone={(right) => {
             // Below that, it is still there for the next lesson.
-            if (isLearned(right.length, tasks.length)) {
+            if (!isReplay && isLearned(right.length, tasks.length)) {
               if (part.tasks.length === 0) {
                 const taught = new Set(pattern?.examples.map((i) => taskId(part.points[i].miss)));
                 fixMistakes((a) => taught.has(taskId(a)));
@@ -142,7 +151,7 @@ export default function Lesson() {
   return (
     <Screen scrollKey="summary">
       {title}
-      <Summary results={results} />
+      <Summary results={results} isReplay={isReplay} onAgain={again} />
     </Screen>
   );
 }
@@ -185,17 +194,25 @@ function PatternOpening({ part, pattern, onPractise }: PatternProps) {
   );
 }
 
-function Summary({ results }: { results: { part: LessonPart; right: number; total: number }[] }) {
+type SummaryProps = {
+  results: { part: LessonPart; right: number; total: number }[];
+  isReplay: boolean;
+  onAgain: () => void;
+};
+
+function Summary({ results, isReplay, onAgain }: SummaryProps) {
   const right = results.reduce((sum, r) => sum + r.right, 0);
   const total = results.reduce((sum, r) => sum + r.total, 0);
   return (
     <>
       <RoundResult right={right} total={total} />
-      <Text variant="large" center>
-        {right === total
-          ? tr("These are done. They only come back if they go wrong again.")
-          : tr("What you missed comes back in your next lesson.")}
-      </Text>
+      {!isReplay && (
+        <Text variant="large" center>
+          {right === total
+            ? tr("These are done. They only come back if they go wrong again.")
+            : tr("What you missed comes back in your next lesson.")}
+        </Text>
+      )}
       {results.map(({ part, ...r }) => (
         <Card key={part.title}>
           <Row gap={16}>
@@ -207,9 +224,7 @@ function Summary({ results }: { results: { part: LessonPart; right: number; tota
           </Row>
         </Card>
       ))}
-      <Bottom>
-        <Button label={tr("Finish")} onPress={() => router.back()} />
-      </Bottom>
+      <TaskEnd onAgain={onAgain} />
     </>
   );
 }

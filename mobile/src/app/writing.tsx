@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Keyboard } from "react-native";
 import { evaluateWriting, writingPrompt, type Evaluation } from "../ai/writing";
 import { AnswerCard } from "../components/answer-card";
+import { TaskEnd } from "../components/task-end";
 import { TopicPicker } from "../components/topic-picker";
 import { useRequest } from "../components/use-request";
 import { Words } from "../components/words";
@@ -32,11 +33,7 @@ export default function Writing() {
     <Screen>
       <Stack.Screen options={{ title: tr("Writing") }} />
       {question ? (
-        <WritingTask
-          task={{ topic, level }}
-          question={question}
-          onNew={() => setQuestion(undefined)}
-        />
+        <WritingTask task={{ topic, level }} question={question} />
       ) : (
         <TopicPicker
           topics={topics}
@@ -68,10 +65,9 @@ function mistakesIn(text: string, e: Evaluation): Mistake[] {
 type TaskProps = {
   task: Parameters<typeof evaluateWriting>[0];
   question: string;
-  onNew: () => void;
 };
 
-function WritingTask({ task, question, onNew }: TaskProps) {
+function WritingTask({ task, question }: TaskProps) {
   const language = tr(useApp((s) => s.course).target.name);
   const [text, setText] = useState("");
   const [result, setResult] = useState<{ evaluation: Evaluation; mistakes: Answer[] }>();
@@ -81,7 +77,6 @@ function WritingTask({ task, question, onNew }: TaskProps) {
   function check() {
     const written = text.trim();
     Keyboard.dismiss();
-    setResult(undefined);
     request.run(
       () => evaluateWriting(task, question, written),
       (evaluation) => show(written, evaluation),
@@ -121,21 +116,28 @@ function WritingTask({ task, question, onNew }: TaskProps) {
       <Input
         multiline
         value={text}
+        editable={!result}
         onChangeText={setText}
         placeholder={tr("Write your answer in {0}", language)}
         style={{ minHeight: 120, textAlignVertical: "top" }}
       />
-      {result && <Feedback {...result} />}
-      <Bottom>
-        {request.error && <ErrorBox message={request.error} />}
-        <Button
-          label={request.busy ? tr("Checking…") : tr("Check my writing")}
-          busy={request.busy}
-          disabled={text.trim() === ""}
-          onPress={check}
-        />
-        {result && <Button kind="outlined" label={tr("New task")} onPress={onNew} />}
-      </Bottom>
+      {result ? (
+        <>
+          <Feedback {...result} />
+          {/* The text stays, to be put right. */}
+          <TaskEnd onAgain={() => setResult(undefined)} />
+        </>
+      ) : (
+        <Bottom>
+          {request.error && <ErrorBox message={request.error} />}
+          <Button
+            label={request.busy ? tr("Checking…") : tr("Check my writing")}
+            busy={request.busy}
+            disabled={text.trim() === ""}
+            onPress={check}
+          />
+        </Bottom>
+      )}
     </>
   );
 }

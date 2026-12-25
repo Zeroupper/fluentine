@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from "react-native";
 import { useConfirmLeave } from "../components/confirm";
 import { Mascot } from "../components/mascot";
 import { RoundResult } from "../components/round-result";
+import { TaskEnd } from "../components/task-end";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
 import type { Task } from "../core/task";
@@ -24,6 +25,7 @@ export default function Today() {
   const [tutor, setTutor] = useState<WrittenLesson>();
   const [tasks, setTasks] = useState<Task[] | null>(() => (hasKey ? null : todayLesson()));
   const [result, setResult] = useState<{ right: number; learned: boolean }>();
+  const [isReplay, setIsReplay] = useState(false);
   const request = useRequest();
   useConfirmLeave(!!tasks?.length && !result);
 
@@ -39,16 +41,19 @@ export default function Today() {
       <Screen scrollKey="result">
         {title}
         <RoundResult right={result.right} total={tasks.length} />
-        {tutor && (
+        {tutor && !isReplay && (
           <Text variant="large" center>
             {result.learned
               ? tr("You learned this: {0}. It only comes back if it goes wrong again.", tutor.title)
               : tr("Not quite there yet: {0}. We’ll practise it again.", tutor.title)}
           </Text>
         )}
-        <Bottom>
-          <Button label={tr("Continue")} onPress={() => router.back()} />
-        </Bottom>
+        <TaskEnd
+          onAgain={() => {
+            setIsReplay(true);
+            setResult(undefined);
+          }}
+        />
       </Screen>
     );
   }
@@ -70,8 +75,10 @@ export default function Today() {
         <TaskRunner
           skill="lesson"
           tasks={tasks}
+          isReplay={isReplay}
           onDone={(right) => {
-            setResult({ right: right.length, learned: finishLesson(tasks, right, tutor) });
+            const learned = !isReplay && finishLesson(tasks, right, tutor);
+            setResult({ right: right.length, learned });
             finishExercise();
           }}
         />
