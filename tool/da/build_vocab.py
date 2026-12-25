@@ -1,4 +1,4 @@
-"""Builds assets/data/da/vocabulary.json from the word lists next to this file.
+"""Builds mobile/src/courses/danish/vocabulary.json from the word lists next to this file.
 
     uv run --with wordfreq tool/da/build_vocab.py <da.jsonl>
 
@@ -15,7 +15,7 @@ from pathlib import Path
 from wordfreq import zipf_frequency
 
 HERE = Path(__file__).parent
-OUT = HERE.parent.parent / 'assets/data/da/vocabulary.json'
+OUT = HERE.parent.parent / 'mobile/src/courses/danish/vocabulary.json'
 POS = {'noun': 'noun', 'verb': 'verb', 'adjective': 'adj'}
 ARTICLES = {'c': 'en', 'n': 'et', 'p': ''}
 # The forms worth knowing, in the order they are taught, by their tags.

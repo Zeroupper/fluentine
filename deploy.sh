@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
-# Build a fresh APK and get it onto the connected device.
-# Usage:  ./deploy.sh            # release (default)
-#         ./deploy.sh debug      # debug build
+# Build a signed release APK and get it onto the connected phone.
+# Only for changes to native code; the rest goes out with `eas update`.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/mobile"
 
-MODE="${1:-release}"   # release | debug
-ADB="$(command -v adb || echo "$HOME/Library/Android/sdk/platform-tools/adb")"
-APK="build/app/outputs/flutter-apk/app-$MODE.apk"
-APP="app.fluentine"
-[ "$MODE" = debug ] && APP="$APP.debug"  # installs next to the release app
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+ADB="$ANDROID_HOME/platform-tools/adb"
+APK="$PWD/android/app/build/outputs/apk/release/app-release.apk"
+KEYS="$PWD/../android" # key.properties and the keystore, both gitignored
 
-echo "▶ Building $MODE APK..."
-flutter build apk --"$MODE"
+key() { sed -n "s/^$1=//p" "$KEYS/key.properties"; }
 
-echo "▶ Installing on device..."
-if "$ADB" install -r "$APK" 2>/dev/null; then
-  echo "✓ Installed. Launching..."
-  "$ADB" shell monkey -p "$APP" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+npx expo prebuild --platform android --clean
+(cd android && ./gradlew :app:assembleRelease \
+  -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" \
+  -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
+  -Pandroid.injected.signing.store.file="$KEYS/app/$(basename "$(key storeFile)")" \
+  -Pandroid.injected.signing.store.password="$(key password)" \
+  -Pandroid.injected.signing.key.alias="$(key alias)" \
+  -Pandroid.injected.signing.key.password="$(key password)")
+echo "✓ $APK"
+
+"$ADB" get-state >/dev/null 2>&1 || { echo "No phone connected."; exit; }
+if "$ADB" install -r "$APK"; then
+  "$ADB" shell am start -n app.fluentine/.MainActivity
 else
-  # MIUI/HyperOS blocks adb installs (INSTALL_FAILED_USER_RESTRICTED).
-  echo "⚠ adb install blocked — pushing to Downloads instead..."
+  # MIUI/HyperOS blocks installs over adb.
   "$ADB" push "$APK" /sdcard/Download/fluentine.apk
-  echo "✓ Pushed. On the phone: Files → Downloads → tap fluentine.apk to install."
+  echo "✓ On the phone: Files → Downloads → fluentine.apk"
 fi

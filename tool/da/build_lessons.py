@@ -1,4 +1,4 @@
-"""Builds the grammar lessons and speaking sentences of assets/data/da/ from
+"""Builds the grammar lessons and speaking sentences of mobile/src/courses/danish/ from
 grammar_{a1,a2,b1}.txt and speaking.txt next to this file.
 
     python3 tool/da/build_lessons.py
@@ -13,7 +13,7 @@ import random
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OUT = HERE.parent.parent / 'assets/data/da/grammar'
+OUT = HERE.parent.parent / 'mobile/src/courses/danish/grammar'
 
 for old in OUT.glob('*.json'):
     old.unlink()

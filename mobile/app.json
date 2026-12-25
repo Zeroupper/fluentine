@@ -1,34 +1,52 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
-    "version": "1.0.0",
+    "name": "Fluentine",
+    "slug": "fluentine",
+    "scheme": "fluentine",
+    "version": "2.0.0",
+    "runtimeVersion": { "policy": "fingerprint" },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "app.fluentine",
       "supportsTablet": true
     },
     "android": {
+      "package": "app.fluentine",
+      "versionCode": 10,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+        "backgroundColor": "#4F46E5",
+        "foregroundImage": "./assets/bubble.png",
+        "monochromeImage": "./assets/bubble.png"
+      }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
+    "experiments": { "reactCompiler": true, "typedRoutes": true },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-speech-recognition",
       "expo-secure-store",
-      "expo-audio",
       "expo-sharing",
-      "expo-splash-screen"
+      "expo-font",
+      "expo-system-ui",
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Fluentine listens when you practise speaking or dictate an answer.",
+          "speechRecognitionPermission": "Fluentine turns what you say into text to check it."
+        }
+      ],
+      [
+        "expo-notifications",
+        { "icon": "./assets/notification.png", "color": "#4F46E5", "enableRemoteNotifications": false }
+      ],
+      ["expo-splash-screen", { "image": "./assets/bubble.png", "backgroundColor": "#4F46E5", "imageWidth": 200 }]
     ]
   }
 }

@@ -34,13 +34,13 @@ in Hungarian, Danish in English. Original content.
 
 ## Music and animations
 
-The files in `assets/audio/` and `assets/animations/` are third-party works.
+The files in `mobile/assets/audio/` and `mobile/assets/animations/` are third-party works.
 They are **not** covered by the project's MIT license and remain the property
 of their owners.
 
 ## Runtime services
 
-- **Text-to-speech** — the device's platform TTS engine via `flutter_tts`.
+- **Text-to-speech** — the device's platform TTS engine via `expo-speech`.
 - **AI sentence evaluation & reading generation** — OpenRouter (OpenAI-compatible
   API), using the user's own API key set in Settings.
 

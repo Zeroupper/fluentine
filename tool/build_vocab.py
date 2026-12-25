@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/data/en/vocabulary.json fully offline (no API key).
+"""Build mobile/src/courses/english/vocabulary.json fully offline (no API key).
 
 Word selection + CEFR levels come from the CEFR-J Wordlist (CC BY-SA 4.0).
 Hungarian translations come from a Hungarian->English Wiktionary .mobi
@@ -31,7 +31,7 @@ from wordfreq import zipf_frequency
 
 CSV = Path("tool/cefrj-wordlist.csv")
 OVERRIDES = Path("tool/overrides.json")
-OUT = Path("assets/data/en/vocabulary.json")
+OUT = Path("mobile/src/courses/english/vocabulary.json")
 DEFAULT_MOBI = os.path.expanduser(
     "~/Downloads/Hungarian-English Wiktionary dictionary.mobi")
 KEEP_POS = {"noun", "verb", "adjective", "adverb"}

@@ -10,3 +10,9 @@ export function names() {
     teaching: target.teaching,
   };
 }
+
+/** How most prompts open. */
+export function teacher() {
+  const { target, known } = names();
+  return `You are a teacher of ${target} for ${known} speakers.`;
+}

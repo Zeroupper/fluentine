@@ -1,0 +1,96 @@
+import { fireEvent, screen } from "@testing-library/react-native";
+import { router } from "expo-router";
+import { renderRouter } from "expo-router/testing-library";
+import { act } from "react";
+import { readFileSync } from "node:fs";
+import { courses } from "../src/courses";
+import { promptFor } from "../src/core/prompt";
+import { reviewStates } from "../src/data/reviews";
+import { restoreProgress, switchCourse, useApp } from "../src/state/app";
+import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
+
+jest.mock("lottie-react-native", () => "LottieView");
+jest.mock("../src/device/celebration", () => ({ celebrate: () => () => {} }));
+jest.mock("../src/device/reminders", () => ({ scheduleReminders: async () => {} }));
+jest.mock("../src/device/speech", () => ({
+  speak: jest.fn(),
+  praise: jest.fn(),
+  stopSpeaking: jest.fn(),
+  speeds: { slow: 0.6, normal: 0.9, fast: 1.2 },
+}));
+jest.mock("../src/device/microphone", () => ({ canListen: async () => false, listen: jest.fn() }));
+jest.mock("expo-secure-store", () => ({
+  getItem: () => "sk-or-test",
+  setItem: jest.fn(),
+  deleteItemAsync: jest.fn(),
+}));
+
+const open = async (initialUrl: string) => {
+  await renderRouter("src/app", { initialUrl });
+};
+
+const routes = [
+  "/",
+  "/cards",
+  "/grammar",
+  "/practice",
+  "/lesson",
+  "/mistakes",
+  "/speaking",
+  "/role-play",
+  "/writing",
+  "/reading",
+  "/listening",
+  "/exam",
+  "/settings",
+  "/about",
+  "/streak",
+];
+
+describe.each(courses.map((c) => c.id))("%s", (id) => {
+  beforeAll(() => {
+    const course = courses.find((c) => c.id === id)!;
+    const saved = process.env.FLUTTER_BACKUP;
+    if (id === "english" && saved) restoreProgress(course, readFileSync(saved));
+    else switchCourse(course);
+  });
+
+  test.each(routes)("%s opens", async (route) => {
+    await open(route);
+    expect(screen.queryByText(/Unmatched/)).toBeNull();
+  });
+
+  test("a grammar lesson can be practised", async () => {
+    await open(`/grammar/${useApp.getState().grammar[0].id}`);
+    const buttons = screen.getAllByRole("button");
+    await act(async () => fireEvent.press(buttons.at(-1)!));
+    expect(screen.getByText("1 / 10")).toBeTruthy();
+  });
+
+  test("a card answered twice at once counts once", async () => {
+    const [card] = sessionCards({ answerIn: "toKnown", levels: ["a1"] });
+    const { book, course, db, answers } = useApp.getState();
+    const prompt = promptFor(book.byId(card.wordId)!, card.direction, { course, book });
+    await open("/");
+    await act(async () =>
+      router.push({ pathname: "/study", params: { cards: writeCards([card]) } }),
+    );
+    const input = screen.getByPlaceholderText(/./);
+    await act(async () => fireEvent.changeText(input, prompt.accepted[0]));
+    await act(async () => {
+      fireEvent(input, "submitEditing");
+      fireEvent(input, "submitEditing");
+    });
+    expect(useApp.getState().answers).toHaveLength(answers.length + 1);
+    expect(useApp.getState().answers.at(-1)).toMatchObject({ right: true, skill: "words" });
+    const state = reviewStates(db).find(
+      (s) => s.wordId === card.wordId && s.direction === card.direction,
+    );
+    expect(state!.lastReviewedAt).toBeGreaterThan(Date.now() - 60_000);
+  });
+});
+
+test("an unknown address is not mistaken for a screen", async () => {
+  await open("/nowhere");
+  expect(screen.getByText(/Unmatched/)).toBeTruthy();
+});

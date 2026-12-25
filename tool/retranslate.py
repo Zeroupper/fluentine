@@ -16,7 +16,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VOCAB = Path("assets/data/en/vocabulary.json")
+VOCAB = Path("mobile/src/courses/english/vocabulary.json")
 OVERRIDES = Path("tool/overrides.json")
 ENV = Path(".env")
 URL = "https://openrouter.ai/api/v1/chat/completions"

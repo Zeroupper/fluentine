@@ -1,0 +1,40 @@
+/** Without case and punctuation. */
+const spokenWords = (text: string): string[] =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}0-9'\s]/gu, "")
+    .split(/\s+/)
+    .filter(Boolean);
+
+/** Which words of `target` were said, in order. Extra words are ignored, and a
+ * mangled one costs only itself (longest common subsequence). */
+export function matchedWords(heard: string, target: string): boolean[] {
+  const said = spokenWords(heard);
+  const wanted = spokenWords(target);
+  const matched = wanted.map(() => false);
+  // best[i][j]: how many of wanted[j..] can be found in said[i..].
+  const best = Array.from({ length: said.length + 1 }, () => Array(wanted.length + 1).fill(0));
+  for (let i = said.length - 1; i >= 0; i--) {
+    for (let j = wanted.length - 1; j >= 0; j--) {
+      best[i][j] =
+        said[i] === wanted[j]
+          ? best[i + 1][j + 1] + 1
+          : Math.max(best[i + 1][j], best[i][j + 1]);
+    }
+  }
+  for (let i = 0, j = 0; i < said.length && j < wanted.length; ) {
+    if (said[i] === wanted[j]) {
+      matched[j] = true;
+      i++;
+      j++;
+    } else if (best[i + 1][j] >= best[i][j + 1]) i++;
+    else j++;
+  }
+  return matched;
+}
+
+/** Recognition often mangles a word, so a longer sentence may miss one. */
+export function saidRight(heard: string, target: string): boolean {
+  const matched = matchedWords(heard, target);
+  return matched.filter((m) => !m).length <= (matched.length >= 5 ? 1 : 0);
+}

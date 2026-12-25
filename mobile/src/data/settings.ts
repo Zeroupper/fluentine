@@ -11,7 +11,7 @@ type CourseSetting =
   | "level"
   | "card_direction"
   | "card_levels"
-  | "speaking_index"
+  | "speaking_progress"
   | "speaking_best"
   | "sentences_fixed_at";
 

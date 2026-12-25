@@ -19,12 +19,13 @@ export type Study = {
 
 const cardsUntilRepeat = 2;
 
-export const startStudy = (queue: Card[]): Study => ({
+/** With `isPractice` nothing counts, as when the answers were just shown. */
+export const startStudy = (queue: Card[], isPractice = false): Study => ({
   queue,
   total: new Set(queue.map(cardKey)).size,
   grade: null,
   firstTry: false,
-  seen: new Set(),
+  seen: new Set(isPractice ? queue.map(cardKey) : []),
   resolved: new Set(),
   missed: [],
 });

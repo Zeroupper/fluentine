@@ -13,7 +13,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-GRAMMAR = Path("assets/data/en/grammar")
+GRAMMAR = Path("mobile/src/courses/english/grammar")
 ENV = Path(".env")
 URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "anthropic/claude-haiku-4.5"

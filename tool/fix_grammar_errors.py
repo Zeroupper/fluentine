@@ -7,7 +7,7 @@ No API calls. Run once: python tool/fix_grammar_errors.py
 import json
 from pathlib import Path
 
-G = Path("assets/data/en/grammar")
+G = Path("mobile/src/courses/english/grammar")
 
 # file -> list of (match_prompt, patch_dict)
 FIXES = {

@@ -28,7 +28,7 @@ let current = courses[0];
 
 export const currentCourse = () => current;
 
-/** Only `openCourse` calls this: everything on screen belongs to one course. */
+/** Only the app state calls this: everything on screen belongs to one course. */
 export function setCurrentCourse(course: Course) {
   current = course;
 }
