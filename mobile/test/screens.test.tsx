@@ -4,8 +4,10 @@ import { renderRouter } from "expo-router/testing-library";
 import { act } from "react";
 import { readFileSync } from "node:fs";
 import { courses } from "../src/courses";
+import { markExam, writeExam } from "../src/ai/exam";
 import { promptFor } from "../src/core/prompt";
 import { reviewStates } from "../src/data/reviews";
+import { saveExam } from "../src/data/settings";
 import { tr } from "../src/languages/tr";
 import { restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
@@ -20,6 +22,7 @@ jest.mock("../src/device/speech", () => ({
   speeds: { slow: 0.6, normal: 0.9, fast: 1.2 },
 }));
 jest.mock("../src/device/microphone", () => ({ canListen: async () => false, listen: jest.fn() }));
+jest.mock("../src/ai/exam", () => ({ writeExam: jest.fn(), markExam: jest.fn() }));
 jest.mock("expo-secure-store", () => ({
   getItem: () => "sk-or-test",
   setItem: jest.fn(),
@@ -32,7 +35,7 @@ const open = async (initialUrl: string) => {
 
 const routes = [
   "/",
-  "/cards",
+  "/vocabulary",
   "/grammar",
   "/practice",
   "/lesson",
@@ -43,7 +46,7 @@ const routes = [
   "/reading",
   "/listening",
   "/exam",
-  "/settings",
+  "/profile",
   "/api-key",
   "/advanced",
   "/about",
@@ -90,6 +93,42 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.getByText(meaning)).toBeTruthy();
     await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
     expect(screen.queryByText(meaning)).toBeNull();
+  });
+
+  test("an exam can be started, handed in and left", async () => {
+    const question = { id: "q1", prompt: "Pick one", options: ["yes", "no"] };
+    const part = { section: "grammar", instructions: "", passage: "", passage_title: "" };
+    jest.mocked(writeExam)
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce({
+        level: "a1",
+        parts: [{ ...part, questions: [question] }],
+      } as unknown as Awaited<ReturnType<typeof writeExam>>);
+    const mark = { id: "q1", score: 100, expected: "yes", explanation: "" };
+    jest.mocked(markExam).mockResolvedValueOnce({ marks: [mark], feedback: "Well done." });
+    const press = (label: string) =>
+      act(async () => fireEvent.press(screen.getAllByText(tr(label)).at(-1)!));
+    await open("/exam");
+    await press("Start exam");
+    await press("Try again");
+    await press("yes");
+    await press("Submit");
+    act(() => {
+      if (screen.queryByText("Well done.") === null) router.back(); // The streak is on top.
+    });
+    expect(screen.getByText("Well done.")).toBeTruthy();
+    await press("New exam");
+    expect(screen.getByText(tr("Start exam"))).toBeTruthy();
+  });
+
+  test("a past exam opens from its tab", async () => {
+    const taken_at = new Date().toISOString();
+    const exam = { level: "a2", parts: [] };
+    const attempt = { taken_at, exam, answers: {}, marks: [], feedback: "Read more." };
+    saveExam(useApp.getState().db, taken_at, JSON.stringify(attempt));
+    await open("/exam");
+    await act(async () => fireEvent.press(screen.getByText(/^A2 — /)));
+    expect(screen.getByText("Read more.")).toBeTruthy();
   });
 
   test("a card answered twice at once counts once", async () => {

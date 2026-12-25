@@ -14,7 +14,6 @@ import { personalLesson } from "../../state/lesson";
 import { Button } from "../../ui/button";
 import { Card, Row } from "../../ui/card";
 import { Icon } from "../../ui/icon";
-import { Group, ListRow } from "../../ui/list";
 import { ProgressBar } from "../../ui/progress";
 import { Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
@@ -45,15 +44,6 @@ export default function Home() {
       <TodayCard cards={cards} />
       <Tiles lesson={lesson} />
       <LevelCard />
-      <Group>
-        <ListRow
-          icon="insights"
-          hue="teal"
-          title={tr("Your progress")}
-          about={tr("Your words, your week and your mistakes")}
-          onPress={() => router.push("/progress")}
-        />
-      </Group>
     </Screen>
   );
 }
@@ -91,7 +81,7 @@ function TodayCard({ cards }: { cards: number }) {
         <Button
           kind="white"
           label={tr("Choose cards")}
-          onPress={() => router.navigate("/cards")}
+          onPress={() => router.push("/vocabulary")}
         />
       )}
     </Card>

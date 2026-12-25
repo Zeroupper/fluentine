@@ -83,7 +83,7 @@ function Setup({ onPlay }: { onPlay: (play: RolePlay) => void }) {
                 .slice(0, 6)
                 .map((w) => w.target)
                 .join(", ")
-            : tr("Opens once you have missed {0} words in Cards.", minMissed)
+            : tr("Opens once you have missed {0} words in Vocabulary.", minMissed)
         }
         disabled={!enough || request.busy}
         // A random part of them, so that the next scene is another one.

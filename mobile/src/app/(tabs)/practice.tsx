@@ -1,9 +1,9 @@
 import { router, type Href } from "expo-router";
+import { AddKey } from "../../components/add-key";
 import { skillHues, skillIcons, skillLabel } from "../../components/skills";
 import type { Skill } from "../../core/answers";
 import { tr } from "../../languages/tr";
 import { useApp } from "../../state/app";
-import { Group, ListRow } from "../../ui/list";
 import { Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
 import { Tile } from "../../ui/tile";
@@ -24,7 +24,8 @@ export default function Practice() {
   return (
     <Screen>
       <Text variant="headline">{tr("Practice")}</Text>
-      {/* Without the AI, so it needs no key. */}
+      {/* Without the AI, so they need no key. */}
+      {tile("words", tr("Cards with the words you need next."), "/vocabulary")}
       {tile("speaking", tr("Say a sentence out loud."), "/speaking")}
       {hasKey ? (
         <>
@@ -32,18 +33,9 @@ export default function Practice() {
           {tile("writing", tr("Write in {0} and see what to fix.", language), "/writing")}
           {tile("reading", tr("Read a short text at your level."), "/reading")}
           {tile("listening", tr("Listen, then answer the questions."), "/listening")}
-          {tile("exam", tr("The full exam for A1, A2 or B1."), "/exam")}
         </>
       ) : (
-        <Group title={tr("AI tutor")}>
-          <ListRow
-            icon="vpn-key"
-            hue="purple"
-            title={tr("Add your OpenRouter key")}
-            about={tr("Opens role-play, writing, reading, listening and exams")}
-            onPress={() => router.push("/api-key")}
-          />
-        </Group>
+        <AddKey about={tr("Opens role-play, writing, reading, listening and exams")} />
       )}
     </Screen>
   );

@@ -1,31 +1,40 @@
-import { router, Stack } from "expo-router";
+import { router } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable } from "react-native";
-import { courses } from "../courses";
-import { setAppSetting } from "../data/settings";
-import { confirm, toast } from "../device/dialogs";
-import { pickProgress, shareProgress } from "../device/progress-file";
-import { tr } from "../languages/tr";
+import { courses } from "../../courses";
+import { setAppSetting } from "../../data/settings";
+import { confirm, toast } from "../../device/dialogs";
+import { pickProgress, shareProgress } from "../../device/progress-file";
+import { tr } from "../../languages/tr";
 import {
   restoreProgress,
   setTextScale,
   switchCourse,
   textScales,
   useApp,
-} from "../state/app";
-import { sessionSize } from "../state/cards";
-import { Row } from "../ui/card";
-import { Group, ListRow } from "../ui/list";
-import { Screen } from "../ui/screen";
-import { Sheet } from "../ui/sheet";
-import { Text } from "../ui/text";
-import { useTheme } from "../ui/theme";
+} from "../../state/app";
+import { sessionSize } from "../../state/cards";
+import { Row } from "../../ui/card";
+import { Group, ListRow } from "../../ui/list";
+import { Screen } from "../../ui/screen";
+import { Sheet } from "../../ui/sheet";
+import { Text } from "../../ui/text";
+import { useTheme } from "../../ui/theme";
 
-export default function Settings() {
+export default function Profile() {
   const hasKey = useApp((s) => s.hasKey);
   return (
     <Screen>
-      <Stack.Screen options={{ title: tr("Settings") }} />
+      <Text variant="headline">{tr("Profile")}</Text>
+      <Group>
+        <ListRow
+          icon="insights"
+          hue="teal"
+          title={tr("Your progress")}
+          about={tr("Your words, your week and your mistakes")}
+          onPress={() => router.push("/progress")}
+        />
+      </Group>
       <Group title={tr("Learning")}>
         <CourseSetting />
         <SessionSetting />
@@ -43,7 +52,7 @@ export default function Settings() {
       <Group title={tr("Look")}>
         <TextSizeSetting />
       </Group>
-      <ProgressSetting />
+      <BackupSetting />
       <Group title={tr("More")}>
         <ListRow icon="tune" title={tr("Advanced")} onPress={() => router.push("/advanced")} />
         <ListRow
@@ -177,7 +186,7 @@ function TextSizeSetting() {
   );
 }
 
-function ProgressSetting() {
+function BackupSetting() {
   const course = useApp((s) => s.course);
 
   async function restore() {
@@ -201,7 +210,7 @@ function ProgressSetting() {
     });
 
   return (
-    <Group title={tr("Your progress")}>
+    <Group title={tr("Backup")}>
       <ListRow
         icon="save-alt"
         hue="blue"

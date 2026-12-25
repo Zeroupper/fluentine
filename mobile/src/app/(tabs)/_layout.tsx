@@ -1,12 +1,12 @@
-import { router } from "expo-router";
 import { Tabs } from "expo-router/js-tabs";
 import { Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { skillIcons } from "../../components/skills";
 import { toast } from "../../device/dialogs";
 import { tr } from "../../languages/tr";
 import { useApp } from "../../state/app";
 import { Row } from "../../ui/card";
-import { Icon, IconButton, type IconName } from "../../ui/icon";
+import { Icon, type IconName } from "../../ui/icon";
 import { fonts, Text } from "../../ui/text";
 import { useTheme } from "../../ui/theme";
 
@@ -31,9 +31,10 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={tab(tr("Home"), "home")} />
-      <Tabs.Screen name="cards" options={tab(tr("Cards"), "style")} />
-      <Tabs.Screen name="grammar" options={tab(tr("Grammar"), "school")} />
       <Tabs.Screen name="practice" options={tab(tr("Practice"), "forum")} />
+      <Tabs.Screen name="grammar" options={tab(tr("Grammar"), skillIcons.grammar)} />
+      <Tabs.Screen name="exam" options={tab(tr("Exam"), skillIcons.exam)} />
+      <Tabs.Screen name="profile" options={tab(tr("Profile"), "person")} />
     </Tabs>
   );
 }
@@ -42,7 +43,7 @@ export default function TabsLayout() {
 const bright = { orange: "#ff9f1c", coral: "#ff5d73", blue: "#38b6ff" };
 
 function Counters() {
-  const { surface, dark, hues, onSurface, onSurfaceVariant } = useTheme();
+  const { surface, dark, hues, onSurfaceVariant } = useTheme();
   const { streak, learned, hearts, wordsToNextHeart } = useApp((s) => s.stats);
   const insets = useSafeAreaInsets();
   const colors = dark ? bright : hues;
@@ -53,8 +54,7 @@ function Counters() {
         justifyContent: "space-between",
         paddingTop: insets.top + 6,
         paddingBottom: 6,
-        paddingLeft: 20,
-        paddingRight: 10,
+        paddingHorizontal: 20,
         backgroundColor: surface,
       }}
     >
@@ -79,13 +79,6 @@ function Counters() {
         color={colors.blue}
         value={learned}
         label={tr("Words learned")}
-      />
-      <IconButton
-        name="settings"
-        size={28}
-        color={onSurface}
-        label={tr("Settings")}
-        onPress={() => router.push("/settings")}
       />
     </Row>
   );

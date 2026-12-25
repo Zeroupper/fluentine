@@ -1,22 +1,22 @@
-import { useFocusEffect } from "expo-router";
+import { Stack, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { tr } from "../../languages/tr";
-import { useApp } from "../../state/app";
+import { tr } from "../languages/tr";
+import { useApp } from "../state/app";
 import {
   cardChoice,
   saveCardChoice,
   sessionCards,
   startCards,
   type CardChoice,
-} from "../../state/cards";
-import { Button } from "../../ui/button";
-import { Card } from "../../ui/card";
-import { Chips, levelOptions } from "../../ui/choice";
-import { Screen } from "../../ui/screen";
-import { Text } from "../../ui/text";
-import { useTheme } from "../../ui/theme";
+} from "../state/cards";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
+import { Chips, levelOptions } from "../ui/choice";
+import { Screen } from "../ui/screen";
+import { Text } from "../ui/text";
+import { useTheme } from "../ui/theme";
 
-export default function Cards() {
+export default function Vocabulary() {
   const { known, target } = useApp((s) => s.course);
   const { primary, onPrimary } = useTheme();
   const [choice, setChoice] = useState(cardChoice);
@@ -26,7 +26,7 @@ export default function Cards() {
     setChoice(next);
     setCount(sessionCards(next).length);
   }
-  // Again after a session, Settings or another level elsewhere.
+  // Again after a session, which changes what is due.
   useFocusEffect(useCallback(() => show(cardChoice()), []));
 
   function choose(change: Partial<CardChoice>) {
@@ -37,7 +37,7 @@ export default function Cards() {
 
   return (
     <Screen>
-      <Text variant="headline">{tr("Cards")}</Text>
+      <Stack.Screen options={{ title: tr("Vocabulary") }} />
       <Text variant="title">{tr("I answer in")}</Text>
       <Chips<CardChoice["answerIn"]>
         options={[

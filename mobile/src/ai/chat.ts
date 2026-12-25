@@ -34,7 +34,7 @@ const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 /** Asks the model on OpenRouter for JSON in the given schema. */
 export async function chat<T>(request: Request): Promise<T> {
   const key = loadApiKey();
-  if (!key) throw new AiError(tr("Add an OpenRouter API key in Settings."));
+  if (!key) throw new AiError(tr("Add an OpenRouter API key in Profile."));
   const model = aiModel();
   const body = JSON.stringify({
     model,
@@ -55,7 +55,7 @@ export async function chat<T>(request: Request): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     const { status, retryAfter, answer } = await post(key, body, request.timeoutMs ?? 25_000);
     if (status === 200) return parse<T>(answer);
-    if (status === 401) throw new AiError(tr("Invalid API key. Check it in Settings."));
+    if (status === 401) throw new AiError(tr("Invalid API key. Check it in Profile."));
     if (status === 402) throw new AiError(tr("Not enough OpenRouter credit in your account."));
     if (status === 429 && attempt <= 2) {
       await sleep(Math.min(Math.max(retryAfter, 1), 10) * 1000);

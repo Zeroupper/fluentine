@@ -109,7 +109,7 @@ function Round({ cards, isPractice, onAgain }: RoundProps) {
         </View>
       }
     >
-      <Stack.Screen options={{ title: tr("Cards") }} />
+      <Stack.Screen options={{ title: tr("Vocabulary") }} />
       <WordQuestion
         key={asked}
         prompt={prompt}

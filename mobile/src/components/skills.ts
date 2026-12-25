@@ -28,7 +28,7 @@ export const skillHues: Record<Skill, Hue> = {
 };
 
 const labels: Record<Skill, string> = {
-  words: "Words",
+  words: "Vocabulary",
   grammar: "Grammar",
   speaking: "Speaking",
   rolePlay: "Role-play",
