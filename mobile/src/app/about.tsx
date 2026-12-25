@@ -37,7 +37,9 @@ export default function About() {
       />
       <Source
         title="Google Translate"
-        about={tr("Translates a word you hold, if it is not in the app. Only that word is sent.")}
+        about={tr(
+          "Translates the words you select, if they are not in the app. Only those words are sent.",
+        )}
       />
       <Source title="Text-to-speech" about={tr("Text-to-speech using the device speech engine.")} />
       <Source

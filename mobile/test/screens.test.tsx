@@ -163,6 +163,23 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.queryByText(meaning)).toBeNull();
   });
 
+  test("a held word can be translated with the words around it", async () => {
+    const asked = jest.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json(["…"]));
+    await open("/exam");
+    const sentence = tr(
+      "Five parts, each on its own screen: 20 grammar, 20 vocabulary, two reading texts, two recordings and two writing tasks. You can move back and forth between screens and submit everything at the end. The AI marks it and explains every mistake.",
+    ).split(/(?<=\.)\s/)[0];
+    const [first, second] = sentence.split(/(?<=\s)/);
+    const last = () => decodeURIComponent(String(asked.mock.lastCall![0]).split("&q=")[1]);
+    await act(async () => fireEvent(screen.getAllByText(first)[0], "longPress"));
+    await act(async () => fireEvent.press(screen.getAllByText(second).at(-1)!));
+    expect(last()).toBe((first + second).trim());
+    await act(async () => fireEvent.press(screen.getByText(tr("Whole sentence"))));
+    expect(last()).toBe(sentence);
+    await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
+    asked.mockRestore();
+  });
+
   test("words on Home can be held", async () => {
     await open("/");
     const first = tr("About {0} min").split(/(?<=\s)/)[0];

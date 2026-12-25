@@ -5,7 +5,7 @@ import { QuestionSet } from "../components/question-set";
 import { textTopics, TopicPicker } from "../components/topic-picker";
 import { useRequest } from "../components/use-request";
 import { showWord, Words } from "../components/words";
-import { wordIn } from "../core/translate";
+import { wordIn, type Place } from "../core/translate";
 import { speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
@@ -21,9 +21,9 @@ export default function Reading() {
   useEffect(() => stopSpeaking, []);
 
   /** The glossary has the meaning it has in this text. */
-  function show(token: string) {
-    const word = wordIn(token).toLowerCase();
-    showWord(word, exercise?.glossary.find((g) => g.target.toLowerCase() === word)?.known);
+  function show(place: Place) {
+    const word = wordIn(place.tokens[place.index]).toLowerCase();
+    showWord(place, exercise?.glossary.find((g) => g.target.toLowerCase() === word)?.known);
   }
 
   return (

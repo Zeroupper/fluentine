@@ -142,7 +142,7 @@ function Tile({ text, mark, locked, onTap, onDrop }: TileProps) {
       hold.current = setTimeout(() => {
         held.current = true;
         letGo();
-        showWord(text);
+        showWord({ tokens: [text], index: 0 });
       }, holdMs);
     },
     onPanResponderMove: (_, { dx, dy }) => {
@@ -203,6 +203,7 @@ export function Correction({ sentence, built }: { sentence: string; built: strin
         <Words
           key={i}
           variant="heading"
+          onLongPress={() => showWord({ tokens: words.map((w) => `${w} `), index: i })}
           color={missed.has(i) ? "#ffffff" : undefined}
           style={
             missed.has(i) && {

@@ -2,7 +2,13 @@ import type { Answer } from "../src/core/answers";
 import { buildSession } from "../src/core/session";
 import { applyReview, newState, quality, type ReviewState } from "../src/core/srs";
 import { weekday, weekStart } from "../src/core/days";
-import { translationIn, wordIn } from "../src/core/translate";
+import {
+  phraseOf,
+  sentenceAround,
+  tokensOf,
+  translationIn,
+  wordIn,
+} from "../src/core/translate";
 import { computeStats, streakAndHearts } from "../src/core/stats";
 import { answerCard, nextCard, startStudy } from "../src/core/study";
 import { findWeakSpots } from "../src/core/weak-spots";
@@ -150,6 +156,23 @@ test("a week runs from Monday to Sunday", () => {
   const sunday = new Date(2026, 11, 27, 23, 59).getTime();
   expect([weekday(monday), weekday(sunday)]).toEqual([0, 6]);
   expect([weekStart(monday), weekStart(sunday)]).toEqual([monday, monday]);
+});
+
+test("words held together are translated as they are written, within their sentence", () => {
+  const tokens = tokensOf("Hi, Dad! I am 30. We (walk) walked  home on d. 5. maj, right? Yes. My teacher is Mr. Johnson. ___ taught him.");
+  const around = (word: string) => {
+    const place = sentenceAround({ tokens, index: tokens.findIndex((t) => t.startsWith(word)) });
+    expect(place.tokens[place.index].startsWith(word)).toBe(true);
+    return phraseOf(place.tokens);
+  };
+  expect(["Dad", "am", "home", "Yes", "Johnson", "taught"].map(around)).toEqual([
+    "Hi, Dad!",
+    "I am 30.",
+    "We walked home on d. 5. maj, right?",
+    "Yes",
+    "My teacher is Mr. Johnson.",
+    "___ taught him.",
+  ]);
 });
 
 test("a held word is translated without its punctuation", () => {

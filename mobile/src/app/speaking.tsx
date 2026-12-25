@@ -251,7 +251,7 @@ export default function Speaking() {
                         : undefined
                   }
                   weight={800}
-                  onLongPress={() => showWord(word)}
+                  onLongPress={() => showWord({ tokens: target.split(/(?<=\s)/), index: i })}
                 >
                   {word}{" "}
                 </Text>

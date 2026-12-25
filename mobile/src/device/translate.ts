@@ -9,8 +9,8 @@ const found = new Map<string, string>();
 
 /** Asks Google the way its dictionary extension for Chrome does: free and without
  * a key, but not an official API, so it may refuse. Throws when it does. */
-export async function translate(word: string, { target, known }: Course): Promise<string | null> {
-  const query = `sl=${code(target)}&tl=${code(known)}&q=${encodeURIComponent(word)}`;
+export async function translate(text: string, { target, known }: Course): Promise<string | null> {
+  const query = `sl=${code(target)}&tl=${code(known)}&q=${encodeURIComponent(text)}`;
   const saved = found.get(query);
   if (saved) return saved;
   const abort = new AbortController();
@@ -28,7 +28,7 @@ export async function translate(word: string, { target, known }: Course): Promis
   }
 }
 
-export const openGoogleTranslate = (word: string, { target, known }: Course) =>
+export const openGoogleTranslate = (text: string, { target, known }: Course) =>
   Linking.openURL(
-    `https://translate.google.com/?op=translate&sl=${code(target)}&tl=${code(known)}&text=${encodeURIComponent(word)}`,
+    `https://translate.google.com/?op=translate&sl=${code(target)}&tl=${code(known)}&text=${encodeURIComponent(text)}`,
   );
