@@ -36,7 +36,7 @@ export default function About() {
         about={tr("Frequency ranking for word selection. CC BY-SA 4.0.")}
       />
       <Source
-        title="MyMemory"
+        title="Google Translate"
         about={tr("Translates a word you hold, if it is not in the app. Only that word is sent.")}
       />
       <Source title="Text-to-speech" about={tr("Text-to-speech using the device speech engine.")} />

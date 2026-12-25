@@ -152,15 +152,8 @@ test("a week runs from Monday to Sunday", () => {
   expect([weekStart(monday), weekStart(sunday)]).toEqual([monday, monday]);
 });
 
-test("a translation is the machine's, without markup or punctuation", () => {
-  const reply = (translatedText: string, machine?: string) => ({
-    responseStatus: 200,
-    responseData: { translatedText },
-    matches: machine ? [{ translation: machine, "created-by": "MT!" }] : [],
-  });
-  expect(translationIn(reply('<bpt i="1"/>Eat?', "ate"))).toBe("ate");
-  expect(translationIn(reply("makacs."))).toBe("makacs");
-  expect(translationIn(reply("hotel"))).toBe("hotel");
-  expect(translationIn({ responseStatus: "429" })).toBeNull();
+test("a held word is translated without its punctuation", () => {
+  expect(translationIn(["van"])).toBe("van");
+  expect([[], [""], [["van"]], { error: 429 }, null].map(translationIn)).toEqual(Array(5).fill(null));
   expect(["“Hello,”", "it's", "___"].map(wordIn)).toEqual(["Hello", "it's", ""]);
 });
