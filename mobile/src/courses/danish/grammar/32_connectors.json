@@ -1,0 +1,208 @@
+{
+  "id": "connectors",
+  "title": "Selvom, derfor, alligevel",
+  "subtitle": "Joining your thoughts",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Two kinds",
+      "body": "\"Fordi\", \"selvom\", \"mens\", \"hvis\" start a side sentence, where \"ikke\" stands before the verb.",
+      "examples": [
+        {
+          "target": "Vi gik en tur, selvom det regnede.",
+          "known": "We went for a walk although it rained."
+        }
+      ]
+    },
+    {
+      "heading": "Derfor, alligevel, desuden",
+      "body": "They are part of the main sentence. Put them first, and the verb follows at once.",
+      "examples": [
+        {
+          "target": "Det regnede. Derfor blev vi hjemme.",
+          "known": "It rained. That is why we stayed at home."
+        },
+        {
+          "target": "Han var syg. Alligevel gik han på arbejde.",
+          "known": "He was ill. Still he went to work."
+        }
+      ]
+    },
+    {
+      "heading": "In pairs",
+      "body": "både ... og (both ... and), enten ... eller (either ... or), hverken ... eller (neither ... nor), jo ... jo (the ... the).",
+      "examples": [
+        {
+          "target": "Hun taler både dansk og tysk.",
+          "known": "She speaks both Danish and German."
+        },
+        {
+          "target": "Jo mere jeg øver mig, jo bedre bliver jeg.",
+          "known": "The more I practise, the better I get."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Det regnede. Derfor ___ hjemme.",
+      "options": [
+        "blev vi",
+        "bliver",
+        "vi blev"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"derfor\" the verb comes at once."
+    },
+    {
+      "prompt": "Vi gik ud, ___ det regnede.",
+      "options": [
+        "selvom",
+        "alligevel",
+        "derfor"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Although\" is \"selvom\"."
+    },
+    {
+      "prompt": "Han var træt. ___ arbejdede han videre.",
+      "options": [
+        "Fordi",
+        "Selvom",
+        "Alligevel"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Still, all the same\" is \"alligevel\"."
+    },
+    {
+      "prompt": "Hun taler både engelsk ___ fransk.",
+      "options": [
+        "samt",
+        "og",
+        "eller"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Both ... and\" is \"både ... og\"."
+    },
+    {
+      "prompt": "Vi kan enten gå ___ tage bussen.",
+      "options": [
+        "og",
+        "eller",
+        "end"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Either ... or\" is \"enten ... eller\"."
+    },
+    {
+      "prompt": "Jeg spiser hverken kød ___ fisk.",
+      "options": [
+        "ikke",
+        "og",
+        "eller"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Neither ... nor\" is \"hverken ... eller\"."
+    },
+    {
+      "prompt": "Jo mere jeg læser, ___ mere forstår jeg.",
+      "options": [
+        "end",
+        "så",
+        "jo"
+      ],
+      "correct_index": 2,
+      "explanation": "\"The more ... the more\" is \"jo ... jo\"."
+    },
+    {
+      "prompt": "Hun lavede mad, ___ han dækkede bord.",
+      "options": [
+        "mens",
+        "derfor",
+        "under"
+      ],
+      "correct_index": 0,
+      "explanation": "\"While\" is \"mens\"."
+    },
+    {
+      "prompt": "Selvom han ___ rig, er han ulykkelig.",
+      "options": [
+        "er",
+        "så er",
+        "være"
+      ],
+      "correct_index": 0,
+      "explanation": "A plain present in the side sentence."
+    },
+    {
+      "prompt": "Selvom jeg er træt, ___ ikke sove.",
+      "options": [
+        "kan",
+        "jeg kan",
+        "kan jeg"
+      ],
+      "correct_index": 2,
+      "explanation": "After the side sentence the verb comes at once."
+    },
+    {
+      "prompt": "Lejligheden er lille. ___ er den dyr. (besides)",
+      "options": [
+        "Desuden",
+        "Derfor",
+        "Selvom"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Besides\" is \"desuden\"."
+    },
+    {
+      "prompt": "Jeg tog en taxa, ___ jeg var forsinket.",
+      "options": [
+        "fordi",
+        "alligevel",
+        "derfor"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Because\" is \"fordi\"."
+    },
+    {
+      "prompt": "Jeg var forsinket. ___ tog jeg en taxa.",
+      "options": [
+        "Derfor",
+        "Selvom",
+        "Fordi"
+      ],
+      "correct_index": 0,
+      "explanation": "\"That is why\" is \"derfor\"."
+    },
+    {
+      "prompt": "Vi venter, ___ regnen holder op.",
+      "options": [
+        "mens at",
+        "til at",
+        "indtil"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Until\" is \"indtil\"."
+    },
+    {
+      "prompt": "Han elsker sommer. Jeg ___ elsker vinter.",
+      "options": [
+        "desuden",
+        "derimod",
+        "derfor"
+      ],
+      "correct_index": 1,
+      "explanation": "\"On the other hand\" is \"derimod\"."
+    },
+    {
+      "prompt": "Ring til mig, ___ du er hjemme. (as soon as)",
+      "options": [
+        "selvom",
+        "så længe",
+        "så snart"
+      ],
+      "correct_index": 2,
+      "explanation": "\"As soon as\" is \"så snart\"."
+    }
+  ]
+}

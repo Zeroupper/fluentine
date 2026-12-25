@@ -1,0 +1,216 @@
+{
+  "id": "pronouns",
+  "title": "Jeg, du, han ...",
+  "subtitle": "Persons, and the verb \"to be\"",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "The persons",
+      "body": "jeg (I), du (you, one person), han (he), hun (she), den/det (it), vi (we), I (you, several people), de (they). \"I\" with a capital letter means \"you\", not \"I\"!",
+      "examples": [
+        {
+          "target": "Jeg er træt.",
+          "known": "I am tired."
+        },
+        {
+          "target": "Er I sultne?",
+          "known": "Are you (all) hungry?"
+        },
+        {
+          "target": "De er hjemme.",
+          "known": "They are at home."
+        }
+      ]
+    },
+    {
+      "heading": "\"To be\" never changes",
+      "body": "Am, are, is: in Danish it is always \"er\".",
+      "examples": [
+        {
+          "target": "Jeg er, du er, han er, vi er",
+          "known": "I am, you are, he is, we are"
+        }
+      ]
+    },
+    {
+      "heading": "Two words for \"it\"",
+      "body": "Use \"den\" for an en-word and \"det\" for an et-word. For the weather, the time and things in general it is always \"det\".",
+      "examples": [
+        {
+          "target": "Hvor er bilen? Den er her.",
+          "known": "Where is the car? It is here."
+        },
+        {
+          "target": "Hvor er huset? Det er her.",
+          "known": "Where is the house? It is here."
+        },
+        {
+          "target": "Det regner.",
+          "known": "It is raining."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ er fra England. (I)",
+      "options": [
+        "Jeg",
+        "Mig",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "\"I\" is \"jeg\". The Danish word \"I\" means \"you\" to several people."
+    },
+    {
+      "prompt": "Er ___ klar, børn? (you)",
+      "options": [
+        "I",
+        "jer",
+        "du"
+      ],
+      "correct_index": 0,
+      "explanation": "Talking to several people, use \"I\" with a capital letter."
+    },
+    {
+      "prompt": "Hvad hedder ___? (you, one person)",
+      "options": [
+        "dig",
+        "I",
+        "du"
+      ],
+      "correct_index": 2,
+      "explanation": "One person is \"du\"."
+    },
+    {
+      "prompt": "Peter og Anne er her. ___ er glade. (they)",
+      "options": [
+        "Vi",
+        "De",
+        "Dem"
+      ],
+      "correct_index": 1,
+      "explanation": "\"They\" is \"de\"."
+    },
+    {
+      "prompt": "Min mor er læge. ___ arbejder meget.",
+      "options": [
+        "Hende",
+        "Hun",
+        "Han"
+      ],
+      "correct_index": 1,
+      "explanation": "\"She\" is \"hun\"; \"hende\" is \"her\"."
+    },
+    {
+      "prompt": "Min far er kok. ___ laver mad.",
+      "options": [
+        "Ham",
+        "Han",
+        "Hun"
+      ],
+      "correct_index": 1,
+      "explanation": "\"He\" is \"han\"; \"ham\" is \"him\"."
+    },
+    {
+      "prompt": "Vi ___ trætte.",
+      "options": [
+        "være",
+        "ar",
+        "er"
+      ],
+      "correct_index": 2,
+      "explanation": "The present of \"to be\" is \"er\" for every person."
+    },
+    {
+      "prompt": "Hun ___ min søster.",
+      "options": [
+        "være",
+        "er",
+        "har"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Is\" is \"er\"."
+    },
+    {
+      "prompt": "Hvor er bogen? ___ er på bordet.",
+      "options": [
+        "Han",
+        "Det",
+        "Den"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En bog\" is an en-word, so \"it\" is \"den\"."
+    },
+    {
+      "prompt": "Hvor er brevet? ___ er i tasken.",
+      "options": [
+        "Den",
+        "De",
+        "Det"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Et brev\" is an et-word, so \"it\" is \"det\"."
+    },
+    {
+      "prompt": "___ regner i dag.",
+      "options": [
+        "Den",
+        "Der",
+        "Det"
+      ],
+      "correct_index": 2,
+      "explanation": "For the weather it is always \"det\"."
+    },
+    {
+      "prompt": "___ er koldt.",
+      "options": [
+        "De",
+        "Den",
+        "Det"
+      ],
+      "correct_index": 2,
+      "explanation": "For the weather it is always \"det\"."
+    },
+    {
+      "prompt": "Lars og jeg er venner. ___ bor i Aarhus.",
+      "options": [
+        "De",
+        "Vi",
+        "I"
+      ],
+      "correct_index": 1,
+      "explanation": "Lars and I together are \"vi\"."
+    },
+    {
+      "prompt": "Hvor er bilen? ___ er væk.",
+      "options": [
+        "Den",
+        "De",
+        "Det"
+      ],
+      "correct_index": 0,
+      "explanation": "\"En bil\" is an en-word, so \"it\" is \"den\"."
+    },
+    {
+      "prompt": "Hvor er katten? ___ er i haven.",
+      "options": [
+        "De",
+        "Den",
+        "Det"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En kat\" is an en-word, so \"it\" is \"den\"."
+    },
+    {
+      "prompt": "Er ___ dansk, Anna?",
+      "options": [
+        "du",
+        "hun",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "You are talking to one person: \"du\"."
+    }
+  ]
+}

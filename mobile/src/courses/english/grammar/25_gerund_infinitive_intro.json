@@ -1,0 +1,538 @@
+{
+  "id": "gerund_infinitive_intro",
+  "title": "Ige + -ing vagy ige + to",
+  "subtitle": "like doing vs. want to do",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Ige + -ing",
+      "body": "Bizonyos igék után -ing alak áll: like, love, enjoy, hate, finish, stop, mind.",
+      "examples": [
+        {
+          "target": "I enjoy reading.",
+          "known": "Szeretek olvasni."
+        },
+        {
+          "target": "She finished eating.",
+          "known": "Befejezte az evést."
+        }
+      ]
+    },
+    {
+      "heading": "Ige + to + alapige",
+      "body": "Más igék után 'to + alapige' áll: want, need, would like, decide, hope, plan.",
+      "examples": [
+        {
+          "target": "I want to go home.",
+          "known": "Haza akarok menni."
+        },
+        {
+          "target": "They decided to leave.",
+          "known": "Úgy döntöttek, elmennek."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I enjoy ___ to music.",
+      "options": [
+        "listening",
+        "to listen",
+        "listen"
+      ],
+      "correct_index": 0,
+      "explanation": "'enjoy' után -ing alak."
+    },
+    {
+      "prompt": "She wants ___ a new car.",
+      "options": [
+        "buying",
+        "to buy",
+        "buy"
+      ],
+      "correct_index": 1,
+      "explanation": "'want' után 'to + alapige'."
+    },
+    {
+      "prompt": "They finished ___ the room.",
+      "options": [
+        "to paint",
+        "painting",
+        "paint"
+      ],
+      "correct_index": 1,
+      "explanation": "'finish' után -ing alak."
+    },
+    {
+      "prompt": "He loves ___ football with his friends.",
+      "options": [
+        "playing",
+        "play",
+        "played"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'love' ige után -ing alak következik."
+    },
+    {
+      "prompt": "We need ___ the bus in five minutes.",
+      "options": [
+        "catch",
+        "catching",
+        "to catch"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'need' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "Do you mind ___ the window?",
+      "options": [
+        "opening",
+        "to open",
+        "open"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'mind' ige után -ing alak következik."
+    },
+    {
+      "prompt": "I hate ___ early in the morning.",
+      "options": [
+        "waking up",
+        "wake up",
+        "woke up"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'hate' ige után -ing alak következik."
+    },
+    {
+      "prompt": "She would like ___ a doctor.",
+      "options": [
+        "becoming",
+        "to become",
+        "become"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'would like' után 'to' + alapige áll."
+    },
+    {
+      "prompt": "They were full, so they stopped ___.",
+      "options": [
+        "eat",
+        "eating",
+        "to eat"
+      ],
+      "correct_index": 1,
+      "explanation": "stop + -ing = abbahagy valamit. (stop + to = megáll, hogy valamit tegyen.)"
+    },
+    {
+      "prompt": "My parents decided ___ a new house.",
+      "options": [
+        "buying",
+        "to buy",
+        "buy"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'decide' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "I hope ___ you soon.",
+      "options": [
+        "see",
+        "seeing",
+        "to see"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'hope' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "Does he like ___ with his dog?",
+      "options": [
+        "run",
+        "ran",
+        "running"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'like' ige után -ing alak következik."
+    },
+    {
+      "prompt": "She plans ___ to Italy next summer.",
+      "options": [
+        "going",
+        "to go",
+        "go"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'plan' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "We finished ___ the project yesterday.",
+      "options": [
+        "completing",
+        "to complete",
+        "complete"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'finish' ige után -ing alak következik."
+    },
+    {
+      "prompt": "He wants ___ a professional athlete.",
+      "options": [
+        "becoming",
+        "to become",
+        "become"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'want' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "Do you enjoy ___ in the rain?",
+      "options": [
+        "to walk",
+        "walk",
+        "walking"
+      ],
+      "correct_index": 2,
+      "explanation": "Az 'enjoy' ige után -ing alak következik."
+    },
+    {
+      "prompt": "I need ___ more time to finish.",
+      "options": [
+        "having",
+        "to have",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'need' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "They hate ___ in traffic.",
+      "options": [
+        "sit",
+        "sat",
+        "sitting"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'hate' ige után -ing alak következik."
+    },
+    {
+      "prompt": "Would you like ___ some coffee?",
+      "options": [
+        "drinking",
+        "to drink",
+        "drink"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'would like' után 'to' + alapige áll."
+    },
+    {
+      "prompt": "He stopped ___ cigarettes three years ago.",
+      "options": [
+        "to smoke",
+        "smoking",
+        "smoke"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'stop' ige után -ing alak következik."
+    },
+    {
+      "prompt": "She decided ___ a different job.",
+      "options": [
+        "finding",
+        "to find",
+        "find"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'decide' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "I hope ___ you at the party.",
+      "options": [
+        "meeting",
+        "to meet",
+        "meet"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'hope' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "Do you like ___ museums?",
+      "options": [
+        "visit",
+        "visiting",
+        "visited"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'like' ige után -ing alak következik."
+    },
+    {
+      "prompt": "They plan ___ next month.",
+      "options": [
+        "to marry",
+        "marrying",
+        "marry"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'plan' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "We love ___ together as a family.",
+      "options": [
+        "spending time",
+        "spend time",
+        "spent time"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'love' ige után -ing alak következik."
+    },
+    {
+      "prompt": "Do you mind ___ here for a moment?",
+      "options": [
+        "to wait",
+        "waiting",
+        "wait"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'mind' ige után -ing alak következik."
+    },
+    {
+      "prompt": "He wants ___ medicine at university.",
+      "options": [
+        "studying",
+        "to study",
+        "study"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'want' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "She enjoys ___ books before bed.",
+      "options": [
+        "reading",
+        "to read",
+        "read"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'enjoy' ige után -ing alak következik."
+    },
+    {
+      "prompt": "I need ___ a new phone.",
+      "options": [
+        "buying",
+        "to buy",
+        "buy"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'need' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "They hate ___ in winter.",
+      "options": [
+        "travel",
+        "traveled",
+        "traveling"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'hate' ige után -ing alak következik."
+    },
+    {
+      "prompt": "Would you like ___ abroad?",
+      "options": [
+        "to live",
+        "living",
+        "live"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'would like' után 'to' + alapige áll."
+    },
+    {
+      "prompt": "He stopped ___ at the traffic light.",
+      "options": [
+        "run",
+        "running",
+        "ran"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'stop' ige után -ing alak következik."
+    },
+    {
+      "prompt": "She decided ___ her job.",
+      "options": [
+        "to leave",
+        "leaving",
+        "leave"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'decide' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "I hope ___ the exam.",
+      "options": [
+        "passing",
+        "to pass",
+        "pass"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'hope' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "Do you like ___ to music?",
+      "options": [
+        "listen",
+        "listening",
+        "listened"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'like' ige után -ing alak következik."
+    },
+    {
+      "prompt": "They plan ___ a house next year.",
+      "options": [
+        "buying",
+        "to buy",
+        "buy"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'plan' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "We love ___ on the beach.",
+      "options": [
+        "relaxing",
+        "relax",
+        "relaxed"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'love' ige után -ing alak következik."
+    },
+    {
+      "prompt": "Do you mind ___ the dishes?",
+      "options": [
+        "to wash",
+        "washing",
+        "wash"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'mind' ige után -ing alak következik."
+    },
+    {
+      "prompt": "He wants ___ his family soon.",
+      "options": [
+        "visiting",
+        "to visit",
+        "visit"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'want' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "She enjoys ___ new places.",
+      "options": [
+        "exploring",
+        "to explore",
+        "explore"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'enjoy' ige után -ing alak következik."
+    },
+    {
+      "prompt": "I need ___ my homework.",
+      "options": [
+        "doing",
+        "to do",
+        "do"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'need' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "They hate ___ in long meetings.",
+      "options": [
+        "sit",
+        "sat",
+        "sitting"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'hate' ige után -ing alak következik."
+    },
+    {
+      "prompt": "Would you like ___ dinner with us?",
+      "options": [
+        "having",
+        "to have",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'would like' után 'to' + alapige áll."
+    },
+    {
+      "prompt": "He stopped ___ at the store.",
+      "options": [
+        "shop",
+        "shopping",
+        "shopped"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'stop' ige után -ing alak következik."
+    },
+    {
+      "prompt": "She decided ___ a different path in life.",
+      "options": [
+        "taking",
+        "to take",
+        "take"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'decide' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "I hope ___ my friends this weekend.",
+      "options": [
+        "seeing",
+        "to see",
+        "see"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'hope' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "Do you like ___ sports?",
+      "options": [
+        "play",
+        "playing",
+        "played"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'like' ige után -ing alak következik."
+    },
+    {
+      "prompt": "They plan ___ a vacation in summer.",
+      "options": [
+        "taking",
+        "to take",
+        "take"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'plan' ige után 'to' + alapige áll."
+    },
+    {
+      "prompt": "She loves ___ the piano every day.",
+      "options": [
+        "playing",
+        "play",
+        "played"
+      ],
+      "correct_index": 0,
+      "explanation": "'Love' után -ing alak áll, nem 'to + alapige'."
+    },
+    {
+      "prompt": "I would like ___ you about my plans.",
+      "options": [
+        "telling",
+        "tell",
+        "to tell"
+      ],
+      "correct_index": 2,
+      "explanation": "'Would like' után 'to + alapige' áll, nem -ing alak."
+    }
+  ]
+}

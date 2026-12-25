@@ -1,0 +1,212 @@
+{
+  "id": "past",
+  "title": "Jeg boede, jeg spiste",
+  "subtitle": "The past of regular verbs",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Two endings",
+      "body": "Regular verbs take -ede or -te. The ending is the same for every person. The -ede group is the bigger one.",
+      "examples": [
+        {
+          "target": "at arbejde – arbejdede",
+          "known": "to work – worked"
+        },
+        {
+          "target": "at spise – spiste",
+          "known": "to eat – ate"
+        }
+      ]
+    },
+    {
+      "heading": "Which ending?",
+      "body": "You learn it with the verb, but verbs with one consonant after a long vowel often take -te: købe – købte, læse – læste, tale – talte, køre – kørte.",
+      "examples": [
+        {
+          "target": "Jeg købte en jakke.",
+          "known": "I bought a jacket."
+        },
+        {
+          "target": "Vi snakkede hele natten.",
+          "known": "We talked all night."
+        }
+      ]
+    },
+    {
+      "heading": "No \"did\"",
+      "body": "Questions and \"ikke\" work just as in the present.",
+      "examples": [
+        {
+          "target": "Boede du i Odense?",
+          "known": "Did you live in Odense?"
+        },
+        {
+          "target": "Hun svarede ikke.",
+          "known": "She didn't answer."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I går ___ jeg til midnat. (worked)",
+      "options": [
+        "arbejdte",
+        "arbejder",
+        "arbejdede"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Arbejde\" takes -ede: arbejdede."
+    },
+    {
+      "prompt": "Vi ___ pizza i aftes. (ate)",
+      "options": [
+        "spiste",
+        "spiser",
+        "spisede"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Spise\" takes -te: spiste."
+    },
+    {
+      "prompt": "Hun ___ en ny cykel. (bought)",
+      "options": [
+        "købede",
+        "købte",
+        "køber"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Købe\" takes -te: købte."
+    },
+    {
+      "prompt": "De ___ i Odense i ti år. (lived)",
+      "options": [
+        "boede",
+        "bor",
+        "bote"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Bo\" takes -ede: boede."
+    },
+    {
+      "prompt": "Jeg ___ bogen på en dag. (read, past)",
+      "options": [
+        "læste",
+        "læsede",
+        "læser"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Læse\" takes -te: læste."
+    },
+    {
+      "prompt": "Han ___ på bussen. (waited)",
+      "options": [
+        "vente",
+        "ventede",
+        "ventte"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Vente\" takes -ede: ventede."
+    },
+    {
+      "prompt": "Vi ___ fodbold i weekenden. (played)",
+      "options": [
+        "spillede",
+        "spilte",
+        "spiller"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Spille\" takes -ede: spillede."
+    },
+    {
+      "prompt": "Hun ___ ikke. (answered)",
+      "options": [
+        "svarte",
+        "svarer",
+        "svarede"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Svare\" takes -ede: svarede."
+    },
+    {
+      "prompt": "Jeg ___ med min mor i går. (talked)",
+      "options": [
+        "talte",
+        "taler",
+        "talede"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Tale\" takes -te: talte."
+    },
+    {
+      "prompt": "___ du til Aarhus i går? (drive)",
+      "options": [
+        "Kørte",
+        "Kørede",
+        "Gjorde køre"
+      ],
+      "correct_index": 0,
+      "explanation": "There is no \"did\": the verb itself comes first."
+    },
+    {
+      "prompt": "\"Did you call?\" is ___.",
+      "options": [
+        "Ringede du?",
+        "Du ringede gjorde?",
+        "Gjorde du ringe?"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb in the past comes first."
+    },
+    {
+      "prompt": "Jeg ___ døren. (opened)",
+      "options": [
+        "åbnede",
+        "åbnte",
+        "åbner"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Åbne\" takes -ede: åbnede."
+    },
+    {
+      "prompt": "Børnene ___ i haven i går. (played)",
+      "options": [
+        "leger",
+        "legede",
+        "legte"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Lege\" takes -ede: legede."
+    },
+    {
+      "prompt": "Hun ___ mig for hjælpen. (thanked)",
+      "options": [
+        "takkede",
+        "takker",
+        "takte"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Takke\" takes -ede: takkede."
+    },
+    {
+      "prompt": "Vi ___ film hele aftenen. (showed)",
+      "options": [
+        "visede",
+        "viser",
+        "viste"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Vise\" takes -te: viste."
+    },
+    {
+      "prompt": "\"She didn't pay\" is ___.",
+      "options": [
+        "Hun betalte ikke",
+        "Hun ikke betalte",
+        "Hun gjorde ikke betale"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb in the past, then \"ikke\"."
+    }
+  ]
+}

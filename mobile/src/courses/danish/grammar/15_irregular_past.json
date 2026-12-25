@@ -1,0 +1,236 @@
+{
+  "id": "irregular_past",
+  "title": "Var, gik, kom",
+  "subtitle": "The past of irregular verbs",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "The ones you need every day",
+      "body": "være – var, have – havde, gøre – gjorde, få – fik, gå – gik, komme – kom, se – så, sige – sagde, tage – tog, give – gav, blive – blev, vide – vidste.",
+      "examples": [
+        {
+          "target": "Jeg var træt.",
+          "known": "I was tired."
+        },
+        {
+          "target": "Vi gik hjem.",
+          "known": "We went home."
+        },
+        {
+          "target": "Hun sagde nej.",
+          "known": "She said no."
+        }
+      ]
+    },
+    {
+      "heading": "Like English",
+      "body": "Many change their vowel the way English does: drikke – drak (drank), synge – sang (sang), finde – fandt (found), sidde – sad (sat).",
+      "examples": [
+        {
+          "target": "Han drak et glas vand.",
+          "known": "He drank a glass of water."
+        },
+        {
+          "target": "Vi fandt nøglen.",
+          "known": "We found the key."
+        }
+      ]
+    },
+    {
+      "heading": "The helpers",
+      "body": "kan – kunne, skal – skulle, vil – ville, må – måtte.",
+      "examples": [
+        {
+          "target": "Jeg kunne ikke sove.",
+          "known": "I couldn't sleep."
+        },
+        {
+          "target": "Vi skulle gå.",
+          "known": "We had to go."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg ___ syg i går. (was)",
+      "options": [
+        "værede",
+        "er",
+        "var"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Være\" becomes \"var\"."
+    },
+    {
+      "prompt": "Hun ___ hjem klokken ti. (went)",
+      "options": [
+        "går",
+        "gik",
+        "gåede"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Gå\" becomes \"gik\"."
+    },
+    {
+      "prompt": "Vi ___ en god film. (saw)",
+      "options": [
+        "sede",
+        "så",
+        "ser"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Se\" becomes \"så\"."
+    },
+    {
+      "prompt": "Han ___ ikke noget. (said)",
+      "options": [
+        "sagde",
+        "siger",
+        "sigede"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Sige\" becomes \"sagde\"."
+    },
+    {
+      "prompt": "De ___ for sent. (came)",
+      "options": [
+        "kom",
+        "kommede",
+        "kommer"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Komme\" becomes \"kom\"."
+    },
+    {
+      "prompt": "Jeg ___ ikke tid. (had)",
+      "options": [
+        "havede",
+        "har",
+        "havde"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Have\" becomes \"havde\"."
+    },
+    {
+      "prompt": "Hvad ___ du i weekenden? (did)",
+      "options": [
+        "gør",
+        "gjorde",
+        "gørede"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Gøre\" becomes \"gjorde\"."
+    },
+    {
+      "prompt": "Hun ___ en gave. (got)",
+      "options": [
+        "fik",
+        "får",
+        "fåede"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Få\" becomes \"fik\"."
+    },
+    {
+      "prompt": "Han ___ bussen til byen. (took)",
+      "options": [
+        "tager",
+        "tagede",
+        "tog"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Tage\" becomes \"tog\"."
+    },
+    {
+      "prompt": "Vi ___ hende blomster. (gave)",
+      "options": [
+        "givede",
+        "giver",
+        "gav"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Give\" becomes \"gav\"."
+    },
+    {
+      "prompt": "Hun ___ vred. (became)",
+      "options": [
+        "blev",
+        "blivede",
+        "bliver"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Blive\" becomes \"blev\"."
+    },
+    {
+      "prompt": "Jeg ___ det ikke. (knew)",
+      "options": [
+        "ved",
+        "vidste",
+        "vedte"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Vide\" becomes \"vidste\"."
+    },
+    {
+      "prompt": "Vi ___ for meget kaffe. (drank)",
+      "options": [
+        "drikker",
+        "drak",
+        "drikkede"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Drikke\" becomes \"drak\", like drank."
+    },
+    {
+      "prompt": "Jeg ___ ikke sove. (could)",
+      "options": [
+        "kande",
+        "kunne",
+        "kan"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Kan\" becomes \"kunne\"."
+    },
+    {
+      "prompt": "Hun ___ til læge. (had to)",
+      "options": [
+        "skulle",
+        "skalte",
+        "skal"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Skal\" becomes \"skulle\"."
+    },
+    {
+      "prompt": "De ___ i sofaen. (sat)",
+      "options": [
+        "siddede",
+        "sidder",
+        "sad"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Sidde\" becomes \"sad\"."
+    },
+    {
+      "prompt": "Jeg ___ et brev. (wrote)",
+      "options": [
+        "skrev",
+        "skriver",
+        "skrivede"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Skrive\" becomes \"skrev\"."
+    },
+    {
+      "prompt": "Han ___ godt i nat. (slept)",
+      "options": [
+        "sov",
+        "sovede",
+        "sover"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Sove\" becomes \"sov\"."
+    }
+  ]
+}

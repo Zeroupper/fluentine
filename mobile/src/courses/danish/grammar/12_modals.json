@@ -1,0 +1,222 @@
+{
+  "id": "modals",
+  "title": "Kan, skal, vil, må",
+  "subtitle": "Can, must, want, may",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Four useful verbs",
+      "body": "kan (can), skal (must, or going to), vil (want to), må (may, or must). They do not change with the person. The verb after them has no \"at\" and no -r.",
+      "examples": [
+        {
+          "target": "Jeg kan svømme.",
+          "known": "I can swim."
+        },
+        {
+          "target": "Du skal spise nu.",
+          "known": "You have to eat now."
+        },
+        {
+          "target": "Hun vil sove.",
+          "known": "She wants to sleep."
+        },
+        {
+          "target": "Må jeg komme ind?",
+          "known": "May I come in?"
+        }
+      ]
+    },
+    {
+      "heading": "\"Vil gerne\" is polite",
+      "body": "\"Jeg vil have\" sounds hard. Add \"gerne\" for \"would like\".",
+      "examples": [
+        {
+          "target": "Jeg vil gerne have en kop kaffe.",
+          "known": "I would like a cup of coffee."
+        }
+      ]
+    },
+    {
+      "heading": "Skal for plans",
+      "body": "\"Skal\" also tells what you are going to do. A verb of going can be left out.",
+      "examples": [
+        {
+          "target": "Vi skal i biografen i aften.",
+          "known": "We are going to the cinema tonight."
+        }
+      ]
+    },
+    {
+      "heading": "Må ikke",
+      "body": "\"Må ikke\" means \"must not\".",
+      "examples": [
+        {
+          "target": "Du må ikke ryge her.",
+          "known": "You must not smoke here."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg kan ___.",
+      "options": [
+        "svømme",
+        "at svømme",
+        "svømmer"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"kan\" there is no \"at\" and no -r."
+    },
+    {
+      "prompt": "Du ___ spise dine grøntsager. (have to)",
+      "options": [
+        "vil",
+        "skal",
+        "kan"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Have to\" is \"skal\"."
+    },
+    {
+      "prompt": "Hun ___ gerne have en kop te.",
+      "options": [
+        "skal",
+        "må",
+        "vil"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Vil gerne have\" is \"would like\"."
+    },
+    {
+      "prompt": "___ jeg komme ind? (may)",
+      "options": [
+        "Skal",
+        "Vil",
+        "Må"
+      ],
+      "correct_index": 2,
+      "explanation": "Ask for permission with \"må\"."
+    },
+    {
+      "prompt": "Han ___ tale fransk. (can)",
+      "options": [
+        "vil",
+        "må",
+        "kan"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Can\" is \"kan\"."
+    },
+    {
+      "prompt": "Du ___ ikke ryge her. (must not)",
+      "options": [
+        "kan",
+        "vil",
+        "må"
+      ],
+      "correct_index": 2,
+      "explanation": "A ban is \"må ikke\"."
+    },
+    {
+      "prompt": "Vi skal ___ i morgen.",
+      "options": [
+        "arbejde",
+        "arbejder",
+        "at arbejde"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"skal\" there is no \"at\" and no -r."
+    },
+    {
+      "prompt": "Jeg vil gerne ___ en øl.",
+      "options": [
+        "har",
+        "at have",
+        "have"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"vil\" comes the plain verb."
+    },
+    {
+      "prompt": "Vi ___ til fest på lørdag. (plan)",
+      "options": [
+        "skal",
+        "kan",
+        "må"
+      ],
+      "correct_index": 0,
+      "explanation": "A plan is \"skal\", and \"go\" can be left out."
+    },
+    {
+      "prompt": "Kan du ___ mig?",
+      "options": [
+        "hjælpe",
+        "hjælper",
+        "at hjælpe"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"kan\" there is no \"at\" and no -r."
+    },
+    {
+      "prompt": "\"He wants to sleep\" is ___.",
+      "options": [
+        "Han vil sover",
+        "Han vil sove",
+        "Han vil at sove"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"vil\" comes the plain verb."
+    },
+    {
+      "prompt": "\"I have to go now\" is ___.",
+      "options": [
+        "Jeg skal gå nu",
+        "Jeg skal går nu",
+        "Jeg har at gå nu"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Have to\" is \"skal\", not \"har\"."
+    },
+    {
+      "prompt": "De ___ ikke komme i dag. (can't)",
+      "options": [
+        "må",
+        "er",
+        "kan"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Can't\" is \"kan ikke\"."
+    },
+    {
+      "prompt": "Hvad ___ du have? (want)",
+      "options": [
+        "må",
+        "vil",
+        "skal"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Want\" is \"vil\"."
+    },
+    {
+      "prompt": "Skal vi ___ hjem?",
+      "options": [
+        "går",
+        "gå",
+        "at gå"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"skal\" comes the plain verb."
+    },
+    {
+      "prompt": "Må jeg ___ din telefon?",
+      "options": [
+        "låne",
+        "at låne",
+        "låner"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"må\" comes the plain verb."
+    }
+  ]
+}

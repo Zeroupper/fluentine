@@ -1,0 +1,230 @@
+{
+  "id": "places",
+  "title": "Der er, i, på",
+  "subtitle": "Where things are",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Der er",
+      "body": "\"There is\" and \"there are\" are both \"der er\".",
+      "examples": [
+        {
+          "target": "Der er en kat i haven.",
+          "known": "There is a cat in the garden."
+        },
+        {
+          "target": "Der er mange mennesker.",
+          "known": "There are many people."
+        }
+      ]
+    },
+    {
+      "heading": "I and på",
+      "body": "\"I\" is inside something, \"på\" is on top of it. But many places take \"på\", and you have to learn them.",
+      "examples": [
+        {
+          "target": "i tasken, i huset, i byen",
+          "known": "in the bag, in the house, in the town"
+        },
+        {
+          "target": "på bordet, på gulvet",
+          "known": "on the table, on the floor"
+        },
+        {
+          "target": "på arbejde, på hospitalet, på biblioteket",
+          "known": "at work, at the hospital, at the library"
+        },
+        {
+          "target": "i skole, i biografen, i banken",
+          "known": "at school, at the cinema, at the bank"
+        }
+      ]
+    },
+    {
+      "heading": "Countries and islands",
+      "body": "Countries and towns take \"i\", smaller islands take \"på\".",
+      "examples": [
+        {
+          "target": "i Danmark, i Aarhus",
+          "known": "in Denmark, in Aarhus"
+        },
+        {
+          "target": "på Bornholm, på Fyn",
+          "known": "on Bornholm, on Funen"
+        }
+      ]
+    },
+    {
+      "heading": "To a person's home",
+      "body": "\"Hos\" is \"at someone's place\".",
+      "examples": [
+        {
+          "target": "Jeg er hos lægen.",
+          "known": "I am at the doctor's."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ er en bus klokken ti. (there is)",
+      "options": [
+        "Den",
+        "Der",
+        "Det"
+      ],
+      "correct_index": 1,
+      "explanation": "\"There is\" is \"der er\"."
+    },
+    {
+      "prompt": "\"There are two cats\" is ___.",
+      "options": [
+        "De er to katte",
+        "Der er to katte",
+        "Det er to katte"
+      ],
+      "correct_index": 1,
+      "explanation": "\"There are\" is \"der er\" as well."
+    },
+    {
+      "prompt": "Bogen ligger ___ bordet.",
+      "options": [
+        "på",
+        "i",
+        "hos"
+      ],
+      "correct_index": 0,
+      "explanation": "On top of the table: på."
+    },
+    {
+      "prompt": "Mælken er ___ køleskabet. (in)",
+      "options": [
+        "på",
+        "i",
+        "hos"
+      ],
+      "correct_index": 1,
+      "explanation": "Inside the fridge: i."
+    },
+    {
+      "prompt": "Vi bor ___ Danmark.",
+      "options": [
+        "i",
+        "hos",
+        "på"
+      ],
+      "correct_index": 0,
+      "explanation": "Countries take \"i\"."
+    },
+    {
+      "prompt": "De bor ___ Bornholm.",
+      "options": [
+        "i",
+        "hos",
+        "på"
+      ],
+      "correct_index": 2,
+      "explanation": "Smaller islands take \"på\"."
+    },
+    {
+      "prompt": "Hun er ___ arbejde.",
+      "options": [
+        "hos",
+        "på",
+        "ved"
+      ],
+      "correct_index": 1,
+      "explanation": "\"At work\" is \"på arbejde\"."
+    },
+    {
+      "prompt": "Børnene er ___ skole.",
+      "options": [
+        "i",
+        "på",
+        "hos"
+      ],
+      "correct_index": 0,
+      "explanation": "\"At school\" is \"i skole\"."
+    },
+    {
+      "prompt": "Jeg er ___ lægen.",
+      "options": [
+        "på",
+        "i",
+        "hos"
+      ],
+      "correct_index": 2,
+      "explanation": "At a person's place: hos."
+    },
+    {
+      "prompt": "Han ligger ___ hospitalet.",
+      "options": [
+        "hos",
+        "på",
+        "i"
+      ],
+      "correct_index": 1,
+      "explanation": "\"In hospital\" is \"på hospitalet\"."
+    },
+    {
+      "prompt": "Vi skal ___ biografen.",
+      "options": [
+        "på",
+        "hos",
+        "i"
+      ],
+      "correct_index": 2,
+      "explanation": "\"To the cinema\" is \"i biografen\"."
+    },
+    {
+      "prompt": "Der ___ mange biler i byen.",
+      "options": [
+        "er",
+        "har",
+        "ar"
+      ],
+      "correct_index": 0,
+      "explanation": "\"There are\" is \"der er\"."
+    },
+    {
+      "prompt": "Katten sover ___ sofaen.",
+      "options": [
+        "på",
+        "hos",
+        "til"
+      ],
+      "correct_index": 0,
+      "explanation": "On the sofa: på."
+    },
+    {
+      "prompt": "Hun arbejder ___ en bank.",
+      "options": [
+        "på",
+        "i",
+        "hos"
+      ],
+      "correct_index": 1,
+      "explanation": "A bank takes \"i\"."
+    },
+    {
+      "prompt": "Vi spiser ___ min mor i aften.",
+      "options": [
+        "på",
+        "i",
+        "hos"
+      ],
+      "correct_index": 2,
+      "explanation": "At a person's place: hos."
+    },
+    {
+      "prompt": "Er ___ en bank her? (is there)",
+      "options": [
+        "den",
+        "det",
+        "der"
+      ],
+      "correct_index": 2,
+      "explanation": "The question \"is there\" is \"er der\"."
+    }
+  ]
+}

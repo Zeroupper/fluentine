@@ -1,0 +1,238 @@
+{
+  "id": "small_words",
+  "title": "Jo, da, nok, vel, vist",
+  "subtitle": "The small words Danes love",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "What they do",
+      "body": "They do not change the facts, only the tone. They stand where \"ikke\" stands.",
+      "examples": []
+    },
+    {
+      "heading": "Jo",
+      "body": "\"As we both know.\"",
+      "examples": [
+        {
+          "target": "Du kender jo Peter.",
+          "known": "You know Peter, of course."
+        }
+      ]
+    },
+    {
+      "heading": "Da",
+      "body": "\"Surely, after all\", often a mild protest.",
+      "examples": [
+        {
+          "target": "Det er da ikke rigtigt!",
+          "known": "But that isn't right!"
+        }
+      ]
+    },
+    {
+      "heading": "Nok",
+      "body": "\"Probably.\"",
+      "examples": [
+        {
+          "target": "Han kommer nok senere.",
+          "known": "He will probably come later."
+        }
+      ]
+    },
+    {
+      "heading": "Vel",
+      "body": "\"I suppose.\" You hope the other one agrees.",
+      "examples": [
+        {
+          "target": "Du er vel ikke syg?",
+          "known": "You aren't ill, are you?"
+        }
+      ]
+    },
+    {
+      "heading": "Vist",
+      "body": "\"I think, but I am not sure.\"",
+      "examples": [
+        {
+          "target": "Hun er vist på ferie.",
+          "known": "She is on holiday, I think."
+        }
+      ]
+    },
+    {
+      "heading": "Ikke? and vel?",
+      "body": "At the end: \"ikke\" after a yes sentence, \"vel\" after a no sentence.",
+      "examples": [
+        {
+          "target": "Du kommer, ikke?",
+          "known": "You are coming, aren't you?"
+        },
+        {
+          "target": "Du er ikke sur, vel?",
+          "known": "You aren't angry, are you?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Han kommer ___ i morgen. (probably)",
+      "options": [
+        "jo",
+        "da",
+        "nok"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Probably\" is \"nok\"."
+    },
+    {
+      "prompt": "Du ved ___, at jeg ikke spiser kød. (as you know)",
+      "options": [
+        "jo",
+        "vist",
+        "nok"
+      ],
+      "correct_index": 0,
+      "explanation": "What both know: jo."
+    },
+    {
+      "prompt": "Hun er ___ flyttet, men jeg er ikke sikker.",
+      "options": [
+        "jo",
+        "da",
+        "vist"
+      ],
+      "correct_index": 2,
+      "explanation": "You are not sure: vist."
+    },
+    {
+      "prompt": "Det kan du ___ ikke mene! (protest)",
+      "options": [
+        "da",
+        "nok",
+        "vist"
+      ],
+      "correct_index": 0,
+      "explanation": "A mild protest: da."
+    },
+    {
+      "prompt": "Du er ikke vred, ___?",
+      "options": [
+        "vel",
+        "jo",
+        "ikke"
+      ],
+      "correct_index": 0,
+      "explanation": "After a no sentence: vel."
+    },
+    {
+      "prompt": "Du kan lide kaffe, ___?",
+      "options": [
+        "da",
+        "vel",
+        "ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "After a yes sentence: ikke."
+    },
+    {
+      "prompt": "Du har ___ husket nøglen? (I hope)",
+      "options": [
+        "vel",
+        "ikke",
+        "jo"
+      ],
+      "correct_index": 0,
+      "explanation": "Hoping for a yes: vel."
+    },
+    {
+      "prompt": "Vi er ___ gamle venner. (we both know)",
+      "options": [
+        "jo",
+        "vist",
+        "vel"
+      ],
+      "correct_index": 0,
+      "explanation": "What both know: jo."
+    },
+    {
+      "prompt": "Det bliver ___ regnvejr, siger de. (I'm not sure)",
+      "options": [
+        "da",
+        "jo",
+        "vist"
+      ],
+      "correct_index": 2,
+      "explanation": "You have only heard it: vist."
+    },
+    {
+      "prompt": "\"He is probably asleep\" is ___.",
+      "options": [
+        "Han sover nok",
+        "Han nok sover",
+        "Nok sover han vel"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Nok\" stands after the verb."
+    },
+    {
+      "prompt": "Kom ___ indenfor! (friendly)",
+      "options": [
+        "da",
+        "vist",
+        "jo"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Do come in\": kom da."
+    },
+    {
+      "prompt": "Jeg tror, at han ___ kommer.",
+      "options": [
+        "nok",
+        "kommer nok"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"at\" it stands before the verb, like \"ikke\"."
+    },
+    {
+      "prompt": "I kommer ikke for sent, ___?",
+      "options": [
+        "nok",
+        "ikke",
+        "vel"
+      ],
+      "correct_index": 2,
+      "explanation": "After a no sentence: vel."
+    },
+    {
+      "prompt": "De har ___ ikke tid. (I suppose)",
+      "options": [
+        "vel",
+        "jo",
+        "gerne"
+      ],
+      "correct_index": 0,
+      "explanation": "\"I suppose\" is \"vel\"."
+    },
+    {
+      "prompt": "Det er dejligt vejr, ___?",
+      "options": [
+        "vel",
+        "ikke",
+        "jo"
+      ],
+      "correct_index": 1,
+      "explanation": "After a yes sentence: ikke."
+    },
+    {
+      "prompt": "Selvfølgelig kender jeg ham. Han er ___ min bror!",
+      "options": [
+        "vist",
+        "nok",
+        "jo"
+      ],
+      "correct_index": 2,
+      "explanation": "A plain fact both know: jo."
+    }
+  ]
+}

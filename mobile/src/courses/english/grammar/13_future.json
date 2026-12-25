@@ -1,0 +1,542 @@
+{
+  "id": "future",
+  "title": "Jövő idő: will vs. going to",
+  "subtitle": "Melyiket mikor?",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "will: döntés a beszéd pillanatában, jóslat, ígéret",
+      "body": "A „will + alapige” szerkezetet spontán döntésekre, jóslatokra, ígéretekre és ajánlatokra használjuk. Rövid alak: 'll, tagadás: won't.",
+      "examples": [
+        {
+          "target": "It's cold. I'll close the window.",
+          "known": "Hideg van. Becsukom az ablakot. (spontán)"
+        },
+        {
+          "target": "I think it will rain tomorrow.",
+          "known": "Szerintem holnap esni fog. (jóslat)"
+        },
+        {
+          "target": "I won't tell anyone.",
+          "known": "Nem mondom el senkinek. (ígéret)"
+        }
+      ]
+    },
+    {
+      "heading": "going to: terv, szándék, látható jel",
+      "body": "A „be going to + alapige” előre eltervezett szándékot fejez ki, vagy olyan jóslatot, amire látható JELE van a jelenben.",
+      "examples": [
+        {
+          "target": "I am going to study medicine.",
+          "known": "Orvosnak készülök. (terv)"
+        },
+        {
+          "target": "Look at those clouds! It's going to rain.",
+          "known": "Nézd a felhőket! Esni fog. (jel)"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ help you with your homework tonight.",
+      "options": [
+        "am going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Előre eltervezett szándékot fejez ki, ezért 'am going to'."
+    },
+    {
+      "prompt": "Look at those dark clouds! It ___ rain soon.",
+      "options": [
+        "going to",
+        "is going to",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "Látható jel (sötét felhők) van a jelenben, így 'is going to'."
+    },
+    {
+      "prompt": "I promise I ___ never forget you.",
+      "options": [
+        "will to",
+        "am going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Ígéret, ezért 'will' használandó."
+    },
+    {
+      "prompt": "We ___ meet our friends at the cinema tomorrow. We already bought tickets.",
+      "options": [
+        "are going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Előre megkötött terv, hiszen már jegyek vannak, így 'are going to'."
+    },
+    {
+      "prompt": "My phone battery is very low. It ___ die soon.",
+      "options": [
+        "going to",
+        "is going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Látható jel (alacsony akkumulátor), ezért 'is going to'."
+    },
+    {
+      "prompt": "Would you like some coffee? I ___ make you a cup.",
+      "options": [
+        "will to",
+        "am going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Spontán ajánlat a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The meeting starts at 3 PM and I ___ be there.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Spontán ígéret vagy szándék a beszéd pillanatában, 'will' megfelelő."
+    },
+    {
+      "prompt": "Sarah has packed her suitcase. She ___ travel to Italy next week.",
+      "options": [
+        "going to",
+        "is going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre eltervezett terv, már felkészült rá, így 'is going to'."
+    },
+    {
+      "prompt": "I think Barcelona ___ win the match tonight.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Személyes jóslat a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The sky is clear and the sun is shining. It ___ be a beautiful day.",
+      "options": [
+        "is going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Látható jel a jelenben (tiszta ég, ragyogó nap), ezért 'is going to'."
+    },
+    {
+      "prompt": "I've decided I ___ quit my job next month.",
+      "options": [
+        "going to",
+        "am going to",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "Már eldöntött szándék ('I've decided'), ezért 'be going to'."
+    },
+    {
+      "prompt": "He is wearing his trainers and has his gym bag. He ___ exercise.",
+      "options": [
+        "going to",
+        "will to",
+        "is going to"
+      ],
+      "correct_index": 2,
+      "explanation": "Látható jelek (edzőcipő, sportitaska), előre tervezett, így 'is going to'."
+    },
+    {
+      "prompt": "Careful! You ___ drop that glass!",
+      "options": [
+        "are going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Látható jel a jelenben (előjel a balesetről), ezért 'are going to'."
+    },
+    {
+      "prompt": "I just found out that I ___ have twins.",
+      "options": [
+        "going to",
+        "am going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Már biztos, hogy bekövetkezik (most tudtam meg), ezért 'be going to'."
+    },
+    {
+      "prompt": "The train ___ leave at 8:15 AM according to the schedule.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Ütemezés, általános igazság a jövőről, ezért 'will'."
+    },
+    {
+      "prompt": "She has registered for the course. She ___ study French this autumn.",
+      "options": [
+        "is going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Előre eltervezett szándék, regisztrálva van, így 'is going to'."
+    },
+    {
+      "prompt": "The doctor says you ___ recover within two weeks.",
+      "options": [
+        "will to",
+        "will",
+        "going to"
+      ],
+      "correct_index": 1,
+      "explanation": "Szakmai jóslat a beszéd pillanatában, 'will' megfelelő."
+    },
+    {
+      "prompt": "Look at him! He ___ propose to his girlfriend!",
+      "options": [
+        "going to",
+        "will",
+        "is going to"
+      ],
+      "correct_index": 2,
+      "explanation": "Látható jel a pillanatban (készülődés, előjel), így 'is going to'."
+    },
+    {
+      "prompt": "I haven't decided yet, but maybe I ___ apply for the job.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetséges, de még nem döntött el, ezért 'will' (jóslat)."
+    },
+    {
+      "prompt": "We have booked the hotel and flights. We ___ take a holiday in Greece.",
+      "options": [
+        "going to",
+        "are going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre eltervezett, foglalt, így 'are going to'."
+    },
+    {
+      "prompt": "If you don't study, you ___ fail the exam.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Feltételes jóslat a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The baby is crying and has a fever. She ___ get sick.",
+      "options": [
+        "is going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Látható jelek (sírás, láz), ezért 'is going to'."
+    },
+    {
+      "prompt": "Don't worry! I ___ call you as soon as I arrive.",
+      "options": [
+        "will to",
+        "will",
+        "am going to"
+      ],
+      "correct_index": 1,
+      "explanation": "Spontán ígéret a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The paint is wet. It ___ take a few hours to dry.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Általános igazság, műszaki tény, ezért 'will'."
+    },
+    {
+      "prompt": "He has a reservation. He ___ stay at the Hilton Hotel.",
+      "options": [
+        "is going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Előre megkötött terv (foglalás), így 'is going to'."
+    },
+    {
+      "prompt": "I think that movie ___ be very popular.",
+      "options": [
+        "will to",
+        "will",
+        "going to"
+      ],
+      "correct_index": 1,
+      "explanation": "Személyes jóslat a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "She looks angry. She ___ shout at him.",
+      "options": [
+        "going to",
+        "will to",
+        "is going to"
+      ],
+      "correct_index": 2,
+      "explanation": "Látható jel az arcán, előjel a cselekedetre, így 'is going to'."
+    },
+    {
+      "prompt": "The conference ___ begin at 9 AM tomorrow.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Ütemezés, közlekedés, nem előre tervezett, ezért 'will'."
+    },
+    {
+      "prompt": "My parents have invited us for dinner. We ___ eat at their house on Sunday.",
+      "options": [
+        "going to",
+        "are going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre meghívtak, terv, így 'are going to'."
+    },
+    {
+      "prompt": "Don't touch the pan! You ___ burn your hand.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Figyelmeztetés egy várható következményre: 'will' + alapige."
+    },
+    {
+      "prompt": "According to the forecast, it ___ snow tomorrow.",
+      "options": [
+        "is going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Előrejelzésen alapuló jóslat: 'is going to'."
+    },
+    {
+      "prompt": "The students have prepared their presentations. They ___ show them today.",
+      "options": [
+        "going to",
+        "are going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre felkészültek, terv, így 'are going to'."
+    },
+    {
+      "prompt": "You can't go out looking like that! People ___ laugh at you.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Jóslat a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The price of petrol ___ increase next month, according to the news.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Közlekedési/gazdasági tény, nem személyes terv, ezért 'will'."
+    },
+    {
+      "prompt": "She has a dentist appointment at 2 PM. She ___ see the dentist.",
+      "options": [
+        "going to",
+        "is going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre foglalt, tervezett, így 'is going to'."
+    },
+    {
+      "prompt": "I just realized I forgot my keys. This ___ be a problem.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Döntés a beszéd pillanatában, így 'will'."
+    },
+    {
+      "prompt": "The construction workers are here and ready to start. They ___ build a new wall.",
+      "options": [
+        "are going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Látható jel (a munkások készen állnak), ezért 'are going to'."
+    },
+    {
+      "prompt": "I swear I ___ never lie to you again.",
+      "options": [
+        "will to",
+        "will",
+        "am going to"
+      ],
+      "correct_index": 1,
+      "explanation": "Komoly ígéret, ezért 'will'."
+    },
+    {
+      "prompt": "The software update is downloaded and ready. It ___ install now.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Automatikusan bekövetkező jövőbeli esemény: 'will' + alapige."
+    },
+    {
+      "prompt": "Experts say the economy ___ grow by 3% this year.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Szakmai jóslat, nem személyes terv, ezért 'will'."
+    },
+    {
+      "prompt": "She has already bought her wedding dress. She ___ marry him in June.",
+      "options": [
+        "going to",
+        "is going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre eltervezett, már vásárolt dolgok, így 'is going to'."
+    },
+    {
+      "prompt": "The bridge looks unstable. It ___ collapse!",
+      "options": [
+        "going to",
+        "will",
+        "is going to"
+      ],
+      "correct_index": 2,
+      "explanation": "Látható jel a jelenben (instabil kinézet), ezért 'is going to'."
+    },
+    {
+      "prompt": "I'm too tired. I ___ take a nap.",
+      "options": [
+        "am going to",
+        "going to",
+        "will to"
+      ],
+      "correct_index": 0,
+      "explanation": "Szándék, aminek már megvan az oka (fáradt vagyok): 'am going to'."
+    },
+    {
+      "prompt": "The package is here and I have the tool to open it. I ___ unpack it.",
+      "options": [
+        "is going to",
+        "am going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Előre megvan a szándék, ezért 'be going to'; 'I' mellett 'am'."
+    },
+    {
+      "prompt": "He has been offered a new job. He ___ move to London.",
+      "options": [
+        "will to",
+        "going to",
+        "will"
+      ],
+      "correct_index": 2,
+      "explanation": "Jövőbeli esemény: 'will' + alapige."
+    },
+    {
+      "prompt": "Nothing can stop me now! I ___ achieve my dreams.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Elhatározás, ígéret a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The battery indicator shows 1%. The phone ___ turn off soon.",
+      "options": [
+        "going to",
+        "is going to",
+        "will to"
+      ],
+      "correct_index": 1,
+      "explanation": "Látható jel (alacsony akkumulátor), előjel a kikapcsolódásra, így 'is going to'."
+    },
+    {
+      "prompt": "She has enrolled in the university. She ___ study medicine.",
+      "options": [
+        "going to",
+        "will to",
+        "is going to"
+      ],
+      "correct_index": 2,
+      "explanation": "Előre eltervezett, regisztrálva van, így 'is going to'."
+    },
+    {
+      "prompt": "I promise this ___ never happen again.",
+      "options": [
+        "will",
+        "will to",
+        "going to"
+      ],
+      "correct_index": 0,
+      "explanation": "Komoly ígéret a beszéd pillanatában, ezért 'will'."
+    },
+    {
+      "prompt": "The tickets are sold out and the concert starts in an hour. We ___ miss this opportunity.",
+      "options": [
+        "will to",
+        "will",
+        "going to"
+      ],
+      "correct_index": 1,
+      "explanation": "Spontán döntés a beszéd pillanatában, nincs előre eltervezett szándék."
+    }
+  ]
+}

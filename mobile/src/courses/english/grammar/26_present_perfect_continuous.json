@@ -1,0 +1,538 @@
+{
+  "id": "present_perfect_continuous",
+  "title": "Present perfect continuous",
+  "subtitle": "I have been working – folyamat a jelenig",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Képzés: have/has been + ige-ing",
+      "body": "A present perfect continuous egy múltban kezdődött és a jelenig tartó (vagy épp befejeződött) FOLYAMATOT hangsúlyoz.",
+      "examples": [
+        {
+          "target": "I have been working all day.",
+          "known": "Egész nap dolgoztam (és fárasztó)."
+        },
+        {
+          "target": "She has been studying for hours.",
+          "known": "Órák óta tanul."
+        }
+      ]
+    },
+    {
+      "heading": "for / since és a hatás a jelenre",
+      "body": "'for' + időtartam, 'since' + kezdőpont. Gyakran a jelenben látható eredményt vagy a tevékenység hosszát emeli ki.",
+      "examples": [
+        {
+          "target": "It has been raining since morning.",
+          "known": "Reggel óta esik."
+        },
+        {
+          "target": "They have been living here for years.",
+          "known": "Évek óta itt élnek."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I have been ___ for two hours.",
+      "options": [
+        "work",
+        "working",
+        "worked"
+      ],
+      "correct_index": 1,
+      "explanation": "have been + ige-ing."
+    },
+    {
+      "prompt": "She has been ___ since noon.",
+      "options": [
+        "study",
+        "studied",
+        "studying"
+      ],
+      "correct_index": 2,
+      "explanation": "has been + ige-ing."
+    },
+    {
+      "prompt": "It has been raining ___ this morning.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "Kezdőpont: 'since'."
+    },
+    {
+      "prompt": "We have been ___ on this project for three weeks.",
+      "options": [
+        "work",
+        "working",
+        "worked"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "He has been ___ English since last year.",
+      "options": [
+        "learn",
+        "learning",
+        "learned"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "They have been ___ the house for two days now.",
+      "options": [
+        "paint",
+        "painting",
+        "painted"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "You have been ___ too much coffee lately.",
+      "options": [
+        "drink",
+        "drinking",
+        "drank"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "She has been ___ in the garden all morning.",
+      "options": [
+        "work",
+        "working",
+        "works"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "I have been ___ for my keys everywhere.",
+      "options": [
+        "look",
+        "looking",
+        "looked"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "The children have been ___ in the park since morning.",
+      "options": [
+        "play",
+        "playing",
+        "played"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "He has been doing the same job ___ five years.",
+      "options": [
+        "since",
+        "for",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "We have been searching for a solution ___ last month.",
+      "options": [
+        "for",
+        "from",
+        "since"
+      ],
+      "correct_index": 2,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "Mary has been writing her dissertation ___ three months.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "They have been ___ about moving to another city.",
+      "options": [
+        "talk",
+        "talking",
+        "talked"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "I have been ___ this book for a week.",
+      "options": [
+        "read",
+        "reading",
+        "reads"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "She has been going to the gym ___ January.",
+      "options": [
+        "since",
+        "for",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "You have been ___ the same thing repeatedly.",
+      "options": [
+        "say",
+        "saying",
+        "said"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "The dog has been ___ outside all day.",
+      "options": [
+        "bark",
+        "barking",
+        "barked"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "We have been solving this problem ___ hours.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "He has been ___ the same mistakes over and over.",
+      "options": [
+        "make",
+        "making",
+        "makes"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "I have been thinking about this decision ___ yesterday.",
+      "options": [
+        "for",
+        "from",
+        "since"
+      ],
+      "correct_index": 2,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "They have been ___ the apartment since early morning.",
+      "options": [
+        "clean",
+        "cleaning",
+        "cleaned"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "She has been working with the same company ___ ten years.",
+      "options": [
+        "since",
+        "for",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "You have been ___ too loud; please be quiet.",
+      "options": [
+        "talk",
+        "talking",
+        "talked"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "He has been ___ that question all week.",
+      "options": [
+        "ask",
+        "asking",
+        "asked"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "I have been searching for a new job ___ last spring.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "The company has been losing its profits ___ years.",
+      "options": [
+        "since",
+        "from",
+        "for"
+      ],
+      "correct_index": 2,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "We have been trying to find volunteers ___ a month.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "She has been ___ her gym routine consistently.",
+      "options": [
+        "follow",
+        "following",
+        "follows"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "They have been ___ the news about the festival.",
+      "options": [
+        "spread",
+        "spreading",
+        "spreads"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "I have been ___ my colleagues with the project.",
+      "options": [
+        "help",
+        "helping",
+        "helped"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "He has been trying to improve his fitness ___ months.",
+      "options": [
+        "since",
+        "for",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "You have been ___ your phone notifications non-stop.",
+      "options": [
+        "check",
+        "checking",
+        "checks"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "The students have been studying for their exams ___ weeks.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "She has been ___ that novel all summer.",
+      "options": [
+        "write",
+        "writing",
+        "writes"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "We have been ___ the new software since last Monday.",
+      "options": [
+        "test",
+        "testing",
+        "tested"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "The team has been working on this challenge ___ a year.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "I have been awaiting this opportunity ___ Friday.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "They have been keeping in touch ___ the renovation started.",
+      "options": [
+        "for",
+        "from",
+        "since"
+      ],
+      "correct_index": 2,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "He has been ___ his savings into that investment.",
+      "options": [
+        "pour",
+        "pouring",
+        "pours"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "You have been ___ my advice, and it shows.",
+      "options": [
+        "ignore",
+        "ignoring",
+        "ignores"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "She has been trying to reach you ___ hours.",
+      "options": [
+        "since",
+        "from",
+        "for"
+      ],
+      "correct_index": 2,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "The children have been ___ their homework since school ended.",
+      "options": [
+        "avoid",
+        "avoiding",
+        "avoids"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "We have been monitoring the situation carefully ___ the beginning.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'since' + kezdőpont (mióta: mikortól)."
+    },
+    {
+      "prompt": "I have been struggling to understand this concept ___ a while.",
+      "options": [
+        "since",
+        "from",
+        "for"
+      ],
+      "correct_index": 2,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "He has been ___ his dreams into reality.",
+      "options": [
+        "turn",
+        "turning",
+        "turns"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'has been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "They have been preparing the annual report ___ weeks.",
+      "options": [
+        "since",
+        "for",
+        "from"
+      ],
+      "correct_index": 1,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "You have been ___ your potential lately.",
+      "options": [
+        "waste",
+        "wasting",
+        "wastes"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous a 'have been' után -ing alakot igényel."
+    },
+    {
+      "prompt": "The orchestra has been preparing for the big concert ___ months.",
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "correct_index": 0,
+      "explanation": "'for' + időtartam (mennyi ideje)."
+    },
+    {
+      "prompt": "They have been ___ their apartment since yesterday, and it looks much better now.",
+      "options": [
+        "decorated",
+        "decorating",
+        "decorate"
+      ],
+      "correct_index": 1,
+      "explanation": "A present perfect continuous képzése: have/has been + ige-ing forma. Az 'since yesterday' azt mutatja, hogy a tevékenység múltban kezdődött és a jelenig tart."
+    }
+  ]
+}

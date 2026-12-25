@@ -1,0 +1,538 @@
+{
+  "id": "object_pronouns",
+  "title": "Tárgyesetű névmások: me / him / them",
+  "subtitle": "Engem, őt, őket",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Tárgyesetű névmások",
+      "body": "Ige vagy elöljáró után tárgyesetű névmás áll: me, you, him, her, it, us, them. Nem alanyesetű (I, he, she…) alak.",
+      "examples": [
+        {
+          "target": "She loves him.",
+          "known": "Szereti őt."
+        },
+        {
+          "target": "Call me tonight.",
+          "known": "Hívj fel ma este."
+        }
+      ]
+    },
+    {
+      "heading": "Elöljáró után is tárgyeset",
+      "body": "Elöljárószó (with, for, to, at) után is a tárgyesetű alak áll.",
+      "examples": [
+        {
+          "target": "This gift is for you.",
+          "known": "Ez az ajándék neked van."
+        },
+        {
+          "target": "Come with us.",
+          "known": "Gyere velünk."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Can you help ___ with this?",
+      "options": [
+        "me",
+        "I",
+        "my"
+      ],
+      "correct_index": 0,
+      "explanation": "Ige után tárgyeset: 'me'."
+    },
+    {
+      "prompt": "I saw ___ at the party.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyeset: 'them'."
+    },
+    {
+      "prompt": "This letter is for ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyeset: 'him'."
+    },
+    {
+      "prompt": "Give ___ the book please.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "She wants to talk to ___.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "Can you see ___?",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "This gift is from ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "Do you know ___? She is my sister.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "I bought a present for ___.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "She invited ___ to the party.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can I sit next to ___?",
+      "options": [
+        "you",
+        "your",
+        "yours"
+      ],
+      "correct_index": 0,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "They told ___ the truth.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "This is between you and ___.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I don't understand ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Come with ___ tomorrow.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "She called ___ yesterday.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "I wrote the email for ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "Do you like ___?",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you pass ___ the salt?",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "We are going out with ___.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "They gave ___ some money.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "This is a secret between ___.",
+      "options": [
+        "we",
+        "us",
+        "our"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I don't believe ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you wait for ___?",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "She invited ___ to dinner.",
+      "options": [
+        "we",
+        "us",
+        "our"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "This book is about ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I saw ___ in the street.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you come with ___?",
+      "options": [
+        "we",
+        "us",
+        "our"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I like to read it to ___.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "She thanked ___ for the help.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you tell ___ the story?",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "We went there with ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I don't know ___.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "This present is from ___.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "Can you show ___ the way?",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "I am thinking of ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "They asked ___ to leave.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "I will speak to ___ later.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I want to meet ___.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you sit beside ___?",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "She will help ___ tomorrow.",
+      "options": [
+        "we",
+        "us",
+        "our"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "This is a message for ___.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "I love ___!",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you dance with ___?",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "They stopped ___ at the door.",
+      "options": [
+        "we",
+        "us",
+        "our"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "I want to talk about ___.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "She will meet ___ at noon.",
+      "options": [
+        "I",
+        "me",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "Ige után tárgyesetű névmás áll."
+    },
+    {
+      "prompt": "Can you work with ___?",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró után tárgyesetű névmás szükséges."
+    },
+    {
+      "prompt": "The teacher asked ___ to answer the question.",
+      "options": [
+        "he",
+        "him",
+        "his"
+      ],
+      "correct_index": 1,
+      "explanation": "Az ige után tárgyesetű névmás (him) áll, nem alanyeset (he)."
+    },
+    {
+      "prompt": "I gave the money to ___ because she needed it.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró (to) után tárgyesetű névmás (her) áll, nem alanyeset (she)."
+    }
+  ]
+}

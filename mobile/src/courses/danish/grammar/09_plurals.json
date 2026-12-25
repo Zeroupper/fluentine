@@ -1,0 +1,242 @@
+{
+  "id": "plurals",
+  "title": "Biler, huse, børn",
+  "subtitle": "More than one",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Three ways",
+      "body": "Most nouns add -er (or -r after an e). Many short ones add -e. Some do not change at all.",
+      "examples": [
+        {
+          "target": "en avis – aviser",
+          "known": "a newspaper – newspapers"
+        },
+        {
+          "target": "en kvinde – kvinder",
+          "known": "a woman – women"
+        },
+        {
+          "target": "et hus – huse",
+          "known": "a house – houses"
+        },
+        {
+          "target": "et år – to år",
+          "known": "a year – two years"
+        }
+      ]
+    },
+    {
+      "heading": "\"The\" in the plural",
+      "body": "Add -ne: bilerne, husene. Words that do not change take -ene.",
+      "examples": [
+        {
+          "target": "biler – bilerne",
+          "known": "cars – the cars"
+        },
+        {
+          "target": "huse – husene",
+          "known": "houses – the houses"
+        },
+        {
+          "target": "år – årene",
+          "known": "years – the years"
+        }
+      ]
+    },
+    {
+      "heading": "Irregular ones",
+      "body": "Some change their vowel, much like foot – feet.",
+      "examples": [
+        {
+          "target": "en mand – mænd",
+          "known": "a man – men"
+        },
+        {
+          "target": "et barn – børn",
+          "known": "a child – children"
+        },
+        {
+          "target": "en bog – bøger",
+          "known": "a book – books"
+        },
+        {
+          "target": "en hånd – hænder",
+          "known": "a hand – hands"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg har to ___. (car)",
+      "options": [
+        "bils",
+        "bile",
+        "biler"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En bil\" adds -er: biler."
+    },
+    {
+      "prompt": "Byen har mange ___. (house)",
+      "options": [
+        "huses",
+        "huser",
+        "huse"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Et hus\" adds -e: huse."
+    },
+    {
+      "prompt": "Hun har tre ___. (child)",
+      "options": [
+        "barn",
+        "barner",
+        "børn"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Et barn\" is irregular: børn."
+    },
+    {
+      "prompt": "Der er fem ___ i rummet. (man)",
+      "options": [
+        "mænd",
+        "mander",
+        "mande"
+      ],
+      "correct_index": 0,
+      "explanation": "\"En mand\" is irregular: mænd."
+    },
+    {
+      "prompt": "Han er ti ___ gammel. (year)",
+      "options": [
+        "år",
+        "årer",
+        "åre"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et år\" does not change."
+    },
+    {
+      "prompt": "Jeg læser mange ___. (book)",
+      "options": [
+        "bøger",
+        "bøge",
+        "boger"
+      ],
+      "correct_index": 0,
+      "explanation": "\"En bog\" is irregular: bøger."
+    },
+    {
+      "prompt": "To ___ taler sammen. (woman)",
+      "options": [
+        "kvinde",
+        "kvindeer",
+        "kvinder"
+      ],
+      "correct_index": 2,
+      "explanation": "After -e only -r is added."
+    },
+    {
+      "prompt": "\"The cars\" is ___.",
+      "options": [
+        "de biler",
+        "bileren",
+        "bilerne"
+      ],
+      "correct_index": 2,
+      "explanation": "\"The\" in the plural is -ne: bilerne."
+    },
+    {
+      "prompt": "\"The houses\" is ___.",
+      "options": [
+        "huserne",
+        "husener",
+        "husene"
+      ],
+      "correct_index": 2,
+      "explanation": "Huse + ne: husene."
+    },
+    {
+      "prompt": "\"The children\" is ___.",
+      "options": [
+        "børnerne",
+        "børnene",
+        "barnene"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Børn\" takes -ene: børnene."
+    },
+    {
+      "prompt": "Vi køber fire ___. (apple)",
+      "options": [
+        "æbler",
+        "æbleer",
+        "æble"
+      ],
+      "correct_index": 0,
+      "explanation": "After -e only -r is added."
+    },
+    {
+      "prompt": "De har to ___. (dog)",
+      "options": [
+        "hunder",
+        "hunds",
+        "hunde"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En hund\" adds -e: hunde."
+    },
+    {
+      "prompt": "Vask dine ___! (hand)",
+      "options": [
+        "hånder",
+        "hånde",
+        "hænder"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En hånd\" is irregular: hænder."
+    },
+    {
+      "prompt": "___ leger i parken. (the girls)",
+      "options": [
+        "De piger",
+        "Pigerne",
+        "Piger"
+      ],
+      "correct_index": 1,
+      "explanation": "Piger + ne: pigerne."
+    },
+    {
+      "prompt": "Jeg vil gerne have to ___. (ticket)",
+      "options": [
+        "billeter",
+        "billette",
+        "billetter"
+      ],
+      "correct_index": 2,
+      "explanation": "The t is doubled: billetter."
+    },
+    {
+      "prompt": "Jeg spiser to ___. (egg)",
+      "options": [
+        "æg",
+        "ægger",
+        "æge"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et æg\" does not change."
+    },
+    {
+      "prompt": "Mine ___ gør ondt. (foot)",
+      "options": [
+        "foder",
+        "fødder",
+        "føder"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En fod\" is irregular: fødder."
+    }
+  ]
+}

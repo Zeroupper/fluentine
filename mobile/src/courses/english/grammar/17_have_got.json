@@ -1,0 +1,538 @@
+{
+  "id": "have_got",
+  "title": "have got: birtoklás kifejezése",
+  "subtitle": "I've got – nekem van",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "have got = van (nekem)",
+      "body": "A 'have got' birtoklást fejez ki, gyakori a brit beszélt nyelvben. he/she/it után 'has got'. Rövid alak: I've got, she's got.",
+      "examples": [
+        {
+          "target": "I have got a new phone.",
+          "known": "Van egy új telefonom."
+        },
+        {
+          "target": "She has got two sisters.",
+          "known": "Van két nővére."
+        }
+      ]
+    },
+    {
+      "heading": "Kérdés és tagadás",
+      "body": "Kérdés: Have you got…? / Has he got…? Tagadás: haven't got / hasn't got. A 'got' végig ugyanaz marad.",
+      "examples": [
+        {
+          "target": "Have you got a car?",
+          "known": "Van autód?"
+        },
+        {
+          "target": "He hasn't got any money.",
+          "known": "Nincs pénze."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ got a headache.",
+      "options": [
+        "have",
+        "has",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Első személyben 'have got'."
+    },
+    {
+      "prompt": "She ___ got three children.",
+      "options": [
+        "have",
+        "has",
+        "haves"
+      ],
+      "correct_index": 1,
+      "explanation": "he/she/it után 'has got'."
+    },
+    {
+      "prompt": "___ you got a minute?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdés 'you'-val: 'Have you got…?'."
+    },
+    {
+      "prompt": "He ___ got a new bicycle.",
+      "options": [
+        "has",
+        "have",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "He/she/it után 'has got' használatos."
+    },
+    {
+      "prompt": "We ___ got plenty of time.",
+      "options": [
+        "has",
+        "have",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "We (többes szám) után 'have got' a helyes."
+    },
+    {
+      "prompt": "They ___ got any experience.",
+      "options": [
+        "haven't",
+        "hasn't",
+        "don't"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám tagadásában 'haven't got'."
+    },
+    {
+      "prompt": "___ she got a passport?",
+      "options": [
+        "Does",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben 'has got' + she után 'Has' kérdőszó."
+    },
+    {
+      "prompt": "I've ___ a problem to discuss.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "I've got = I have got, rövid alakban 'got' jön."
+    },
+    {
+      "prompt": "You ___ got a brother, haven't you?",
+      "options": [
+        "have",
+        "has",
+        "had"
+      ],
+      "correct_index": 0,
+      "explanation": "You (te/ti) után 'have got' a forma."
+    },
+    {
+      "prompt": "She hasn't ___ a car.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadásban hasn't után 'got' következik."
+    },
+    {
+      "prompt": "___ they got the keys?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben többes szám után 'Have' kérdőszó."
+    },
+    {
+      "prompt": "It ___ got a nice design.",
+      "options": [
+        "have",
+        "is",
+        "has"
+      ],
+      "correct_index": 2,
+      "explanation": "It (3. személyű egyes szám) után 'has got'."
+    },
+    {
+      "prompt": "We haven't ___ enough money.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' marad a szerkezet végén."
+    },
+    {
+      "prompt": "___ you got any questions?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "You-val kérdésben 'Have got' a helyes kérdőforma."
+    },
+    {
+      "prompt": "Mary ___ got a beautiful garden.",
+      "options": [
+        "have",
+        "is",
+        "has"
+      ],
+      "correct_index": 2,
+      "explanation": "Mary (3. személyű egyes szám) után 'has got'."
+    },
+    {
+      "prompt": "They've ___ three dogs at home.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "They've got = they have got, rövid alakban 'got' jön."
+    },
+    {
+      "prompt": "He hasn't ___ a laptop.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "hasn't után 'got' követi a szerkezetben."
+    },
+    {
+      "prompt": "___ I got the right answer?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "I-vel kérdésben 'Have got' a forma."
+    },
+    {
+      "prompt": "She's ___ a new phone.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "She's got = She has got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "You haven't ___ any siblings.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' marad az igazi szerkezetben."
+    },
+    {
+      "prompt": "___ he got a driving license?",
+      "options": [
+        "Has",
+        "Have",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "He-vel kérdésben 'Has got' a kérdőforma."
+    },
+    {
+      "prompt": "We've ___ the tickets for tonight.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "We've got = We have got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "It hasn't ___ enough space.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "hasn't után 'got' jön a szerkezetben."
+    },
+    {
+      "prompt": "___ we got everything we need?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "We-vel kérdésben 'Have got' a forma."
+    },
+    {
+      "prompt": "Tom ___ got a guitar.",
+      "options": [
+        "has",
+        "have",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Tom (3. személyű egyes szám) után 'has got'."
+    },
+    {
+      "prompt": "They haven't ___ the instructions.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' következik a szerkezetben."
+    },
+    {
+      "prompt": "I ___ got any concerns about this.",
+      "options": [
+        "hasn't",
+        "have",
+        "haven't"
+      ],
+      "correct_index": 2,
+      "explanation": "Az 'any' tagadást kíván, 'I' mellett 'haven't got'."
+    },
+    {
+      "prompt": "___ it got all the features?",
+      "options": [
+        "Has",
+        "Have",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "It-tel kérdésben 'Has got' a kérdőforma."
+    },
+    {
+      "prompt": "You've ___ a wonderful opportunity.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "You've got = You have got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "She hasn't ___ the email yet.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "hasn't után 'got' marad az igazi alakban."
+    },
+    {
+      "prompt": "___ they got any friends here?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "They-vel kérdésben 'Have got' a forma."
+    },
+    {
+      "prompt": "He's ___ a terrible headache today.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "He's got = He has got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "We haven't ___ a choice.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' követi a szerkezetet."
+    },
+    {
+      "prompt": "___ you got the time?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "You-val kérdésben 'Have got' a helyes forma."
+    },
+    {
+      "prompt": "It ___ got any colour.",
+      "options": [
+        "haven't",
+        "hasn't",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'any' tagadást kíván, 'it' mellett 'hasn't got'."
+    },
+    {
+      "prompt": "I've ___ some news to share.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "I've got = I have got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "They don't ___ any problems with us.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "don't után 'have' jön (nem have got szerkezet)."
+    },
+    {
+      "prompt": "___ she got a job offer?",
+      "options": [
+        "Has",
+        "Have",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "She-vel kérdésben 'Has got' a forma."
+    },
+    {
+      "prompt": "You haven't ___ the complete picture.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' marad a szerkezetben."
+    },
+    {
+      "prompt": "He ___ got any reason to worry.",
+      "options": [
+        "have",
+        "hasn't",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "He-vel tagadásban 'hasn't got' a helyes forma."
+    },
+    {
+      "prompt": "___ I got your permission?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "I-vel kérdésben 'Have got' a forma."
+    },
+    {
+      "prompt": "She's ___ the best score this year.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "She's got = She has got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "They haven't ___ a single complaint.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' jön az igazi szerkezetben."
+    },
+    {
+      "prompt": "___ he got any allergies?",
+      "options": [
+        "Has",
+        "Have",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "He-vel kérdésben 'Has got' a kérdőforma."
+    },
+    {
+      "prompt": "We've ___ everything organized for tomorrow.",
+      "options": [
+        "have",
+        "got",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "We've got = We have got, rövid alakban 'got'."
+    },
+    {
+      "prompt": "It hasn't ___ the right size.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "hasn't után 'got' követi a szerkezetet."
+    },
+    {
+      "prompt": "___ they got the results yet?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "They-vel kérdésben 'Have got' a forma."
+    },
+    {
+      "prompt": "I haven't ___ time for this now.",
+      "options": [
+        "got",
+        "have",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "haven't után 'got' marad a szerkezetben."
+    },
+    {
+      "prompt": "She ___ got a background in science.",
+      "options": [
+        "haven't",
+        "hasn't",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "She (3. személyű egyes szám) után tagadásban 'hasn't got'."
+    },
+    {
+      "prompt": "___ you got a pet at home?",
+      "options": [
+        "Have",
+        "Has",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben 'you' után 'Have' használunk, nem 'Has'."
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+[
+ {
+  "level": "a1",
+  "text": "Jeg hedder Anna."
+ },
+ {
+  "level": "a1",
+  "text": "Hvad hedder du?"
+ },
+ {
+  "level": "a1",
+  "text": "Jeg kommer fra England."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg bor i København."
+ },
+ {
+  "level": "a1",
+  "text": "Hvor bor du?"
+ },
+ {
+  "level": "a1",
+  "text": "Jeg er tredive år."
+ },
+ {
+  "level": "a1",
+  "text": "Hun er min søster."
+ },
+ {
+  "level": "a1",
+  "text": "Han arbejder på et hospital."
+ },
+ {
+  "level": "a1",
+  "text": "Vi har to børn."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg vil gerne have en kop kaffe."
+ },
+ {
+  "level": "a1",
+  "text": "Hvor meget koster det?"
+ },
+ {
+  "level": "a1",
+  "text": "Kan du hjælpe mig?"
+ },
+ {
+  "level": "a1",
+  "text": "Jeg forstår det ikke."
+ },
+ {
+  "level": "a1",
+  "text": "Taler du engelsk?"
+ },
+ {
+  "level": "a1",
+  "text": "Jeg taler lidt dansk."
+ },
+ {
+  "level": "a1",
+  "text": "Hvor er toilettet?"
+ },
+ {
+  "level": "a1",
+  "text": "Klokken er otte."
+ },
+ {
+  "level": "a1",
+  "text": "I dag er det mandag."
+ },
+ {
+  "level": "a1",
+  "text": "Det regner i dag."
+ },
+ {
+  "level": "a1",
+  "text": "Vejret er godt."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg er træt."
+ },
+ {
+  "level": "a1",
+  "text": "Er du sulten?"
+ },
+ {
+  "level": "a1",
+  "text": "Vi spiser morgenmad klokken syv."
+ },
+ {
+  "level": "a1",
+  "text": "Hun drikker te om morgenen."
+ },
+ {
+  "level": "a1",
+  "text": "Han cykler på arbejde."
+ },
+ {
+  "level": "a1",
+  "text": "Bussen kommer om fem minutter."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg kan godt lide fisk."
+ },
+ {
+  "level": "a1",
+  "text": "Min bil er rød."
+ },
+ {
+  "level": "a1",
+  "text": "Huset er meget stort."
+ },
+ {
+  "level": "a1",
+  "text": "Børnene leger i haven."
+ },
+ {
+  "level": "a1",
+  "text": "Der er en kat på sofaen."
+ },
+ {
+  "level": "a1",
+  "text": "Bogen ligger på bordet."
+ },
+ {
+  "level": "a1",
+  "text": "Min mor er lærer."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg har en lille hund."
+ },
+ {
+  "level": "a1",
+  "text": "Vi ses i morgen."
+ },
+ {
+  "level": "a1",
+  "text": "Tak for mad."
+ },
+ {
+  "level": "a1",
+  "text": "Det var så lidt."
+ },
+ {
+  "level": "a1",
+  "text": "Undskyld, hvad siger du?"
+ },
+ {
+  "level": "a1",
+  "text": "Må jeg få regningen?"
+ },
+ {
+  "level": "a1",
+  "text": "Jeg køber brød og mælk."
+ },
+ {
+  "level": "a1",
+  "text": "Hun læser en bog."
+ },
+ {
+  "level": "a1",
+  "text": "Vi ser en film i aften."
+ },
+ {
+  "level": "a1",
+  "text": "Hvornår kommer du hjem?"
+ },
+ {
+  "level": "a1",
+  "text": "Jeg står op klokken seks."
+ },
+ {
+  "level": "a1",
+  "text": "Han sover stadig."
+ },
+ {
+  "level": "a1",
+  "text": "Døren er åben."
+ },
+ {
+  "level": "a1",
+  "text": "Det er koldt om vinteren."
+ },
+ {
+  "level": "a1",
+  "text": "Om sommeren svømmer vi i havet."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg elsker chokolade."
+ },
+ {
+  "level": "a1",
+  "text": "Min bror er ældre end mig."
+ },
+ {
+  "level": "a1",
+  "text": "Hvor er min telefon?"
+ },
+ {
+  "level": "a1",
+  "text": "Nu skal jeg gå."
+ },
+ {
+  "level": "a1",
+  "text": "Har du en blyant?"
+ },
+ {
+  "level": "a1",
+  "text": "Hun har langt hår."
+ },
+ {
+  "level": "a1",
+  "text": "Vi bor tæt på stationen."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg skal købe en billet."
+ },
+ {
+  "level": "a1",
+  "text": "Kan du lide musik?"
+ },
+ {
+  "level": "a1",
+  "text": "Det er min fødselsdag i dag."
+ },
+ {
+  "level": "a1",
+  "text": "God weekend til jer alle."
+ },
+ {
+  "level": "a1",
+  "text": "Jeg har det godt, tak."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg har boet her i tre år."
+ },
+ {
+  "level": "a2",
+  "text": "Vi var i Aarhus i weekenden."
+ },
+ {
+  "level": "a2",
+  "text": "Hun købte en ny jakke i går."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg glæder mig til ferien."
+ },
+ {
+  "level": "a2",
+  "text": "Kan du sige det en gang til?"
+ },
+ {
+  "level": "a2",
+  "text": "Toget er ti minutter forsinket."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg vil hellere blive hjemme i aften."
+ },
+ {
+  "level": "a2",
+  "text": "Da jeg var barn, boede vi på landet."
+ },
+ {
+  "level": "a2",
+  "text": "Hvis det regner, tager jeg bussen."
+ },
+ {
+  "level": "a2",
+  "text": "Han har lige spist frokost."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg skal til tandlæge på torsdag."
+ },
+ {
+  "level": "a2",
+  "text": "Vi skal huske at købe gaver."
+ },
+ {
+  "level": "a2",
+  "text": "Hun ringer til sin mor hver søndag."
+ },
+ {
+  "level": "a2",
+  "text": "Den blå skjorte er for stor."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg kan ikke finde mine nøgler."
+ },
+ {
+  "level": "a2",
+  "text": "Har du set min pung?"
+ },
+ {
+  "level": "a2",
+  "text": "Vi mødtes for fem år siden."
+ },
+ {
+  "level": "a2",
+  "text": "Det er den bedste restaurant i byen."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg synes, at maden smager godt."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg tror, at han er syg."
+ },
+ {
+  "level": "a2",
+  "text": "Drej til venstre ved lyskrydset."
+ },
+ {
+  "level": "a2",
+  "text": "Der er et supermarked om hjørnet."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg har ondt i ryggen."
+ },
+ {
+  "level": "a2",
+  "text": "Du skal tage medicinen to gange om dagen."
+ },
+ {
+  "level": "a2",
+  "text": "Hun arbejder ikke om fredagen."
+ },
+ {
+  "level": "a2",
+  "text": "Skal vi mødes foran biografen?"
+ },
+ {
+  "level": "a2",
+  "text": "Jeg skynder mig, fordi jeg er forsinket."
+ },
+ {
+  "level": "a2",
+  "text": "Vi har inviteret vores naboer til middag."
+ },
+ {
+  "level": "a2",
+  "text": "Han er lige så høj som sin far."
+ },
+ {
+  "level": "a2",
+  "text": "Vil du have mælk i kaffen?"
+ },
+ {
+  "level": "a2",
+  "text": "Jeg lærer dansk, fordi min kæreste er dansk."
+ },
+ {
+  "level": "a2",
+  "text": "Kan jeg prøve den i en større størrelse?"
+ },
+ {
+  "level": "a2",
+  "text": "Vi tog færgen til Bornholm."
+ },
+ {
+  "level": "a2",
+  "text": "Det er svært at finde en billig lejlighed."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg plejer at cykle til arbejde."
+ },
+ {
+  "level": "a2",
+  "text": "Husk at slukke lyset, når du går."
+ },
+ {
+  "level": "a2",
+  "text": "Hun fik en guitar til sin fødselsdag."
+ },
+ {
+  "level": "a2",
+  "text": "Solen skinner, men det blæser meget."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg har aldrig været i Norge."
+ },
+ {
+  "level": "a2",
+  "text": "Må jeg låne din oplader?"
+ },
+ {
+  "level": "a2",
+  "text": "Vi spiser altid sammen om aftenen."
+ },
+ {
+  "level": "a2",
+  "text": "Han kom for sent til mødet."
+ },
+ {
+  "level": "a2",
+  "text": "Det kan jeg ikke huske."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg har brug for mere tid."
+ },
+ {
+  "level": "a2",
+  "text": "Børnene kedede sig i bilen."
+ },
+ {
+  "level": "a2",
+  "text": "Vores lejlighed ligger på tredje sal."
+ },
+ {
+  "level": "a2",
+  "text": "Kan du anbefale en god bog?"
+ },
+ {
+  "level": "a2",
+  "text": "Jeg har bestilt et bord til fire."
+ },
+ {
+  "level": "a2",
+  "text": "Hun er blevet meget bedre til dansk."
+ },
+ {
+  "level": "a2",
+  "text": "Vi gik en lang tur langs stranden."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg sender dig en besked i morgen."
+ },
+ {
+  "level": "a2",
+  "text": "Han glemte sin paraply i toget."
+ },
+ {
+  "level": "a2",
+  "text": "Hvad lavede du i går aftes?"
+ },
+ {
+  "level": "a2",
+  "text": "Jeg skal bare have en sandwich."
+ },
+ {
+  "level": "a2",
+  "text": "Det er hyggeligt at sidde ved vinduet."
+ },
+ {
+  "level": "a2",
+  "text": "Der er mange cykler i København."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg venter på en vigtig mail."
+ },
+ {
+  "level": "a2",
+  "text": "Hun kan tale fire sprog."
+ },
+ {
+  "level": "a2",
+  "text": "Vi skal gøre rent, før gæsterne kommer."
+ },
+ {
+  "level": "a2",
+  "text": "Jeg håber, at vi ses snart igen."
+ },
+ {
+  "level": "b1",
+  "text": "Hvis jeg havde mere tid, ville jeg lære at spille klaver."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg er enig med dig, men det er ikke så enkelt."
+ },
+ {
+  "level": "b1",
+  "text": "Hun sagde, at hun ikke kunne komme til mødet."
+ },
+ {
+  "level": "b1",
+  "text": "Manden, der bor ovenpå, spiller trommer hver aften."
+ },
+ {
+  "level": "b1",
+  "text": "Selvom det regnede, gik vi en lang tur i skoven."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg har søgt et nyt job, fordi jeg gerne vil udvikle mig."
+ },
+ {
+  "level": "b1",
+  "text": "Det er vigtigt at passe på miljøet."
+ },
+ {
+  "level": "b1",
+  "text": "Vi blev nødt til at aflyse rejsen på grund af vejret."
+ },
+ {
+  "level": "b1",
+  "text": "Jo mere jeg øver mig, jo bedre bliver jeg."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg kan godt forstå, hvorfor du er skuffet."
+ },
+ {
+  "level": "b1",
+  "text": "Huset blev bygget for mere end hundrede år siden."
+ },
+ {
+  "level": "b1",
+  "text": "Han spurgte, om jeg havde tid til at hjælpe ham."
+ },
+ {
+  "level": "b1",
+  "text": "Efter min mening bruger vi for meget tid på telefonen."
+ },
+ {
+  "level": "b1",
+  "text": "Det kommer an på, hvor meget det koster."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg har vænnet mig til det danske vejr."
+ },
+ {
+  "level": "b1",
+  "text": "Hun har ret, men jeg synes, hun overdriver lidt."
+ },
+ {
+  "level": "b1",
+  "text": "Kan du forklare mig, hvordan det fungerer?"
+ },
+ {
+  "level": "b1",
+  "text": "Vi må finde en løsning, som alle er tilfredse med."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg ville ønske, at jeg kunne blive lidt længere."
+ },
+ {
+  "level": "b1",
+  "text": "De har været gift i femogtyve år."
+ },
+ {
+  "level": "b1",
+  "text": "Min cykel blev stjålet, mens jeg var inde i butikken."
+ },
+ {
+  "level": "b1",
+  "text": "Du er vel ikke sur på mig?"
+ },
+ {
+  "level": "b1",
+  "text": "Han kommer nok lidt senere, som han plejer."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg fandt først ud af det i sidste uge."
+ },
+ {
+  "level": "b1",
+  "text": "Det er mig, der skal lave mad i aften."
+ },
+ {
+  "level": "b1",
+  "text": "Regeringen har foreslået en ny lov om skat."
+ },
+ {
+  "level": "b1",
+  "text": "Mange unge flytter til byen for at studere."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg er vokset op i en lille by ved havet."
+ },
+ {
+  "level": "b1",
+  "text": "Hun overvejer at skifte arbejde til næste år."
+ },
+ {
+  "level": "b1",
+  "text": "Vi har både fordele og ulemper at tænke på."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg har ikke fået svar på min ansøgning endnu."
+ },
+ {
+  "level": "b1",
+  "text": "Hvad ville du gøre, hvis du var mig?"
+ },
+ {
+  "level": "b1",
+  "text": "Den film, vi så i går, gjorde et stort indtryk på mig."
+ },
+ {
+  "level": "b1",
+  "text": "Han undskyldte for det, han havde sagt."
+ },
+ {
+  "level": "b1",
+  "text": "Det er blevet dyrere at bo i de store byer."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg stoler på dig, og det har jeg altid gjort."
+ },
+ {
+  "level": "b1",
+  "text": "Danskerne er kendt for at cykle i al slags vejr."
+ },
+ {
+  "level": "b1",
+  "text": "Mødet er blevet flyttet til på onsdag klokken ti."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg blev overrasket over, hvor venlige alle var."
+ },
+ {
+  "level": "b1",
+  "text": "Det tager tid at lære et nyt sprog."
+ },
+ {
+  "level": "b1",
+  "text": "Vi skal nok nå det, hvis vi skynder os."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg lagde ikke mærke til, at han var gået."
+ },
+ {
+  "level": "b1",
+  "text": "Hun har hverken bil eller kørekort."
+ },
+ {
+  "level": "b1",
+  "text": "Børn lærer hurtigere, når de har det sjovt."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg vil gerne klage over støjen fra naboen."
+ },
+ {
+  "level": "b1",
+  "text": "Der er stor forskel på at læse og at tale dansk."
+ },
+ {
+  "level": "b1",
+  "text": "Han lovede at betale pengene tilbage inden jul."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg er ikke vant til at stå så tidligt op."
+ },
+ {
+  "level": "b1",
+  "text": "Desuden mangler vi stadig en person til holdet."
+ },
+ {
+  "level": "b1",
+  "text": "Du skal ikke bekymre dig, det skal nok gå."
+ },
+ {
+  "level": "b1",
+  "text": "Det var den bedste beslutning, jeg nogensinde har taget."
+ },
+ {
+  "level": "b1",
+  "text": "Hun er uddannet sygeplejerske, men arbejder som lærer."
+ },
+ {
+  "level": "b1",
+  "text": "Man skal betale skat af det, man tjener."
+ },
+ {
+  "level": "b1",
+  "text": "Alligevel besluttede vi os for at købe huset."
+ },
+ {
+  "level": "b1",
+  "text": "Jeg savner min familie, især omkring jul."
+ },
+ {
+  "level": "b1",
+  "text": "Kan vi tale om noget andet?"
+ },
+ {
+  "level": "b1",
+  "text": "Jeg har hørt, at udstillingen er værd at se."
+ },
+ {
+  "level": "b1",
+  "text": "De fleste danskere taler rigtig godt engelsk."
+ },
+ {
+  "level": "b1",
+  "text": "Vi blev siddende og snakkede til langt ud på natten."
+ },
+ {
+  "level": "b1",
+  "text": "I det hele taget har det været et godt år."
+ }
+]

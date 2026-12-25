@@ -1,0 +1,538 @@
+{
+  "id": "imperatives",
+  "title": "Felszólító mód: az imperatívusz",
+  "subtitle": "Open the door! – utasítások",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Felszólítás: alapalak alannyal nélkül",
+      "body": "A felszólító mód alanyt nem tartalmaz, a főige alapalakjával kezdődik. Utasításra, kérésre, útmutatásra használjuk.",
+      "examples": [
+        {
+          "target": "Open the window.",
+          "known": "Nyisd ki az ablakot."
+        },
+        {
+          "target": "Turn left at the corner.",
+          "known": "A saroknál fordulj balra."
+        }
+      ]
+    },
+    {
+      "heading": "Tagadó felszólítás: Don't",
+      "body": "A tiltást 'Don't + alapige' fejezi ki. Udvariasabbá a 'please' teszi.",
+      "examples": [
+        {
+          "target": "Don't touch that.",
+          "known": "Ne nyúlj hozzá."
+        },
+        {
+          "target": "Please sit down.",
+          "known": "Kérlek, ülj le."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ the door, please.",
+      "options": [
+        "Close",
+        "Closes",
+        "To close"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólítás: alapalak, alany nélkül."
+    },
+    {
+      "prompt": "___ be late for the meeting.",
+      "options": [
+        "Don't",
+        "Not",
+        "No"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: 'Don't + alapige'."
+    },
+    {
+      "prompt": "___ down and relax.",
+      "options": [
+        "Sit",
+        "Sits",
+        "Sitting"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólítás alapalakkal."
+    },
+    {
+      "prompt": "Please ___ me your phone number.",
+      "options": [
+        "give",
+        "gives",
+        "giving"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító módban az ige alapalakját használjuk alany nélkül."
+    },
+    {
+      "prompt": "___ your hands before dinner.",
+      "options": [
+        "Wash",
+        "Washes",
+        "Washing"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító mód az ige alapalakjával kezdődik."
+    },
+    {
+      "prompt": "Don't ___ in the library.",
+      "options": [
+        "talk",
+        "talks",
+        "talking"
+      ],
+      "correct_index": 0,
+      "explanation": "A tagadó felszólításban 'Don't' után az ige alapalakja következik."
+    },
+    {
+      "prompt": "Please ___ the window.",
+      "options": [
+        "open",
+        "opens",
+        "opened"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító mód alapalakot igényel alany nélkül."
+    },
+    {
+      "prompt": "___ me a cup of coffee, please.",
+      "options": [
+        "Bring",
+        "Brings",
+        "Brought"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító mód az ige alapalakjával indul."
+    },
+    {
+      "prompt": "Don't ___ the book on the table.",
+      "options": [
+        "leave",
+        "leaves",
+        "left"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "___ the light when you leave.",
+      "options": [
+        "Turn off",
+        "Turns off",
+        "Turning off"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot használ."
+    },
+    {
+      "prompt": "Please ___ me with this problem.",
+      "options": [
+        "help",
+        "helps",
+        "helped"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító módban az alapalak használata kötelező."
+    },
+    {
+      "prompt": "Don't ___ the key at home.",
+      "options": [
+        "forget",
+        "forgets",
+        "forgetting"
+      ],
+      "correct_index": 0,
+      "explanation": "Don't + alapalak a tagadó felszólítás képzése."
+    },
+    {
+      "prompt": "___ a seat and make yourself comfortable.",
+      "options": [
+        "Take",
+        "Takes",
+        "Taken"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító mód az ige alapalakjából áll."
+    },
+    {
+      "prompt": "___ to the teacher, please.",
+      "options": [
+        "Listen",
+        "Listens",
+        "Listened"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód = alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ your homework.",
+      "options": [
+        "forget",
+        "forgets",
+        "forgot"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ carefully at the board.",
+      "options": [
+        "look",
+        "looks",
+        "looking"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot igényel."
+    },
+    {
+      "prompt": "___ the answer in your notebook.",
+      "options": [
+        "Write",
+        "Writes",
+        "Writing"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód: alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ in the class.",
+      "options": [
+        "run",
+        "runs",
+        "ran"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ your shoes before entering.",
+      "options": [
+        "remove",
+        "removes",
+        "removed"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz az ige alapformáját használja."
+    },
+    {
+      "prompt": "___ the vegetables for dinner.",
+      "options": [
+        "Prepare",
+        "Prepares",
+        "Preparing"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód = alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ to your friends during the exam.",
+      "options": [
+        "talk",
+        "talks",
+        "talked"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás képzése: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ me know if you need help.",
+      "options": [
+        "let",
+        "lets",
+        "letting"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot igényel."
+    },
+    {
+      "prompt": "___ the package carefully.",
+      "options": [
+        "Handle",
+        "Handles",
+        "Handled"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód: alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ the museum tickets.",
+      "options": [
+        "lose",
+        "loses",
+        "losing"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ the instructions on the box.",
+      "options": [
+        "read",
+        "reads",
+        "reading"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz az ige alapformájával indul."
+    },
+    {
+      "prompt": "___ your alarm clock for tomorrow morning.",
+      "options": [
+        "Set",
+        "Sets",
+        "Setting"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód = alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ your passport at the airport.",
+      "options": [
+        "leave",
+        "leaves",
+        "left"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ your coat with you.",
+      "options": [
+        "take",
+        "takes",
+        "taking"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot igényel."
+    },
+    {
+      "prompt": "___ right at the traffic light.",
+      "options": [
+        "Turn",
+        "Turns",
+        "Turned"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód: alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ the paintwork on the wall.",
+      "options": [
+        "touch",
+        "touches",
+        "touched"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ the music down a bit.",
+      "options": [
+        "turn",
+        "turns",
+        "turning"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz az ige alapformájával kezdődik."
+    },
+    {
+      "prompt": "___ your passport when you travel.",
+      "options": [
+        "Bring",
+        "Brings",
+        "Bringing"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód = alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ on the floor; it's slippery.",
+      "options": [
+        "run",
+        "runs",
+        "running"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ the dishes after lunch.",
+      "options": [
+        "wash",
+        "washes",
+        "washed"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot igényel."
+    },
+    {
+      "prompt": "___ me a favour and close the window.",
+      "options": [
+        "Does",
+        "Do",
+        "Doing"
+      ],
+      "correct_index": 1,
+      "explanation": "Felszólításban az ige alapalakja áll: 'Do me a favour'."
+    },
+    {
+      "prompt": "Don't ___ so much sugar in your coffee.",
+      "options": [
+        "add",
+        "adds",
+        "adding"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ us know your travel dates.",
+      "options": [
+        "let",
+        "lets",
+        "letting"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz az ige alapformájával indul."
+    },
+    {
+      "prompt": "___ your phone away and follow me.",
+      "options": [
+        "Puts",
+        "Put",
+        "Putting"
+      ],
+      "correct_index": 1,
+      "explanation": "Felszólító mód = alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ on the grass.",
+      "options": [
+        "step",
+        "steps",
+        "stepped"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ the package to the office.",
+      "options": [
+        "send",
+        "sends",
+        "sending"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot igényel."
+    },
+    {
+      "prompt": "___ us at the station tomorrow morning.",
+      "options": [
+        "Meets",
+        "Meet",
+        "Meeting"
+      ],
+      "correct_index": 1,
+      "explanation": "Felszólító mód: alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ negative thoughts.",
+      "options": [
+        "have",
+        "has",
+        "having"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ the flowers every day.",
+      "options": [
+        "water",
+        "waters",
+        "watered"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz az ige alapformájával kezdődik."
+    },
+    {
+      "prompt": "___ your seat and enjoy the movie.",
+      "options": [
+        "Take",
+        "Takes",
+        "Took"
+      ],
+      "correct_index": 0,
+      "explanation": "Felszólító mód = alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ the children alone in the house.",
+      "options": [
+        "leave",
+        "leaves",
+        "leaving"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "Please ___ us if you have any questions.",
+      "options": [
+        "contact",
+        "contacts",
+        "contacting"
+      ],
+      "correct_index": 0,
+      "explanation": "Az imperatívusz alapalakot igényel."
+    },
+    {
+      "prompt": "___ your homework before dinner.",
+      "options": [
+        "Finishes",
+        "Finish",
+        "Finished"
+      ],
+      "correct_index": 1,
+      "explanation": "Felszólító mód: alapalak alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ the emergency exit.",
+      "options": [
+        "block",
+        "blocks",
+        "blocking"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó felszólítás: Don't + alapalak."
+    },
+    {
+      "prompt": "___ your email before sending it.",
+      "options": [
+        "Check",
+        "Checks",
+        "Checking"
+      ],
+      "correct_index": 0,
+      "explanation": "A felszólító mód az alapalakkal kezdődik, alany nélkül."
+    },
+    {
+      "prompt": "Don't ___ so loudly in the hallway.",
+      "options": [
+        "speaking",
+        "speak",
+        "speaks"
+      ],
+      "correct_index": 1,
+      "explanation": "A tagadó felszólítás 'Don't + alapige' szerkezettel képződik."
+    }
+  ]
+}

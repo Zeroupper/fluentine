@@ -1,0 +1,538 @@
+{
+  "id": "past_continuous",
+  "title": "Folyamatos múlt: past continuous",
+  "subtitle": "I was working – éppen csináltam",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Képzés: was/were + ige-ing",
+      "body": "A folyamatos múlt egy múltbeli pillanatban ZAJLÓ cselekvést ír le. Képzés: was (I/he/she/it) vagy were (you/we/they) + ige-ing.",
+      "examples": [
+        {
+          "target": "I was reading at 8 pm.",
+          "known": "Este 8-kor olvastam (éppen)."
+        },
+        {
+          "target": "They were playing football.",
+          "known": "Focizni voltak (éppen)."
+        }
+      ]
+    },
+    {
+      "heading": "Megszakított cselekvés: while / when",
+      "body": "Gyakran egy hosszabb (folyamatos) cselekvést egy rövidebb (past simple) szakít meg: 'while' + folyamatos, 'when' + egyszerű múlt.",
+      "examples": [
+        {
+          "target": "I was cooking when he called.",
+          "known": "Főztem, amikor felhívott."
+        },
+        {
+          "target": "While she was sleeping, it rained.",
+          "known": "Míg aludt, esett."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ watching TV at nine o'clock.",
+      "options": [
+        "was",
+        "were",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "'I' után 'was' + ige-ing."
+    },
+    {
+      "prompt": "They ___ playing outside.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "'they' után 'were'."
+    },
+    {
+      "prompt": "She was cooking ___ the phone rang.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "He ___ working when you called.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyhez 'was' tartozik."
+    },
+    {
+      "prompt": "We ___ sleeping during the storm.",
+      "options": [
+        "was",
+        "were",
+        "been"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 1. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "You ___ reading a book yesterday at 5 PM.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' után 'were' következik, függetlenül attól, hogy egy vagy több személy."
+    },
+    {
+      "prompt": "I ___ running in the park when it started raining.",
+      "options": [
+        "was",
+        "were",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 1. személyhez 'was' tartozik a múltban."
+    },
+    {
+      "prompt": "The children ___ playing in the garden all afternoon.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 3. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "She was waiting for the bus ___ the accident happened.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "They ___ studying when the power cut occurred.",
+      "options": [
+        "were",
+        "was",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "Az első blank a 'were' igét igényli (többes szám)."
+    },
+    {
+      "prompt": "I was having lunch ___ my friend arrived.",
+      "options": [
+        "during",
+        "when",
+        "because of"
+      ],
+      "correct_index": 1,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "The dog ___ barking all night long.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyhez 'was' tartozik."
+    },
+    {
+      "prompt": "We were driving to the beach ___ we saw an accident.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "He ___ not paying attention during the lesson.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyhez tagadott formában is 'was' tartozik."
+    },
+    {
+      "prompt": "You ___ singing in the shower this morning.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' után 'were' következik."
+    },
+    {
+      "prompt": "It was raining very hard ___ we left the house.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "They ___ not listening to the teacher.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 3. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "She was dancing ___ the music stopped.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "I ___ eating dinner when someone knocked on the door.",
+      "options": [
+        "was",
+        "were",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 1. személyhez 'was' tartozik."
+    },
+    {
+      "prompt": "The baby ___ crying all day yesterday.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyhez 'was' tartozik."
+    },
+    {
+      "prompt": "We ___ watching a movie when the lights went out.",
+      "options": [
+        "was",
+        "are",
+        "were"
+      ],
+      "correct_index": 2,
+      "explanation": "Az első blank 'were' igét igényli (többes szám 1. személy)."
+    },
+    {
+      "prompt": "He was training at the gym ___ his friend called him.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "You ___ not helping with the project yesterday.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' után 'were' követi."
+    },
+    {
+      "prompt": "The birds were flying south ___ autumn arrived.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "I was fixing the car ___ it started working again.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "She ___ not feeling well yesterday morning.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyhez tagadott formában is 'was' tartozik."
+    },
+    {
+      "prompt": "They were planning their vacation ___ they found a cheap flight.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "It ___ snowing heavily when we arrived at the mountain.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyhez 'was' tartozik."
+    },
+    {
+      "prompt": "We were not driving very fast ___ the police stopped us.",
+      "options": [
+        "during",
+        "when",
+        "because of"
+      ],
+      "correct_index": 1,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "He was working on his presentation ___ the deadline passed.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "The students ___ taking the exam when the fire alarm went off.",
+      "options": [
+        "were",
+        "was",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám 3. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "I ___ waiting for you when the restaurant closed.",
+      "options": [
+        "were",
+        "was",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "Egyes szám 1. személyhez 'was' tartozik a múltban."
+    },
+    {
+      "prompt": "She was decorating the house ___ the guests arrived.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "You were jogging in the park ___ you twisted your ankle.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "The machine was making strange noises ___ it broke down.",
+      "options": [
+        "during",
+        "when",
+        "because of"
+      ],
+      "correct_index": 1,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "We ___ not eating when you arrived.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 1. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "He was building a tree house ___ his son was playing.",
+      "options": [
+        "while",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Két egyszerre zajló folyamatot a 'while' köt össze. A 'during' után főnév állna."
+    },
+    {
+      "prompt": "They ___ celebrating their anniversary when we bumped into them.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 3. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "I ___ not expecting to see you there.",
+      "options": [
+        "was",
+        "were",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 1. személyhez 'was' tartozik a múltban."
+    },
+    {
+      "prompt": "She was sleeping peacefully ___ the earthquake occurred.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "You were practicing your speech ___ the performance time came.",
+      "options": [
+        "during",
+        "when",
+        "because of"
+      ],
+      "correct_index": 1,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "The chef was preparing dinner ___ the guests knocked.",
+      "options": [
+        "during",
+        "because of",
+        "when"
+      ],
+      "correct_index": 2,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "We were hiking through the forest ___ we found an old cabin.",
+      "options": [
+        "when",
+        "during",
+        "because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "He ___ not listening to music while he studied.",
+      "options": [
+        "were",
+        "was",
+        "is"
+      ],
+      "correct_index": 1,
+      "explanation": "Egyes szám 3. személyhez 'was' tartozik."
+    },
+    {
+      "prompt": "The children ___ playing hide and seek when darkness fell.",
+      "options": [
+        "was",
+        "are",
+        "were"
+      ],
+      "correct_index": 2,
+      "explanation": "Többes szám 3. személyhez 'were' tartozik."
+    },
+    {
+      "prompt": "I ___ thinking about you when you called me.",
+      "options": [
+        "was",
+        "were",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 1. személyhez 'was' tartozik a múltban."
+    },
+    {
+      "prompt": "She was wearing a blue dress ___ they took the photo.",
+      "options": [
+        "during",
+        "when",
+        "because of"
+      ],
+      "correct_index": 1,
+      "explanation": "Rövid esemény szakít félbe egy folyamatot: 'when' + past simple. A 'during' és a 'because of' után főnév állna."
+    },
+    {
+      "prompt": "While I ___ the dishes, my brother came home.",
+      "options": [
+        "wash",
+        "was washing",
+        "washed"
+      ],
+      "correct_index": 1,
+      "explanation": "'While' után folyamatos múlt kell: was/were + ige-ing."
+    },
+    {
+      "prompt": "They ___ not talking to each other when the teacher entered the classroom.",
+      "options": [
+        "were",
+        "was",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám 'they' után 'were' a helyes forma."
+    },
+    {
+      "prompt": "___ you sleeping when the storm started last night?",
+      "options": [
+        "Was",
+        "Were",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' mellett mindig 'were': 'Were you sleeping?'"
+    }
+  ]
+}

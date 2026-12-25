@@ -1,0 +1,546 @@
+{
+  "id": "prepositions",
+  "title": "Elöljárók: in / on / at",
+  "subtitle": "Hely és idő",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Hely: in / on / at",
+      "body": "in = zárt téren belül (in a room, in a city). on = felületen (on the table, on the wall). at = konkrét pontnál (at the door, at the bus stop).",
+      "examples": [
+        {
+          "target": "The keys are in the drawer.",
+          "known": "A kulcsok a fiókban vannak."
+        },
+        {
+          "target": "The picture is on the wall.",
+          "known": "A kép a falon van."
+        },
+        {
+          "target": "I'm waiting at the station.",
+          "known": "Az állomásnál várok."
+        }
+      ]
+    },
+    {
+      "heading": "Idő: in / on / at",
+      "body": "in = hónap, év, évszak, napszak (in May, in 2020, in the morning). on = nap, dátum (on Monday, on 5th May). at = óra, pontos időpont (at 7 o'clock, at night).",
+      "examples": [
+        {
+          "target": "I was born in 1990.",
+          "known": "1990-ben születtem."
+        },
+        {
+          "target": "See you on Friday.",
+          "known": "Pénteken találkozunk."
+        },
+        {
+          "target": "The film starts at 8 p.m.",
+          "known": "A film este 8-kor kezdődik."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "The book is ___ the shelf.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "Felületen lévő tárgy 'on' elöljáróval."
+    },
+    {
+      "prompt": "I will meet you ___ the station tomorrow.",
+      "options": [
+        "on",
+        "at",
+        "to"
+      ],
+      "correct_index": 1,
+      "explanation": "Konkrét ponthoz érkezéskor 'at'."
+    },
+    {
+      "prompt": "She was born ___ 1995.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Év előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "The picture is hanging ___ the wall.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 1,
+      "explanation": "Felület 'on' elöljáróval."
+    },
+    {
+      "prompt": "They arrived ___ midnight.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "correct_index": 1,
+      "explanation": "Pontos időpont 'at' elöljáróval."
+    },
+    {
+      "prompt": "I usually have breakfast ___ the kitchen.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Zárt tér 'in' elöljáróval."
+    },
+    {
+      "prompt": "The cat is sleeping ___ my lap.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "Felület 'on' elöljáróval."
+    },
+    {
+      "prompt": "Let's meet ___ noon.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Pontos időpont 'at' elöljáróval."
+    },
+    {
+      "prompt": "She lives ___ London.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Város nevei előtt 'in'."
+    },
+    {
+      "prompt": "The lamp stands ___ the corner of the room.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Szoba sarkában (zárt tér belseje) 'in the corner'."
+    },
+    {
+      "prompt": "My birthday is ___ July.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Hónap előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "I saw him ___ Monday morning.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "explanation": "Nap és napszak kombináció 'on'."
+    },
+    {
+      "prompt": "The keys are ___ the table.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 0,
+      "explanation": "Felületen lévő tárgy 'on'."
+    },
+    {
+      "prompt": "She is ___ the office right now.",
+      "options": [
+        "on",
+        "in",
+        "to"
+      ],
+      "correct_index": 1,
+      "explanation": "Zárt tér 'in' elöljáróval."
+    },
+    {
+      "prompt": "We go swimming ___ summer.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Évszak előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "The film starts ___ 8 p.m.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Óra előtt 'at' elöljáró."
+    },
+    {
+      "prompt": "I will call you ___ Sunday.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "Nap előtt 'on' elöljáró."
+    },
+    {
+      "prompt": "The children are playing ___ the park.",
+      "options": [
+        "on",
+        "to",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Zárt vagy nagy tér 'in' elöljáróval."
+    },
+    {
+      "prompt": "He is waiting ___ the bus stop.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Konkrét pont 'at' elöljáróval."
+    },
+    {
+      "prompt": "I work ___ the morning.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Napszak előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "The painting is ___ the museum.",
+      "options": [
+        "on",
+        "to",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Épület belseje 'in' elöljáróval."
+    },
+    {
+      "prompt": "My apartment is ___ the fifth floor.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "explanation": "Emelet 'on' elöljáróval."
+    },
+    {
+      "prompt": "The package arrived ___ Saturday.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "Nap előtt 'on' elöljáró."
+    },
+    {
+      "prompt": "I usually sleep ___ night.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Állandó kifejezés: 'at night' (de: 'in the morning / evening')."
+    },
+    {
+      "prompt": "She is standing ___ the door.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Konkrét pont 'at' elöljáróval."
+    },
+    {
+      "prompt": "The poster is ___ your bedroom wall.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "explanation": "Falfelület 'on' elöljáróval."
+    },
+    {
+      "prompt": "They will arrive ___ the spring.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Évszak előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "I read the news ___ breakfast time.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Pontos időpont 'at' elöljáróval."
+    },
+    {
+      "prompt": "The restaurant is ___ the city centre.",
+      "options": [
+        "on",
+        "in",
+        "to"
+      ],
+      "correct_index": 1,
+      "explanation": "Város része 'in' elöljáróval."
+    },
+    {
+      "prompt": "I saw her ___ Friday afternoon.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "explanation": "Nap és napszak kombináció 'on'."
+    },
+    {
+      "prompt": "The bird is ___ the tree.",
+      "options": [
+        "in",
+        "at",
+        "to"
+      ],
+      "correct_index": 0,
+      "explanation": "Fa belseje 'in' elöljáróval."
+    },
+    {
+      "prompt": "Let's eat ___ noon.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Pontos időpont 'at' elöljáróval."
+    },
+    {
+      "prompt": "The address is written ___ the envelope.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "Felület 'on' elöljáróval."
+    },
+    {
+      "prompt": "I graduated ___ 2019.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Év előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "She works ___ the hospital.",
+      "options": [
+        "on",
+        "in",
+        "to"
+      ],
+      "correct_index": 1,
+      "explanation": "Épület belseje 'in' elöljáróval."
+    },
+    {
+      "prompt": "The flowers are ___ the vase.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 0,
+      "explanation": "Edény belsejében lévő tárgy 'in'."
+    },
+    {
+      "prompt": "I always have lunch ___ 1 o'clock.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Óra előtt 'at' elöljáró."
+    },
+    {
+      "prompt": "The map is ___ my desk.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "explanation": "Asztal felülete 'on' elöljáróval."
+    },
+    {
+      "prompt": "We celebrate Christmas ___ December.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Hónap előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "He is standing ___ the window.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Konkrét pont 'at' elöljáróval."
+    },
+    {
+      "prompt": "The concert is ___ Tuesday evening.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "explanation": "Nap és napszak kombináció 'on'."
+    },
+    {
+      "prompt": "I found my watch ___ the drawer.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Fiók belseje 'in' elöljáróval."
+    },
+    {
+      "prompt": "She arrived at the office ___ 9 a.m.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct_index": 0,
+      "explanation": "Pontos óra előtt 'at'."
+    },
+    {
+      "prompt": "The flowers bloom ___ spring.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Évszak előtt 'in' elöljáró."
+    },
+    {
+      "prompt": "I met him ___ the conference last month.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct_index": 2,
+      "explanation": "Eseménynél 'at' áll: 'at the conference', 'at the party'."
+    },
+    {
+      "prompt": "The sign is ___ the roof of the building.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "correct_index": 0,
+      "explanation": "Felületen van, ezért 'on'."
+    },
+    {
+      "prompt": "I will see you ___ Saturday evening.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "correct_index": 1,
+      "explanation": "Napok és napszakkal bővített napok előtt 'on' áll."
+    },
+    {
+      "prompt": "The children are ___ the classroom.",
+      "options": [
+        "on",
+        "to",
+        "in"
+      ],
+      "correct_index": 2,
+      "explanation": "Zárt térben vannak, ezért 'in'."
+    },
+    {
+      "prompt": "The keys are ___ the desk ___ the bedroom.",
+      "options": [
+        "on / in",
+        "in / on",
+        "at / in"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'on' a felületre utal (asztal), az 'in' pedig a zárt térre (szoba)."
+    },
+    {
+      "prompt": "I have a meeting ___ 3 p.m. ___ Friday.",
+      "options": [
+        "at / on",
+        "in / at",
+        "on / at"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'at' a pontos időpontra (3 p.m.), az 'on' pedig a napra (Friday) utal."
+    }
+  ]
+}

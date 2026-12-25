@@ -1,0 +1,546 @@
+{
+  "id": "modals_conditional",
+  "title": "Módbeli segédigék és az első feltételes",
+  "subtitle": "can / must / should + first conditional",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Módbeli segédigék",
+      "body": "A módbeli segédigék (can, must, should, may) után a főige mindig ALAPALAKBAN áll, „to” nélkül. Nem kapnak -s-t he/she/it után sem. can = tud/-hat; must = kell; should = kellene (tanács); may = -hat (engedély/lehetőség).",
+      "examples": [
+        {
+          "target": "She can swim.",
+          "known": "Tud úszni. (nem: cans)"
+        },
+        {
+          "target": "You must stop here.",
+          "known": "Itt meg kell állnod."
+        },
+        {
+          "target": "You should see a doctor.",
+          "known": "Orvoshoz kellene menned."
+        }
+      ]
+    },
+    {
+      "heading": "Első feltételes: valós jövőbeli feltétel",
+      "body": "A first conditional valós, lehetséges jövőbeli helyzetről szól: If + jelen idő, will + alapige. FONTOS: az „if” tagmondatban NEM használunk will-t, hanem jelen időt!",
+      "examples": [
+        {
+          "target": "If it rains, I will stay home.",
+          "known": "Ha esik, otthon maradok."
+        },
+        {
+          "target": "She will pass if she studies.",
+          "known": "Átmegy, ha tanul."
+        },
+        {
+          "target": "If you heat ice, it melts.",
+          "known": "Ha jeget melegítesz, elolvad. (általános)"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "You ___ drive without a license.",
+      "options": [
+        "cannot",
+        "can to",
+        "cant"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'cannot' a helyes forma; a módbeli segédige után nincs 'to'."
+    },
+    {
+      "prompt": "If you study hard, you ___ the exam.",
+      "options": [
+        "passes",
+        "will pass",
+        "passing"
+      ],
+      "correct_index": 1,
+      "explanation": "First conditional: 'will' + alapige a főmondatban."
+    },
+    {
+      "prompt": "She ___ speak three languages fluently.",
+      "options": [
+        "can",
+        "cans",
+        "to can"
+      ],
+      "correct_index": 0,
+      "explanation": "Módbeli segédige után alapalak, nem kaphat -s-t."
+    },
+    {
+      "prompt": "If it rains tomorrow, we ___ the picnic.",
+      "options": [
+        "will cancel",
+        "cancels",
+        "cancelled"
+      ],
+      "correct_index": 0,
+      "explanation": "First conditional: főmondatban 'will' + alapige."
+    },
+    {
+      "prompt": "You ___ eat vegetables every day for better health.",
+      "options": [
+        "should",
+        "should to",
+        "shoulds"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' után alapalak 'to' nélkül."
+    },
+    {
+      "prompt": "If you arrive late, your boss ___ angry.",
+      "options": [
+        "be",
+        "been",
+        "will be"
+      ],
+      "correct_index": 2,
+      "explanation": "First conditional: főmondatban 'will' + alapige."
+    },
+    {
+      "prompt": "They ___ finish the project by Friday.",
+      "options": [
+        "must",
+        "musts",
+        "must to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must' után alapalak, nem kaphat -s-t sem."
+    },
+    {
+      "prompt": "If she ___ enough money, she will buy a car.",
+      "options": [
+        "saves",
+        "will save",
+        "saving"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő, nem 'will'."
+    },
+    {
+      "prompt": "He ___ improve his English if he wants to get the job.",
+      "options": [
+        "must",
+        "must to",
+        "musts"
+      ],
+      "correct_index": 0,
+      "explanation": "Módbeli segédige után alapalak 'to' nélkül."
+    },
+    {
+      "prompt": "If you ___ the instructions carefully, you will succeed.",
+      "options": [
+        "follow",
+        "will follow",
+        "follows"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő használandó."
+    },
+    {
+      "prompt": "Children ___ play with matches.",
+      "options": [
+        "must not",
+        "not must",
+        "musts not"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must not' tagadás: segédige + not + alapige."
+    },
+    {
+      "prompt": "If it ___ sunny next week, we will go to the beach.",
+      "options": [
+        "is",
+        "will be",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő, harmadik személyhez 'is'."
+    },
+    {
+      "prompt": "You ___ attend the meeting; it is very important.",
+      "options": [
+        "must",
+        "musts",
+        "must to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must' = kell, szükséges; mögötte alapalak."
+    },
+    {
+      "prompt": "If we ___ early, we will have time for breakfast.",
+      "options": [
+        "leave",
+        "will leave",
+        "leaves"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő, nem 'will'."
+    },
+    {
+      "prompt": "She ___ help her mother with the cooking.",
+      "options": [
+        "should",
+        "shoulds",
+        "should to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' után alapalak 'to' nélkül."
+    },
+    {
+      "prompt": "If I ___ you, I would study more.",
+      "options": [
+        "were",
+        "am",
+        "will be"
+      ],
+      "correct_index": 0,
+      "explanation": "Second conditional: 'If I were you' (a helyedben), a főmondatban 'would'."
+    },
+    {
+      "prompt": "They ___ solve this problem without help.",
+      "options": [
+        "can",
+        "cans",
+        "to can"
+      ],
+      "correct_index": 0,
+      "explanation": "'Can' után alapalak, harmadik személyhez nincs -s."
+    },
+    {
+      "prompt": "If you ___ regular exercise, you will feel better.",
+      "options": [
+        "do",
+        "will do",
+        "does"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "You ___ remember to bring your passport.",
+      "options": [
+        "must",
+        "musts",
+        "must to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must' = kell; után alapalak."
+    },
+    {
+      "prompt": "If she ___ the job, she will move to London.",
+      "options": [
+        "gets",
+        "will get",
+        "getting"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "He ___ speak English well.",
+      "options": [
+        "can to",
+        "cans not",
+        "cannot"
+      ],
+      "correct_index": 2,
+      "explanation": "'Cannot' tagadás: segédige + not + alapige."
+    },
+    {
+      "prompt": "If they ___ us the truth, we will forgive them.",
+      "options": [
+        "tell",
+        "will tell",
+        "tells"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "Students ___ be quiet in the library.",
+      "options": [
+        "must",
+        "musts",
+        "should to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must' = kell; után alapalak."
+    },
+    {
+      "prompt": "If it ___ too hot, we will go swimming.",
+      "options": [
+        "is",
+        "will be",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő, 'it' után 'is'."
+    },
+    {
+      "prompt": "You ___ try harder if you want to succeed.",
+      "options": [
+        "should",
+        "shoulds",
+        "should to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' = kellene (tanács); után alapalak."
+    },
+    {
+      "prompt": "If you ___ careful, you will not have accidents.",
+      "options": [
+        "are",
+        "will be",
+        "be"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő 'are'."
+    },
+    {
+      "prompt": "He ___ work on the weekends; it is not required.",
+      "options": [
+        "does not have to",
+        "has not to",
+        "must not"
+      ],
+      "correct_index": 0,
+      "explanation": "'Does not have to' = nem kell; 'must not' = tilos."
+    },
+    {
+      "prompt": "If we ___ now, we will arrive on time.",
+      "options": [
+        "leave",
+        "will leave",
+        "leaves"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "They ___ respect their elders.",
+      "options": [
+        "should",
+        "shoulds",
+        "to should"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' után alapalak 'to' nélkül."
+    },
+    {
+      "prompt": "If you ___ coffee every day, you will be addicted.",
+      "options": [
+        "drink",
+        "will drink",
+        "drinks"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "You ___ not touch that; it is dangerous.",
+      "options": [
+        "must",
+        "musts",
+        "must to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must not' = tilos; mögötte alapalak."
+    },
+    {
+      "prompt": "If it ___ tomorrow, the game will be postponed.",
+      "options": [
+        "rains",
+        "will rain",
+        "rain"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő, harmadik személyhez -s."
+    },
+    {
+      "prompt": "She ___ improve her grades this semester.",
+      "options": [
+        "must",
+        "musts",
+        "can to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must' = kell; után alapalak."
+    },
+    {
+      "prompt": "If you ___ regular exercise, you will be healthier.",
+      "options": [
+        "do",
+        "will do",
+        "does"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "They ___ attend the conference next month.",
+      "options": [
+        "may",
+        "mays",
+        "to may"
+      ],
+      "correct_index": 0,
+      "explanation": "'May' = lehetséges/engedély; után alapalak."
+    },
+    {
+      "prompt": "If she ___ her job, she will look for another one.",
+      "options": [
+        "loses",
+        "will lose",
+        "lose"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "You ___ be late for the appointment.",
+      "options": [
+        "must not",
+        "not must",
+        "musts not"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must not' = tilos; segédige + not + alapalak."
+    },
+    {
+      "prompt": "If we ___ the bus, we will take a taxi.",
+      "options": [
+        "miss",
+        "will miss",
+        "misses"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "He ___ speak louder; I cannot hear him.",
+      "options": [
+        "should",
+        "shoulds",
+        "should to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' = kellene; után alapalak."
+    },
+    {
+      "prompt": "If you ___ me, I will explain everything.",
+      "options": [
+        "ask",
+        "will ask",
+        "asks"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "Children ___ not stay up late on school nights.",
+      "options": [
+        "shoulds",
+        "should",
+        "should to"
+      ],
+      "correct_index": 1,
+      "explanation": "'Should not' tanács; segédige + not + alapige."
+    },
+    {
+      "prompt": "If he ___ his homework, he will get a good grade.",
+      "options": [
+        "does",
+        "will do",
+        "do"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő, harmadik személyhez -s."
+    },
+    {
+      "prompt": "You ___ pay attention in class.",
+      "options": [
+        "must",
+        "musts",
+        "to must"
+      ],
+      "correct_index": 0,
+      "explanation": "'Must' = kell; után alapalak."
+    },
+    {
+      "prompt": "If you ___ enough water, you will feel better.",
+      "options": [
+        "drink",
+        "will drink",
+        "drinks"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "They ___ park here; the sign says no parking.",
+      "options": [
+        "can to",
+        "cans not",
+        "cannot"
+      ],
+      "correct_index": 2,
+      "explanation": "'Cannot' tagadás: segédige + not + alapige."
+    },
+    {
+      "prompt": "If she ___ to the gym regularly, she will be fit.",
+      "options": [
+        "goes",
+        "will go",
+        "going"
+      ],
+      "correct_index": 0,
+      "explanation": "If tagmondatban jelen idő."
+    },
+    {
+      "prompt": "You ___ call your parents more often.",
+      "options": [
+        "should",
+        "shoulds",
+        "should to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' = kellene (tanács); után alapalak."
+    },
+    {
+      "prompt": "If you ___ the job offer, you will have a better career.",
+      "options": [
+        "accept",
+        "will accept",
+        "accepts"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'if' tagmondatban jelen idő áll, nem will."
+    },
+    {
+      "prompt": "They ___ leave the office before 5 PM; their manager is very strict.",
+      "options": [
+        "can",
+        "must not",
+        "may"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'must not' azt jelenti, hogy nem szabad; a kontextus szerint ez a helyes választás."
+    },
+    {
+      "prompt": "If we ___ the weather forecast, we will pack an umbrella.",
+      "options": [
+        "check",
+        "will check",
+        "checks"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'if' tagmondatban jelen idő szükséges, nem will + ige."
+    }
+  ]
+}

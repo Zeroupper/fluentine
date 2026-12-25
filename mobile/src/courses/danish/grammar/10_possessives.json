@@ -1,0 +1,236 @@
+{
+  "id": "possessives",
+  "title": "Min, mit, mine",
+  "subtitle": "My, your, his",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "My and your change",
+      "body": "\"Min\" and \"din\" follow the noun: min/din with an en-word, mit/dit with an et-word, mine/dine with several things.",
+      "examples": [
+        {
+          "target": "min bil",
+          "known": "my car"
+        },
+        {
+          "target": "mit hus",
+          "known": "my house"
+        },
+        {
+          "target": "mine børn",
+          "known": "my children"
+        }
+      ]
+    },
+    {
+      "heading": "The others never change",
+      "body": "hans (his), hendes (her), vores (our), jeres (your, several people), deres (their).",
+      "examples": [
+        {
+          "target": "hans bil, hans hus",
+          "known": "his car, his house"
+        },
+        {
+          "target": "vores børn",
+          "known": "our children"
+        }
+      ]
+    },
+    {
+      "heading": "Names",
+      "body": "Add -s to the name, without the English apostrophe. Only a name that already ends in -s gets one: Lars' bil.",
+      "examples": [
+        {
+          "target": "Peters bil",
+          "known": "Peter's car"
+        },
+        {
+          "target": "min mors hus",
+          "known": "my mother's house"
+        }
+      ]
+    },
+    {
+      "heading": "No ending on the noun",
+      "body": "After these words the noun stands without \"the\".",
+      "examples": [
+        {
+          "target": "min bil",
+          "known": "my car (never \"min bilen\")"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Det er ___ bil. (my)",
+      "options": [
+        "mine",
+        "mit",
+        "min"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En bil\" takes \"min\"."
+    },
+    {
+      "prompt": "Det er ___ hus. (my)",
+      "options": [
+        "mine",
+        "mit",
+        "min"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et hus\" takes \"mit\"."
+    },
+    {
+      "prompt": "Hvor er ___ nøgler? (my)",
+      "options": [
+        "mit",
+        "min",
+        "mine"
+      ],
+      "correct_index": 2,
+      "explanation": "Several things take \"mine\"."
+    },
+    {
+      "prompt": "Er det ___ taske? (your)",
+      "options": [
+        "dit",
+        "din",
+        "dine"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En taske\" takes \"din\"."
+    },
+    {
+      "prompt": "Hvad er ___ navn? (your)",
+      "options": [
+        "dit",
+        "dine",
+        "din"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et navn\" takes \"dit\"."
+    },
+    {
+      "prompt": "Hvor bor ___ forældre? (your)",
+      "options": [
+        "dine",
+        "dit",
+        "din"
+      ],
+      "correct_index": 0,
+      "explanation": "Several people take \"dine\"."
+    },
+    {
+      "prompt": "___ kone er læge. (his)",
+      "options": [
+        "Hans",
+        "Ham",
+        "Han"
+      ],
+      "correct_index": 0,
+      "explanation": "\"His\" is \"hans\"."
+    },
+    {
+      "prompt": "___ bror hedder Ole. (her)",
+      "options": [
+        "Hendes",
+        "Hun",
+        "Hende"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Her\" with a noun is \"hendes\"."
+    },
+    {
+      "prompt": "___ hus er stort. (our)",
+      "options": [
+        "Os",
+        "Vores",
+        "Vi"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Our\" is \"vores\"."
+    },
+    {
+      "prompt": "___ børn er søde. (their)",
+      "options": [
+        "De",
+        "Dem",
+        "Deres"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Their\" is \"deres\"."
+    },
+    {
+      "prompt": "Er det ___ hund? (your, several people)",
+      "options": [
+        "jeres",
+        "jer",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "Several people's is \"jeres\"."
+    },
+    {
+      "prompt": "\"Anna's bike\" is ___.",
+      "options": [
+        "Annas cykel",
+        "Anna's cykel",
+        "cykel Anna"
+      ],
+      "correct_index": 0,
+      "explanation": "Add -s without an apostrophe."
+    },
+    {
+      "prompt": "Det er min ___.",
+      "options": [
+        "bog",
+        "en bog",
+        "bogen"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"min\" the noun has no \"the\"."
+    },
+    {
+      "prompt": "___ værelse er koldt. (my)",
+      "options": [
+        "Min",
+        "Mine",
+        "Mit"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Et værelse\" takes \"mit\"."
+    },
+    {
+      "prompt": "Jeg elsker ___ kat. (my)",
+      "options": [
+        "mit",
+        "mine",
+        "min"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En kat\" takes \"min\"."
+    },
+    {
+      "prompt": "Må jeg låne ___ blyant? (your)",
+      "options": [
+        "din",
+        "dine",
+        "dit"
+      ],
+      "correct_index": 0,
+      "explanation": "\"En blyant\" takes \"din\"."
+    },
+    {
+      "prompt": "Vi besøger ___ venner. (our)",
+      "options": [
+        "os",
+        "vores",
+        "vi"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Our\" never changes: vores."
+    }
+  ]
+}

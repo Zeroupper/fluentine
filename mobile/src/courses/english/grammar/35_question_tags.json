@@ -1,0 +1,538 @@
+{
+  "id": "question_tags",
+  "title": "Ugató kérdések: question tags",
+  "subtitle": "…isn't it? – ugye?",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Alapszabály: fordított polaritás",
+      "body": "Állító mondat után tagadó tag, tagadó mondat után állító tag. A tag a mondat segédigéjét ismétli meg.",
+      "examples": [
+        {
+          "target": "You are tired, aren't you?",
+          "known": "Fáradt vagy, ugye?"
+        },
+        {
+          "target": "She isn't here, is she?",
+          "known": "Nincs itt, ugye?"
+        }
+      ]
+    },
+    {
+      "heading": "Segédige a főigéből",
+      "body": "Ha nincs segédige, a do/does/did jelenik meg a tagben, a mondat igeidejének megfelelően.",
+      "examples": [
+        {
+          "target": "You like tea, don't you?",
+          "known": "Szereted a teát, ugye?"
+        },
+        {
+          "target": "He went home, didn't he?",
+          "known": "Hazament, ugye?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "You are coming, ___?",
+      "options": [
+        "aren't you",
+        "are you",
+        "don't you"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag: 'aren't you'."
+    },
+    {
+      "prompt": "She doesn't drive, ___?",
+      "options": [
+        "does she",
+        "doesn't she",
+        "is she"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag: 'does she'."
+    },
+    {
+      "prompt": "They went out, ___?",
+      "options": [
+        "didn't they",
+        "don't they",
+        "weren't they"
+      ],
+      "correct_index": 0,
+      "explanation": "Past simple tag: 'didn't they'."
+    },
+    {
+      "prompt": "He is working late, ___?",
+      "options": [
+        "isn't he",
+        "is he",
+        "doesn't he"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'is'."
+    },
+    {
+      "prompt": "You haven't finished your homework, ___?",
+      "options": [
+        "have you",
+        "haven't you",
+        "do you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'have'."
+    },
+    {
+      "prompt": "She will arrive tomorrow, ___?",
+      "options": [
+        "won't she",
+        "will she",
+        "doesn't she"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'will'."
+    },
+    {
+      "prompt": "They don't like pizza, ___?",
+      "options": [
+        "do they",
+        "don't they",
+        "are they"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'do'."
+    },
+    {
+      "prompt": "I am not late, ___?",
+      "options": [
+        "am I",
+        "aren't I",
+        "am not I"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'am'."
+    },
+    {
+      "prompt": "We have seen this film, ___?",
+      "options": [
+        "haven't we",
+        "have we",
+        "haven't they"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'have'."
+    },
+    {
+      "prompt": "It doesn't rain here often, ___?",
+      "options": [
+        "does it",
+        "doesn't it",
+        "rains it"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'does'."
+    },
+    {
+      "prompt": "You can swim very well, ___?",
+      "options": [
+        "can't you",
+        "can you",
+        "cannot you"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'can'."
+    },
+    {
+      "prompt": "She didn't call yesterday, ___?",
+      "options": [
+        "did she",
+        "didn't she",
+        "does she"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'did'."
+    },
+    {
+      "prompt": "We must go now, ___?",
+      "options": [
+        "mustn't we",
+        "must we",
+        "don't we"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'must'."
+    },
+    {
+      "prompt": "He hadn't arrived when we left, ___?",
+      "options": [
+        "had he",
+        "hadn't he",
+        "did he"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'had'."
+    },
+    {
+      "prompt": "You would help us, ___?",
+      "options": [
+        "wouldn't you",
+        "would you",
+        "will you"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'would'."
+    },
+    {
+      "prompt": "They shouldn't be here, ___?",
+      "options": [
+        "should they",
+        "shouldn't they",
+        "are they"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'should'."
+    },
+    {
+      "prompt": "I can't speak French, ___?",
+      "options": [
+        "can I",
+        "can't I",
+        "can you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'can'."
+    },
+    {
+      "prompt": "She has never been to London, ___?",
+      "options": [
+        "has she",
+        "hasn't she",
+        "have you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'has'."
+    },
+    {
+      "prompt": "You didn't see that movie, ___?",
+      "options": [
+        "did you",
+        "didn't you",
+        "have you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'did'."
+    },
+    {
+      "prompt": "He is not interested in sports, ___?",
+      "options": [
+        "is he",
+        "isn't he",
+        "does he"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'is'."
+    },
+    {
+      "prompt": "We will not be late, ___?",
+      "options": [
+        "will we",
+        "won't we",
+        "are we"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'will'."
+    },
+    {
+      "prompt": "They are playing in the garden, ___?",
+      "options": [
+        "aren't they",
+        "are they",
+        "don't they"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'are'."
+    },
+    {
+      "prompt": "You have finished the project, ___?",
+      "options": [
+        "haven't you",
+        "have you",
+        "haven't we"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'have'."
+    },
+    {
+      "prompt": "She doesn't want coffee, ___?",
+      "options": [
+        "does she",
+        "doesn't she",
+        "wants she"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'does'."
+    },
+    {
+      "prompt": "I am ready for the exam, ___?",
+      "options": [
+        "aren't I",
+        "am I",
+        "am not I"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó utókérdés; az 'I am' párja rendhagyó: 'aren't I?'"
+    },
+    {
+      "prompt": "He couldn't find his keys, ___?",
+      "options": [
+        "could he",
+        "couldn't he",
+        "did he"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'could'."
+    },
+    {
+      "prompt": "You should call your mother, ___?",
+      "options": [
+        "shouldn't you",
+        "should you",
+        "don't you"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'should'."
+    },
+    {
+      "prompt": "They haven't left yet, ___?",
+      "options": [
+        "have they",
+        "haven't they",
+        "did they"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'have'."
+    },
+    {
+      "prompt": "She will not attend the meeting, ___?",
+      "options": [
+        "will she",
+        "won't she",
+        "is she"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'will'."
+    },
+    {
+      "prompt": "We can do this together, ___?",
+      "options": [
+        "can't we",
+        "can we",
+        "don't we"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'can'."
+    },
+    {
+      "prompt": "I didn't break the vase, ___?",
+      "options": [
+        "did I",
+        "didn't I",
+        "have I"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'did'."
+    },
+    {
+      "prompt": "He has lived here for five years, ___?",
+      "options": [
+        "hasn't he",
+        "has he",
+        "doesn't he"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'has'."
+    },
+    {
+      "prompt": "You weren't at the party, ___?",
+      "options": [
+        "were you",
+        "weren't you",
+        "are you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'were'."
+    },
+    {
+      "prompt": "She would like some tea, ___?",
+      "options": [
+        "wouldn't she",
+        "would she",
+        "doesn't she"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'would'."
+    },
+    {
+      "prompt": "They are not coming to the party, ___?",
+      "options": [
+        "are they",
+        "aren't they",
+        "don't they"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'are'."
+    },
+    {
+      "prompt": "I have never tried sushi before, ___?",
+      "options": [
+        "have I",
+        "haven't I",
+        "haven't you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'have'."
+    },
+    {
+      "prompt": "You will be there on time, ___?",
+      "options": [
+        "won't you",
+        "will you",
+        "aren't you"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'will'."
+    },
+    {
+      "prompt": "He doesn't understand mathematics, ___?",
+      "options": [
+        "does he",
+        "doesn't he",
+        "understands he"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'does'."
+    },
+    {
+      "prompt": "We have been friends since childhood, ___?",
+      "options": [
+        "haven't we",
+        "have we",
+        "haven't they"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'have'."
+    },
+    {
+      "prompt": "She is studying hard for the test, ___?",
+      "options": [
+        "isn't she",
+        "is she",
+        "doesn't she"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'is'."
+    },
+    {
+      "prompt": "They didn't win the match, ___?",
+      "options": [
+        "did they",
+        "didn't they",
+        "have they"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'did'."
+    },
+    {
+      "prompt": "You can't play the piano, ___?",
+      "options": [
+        "can you",
+        "can't you",
+        "cannot you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'can'."
+    },
+    {
+      "prompt": "I will not forget this day, ___?",
+      "options": [
+        "will I",
+        "won't I",
+        "don't I"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'will'."
+    },
+    {
+      "prompt": "He has never seen a tiger, ___?",
+      "options": [
+        "has he",
+        "hasn't he",
+        "have you"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'has'."
+    },
+    {
+      "prompt": "You should have listened to me, ___?",
+      "options": [
+        "shouldn't you",
+        "should you",
+        "don't you"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'should'."
+    },
+    {
+      "prompt": "She doesn't like dark chocolate, ___?",
+      "options": [
+        "does she",
+        "doesn't she",
+        "dislikes she"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'does'."
+    },
+    {
+      "prompt": "We weren't supposed to be there, ___?",
+      "options": [
+        "were we",
+        "weren't we",
+        "are we"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'were'."
+    },
+    {
+      "prompt": "They will have arrived by tomorrow, ___?",
+      "options": [
+        "won't they",
+        "will they",
+        "haven't they"
+      ],
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó tag, és a segédige 'will'."
+    },
+    {
+      "prompt": "I couldn't solve the problem, ___?",
+      "options": [
+        "could I",
+        "couldn't I",
+        "can I"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'could'."
+    },
+    {
+      "prompt": "She is not going anywhere, ___?",
+      "options": [
+        "is she",
+        "isn't she",
+        "goes she"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadó mondat után állító tag, és a segédige 'is'."
+    }
+  ]
+}

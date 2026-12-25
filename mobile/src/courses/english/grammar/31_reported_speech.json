@@ -1,0 +1,538 @@
+{
+  "id": "reported_speech",
+  "title": "Függő beszéd: reported speech",
+  "subtitle": "She said she was tired – idézés",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Igeidő-eltolás (backshift)",
+      "body": "Függő beszédben az igeidő egy lépéssel hátrébb csúszik: present → past, past → past perfect, will → would.",
+      "examples": [
+        {
+          "target": "She said, \"I am tired.\" → She said she was tired.",
+          "known": "Azt mondta, fáradt."
+        },
+        {
+          "target": "He said, \"I will call.\" → He said he would call.",
+          "known": "Azt mondta, felhív."
+        }
+      ]
+    },
+    {
+      "heading": "say vs tell, névmások és idő",
+      "body": "'tell' után áll a személy (tell me), 'say' után nem. A névmások és időhatározók is igazodnak: now → then, today → that day.",
+      "examples": [
+        {
+          "target": "He told me he was busy.",
+          "known": "Azt mondta nekem, elfoglalt."
+        },
+        {
+          "target": "She said she lived there.",
+          "known": "Azt mondta, ott lakik."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "She said she ___ tired.",
+      "options": [
+        "is",
+        "was",
+        "will be"
+      ],
+      "correct_index": 1,
+      "explanation": "Backshift: present → past ('was')."
+    },
+    {
+      "prompt": "He ___ me that he was late.",
+      "options": [
+        "said",
+        "told",
+        "say"
+      ],
+      "correct_index": 1,
+      "explanation": "Személlyel: 'told me'."
+    },
+    {
+      "prompt": "They said they ___ come the next day.",
+      "options": [
+        "will",
+        "would",
+        "shall"
+      ],
+      "correct_index": 1,
+      "explanation": "will → would függő beszédben."
+    },
+    {
+      "prompt": "She told me that she ___ in London.",
+      "options": [
+        "lives",
+        "lived",
+        "will live"
+      ],
+      "correct_index": 1,
+      "explanation": "Függő beszédben present → past, így 'lived'."
+    },
+    {
+      "prompt": "He said he ___ the answer yesterday.",
+      "options": [
+        "knows",
+        "knew",
+        "has known"
+      ],
+      "correct_index": 1,
+      "explanation": "Függő beszédben az igeidő egy lépéssel hátrébb csúszik."
+    },
+    {
+      "prompt": "They told us they ___ to the party next week.",
+      "options": [
+        "go",
+        "went",
+        "would go"
+      ],
+      "correct_index": 2,
+      "explanation": "'Will go' helyett 'would go' a függő beszédben."
+    },
+    {
+      "prompt": "She ___ she was very happy.",
+      "options": [
+        "told",
+        "said",
+        "tells"
+      ],
+      "correct_index": 1,
+      "explanation": "'Say' után nem áll személy, így 'said' a helyes."
+    },
+    {
+      "prompt": "He told me he ___ finished his homework.",
+      "options": [
+        "has",
+        "had",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect → past perfect, így 'had'."
+    },
+    {
+      "prompt": "They said they ___ see us the following day.",
+      "options": [
+        "can",
+        "could",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "'Can' → 'could' a függő beszédben."
+    },
+    {
+      "prompt": "She told her friend that she ___ never been to Paris.",
+      "options": [
+        "has",
+        "had",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect → past perfect, így 'had'."
+    },
+    {
+      "prompt": "He ___ that he didn't like coffee.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ working on the project.",
+      "options": [
+        "are",
+        "were",
+        "be"
+      ],
+      "correct_index": 1,
+      "explanation": "Present continuous → past continuous, így 'were'."
+    },
+    {
+      "prompt": "She said she would ___ me ___ she got home.",
+      "options": [
+        "call / when",
+        "called / when",
+        "call / what"
+      ],
+      "correct_index": 0,
+      "explanation": "'Call me when' a megfelelő szerkezet."
+    },
+    {
+      "prompt": "He told me he ___ come to the meeting.",
+      "options": [
+        "can't",
+        "couldn't",
+        "won't"
+      ],
+      "correct_index": 1,
+      "explanation": "'Can't' → 'couldn't' a függő beszédben."
+    },
+    {
+      "prompt": "They said that day ___ beautiful.",
+      "options": [
+        "is",
+        "was",
+        "will be"
+      ],
+      "correct_index": 1,
+      "explanation": "'Today' → 'that day', present → past, így 'was'."
+    },
+    {
+      "prompt": "She told me that she ___ the book last night.",
+      "options": [
+        "reads",
+        "read",
+        "will read"
+      ],
+      "correct_index": 1,
+      "explanation": "Past simple marad past simple-nek, de kontextus miatt 'read'."
+    },
+    {
+      "prompt": "He ___ he was going to university.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ already eaten lunch.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect → past perfect, így 'had'."
+    },
+    {
+      "prompt": "She said she ___ her keys.",
+      "options": [
+        "loses",
+        "lost",
+        "has lost"
+      ],
+      "correct_index": 1,
+      "explanation": "Past simple a függő beszédben."
+    },
+    {
+      "prompt": "He told me that he ___ a new car the day before.",
+      "options": [
+        "has bought",
+        "had bought",
+        "buys"
+      ],
+      "correct_index": 1,
+      "explanation": "Függő beszédben egy idővel visszalépünk: 'bought' → 'had bought'."
+    },
+    {
+      "prompt": "They said they ___ understand the question.",
+      "options": [
+        "don't",
+        "didn't",
+        "won't"
+      ],
+      "correct_index": 1,
+      "explanation": "Present → past, így 'didn't'."
+    },
+    {
+      "prompt": "She told me she ___ buy a new car.",
+      "options": [
+        "will",
+        "would",
+        "is going to"
+      ],
+      "correct_index": 1,
+      "explanation": "'Will' → 'would' a függő beszédben."
+    },
+    {
+      "prompt": "He ___ that he had never seen such a thing.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ been waiting for hours.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect continuous → past perfect, így 'had'."
+    },
+    {
+      "prompt": "She said she ___ find her phone.",
+      "options": [
+        "can't",
+        "couldn't",
+        "won't"
+      ],
+      "correct_index": 1,
+      "explanation": "Present → past, 'can't' → 'couldn't'."
+    },
+    {
+      "prompt": "She said that she ___ ill that day.",
+      "options": [
+        "is",
+        "was",
+        "be"
+      ],
+      "correct_index": 1,
+      "explanation": "Függő beszédben egy idővel visszalépünk: 'am' → 'was'."
+    },
+    {
+      "prompt": "They said they ___ to school every day.",
+      "options": [
+        "go",
+        "went",
+        "will go"
+      ],
+      "correct_index": 1,
+      "explanation": "Szokás kifejezésében is igeidő-eltolás történik."
+    },
+    {
+      "prompt": "She told her mother she ___ tired.",
+      "options": [
+        "is",
+        "am",
+        "was"
+      ],
+      "correct_index": 2,
+      "explanation": "Present → past, így 'was'."
+    },
+    {
+      "prompt": "He ___ he couldn't come.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ the news.",
+      "options": [
+        "hear",
+        "heard",
+        "will hear"
+      ],
+      "correct_index": 1,
+      "explanation": "Past simple a függő beszédben."
+    },
+    {
+      "prompt": "She said she ___ tasted sushi before.",
+      "options": [
+        "had never",
+        "has never",
+        "never has"
+      ],
+      "correct_index": 0,
+      "explanation": "Present perfect → past perfect, így 'had never'."
+    },
+    {
+      "prompt": "He told me that ___ was his birthday.",
+      "options": [
+        "tomorrow",
+        "the next day",
+        "next day"
+      ],
+      "correct_index": 1,
+      "explanation": "Időhatározók is változnak: 'tomorrow' → 'the next day'."
+    },
+    {
+      "prompt": "They said they ___ go to the cinema that evening.",
+      "options": [
+        "would",
+        "will",
+        "are going to"
+      ],
+      "correct_index": 0,
+      "explanation": "'Will' → 'would' a függő beszédben."
+    },
+    {
+      "prompt": "She told me she ___ never done that before.",
+      "options": [
+        "has",
+        "had",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect → past perfect."
+    },
+    {
+      "prompt": "He ___ that the weather was nice.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ arrive by midnight.",
+      "options": [
+        "will",
+        "would",
+        "shall"
+      ],
+      "correct_index": 1,
+      "explanation": "'Will' → 'would' a függő beszédben."
+    },
+    {
+      "prompt": "She said she ___ like chocolate.",
+      "options": [
+        "doesn't",
+        "didn't",
+        "won't"
+      ],
+      "correct_index": 1,
+      "explanation": "Present → past, így 'didn't'."
+    },
+    {
+      "prompt": "He told me that he ___ his keys the day before.",
+      "options": [
+        "has lost",
+        "had lost",
+        "loses"
+      ],
+      "correct_index": 1,
+      "explanation": "Függő beszédben egy idővel visszalépünk: 'lost' → 'had lost'."
+    },
+    {
+      "prompt": "They said they ___ playing football when I called.",
+      "options": [
+        "are",
+        "were",
+        "will be"
+      ],
+      "correct_index": 1,
+      "explanation": "Present continuous → past continuous, így 'were'."
+    },
+    {
+      "prompt": "She told him she ___ study all night.",
+      "options": [
+        "will",
+        "would",
+        "is going to"
+      ],
+      "correct_index": 1,
+      "explanation": "'Will' → 'would' a függő beszédben."
+    },
+    {
+      "prompt": "He ___ he was sorry.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ already seen that film.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect → past perfect."
+    },
+    {
+      "prompt": "She said she ___ go if she had time.",
+      "options": [
+        "would",
+        "will",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Feltételes mód függő beszédben."
+    },
+    {
+      "prompt": "He told me that ___ was sunny.",
+      "options": [
+        "today",
+        "that day",
+        "this day"
+      ],
+      "correct_index": 1,
+      "explanation": "'Today' → 'that day' az időhatározó-eltolás."
+    },
+    {
+      "prompt": "They said they ___ been to Japan.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Present perfect → past perfect, így 'had'."
+    },
+    {
+      "prompt": "She told me she ___ understand the instructions.",
+      "options": [
+        "doesn't",
+        "didn't",
+        "won't"
+      ],
+      "correct_index": 1,
+      "explanation": "Present → past, így 'didn't'."
+    },
+    {
+      "prompt": "He ___ that he would help us.",
+      "options": [
+        "told",
+        "said",
+        "said me"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
+    },
+    {
+      "prompt": "They told us they ___ there the week before.",
+      "options": [
+        "were",
+        "are",
+        "will be"
+      ],
+      "correct_index": 0,
+      "explanation": "'Last week' → 'the week before', és az ige múlt időben áll: 'were'."
+    },
+    {
+      "prompt": "She told me that she ___ to call me the next day.",
+      "options": [
+        "will",
+        "would",
+        "is going"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'will' igeidő a függő beszédben 'would'-ra változik (igeidő-eltolás)."
+    },
+    {
+      "prompt": "He said that ___ was raining when he arrived home.",
+      "options": [
+        "it",
+        "that",
+        "this"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'it' a weather/időjárás kifejezésekben használandó, nem pedig 'that' vagy 'this'."
+    }
+  ]
+}

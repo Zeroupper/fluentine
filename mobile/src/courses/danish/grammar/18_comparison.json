@@ -1,0 +1,222 @@
+{
+  "id": "comparison",
+  "title": "Større, størst",
+  "subtitle": "Comparing things",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "-ere and -est",
+      "body": "Most adjectives take -ere and -est.",
+      "examples": [
+        {
+          "target": "billig – billigere – billigst",
+          "known": "cheap – cheaper – cheapest"
+        },
+        {
+          "target": "varm – varmere – varmest",
+          "known": "warm – warmer – warmest"
+        }
+      ]
+    },
+    {
+      "heading": "Than is end",
+      "body": "",
+      "examples": [
+        {
+          "target": "Min bil er ældre end din.",
+          "known": "My car is older than yours."
+        },
+        {
+          "target": "Han er lige så høj som mig.",
+          "known": "He is as tall as me."
+        }
+      ]
+    },
+    {
+      "heading": "Irregular ones",
+      "body": "god – bedre – bedst, dårlig – værre – værst, stor – større – størst, ung – yngre – yngst, gammel – ældre – ældst, lang – længere – længst, lille – mindre – mindst, mange – flere – flest, meget – mere – mest.",
+      "examples": [
+        {
+          "target": "Hun er yngre end mig.",
+          "known": "She is younger than me."
+        },
+        {
+          "target": "Det er den bedste film.",
+          "known": "It is the best film."
+        }
+      ]
+    },
+    {
+      "heading": "Mere and mest",
+      "body": "Long words and words like \"dansk\" use mere and mest.",
+      "examples": [
+        {
+          "target": "mere interessant, mest interessant",
+          "known": "more interesting, most interesting"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Min bror er ___ end mig. (old)",
+      "options": [
+        "ældre",
+        "mere gammel",
+        "gammelere"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Gammel\" becomes \"ældre\"."
+    },
+    {
+      "prompt": "Bussen er ___ end toget. (cheap)",
+      "options": [
+        "mere billig",
+        "billigst",
+        "billigere"
+      ],
+      "correct_index": 2,
+      "explanation": "Add -ere: billigere."
+    },
+    {
+      "prompt": "Hun er højere ___ mig.",
+      "options": [
+        "end",
+        "som",
+        "en"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Than\" is \"end\"."
+    },
+    {
+      "prompt": "Han er lige så stor ___ sin far.",
+      "options": [
+        "end",
+        "så",
+        "som"
+      ],
+      "correct_index": 2,
+      "explanation": "\"As ... as\" is \"lige så ... som\"."
+    },
+    {
+      "prompt": "Kaffen her er ___. (good)",
+      "options": [
+        "godere",
+        "bedre",
+        "mere god"
+      ],
+      "correct_index": 1,
+      "explanation": "\"God\" becomes \"bedre\"."
+    },
+    {
+      "prompt": "Det er den ___ by i landet. (biggest)",
+      "options": [
+        "større",
+        "største",
+        "storeste"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Stor\" becomes \"størst\", and -e after \"den\"."
+    },
+    {
+      "prompt": "Bogen er ___ end filmen. (interesting)",
+      "options": [
+        "mest interessant",
+        "interessantere",
+        "mere interessant"
+      ],
+      "correct_index": 2,
+      "explanation": "Long words use \"mere\"."
+    },
+    {
+      "prompt": "I dag er det ___ end i går. (warm)",
+      "options": [
+        "mere varm",
+        "varmest",
+        "varmere"
+      ],
+      "correct_index": 2,
+      "explanation": "Add -ere: varmere."
+    },
+    {
+      "prompt": "Hun er den ___ i klassen. (youngest)",
+      "options": [
+        "yngre",
+        "ungeste",
+        "yngste"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Ung\" becomes \"yngst\", and -e after \"den\"."
+    },
+    {
+      "prompt": "Mit hus er ___ end dit. (small)",
+      "options": [
+        "småere",
+        "lillere",
+        "mindre"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Lille\" becomes \"mindre\"."
+    },
+    {
+      "prompt": "Vejret bliver ___. (worse)",
+      "options": [
+        "dårligst",
+        "værre",
+        "mere dårlig"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Dårlig\" becomes \"værre\"."
+    },
+    {
+      "prompt": "Han har ___ penge end mig. (much)",
+      "options": [
+        "mest",
+        "flere",
+        "meget"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Penge\" is plural in Danish: flere penge."
+    },
+    {
+      "prompt": "Hvem har ___ bøger? (the most)",
+      "options": [
+        "mest",
+        "mange",
+        "flest"
+      ],
+      "correct_index": 2,
+      "explanation": "The most of things you can count: flest."
+    },
+    {
+      "prompt": "Det tager ___ tid. (more)",
+      "options": [
+        "mere",
+        "mest",
+        "flere"
+      ],
+      "correct_index": 0,
+      "explanation": "Time is not counted here: mere tid."
+    },
+    {
+      "prompt": "Vejen er ___ end jeg troede. (long)",
+      "options": [
+        "mere lang",
+        "længere",
+        "langere"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Lang\" becomes \"længere\"."
+    },
+    {
+      "prompt": "Jeg kan ___ lide te. (best)",
+      "options": [
+        "bedst",
+        "bedre",
+        "god"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Like best\" is \"bedst lide\"."
+    }
+  ]
+}

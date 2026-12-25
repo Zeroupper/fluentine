@@ -1,0 +1,220 @@
+{
+  "id": "position",
+  "title": "Ligger, står, sidder",
+  "subtitle": "Where things lie and stand",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Things lie, stand or sit",
+      "body": "Where English says \"is\", Danish likes to say how: flat things lie (ligger), upright things stand (står), things that are fixed or people on chairs sit (sidder).",
+      "examples": [
+        {
+          "target": "Bogen ligger på bordet.",
+          "known": "The book is on the table."
+        },
+        {
+          "target": "Flasken står i køleskabet.",
+          "known": "The bottle is in the fridge."
+        },
+        {
+          "target": "Nøglen sidder i døren.",
+          "known": "The key is in the door."
+        },
+        {
+          "target": "Byen ligger ved havet.",
+          "known": "The town is by the sea."
+        }
+      ]
+    },
+    {
+      "heading": "Putting them there",
+      "body": "at lægge (put flat), at stille (put upright), at sætte (set).",
+      "examples": [
+        {
+          "target": "Jeg lægger bogen på bordet.",
+          "known": "I put the book on the table."
+        },
+        {
+          "target": "Hun stiller flasken i køleskabet.",
+          "known": "She puts the bottle in the fridge."
+        }
+      ]
+    },
+    {
+      "heading": "Moving and being",
+      "body": "Small words of place have a short form for movement and one with -e for being there: hjem – hjemme, ud – ude, ind – inde, op – oppe, ned – nede, hen – henne.",
+      "examples": [
+        {
+          "target": "Jeg går hjem.",
+          "known": "I am going home."
+        },
+        {
+          "target": "Jeg er hjemme.",
+          "known": "I am at home."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Avisen ___ på gulvet.",
+      "options": [
+        "ligger",
+        "står",
+        "sidder"
+      ],
+      "correct_index": 0,
+      "explanation": "Flat things lie: ligger."
+    },
+    {
+      "prompt": "Bilen ___ i garagen.",
+      "options": [
+        "sidder",
+        "lægger",
+        "står"
+      ],
+      "correct_index": 2,
+      "explanation": "A car stands on its wheels: står."
+    },
+    {
+      "prompt": "Hun ___ på en stol. (sits)",
+      "options": [
+        "sidder",
+        "ligger",
+        "står"
+      ],
+      "correct_index": 0,
+      "explanation": "On a chair you sit."
+    },
+    {
+      "prompt": "København ___ på Sjælland.",
+      "options": [
+        "står",
+        "sidder",
+        "ligger"
+      ],
+      "correct_index": 2,
+      "explanation": "Towns lie: ligger."
+    },
+    {
+      "prompt": "Jeg ___ bogen på bordet. (put)",
+      "options": [
+        "står",
+        "lægger",
+        "ligger"
+      ],
+      "correct_index": 1,
+      "explanation": "Putting something flat: lægger."
+    },
+    {
+      "prompt": "Jeg skal ___. (home)",
+      "options": [
+        "hjemme",
+        "hjemmet",
+        "hjem"
+      ],
+      "correct_index": 2,
+      "explanation": "Movement: hjem."
+    },
+    {
+      "prompt": "Hun er ___. (at home)",
+      "options": [
+        "til hjem",
+        "hjem",
+        "hjemme"
+      ],
+      "correct_index": 2,
+      "explanation": "Being there: hjemme."
+    },
+    {
+      "prompt": "Børnene leger ___ i haven. (out)",
+      "options": [
+        "ude",
+        "uden",
+        "ud"
+      ],
+      "correct_index": 0,
+      "explanation": "Being there: ude."
+    },
+    {
+      "prompt": "Kom ___! (in)",
+      "options": [
+        "ind",
+        "inde",
+        "i"
+      ],
+      "correct_index": 0,
+      "explanation": "Movement: ind."
+    },
+    {
+      "prompt": "Vi sidder ___ i stuen. (in)",
+      "options": [
+        "inde",
+        "inden",
+        "ind"
+      ],
+      "correct_index": 0,
+      "explanation": "Being there: inde."
+    },
+    {
+      "prompt": "Katten er ___ i træet. (up)",
+      "options": [
+        "over",
+        "op",
+        "oppe"
+      ],
+      "correct_index": 2,
+      "explanation": "Being there: oppe."
+    },
+    {
+      "prompt": "Gå ___ ad trappen! (down)",
+      "options": [
+        "nede",
+        "ned",
+        "under"
+      ],
+      "correct_index": 1,
+      "explanation": "Movement: ned."
+    },
+    {
+      "prompt": "Glasset ___ på bordet.",
+      "options": [
+        "ligger",
+        "sidder",
+        "står"
+      ],
+      "correct_index": 2,
+      "explanation": "Upright things stand: står."
+    },
+    {
+      "prompt": "Han ___ i sengen og sover.",
+      "options": [
+        "lægger",
+        "står",
+        "ligger"
+      ],
+      "correct_index": 2,
+      "explanation": "In bed you lie: ligger. \"Lægger\" is putting."
+    },
+    {
+      "prompt": "Hun ___ vasen på hylden. (put)",
+      "options": [
+        "ligger",
+        "stiller",
+        "står"
+      ],
+      "correct_index": 1,
+      "explanation": "Putting something upright: stiller."
+    },
+    {
+      "prompt": "Hvornår kommer du ___? (home)",
+      "options": [
+        "hjemme",
+        "hjem",
+        "i hjem"
+      ],
+      "correct_index": 1,
+      "explanation": "Movement: hjem."
+    }
+  ]
+}

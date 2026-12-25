@@ -1,0 +1,230 @@
+{
+  "id": "perfect",
+  "title": "Har spist, er gået",
+  "subtitle": "Have done",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Har plus the verb",
+      "body": "Take \"har\" and the form that ends in -et or -t.",
+      "examples": [
+        {
+          "target": "Jeg har arbejdet.",
+          "known": "I have worked."
+        },
+        {
+          "target": "Hun har spist.",
+          "known": "She has eaten."
+        },
+        {
+          "target": "Vi har set filmen.",
+          "known": "We have seen the film."
+        }
+      ]
+    },
+    {
+      "heading": "Er with going and becoming",
+      "body": "When somebody has moved to another place, or something has changed, Danish says \"er\" instead of \"har\".",
+      "examples": [
+        {
+          "target": "Hun er gået.",
+          "known": "She has left."
+        },
+        {
+          "target": "De er kommet.",
+          "known": "They have come."
+        },
+        {
+          "target": "Han er blevet gammel.",
+          "known": "He has become old."
+        }
+      ]
+    },
+    {
+      "heading": "Past or perfect?",
+      "body": "With a finished time (\"i går\", \"sidste år\") use the past, as in English.",
+      "examples": [
+        {
+          "target": "Jeg så hende i går.",
+          "known": "I saw her yesterday."
+        },
+        {
+          "target": "Jeg har set hende før.",
+          "known": "I have seen her before."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg har ___. (eat)",
+      "options": [
+        "spist",
+        "spiste",
+        "spiset"
+      ],
+      "correct_index": 0,
+      "explanation": "The form after \"har\" is \"spist\"."
+    },
+    {
+      "prompt": "Hun har ___ hele dagen. (work)",
+      "options": [
+        "arbejdt",
+        "arbejdet",
+        "arbejdede"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Arbejde\" becomes \"arbejdet\"."
+    },
+    {
+      "prompt": "Toget ___ kørt.",
+      "options": [
+        "har",
+        "er",
+        "bliver"
+      ],
+      "correct_index": 1,
+      "explanation": "It has moved away, so use \"er\"."
+    },
+    {
+      "prompt": "De ___ gået hjem.",
+      "options": [
+        "blev",
+        "har",
+        "er"
+      ],
+      "correct_index": 2,
+      "explanation": "Going somewhere takes \"er\"."
+    },
+    {
+      "prompt": "Vi ___ set filmen.",
+      "options": [
+        "er",
+        "har",
+        "blev"
+      ],
+      "correct_index": 1,
+      "explanation": "Seeing is no movement: har."
+    },
+    {
+      "prompt": "Han ___ blevet syg.",
+      "options": [
+        "er",
+        "har",
+        "bliver"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Blive\" is a change and takes \"er\"."
+    },
+    {
+      "prompt": "Jeg ___ købt en bil.",
+      "options": [
+        "bliver",
+        "har",
+        "er"
+      ],
+      "correct_index": 1,
+      "explanation": "Buying takes \"har\"."
+    },
+    {
+      "prompt": "Hun ___ kommet for sent.",
+      "options": [
+        "har",
+        "gør",
+        "er"
+      ],
+      "correct_index": 2,
+      "explanation": "Coming takes \"er\"."
+    },
+    {
+      "prompt": "Har du ___ brevet? (write)",
+      "options": [
+        "skrevet",
+        "skrivet",
+        "skrev"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Skrive\" becomes \"skrevet\"."
+    },
+    {
+      "prompt": "Jeg har aldrig ___ i Norge. (be)",
+      "options": [
+        "værede",
+        "været",
+        "var"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Være\" becomes \"været\"."
+    },
+    {
+      "prompt": "Hvad har du ___? (do)",
+      "options": [
+        "gjort",
+        "gøret",
+        "gjorde"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Gøre\" becomes \"gjort\"."
+    },
+    {
+      "prompt": "Jeg ___ hende i går. (see)",
+      "options": [
+        "har set",
+        "er set",
+        "så"
+      ],
+      "correct_index": 2,
+      "explanation": "\"I går\" is a finished time: use the past."
+    },
+    {
+      "prompt": "Vi ___ i Paris sidste år. (be)",
+      "options": [
+        "er været",
+        "har været",
+        "var"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Sidste år\" is a finished time: use the past."
+    },
+    {
+      "prompt": "Har I ___ nøglen? (find)",
+      "options": [
+        "findet",
+        "fandt",
+        "fundet"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Finde\" becomes \"fundet\"."
+    },
+    {
+      "prompt": "Hun har ___ mig en gave. (give)",
+      "options": [
+        "gaven",
+        "givet",
+        "gav"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Give\" becomes \"givet\"."
+    },
+    {
+      "prompt": "Han ___ rejst til Spanien.",
+      "options": [
+        "har",
+        "er",
+        "blev"
+      ],
+      "correct_index": 1,
+      "explanation": "He has left for another place: er."
+    },
+    {
+      "prompt": "Jeg har ikke ___ det. (say)",
+      "options": [
+        "sagt",
+        "sagde",
+        "siget"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Sige\" becomes \"sagt\"."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "when",
+  "title": "Når, da, hvis",
+  "subtitle": "When and if",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Two words for \"when\"",
+      "body": "\"Da\" is for one time in the past. \"Når\" is for the future and for everything that happens again and again.",
+      "examples": [
+        {
+          "target": "Da jeg var barn, boede vi i Odense.",
+          "known": "When I was a child, we lived in Odense."
+        },
+        {
+          "target": "Når jeg kommer hjem, spiser jeg.",
+          "known": "When I get home, I eat."
+        },
+        {
+          "target": "Når det regnede, legede vi inde.",
+          "known": "Whenever it rained, we played inside."
+        }
+      ]
+    },
+    {
+      "heading": "In questions: hvornår",
+      "body": "",
+      "examples": [
+        {
+          "target": "Hvornår kommer du?",
+          "known": "When are you coming?"
+        }
+      ]
+    },
+    {
+      "heading": "Hvis is if",
+      "body": "Use \"hvis\" when it is not certain.",
+      "examples": [
+        {
+          "target": "Hvis det regner, bliver vi hjemme.",
+          "known": "If it rains, we stay at home."
+        }
+      ]
+    },
+    {
+      "heading": "The verb after it",
+      "body": "When a sentence starts with such a part, the main verb comes right after it.",
+      "examples": [
+        {
+          "target": "Når du er klar, går vi.",
+          "known": "When you are ready, we go."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ jeg var barn, havde vi en hund.",
+      "options": [
+        "Når",
+        "Da",
+        "Hvornår"
+      ],
+      "correct_index": 1,
+      "explanation": "One period in the past: da."
+    },
+    {
+      "prompt": "___ jeg kommer hjem, ringer jeg til dig.",
+      "options": [
+        "Da",
+        "Hvornår",
+        "Når"
+      ],
+      "correct_index": 2,
+      "explanation": "In the future: når."
+    },
+    {
+      "prompt": "___ kommer toget?",
+      "options": [
+        "Hvornår",
+        "Når",
+        "Da"
+      ],
+      "correct_index": 0,
+      "explanation": "In a question \"when\" is \"hvornår\"."
+    },
+    {
+      "prompt": "___ det regner i morgen, bliver vi hjemme.",
+      "options": [
+        "Hvis",
+        "Hvornår",
+        "Da"
+      ],
+      "correct_index": 0,
+      "explanation": "It is not certain: hvis."
+    },
+    {
+      "prompt": "___ hun så ham, smilede hun. (once)",
+      "options": [
+        "Hvis",
+        "Når",
+        "Da"
+      ],
+      "correct_index": 2,
+      "explanation": "One time in the past: da."
+    },
+    {
+      "prompt": "___ jeg er træt, drikker jeg kaffe. (every time)",
+      "options": [
+        "Da",
+        "Når",
+        "Hvornår"
+      ],
+      "correct_index": 1,
+      "explanation": "Again and again: når."
+    },
+    {
+      "prompt": "Da vi kom hjem, ___ vi mad.",
+      "options": [
+        "lavede",
+        "vi lavede",
+        "har"
+      ],
+      "correct_index": 0,
+      "explanation": "The main verb comes right after the comma."
+    },
+    {
+      "prompt": "Hvis du er syg, ___ blive hjemme.",
+      "options": [
+        "du",
+        "du skal",
+        "skal du"
+      ],
+      "correct_index": 2,
+      "explanation": "The main verb comes right after the comma."
+    },
+    {
+      "prompt": "Jeg blev glad, ___ du ringede i går.",
+      "options": [
+        "hvis",
+        "når",
+        "da"
+      ],
+      "correct_index": 2,
+      "explanation": "One time in the past: da."
+    },
+    {
+      "prompt": "Jeg bliver glad, ___ du ringer. (every time)",
+      "options": [
+        "da",
+        "når",
+        "hvornår"
+      ],
+      "correct_index": 1,
+      "explanation": "Again and again: når."
+    },
+    {
+      "prompt": "___ du vil, kan du komme med.",
+      "options": [
+        "Hvis",
+        "Hvornår",
+        "Da"
+      ],
+      "correct_index": 0,
+      "explanation": "It is not certain: hvis."
+    },
+    {
+      "prompt": "Ved du, ___ filmen begynder?",
+      "options": [
+        "da",
+        "hvornår",
+        "når"
+      ],
+      "correct_index": 1,
+      "explanation": "A question inside a sentence: hvornår."
+    },
+    {
+      "prompt": "___ jeg var ung, rejste jeg meget.",
+      "options": [
+        "Da",
+        "Når",
+        "Hvis"
+      ],
+      "correct_index": 0,
+      "explanation": "One period in the past: da."
+    },
+    {
+      "prompt": "Når sommeren kommer, ___ til stranden.",
+      "options": [
+        "tager vi",
+        "vi tager",
+        "vi"
+      ],
+      "correct_index": 0,
+      "explanation": "The main verb comes right after the comma."
+    },
+    {
+      "prompt": "Vi kan gå, ___ du er færdig.",
+      "options": [
+        "hvornår",
+        "når",
+        "da"
+      ],
+      "correct_index": 1,
+      "explanation": "In the future: når."
+    },
+    {
+      "prompt": "___ jeg havde penge, ville jeg rejse.",
+      "options": [
+        "Hvis",
+        "Når",
+        "Da"
+      ],
+      "correct_index": 0,
+      "explanation": "It is only imagined: hvis."
+    }
+  ]
+}

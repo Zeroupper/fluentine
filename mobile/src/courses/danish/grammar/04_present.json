@@ -1,0 +1,226 @@
+{
+  "id": "present",
+  "title": "Jeg spiser",
+  "subtitle": "One ending for everybody",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Add -r",
+      "body": "Take the dictionary form (\"at spise\") and add -r. The ending is the same for every person: no \"he eats\" against \"I eat\".",
+      "examples": [
+        {
+          "target": "at spise – jeg spiser",
+          "known": "to eat – I eat"
+        },
+        {
+          "target": "at bo – hun bor",
+          "known": "to live – she lives"
+        },
+        {
+          "target": "at komme – vi kommer",
+          "known": "to come – we come"
+        }
+      ]
+    },
+    {
+      "heading": "No \"am eating\"",
+      "body": "Danish has only one present. \"Jeg spiser\" is both \"I eat\" and \"I am eating\".",
+      "examples": [
+        {
+          "target": "Hun læser en bog.",
+          "known": "She is reading a book."
+        },
+        {
+          "target": "Hun læser hver dag.",
+          "known": "She reads every day."
+        }
+      ]
+    },
+    {
+      "heading": "A few that are different",
+      "body": "at være – er, at have – har, at gøre – gør, at vide – ved.",
+      "examples": [
+        {
+          "target": "Jeg ved det ikke.",
+          "known": "I don't know."
+        },
+        {
+          "target": "Hvad gør du?",
+          "known": "What are you doing?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg ___ i København.",
+      "options": [
+        "bo",
+        "bore",
+        "bor"
+      ],
+      "correct_index": 2,
+      "explanation": "Add -r to \"bo\": bor."
+    },
+    {
+      "prompt": "Hun ___ morgenmad.",
+      "options": [
+        "spis",
+        "spiser",
+        "spise"
+      ],
+      "correct_index": 1,
+      "explanation": "Add -r to \"spise\": spiser."
+    },
+    {
+      "prompt": "De ___ dansk.",
+      "options": [
+        "tale",
+        "tales",
+        "taler"
+      ],
+      "correct_index": 2,
+      "explanation": "The ending is -r for \"they\" as well."
+    },
+    {
+      "prompt": "Vi ___ en film.",
+      "options": [
+        "se",
+        "seer",
+        "ser"
+      ],
+      "correct_index": 2,
+      "explanation": "Add -r to \"se\": ser."
+    },
+    {
+      "prompt": "\"I am reading\" is ___.",
+      "options": [
+        "jeg læser",
+        "jeg er læser",
+        "jeg er læse"
+      ],
+      "correct_index": 0,
+      "explanation": "Danish has no \"am reading\": just \"jeg læser\"."
+    },
+    {
+      "prompt": "\"He is working\" is ___.",
+      "options": [
+        "han arbejde",
+        "han arbejder",
+        "han er arbejder"
+      ],
+      "correct_index": 1,
+      "explanation": "One present for both: han arbejder."
+    },
+    {
+      "prompt": "Jeg ___ det ikke. (know)",
+      "options": [
+        "vider",
+        "vide",
+        "ved"
+      ],
+      "correct_index": 2,
+      "explanation": "\"At vide\" is irregular: jeg ved."
+    },
+    {
+      "prompt": "Hun ___ to børn.",
+      "options": [
+        "har",
+        "haver",
+        "have"
+      ],
+      "correct_index": 0,
+      "explanation": "\"At have\" is irregular: har."
+    },
+    {
+      "prompt": "Hvad ___ du? (do)",
+      "options": [
+        "gør",
+        "gører",
+        "gøre"
+      ],
+      "correct_index": 0,
+      "explanation": "\"At gøre\" is irregular: gør."
+    },
+    {
+      "prompt": "Toget ___ klokken otte.",
+      "options": [
+        "komme",
+        "kommer",
+        "kom"
+      ],
+      "correct_index": 1,
+      "explanation": "Add -r: kommer."
+    },
+    {
+      "prompt": "Hvad ___ hun?",
+      "options": [
+        "siger",
+        "sigers",
+        "sige"
+      ],
+      "correct_index": 0,
+      "explanation": "Add -r: siger."
+    },
+    {
+      "prompt": "Børnene ___ i haven.",
+      "options": [
+        "leger",
+        "lege",
+        "leges"
+      ],
+      "correct_index": 0,
+      "explanation": "Add -r, for several people as well."
+    },
+    {
+      "prompt": "Vi ___ kaffe om morgenen.",
+      "options": [
+        "drik",
+        "drikker",
+        "drikke"
+      ],
+      "correct_index": 1,
+      "explanation": "Add -r: drikker."
+    },
+    {
+      "prompt": "Jeg ___ i skole.",
+      "options": [
+        "gå",
+        "gåer",
+        "går"
+      ],
+      "correct_index": 2,
+      "explanation": "Add -r to \"gå\": går."
+    },
+    {
+      "prompt": "Min bror ___ bil.",
+      "options": [
+        "kører",
+        "køre",
+        "kør"
+      ],
+      "correct_index": 0,
+      "explanation": "Add -r: kører."
+    },
+    {
+      "prompt": "\"They live in Denmark\" is ___.",
+      "options": [
+        "De bo i Danmark",
+        "De bor i Danmark",
+        "De er bor i Danmark"
+      ],
+      "correct_index": 1,
+      "explanation": "One word, with -r: bor."
+    },
+    {
+      "prompt": "Hun ___ altid hjemme klokken fem.",
+      "options": [
+        "er",
+        "være",
+        "bliver er"
+      ],
+      "correct_index": 0,
+      "explanation": "\"At være\" is irregular: er."
+    }
+  ]
+}

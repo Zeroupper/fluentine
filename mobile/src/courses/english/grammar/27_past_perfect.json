@@ -1,0 +1,538 @@
+{
+  "id": "past_perfect",
+  "title": "Régmúlt: past perfect és elbeszélő idők",
+  "subtitle": "had done – a múlt előtti múlt",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Képzés: had + 3. alak",
+      "body": "A past perfect (had + past participle) egy MÁSIK múltbeli esemény ELŐTT lezajlott cselekvést fejez ki.",
+      "examples": [
+        {
+          "target": "The train had left when we arrived.",
+          "known": "A vonat elment, mire odaértünk."
+        },
+        {
+          "target": "She had eaten before I came.",
+          "known": "Evett, mielőtt megjöttem."
+        }
+      ]
+    },
+    {
+      "heading": "Sorrend elbeszélésben",
+      "body": "Elbeszélésben a past perfect jelzi, mi történt korábban, a past simple a fő eseménysort. Gyakori szavak: before, after, already, when.",
+      "examples": [
+        {
+          "target": "After he had finished, he left.",
+          "known": "Miután befejezte, elment."
+        },
+        {
+          "target": "I had never seen it before.",
+          "known": "Sosem láttam korábban."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "When we arrived, the film ___ already started.",
+      "options": [
+        "has",
+        "had",
+        "was"
+      ],
+      "correct_index": 1,
+      "explanation": "Korábbi múltbeli esemény: past perfect 'had'."
+    },
+    {
+      "prompt": "She ___ eaten before the guests came.",
+      "options": [
+        "had",
+        "has",
+        "was"
+      ],
+      "correct_index": 0,
+      "explanation": "'had' + 3. alak a korábbi cselekvéshez."
+    },
+    {
+      "prompt": "He had ___ the book before the exam.",
+      "options": [
+        "read",
+        "reading",
+        "reads"
+      ],
+      "correct_index": 0,
+      "explanation": "had + past participle: 'read'."
+    },
+    {
+      "prompt": "By the time she called, I ___ already left the office.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + past participle a múltban megelőzött cselekvéshez."
+    },
+    {
+      "prompt": "After he ___ finished his work, he went home.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect szerkezetben 'had' szükséges az előző cselekvéshez."
+    },
+    {
+      "prompt": "They realized they ___ forgotten the keys at home.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Felismerés múltban: past perfect 'had' + forgotten."
+    },
+    {
+      "prompt": "Before the rain started, we ___ already finished playing.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'Before' jelzi, hogy a past perfect a múltbeli sorrend jelölésére szolgál."
+    },
+    {
+      "prompt": "She told me she ___ never been to Paris before.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Közvetett beszédben past perfect 'had' szükséges."
+    },
+    {
+      "prompt": "The train ___ left when we arrived at the station.",
+      "options": [
+        "have already",
+        "has already",
+        "had already"
+      ],
+      "correct_index": 2,
+      "explanation": "Past perfect: 'had already' + 3. alak, a korábbi eseményre."
+    },
+    {
+      "prompt": "He said that he ___ seen that film three times.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect múltban történt cselekvésre: 'had' + seen."
+    },
+    {
+      "prompt": "By noon, the children ___ eaten all the cake.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'By noon' timeframe: past perfect 'had' + eaten."
+    },
+    {
+      "prompt": "She ___ already called the doctor before her mother arrived.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect sorrend: 'had' jelzi az előbbi cselekvést."
+    },
+    {
+      "prompt": "When the police arrived, the burglar ___ already escaped.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + escaped a korábban történt cselekvéshez."
+    },
+    {
+      "prompt": "They didn't know that I ___ finished the project.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadott múltbeli tudatlanság: past perfect 'had'."
+    },
+    {
+      "prompt": "After she ___ washed the dishes, she watched TV.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + washed az első cselekvéshez."
+    },
+    {
+      "prompt": "The teacher asked if we ___ done our homework.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli kérdés: past perfect 'had' + done."
+    },
+    {
+      "prompt": "I realized I ___ made a terrible mistake.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltban történt felismerés: past perfect 'had' + made."
+    },
+    {
+      "prompt": "Once they ___ arrived home, they unpacked their bags.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'Once' után past perfect: 'had' + arrived."
+    },
+    {
+      "prompt": "He mentioned that he ___ worked there for five years.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli időtartam: past perfect 'had' + worked."
+    },
+    {
+      "prompt": "By the time the game ended, she ___ scored five goals.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'By the time' + past simple: past perfect 'had' + scored."
+    },
+    {
+      "prompt": "They were surprised because nobody ___ warned them.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect múltbeli meglepetéshez: 'had' + warned."
+    },
+    {
+      "prompt": "She didn't remember that she ___ seen him before.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli emlékezethiány: past perfect 'had' + seen."
+    },
+    {
+      "prompt": "When I opened the door, I realized someone ___ been inside.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + been az előző cselekvéshez."
+    },
+    {
+      "prompt": "After we ___ discussed the plan, we decided to proceed.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect sorrend: 'had' + discussed."
+    },
+    {
+      "prompt": "The restaurant was full because the game ___ started.",
+      "options": [
+        "have just",
+        "has just",
+        "had just"
+      ],
+      "correct_index": 2,
+      "explanation": "Past perfect: 'had just' + started múltbeli eseményt jelöl."
+    },
+    {
+      "prompt": "He explained that he ___ lost his job months ago.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli magyarázat: past perfect 'had' + lost."
+    },
+    {
+      "prompt": "By evening, the snow ___ covered the entire garden.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'By evening' timeframe: past perfect 'had' + covered."
+    },
+    {
+      "prompt": "The police found the window that the thief ___ broken.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + broken az elkövetett bűncselekmény jelölésére."
+    },
+    {
+      "prompt": "She realized that she ___ forgotten to buy milk.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli felismerés: past perfect 'had' + forgotten."
+    },
+    {
+      "prompt": "Before the film started, they ___ bought popcorn.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'Before' + past perfect sorrend: 'had' + bought."
+    },
+    {
+      "prompt": "The children were tired because they ___ played all day.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect indoklás: 'had' + played."
+    },
+    {
+      "prompt": "When she arrived at the party, everyone ___ already left.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + already + left."
+    },
+    {
+      "prompt": "He didn't know that I ___ spoken to his boss.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli tudatlanság: past perfect 'had' + spoken."
+    },
+    {
+      "prompt": "After the rain ___ stopped, we went for a walk.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect sorrend: 'had' + stopped."
+    },
+    {
+      "prompt": "The doctor said that the patient ___ improved.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli közlés: past perfect 'had' + improved."
+    },
+    {
+      "prompt": "By the time I arrived, the meeting ___ already finished.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + already + finished."
+    },
+    {
+      "prompt": "She was grateful because her friend ___ helped her.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Az ok korábban történt: past perfect 'had' + helped."
+    },
+    {
+      "prompt": "The explorer claimed that he ___ discovered a new island.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli állítás: past perfect 'had' + discovered."
+    },
+    {
+      "prompt": "Once they ___ finished university, they moved to the city.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'Once' + past perfect: 'had' + finished."
+    },
+    {
+      "prompt": "He remembered that he ___ never told her the truth.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli emlékezet: past perfect 'had' + never + told."
+    },
+    {
+      "prompt": "The coach was disappointed because the team ___ lost the game.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + lost az előző mérkőzésre."
+    },
+    {
+      "prompt": "Before she became a doctor, she ___ studied for years.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'Before' + cselekvés: past perfect 'had' + studied."
+    },
+    {
+      "prompt": "When the police arrived, the suspect ___ vanished.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: 'had' + vanished."
+    },
+    {
+      "prompt": "The student confessed that he ___ cheated on the exam.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli bevallás: past perfect 'had' + cheated."
+    },
+    {
+      "prompt": "By midnight, they ___ already celebrated the victory.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "'By midnight' timeframe: past perfect 'had' + celebrated."
+    },
+    {
+      "prompt": "She didn't realize that she ___ made the same mistake before.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli tudatlanság: past perfect 'had' + made."
+    },
+    {
+      "prompt": "The witness said that he ___ seen the accident.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli bizonyítás: past perfect 'had' + seen."
+    },
+    {
+      "prompt": "After the king ___ died, his son took the throne.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect sorrend: 'had' + died."
+    },
+    {
+      "prompt": "The teacher knew that the students ___ studied the material.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltbeli tudás: past perfect 'had' + studied."
+    },
+    {
+      "prompt": "Before they moved to London, they ___ lived in a small village for ten years.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Past perfect: két múltbeli esemény közül a korábbi 'had' + 3. alak, mert a vidéken való lakás a londoniak költözés ELŐTT történt."
+    }
+  ]
+}

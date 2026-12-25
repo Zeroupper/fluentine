@@ -1,0 +1,560 @@
+{
+  "id": "past_simple",
+  "title": "Egyszerű múlt idő",
+  "subtitle": "Past simple: -ed és rendhagyó igék",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Szabályos igék: -ed",
+      "body": "A befejezett, múltbeli cselekvésekhez a szabályos igékhez -ed végződést teszünk. Minden személyben ugyanaz az alak (nincs -s)!",
+      "examples": [
+        {
+          "target": "I worked yesterday.",
+          "known": "Tegnap dolgoztam."
+        },
+        {
+          "target": "She played tennis.",
+          "known": "Teniszezett."
+        },
+        {
+          "target": "They watched a film.",
+          "known": "Megnéztek egy filmet."
+        }
+      ]
+    },
+    {
+      "heading": "Rendhagyó igék",
+      "body": "Sok gyakori ige rendhagyó, ezeket meg kell tanulni: go → went, have → had, see → saw, eat → ate, buy → bought, come → came.",
+      "examples": [
+        {
+          "target": "I went to London.",
+          "known": "Londonba mentem."
+        },
+        {
+          "target": "We had lunch.",
+          "known": "Megebédeltünk."
+        },
+        {
+          "target": "He bought a car.",
+          "known": "Vett egy autót."
+        }
+      ]
+    },
+    {
+      "heading": "Kérdés és tagadás: did",
+      "body": "Kérdésben és tagadásban a „did” segédigét használjuk, a főige pedig visszaáll ALAPALAKBA (nincs múlt jel a főigén).",
+      "examples": [
+        {
+          "target": "Did you see her?",
+          "known": "Láttad őt?"
+        },
+        {
+          "target": "I didn't go.",
+          "known": "Nem mentem."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ to the store yesterday.",
+      "options": [
+        "go",
+        "went",
+        "goes"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: go → went."
+    },
+    {
+      "prompt": "She ___ a beautiful dress last week.",
+      "options": [
+        "buy",
+        "bought",
+        "buys"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: buy → bought."
+    },
+    {
+      "prompt": "They ___ lunch together at noon yesterday.",
+      "options": [
+        "eat",
+        "ate",
+        "eats"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: eat → ate."
+    },
+    {
+      "prompt": "We ___ a new car last month.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: have → had."
+    },
+    {
+      "prompt": "You ___ to the party on Friday.",
+      "options": [
+        "come",
+        "came",
+        "comes"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: come → came."
+    },
+    {
+      "prompt": "I ___ my homework after school yesterday.",
+      "options": [
+        "finish",
+        "finished",
+        "finishes"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "She ___ the door and left.",
+      "options": [
+        "close",
+        "closed",
+        "closes"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "They ___ the game last night.",
+      "options": [
+        "play",
+        "played",
+        "plays"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "He ___ for a long time in the office yesterday.",
+      "options": [
+        "work",
+        "worked",
+        "works"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "Did you ___ the movie yesterday?",
+      "options": [
+        "watched",
+        "watch",
+        "watches"
+      ],
+      "correct_index": 1,
+      "explanation": "Did után az ige alapalakba kerül, nem múlt alakba."
+    },
+    {
+      "prompt": "Did they ___ breakfast this morning?",
+      "options": [
+        "eat",
+        "ate",
+        "eaten"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: eat, nem ate."
+    },
+    {
+      "prompt": "Did she ___ to London last year?",
+      "options": [
+        "go",
+        "went",
+        "gone"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: go, nem went."
+    },
+    {
+      "prompt": "I did not ___ my keys yesterday.",
+      "options": [
+        "find",
+        "found",
+        "finds"
+      ],
+      "correct_index": 0,
+      "explanation": "Did not után az ige alapalakba kerül: find, nem found."
+    },
+    {
+      "prompt": "She did not ___ the letter.",
+      "options": [
+        "receive",
+        "received",
+        "receives"
+      ],
+      "correct_index": 0,
+      "explanation": "Did not után az ige alapalakba kerül: receive, nem received."
+    },
+    {
+      "prompt": "We ___ the house two hours ago.",
+      "options": [
+        "clean",
+        "cleaned",
+        "cleans"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "They ___ at the restaurant until late last night.",
+      "options": [
+        "stay",
+        "stayed",
+        "stays"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "He ___ a book yesterday afternoon.",
+      "options": [
+        "read",
+        "readed",
+        "reads"
+      ],
+      "correct_index": 0,
+      "explanation": "Múlt idő rendhagyó ige: read (múltban is read, de másként ejtik)."
+    },
+    {
+      "prompt": "I ___ my friends last weekend.",
+      "options": [
+        "call",
+        "called",
+        "calls"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "She ___ the windows this morning.",
+      "options": [
+        "open",
+        "opened",
+        "opens"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "Did he ___ to the meeting?",
+      "options": [
+        "come",
+        "came",
+        "comes"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: come, nem came."
+    },
+    {
+      "prompt": "They ___ the project three days ago.",
+      "options": [
+        "start",
+        "started",
+        "starts"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "You ___ me a nice gift yesterday.",
+      "options": [
+        "give",
+        "gave",
+        "gives"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: give → gave."
+    },
+    {
+      "prompt": "I ___ in that city for five years.",
+      "options": [
+        "live",
+        "lived",
+        "lives"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "Did you ___ the answer to the question?",
+      "options": [
+        "know",
+        "knew",
+        "knows"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: know, nem knew."
+    },
+    {
+      "prompt": "He ___ a new job last month.",
+      "options": [
+        "find",
+        "found",
+        "finds"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: find → found."
+    },
+    {
+      "prompt": "They ___ the museum on Saturday morning.",
+      "options": [
+        "visit",
+        "visited",
+        "visits"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "I ___ my umbrella at home yesterday.",
+      "options": [
+        "leave",
+        "left",
+        "leaves"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: leave → left."
+    },
+    {
+      "prompt": "Did she ___ a mistake in the test?",
+      "options": [
+        "make",
+        "made",
+        "makes"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: make, nem made."
+    },
+    {
+      "prompt": "We ___ the tickets online yesterday.",
+      "options": [
+        "book",
+        "booked",
+        "books"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "He ___ the answer very quickly yesterday.",
+      "options": [
+        "understand",
+        "understood",
+        "understands"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: understand → understood."
+    },
+    {
+      "prompt": "Did they ___ to help us?",
+      "options": [
+        "offer",
+        "offered",
+        "offers"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: offer, nem offered."
+    },
+    {
+      "prompt": "She ___ her voice during the presentation yesterday.",
+      "options": [
+        "raise",
+        "raised",
+        "raises"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "I ___ the email this afternoon.",
+      "options": [
+        "receive",
+        "received",
+        "receives"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "They ___ hands and ran away.",
+      "options": [
+        "hold",
+        "held",
+        "holds"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: hold → held."
+    },
+    {
+      "prompt": "You ___ coffee this morning, didn't you?",
+      "options": [
+        "drink",
+        "drank",
+        "drinks"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: drink → drank."
+    },
+    {
+      "prompt": "Did he ___ the instructions carefully?",
+      "options": [
+        "follow",
+        "followed",
+        "follows"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: follow, nem followed."
+    },
+    {
+      "prompt": "She ___ a new skill last year.",
+      "options": [
+        "learn",
+        "learned",
+        "learns"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "I ___ the package yesterday at 5 PM.",
+      "options": [
+        "send",
+        "sent",
+        "sends"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: send → sent."
+    },
+    {
+      "prompt": "They ___ the bridge in 1990.",
+      "options": [
+        "build",
+        "built",
+        "builds"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: build → built."
+    },
+    {
+      "prompt": "Did you ___ the concert on Friday?",
+      "options": [
+        "attend",
+        "attended",
+        "attends"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: attend, nem attended."
+    },
+    {
+      "prompt": "He ___ his old guitar in the attic yesterday.",
+      "options": [
+        "find",
+        "found",
+        "finds"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: find → found."
+    },
+    {
+      "prompt": "I ___ my wallet on the table.",
+      "options": [
+        "put",
+        "putted",
+        "puts"
+      ],
+      "correct_index": 0,
+      "explanation": "Múlt idő rendhagyó ige: put → put (ugyanaz az alak)."
+    },
+    {
+      "prompt": "She ___ the window and looked outside.",
+      "options": [
+        "open",
+        "opened",
+        "opens"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "They ___ the problem in the meeting yesterday.",
+      "options": [
+        "discuss",
+        "discussed",
+        "discusses"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő szabályos ige: -ed végződés."
+    },
+    {
+      "prompt": "Did he ___ a good salary at his job?",
+      "options": [
+        "earn",
+        "earned",
+        "earns"
+      ],
+      "correct_index": 0,
+      "explanation": "Did után az ige alapalakba kerül: earn, nem earned."
+    },
+    {
+      "prompt": "I ___ the news on television last night.",
+      "options": [
+        "hear",
+        "heard",
+        "hears"
+      ],
+      "correct_index": 1,
+      "explanation": "Múlt idő rendhagyó ige: hear → heard."
+    },
+    {
+      "prompt": "He ___ to the beach with his family last summer.",
+      "options": [
+        "go",
+        "went",
+        "goes"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'go' rendhagyó ige múlt ideje 'went'."
+    },
+    {
+      "prompt": "Did she ___ the book you recommended?",
+      "options": [
+        "read",
+        "readed",
+        "reads"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben 'did' után az ige alapalakban van: 'read'."
+    },
+    {
+      "prompt": "We ___ our tickets last week, but we lost them.",
+      "options": [
+        "buyed",
+        "bought",
+        "buy"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'buy' rendhagyó ige múlt ideje 'bought'."
+    },
+    {
+      "prompt": "They did not ___ any mistakes during the exam.",
+      "options": [
+        "made",
+        "make",
+        "makes"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadásban 'did not' után az ige alapalakban van: 'make'."
+    }
+  ]
+}

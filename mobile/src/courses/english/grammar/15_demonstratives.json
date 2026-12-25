@@ -1,0 +1,538 @@
+{
+  "id": "demonstratives",
+  "title": "Mutató névmások: this / that / these / those",
+  "subtitle": "Ez / az, ezek / azok",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "this / that – egyes szám",
+      "body": "A 'this' közeli dolgot jelöl (ez, itt), a 'that' távolit (az, ott). Egyes számú főnév előtt vagy önállóan állnak.",
+      "examples": [
+        {
+          "target": "This is my car.",
+          "known": "Ez az én autóm. (közel)"
+        },
+        {
+          "target": "That is your seat.",
+          "known": "Az a te helyed. (távol)"
+        }
+      ]
+    },
+    {
+      "heading": "these / those – többes szám",
+      "body": "Többes számban 'these' (ezek, közel) és 'those' (azok, távol). Utánuk többes számú főnév áll.",
+      "examples": [
+        {
+          "target": "These books are new.",
+          "known": "Ezek a könyvek újak."
+        },
+        {
+          "target": "Those cars are fast.",
+          "known": "Azok az autók gyorsak."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ is my house, right here.",
+      "options": [
+        "This",
+        "These",
+        "Those"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám, közeli: 'This'."
+    },
+    {
+      "prompt": "___ apples over there look fresh.",
+      "options": [
+        "This",
+        "That",
+        "Those"
+      ],
+      "correct_index": 2,
+      "explanation": "Többes szám, távoli: 'Those'."
+    },
+    {
+      "prompt": "Look at ___ bird in the sky.",
+      "options": [
+        "that",
+        "those",
+        "these"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám, távoli: 'that'."
+    },
+    {
+      "prompt": "___ cat on my lap is very soft.",
+      "options": [
+        "That",
+        "This",
+        "Those"
+      ],
+      "correct_index": 1,
+      "explanation": "A közel lévő macska miatt 'this' egyes számú."
+    },
+    {
+      "prompt": "___ flowers in the garden are beautiful.",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Többes számú főnév előtt 'these' használandó."
+    },
+    {
+      "prompt": "Do you like ___? It's a very nice watch.",
+      "options": [
+        "these",
+        "those",
+        "this"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli tárgy önálló használata: 'this'."
+    },
+    {
+      "prompt": "___ shoes over there are too big for me.",
+      "options": [
+        "Those",
+        "These",
+        "That"
+      ],
+      "correct_index": 0,
+      "explanation": "Távoli ('over there') többes számú főnév, ezért 'those'."
+    },
+    {
+      "prompt": "Can you pass me ___? I need that book.",
+      "options": [
+        "that",
+        "this",
+        "these"
+      ],
+      "correct_index": 0,
+      "explanation": "Távolabbi tárgy önálló használata: 'that'."
+    },
+    {
+      "prompt": "___ children over there are playing football.",
+      "options": [
+        "This",
+        "That",
+        "Those"
+      ],
+      "correct_index": 2,
+      "explanation": "Távolabbi, többes számú főnév: 'those'."
+    },
+    {
+      "prompt": "___ desk is mine, and that one is yours.",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "I don't like ___. That pizza looks better.",
+      "options": [
+        "this",
+        "that",
+        "these"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli tárgy önálló használata: 'this'."
+    },
+    {
+      "prompt": "___ trees in front of the house are very old.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "Who owns ___ keys over there?",
+      "options": [
+        "those",
+        "this",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Távoli ('over there') többes számú főnév, ezért 'those'."
+    },
+    {
+      "prompt": "___ pen doesn't work. I need another one.",
+      "options": [
+        "These",
+        "This",
+        "Those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "What are ___? They look interesting.",
+      "options": [
+        "this",
+        "that",
+        "these"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú tárgy többes számú igével: 'these'."
+    },
+    {
+      "prompt": "___ music is very loud!",
+      "options": [
+        "This",
+        "These",
+        "Those"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli, egyes számú főnév: 'this'."
+    },
+    {
+      "prompt": "Do you want ___? It's a delicious apple.",
+      "options": [
+        "these",
+        "this",
+        "those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
+    },
+    {
+      "prompt": "___ photos on the wall are from my vacation.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "I can't read ___. The letters are too small.",
+      "options": [
+        "this",
+        "these",
+        "those"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
+    },
+    {
+      "prompt": "___ restaurant at the end of the street serves good food.",
+      "options": [
+        "That",
+        "This",
+        "Those"
+      ],
+      "correct_index": 0,
+      "explanation": "Távoli ('at the end of the street'), egyes számú főnév: 'that'."
+    },
+    {
+      "prompt": "Are ___ your socks? They're on the floor.",
+      "options": [
+        "this",
+        "that",
+        "these"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú tárgy: 'these'."
+    },
+    {
+      "prompt": "___ buildings across the river are very tall.",
+      "options": [
+        "This",
+        "That",
+        "Those"
+      ],
+      "correct_index": 2,
+      "explanation": "Távolabbi, többes számú főnév: 'those'."
+    },
+    {
+      "prompt": "I love ___! It's my favorite song.",
+      "options": [
+        "these",
+        "this",
+        "those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
+    },
+    {
+      "prompt": "___ bench is comfortable. Let's sit here.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú főnév: 'this'."
+    },
+    {
+      "prompt": "What is ___? I've never seen it before.",
+      "options": [
+        "this",
+        "these",
+        "those"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli, egyes számú tárgy kérdésben: 'this'."
+    },
+    {
+      "prompt": "___ clouds look like rain is coming.",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "Can I have ___? It looks delicious.",
+      "options": [
+        "these",
+        "those",
+        "this"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "___ students here work very hard.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "___ room is too cold. Can you close the window?",
+      "options": [
+        "These",
+        "This",
+        "Those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú főnév: 'this'."
+    },
+    {
+      "prompt": "Do you remember ___? That happened last year.",
+      "options": [
+        "this",
+        "that",
+        "these"
+      ],
+      "correct_index": 1,
+      "explanation": "Múltban történt esemény: 'that'."
+    },
+    {
+      "prompt": "___ cups are dirty. Can you wash them?",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "I don't understand ___. Can you explain it?",
+      "options": [
+        "these",
+        "this",
+        "those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "___ glass is broken. Be careful!",
+      "options": [
+        "These",
+        "Those",
+        "This"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, egyes számú főnév: 'this'."
+    },
+    {
+      "prompt": "Which do you prefer, ___ or that one?",
+      "options": [
+        "this",
+        "that",
+        "these"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli tárgy az összehasonlításban: 'this'."
+    },
+    {
+      "prompt": "___ movies are always interesting.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "Where did you buy ___? It's wonderful.",
+      "options": [
+        "these",
+        "those",
+        "this"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "___ boxes are too heavy to carry.",
+      "options": [
+        "This",
+        "That",
+        "Those"
+      ],
+      "correct_index": 2,
+      "explanation": "Távolabbi, többes számú főnév: 'those'."
+    },
+    {
+      "prompt": "___ weather is perfect for swimming.",
+      "options": [
+        "These",
+        "This",
+        "Those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú főnév: 'this'."
+    },
+    {
+      "prompt": "Are you going to ___ party next week?",
+      "options": [
+        "these",
+        "those",
+        "this"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli esemény: 'this'."
+    },
+    {
+      "prompt": "___ candles smell wonderful.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "Did you paint ___? It's beautiful.",
+      "options": [
+        "these",
+        "this",
+        "those"
+      ],
+      "correct_index": 1,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "___ country has many beautiful mountains.",
+      "options": [
+        "These",
+        "Those",
+        "That"
+      ],
+      "correct_index": 2,
+      "explanation": "Egyes számú főnév előtt 'that' áll; a 'these' és a 'those' többes számú."
+    },
+    {
+      "prompt": "Have you tried ___? It's a new recipe.",
+      "options": [
+        "this",
+        "these",
+        "those"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "___ bottles on the shelf contain water.",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "___ elephant in the zoo is very large.",
+      "options": [
+        "These",
+        "Those",
+        "That"
+      ],
+      "correct_index": 2,
+      "explanation": "Egyes számú főnév előtt 'that' áll; a 'these' és a 'those' többes számú."
+    },
+    {
+      "prompt": "Do you like ___? It's a new style.",
+      "options": [
+        "this",
+        "these",
+        "those"
+      ],
+      "correct_index": 0,
+      "explanation": "Közeli, egyes számú tárgy: 'this'."
+    },
+    {
+      "prompt": "___ letters need to be posted today.",
+      "options": [
+        "That",
+        "This",
+        "These"
+      ],
+      "correct_index": 2,
+      "explanation": "Közeli, többes számú főnév: 'these'."
+    },
+    {
+      "prompt": "___ door leads to the kitchen.",
+      "options": [
+        "These",
+        "Those",
+        "That"
+      ],
+      "correct_index": 2,
+      "explanation": "Egyes számú főnév előtt 'that' áll; a 'these' és a 'those' többes számú."
+    },
+    {
+      "prompt": "___ house over there is where my grandmother lives.",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "correct_index": 1,
+      "explanation": "'That' a távoli házra utal, ezért használjuk."
+    },
+    {
+      "prompt": "___ keys in your hand are mine, aren't they?",
+      "options": [
+        "Those",
+        "These",
+        "That"
+      ],
+      "correct_index": 1,
+      "explanation": "'These' többes szám, és a közeli (a kezedben lévő) tárgyakra utal."
+    }
+  ]
+}

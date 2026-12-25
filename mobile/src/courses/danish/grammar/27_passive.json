@@ -1,0 +1,230 @@
+{
+  "id": "passive",
+  "title": "Bliver bygget, sælges",
+  "subtitle": "The passive",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Blive plus the verb",
+      "body": "For something that happens to somebody or something.",
+      "examples": [
+        {
+          "target": "Huset bliver bygget nu.",
+          "known": "The house is being built now."
+        },
+        {
+          "target": "Han blev fyret.",
+          "known": "He was sacked."
+        },
+        {
+          "target": "Bilen er blevet stjålet.",
+          "known": "The car has been stolen."
+        }
+      ]
+    },
+    {
+      "heading": "The -s form",
+      "body": "Add -s to the plain verb. You meet it on signs, in rules and after the helper verbs.",
+      "examples": [
+        {
+          "target": "Cykler sælges.",
+          "known": "Bikes for sale."
+        },
+        {
+          "target": "Døren skal lukkes.",
+          "known": "The door must be closed."
+        },
+        {
+          "target": "Rygning tillades ikke.",
+          "known": "Smoking is not allowed."
+        }
+      ]
+    },
+    {
+      "heading": "By is af",
+      "body": "",
+      "examples": [
+        {
+          "target": "Bogen er skrevet af en læge.",
+          "known": "The book is written by a doctor."
+        }
+      ]
+    },
+    {
+      "heading": "Er or bliver?",
+      "body": "\"Er\" tells the state, \"bliver\" what is going on.",
+      "examples": [
+        {
+          "target": "Butikken er lukket.",
+          "known": "The shop is closed."
+        },
+        {
+          "target": "Butikken bliver lukket.",
+          "known": "The shop is being closed."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Huset ___ bygget i 1950.",
+      "options": [
+        "havde",
+        "var",
+        "blev"
+      ],
+      "correct_index": 2,
+      "explanation": "What happened: blev."
+    },
+    {
+      "prompt": "Bogen er skrevet ___ en ung forfatter.",
+      "options": [
+        "af",
+        "fra",
+        "ved"
+      ],
+      "correct_index": 0,
+      "explanation": "\"By\" is \"af\"."
+    },
+    {
+      "prompt": "Døren skal ___.",
+      "options": [
+        "lukker",
+        "lukkes",
+        "lukkets"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"skal\" use the -s form."
+    },
+    {
+      "prompt": "Bilen er ___ stjålet.",
+      "options": [
+        "blive",
+        "blevet",
+        "været"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Has been stolen\" is \"er blevet stjålet\"."
+    },
+    {
+      "prompt": "Lejlighed ___. (sign: for rent)",
+      "options": [
+        "udlejede",
+        "udlejes",
+        "udlejer"
+      ],
+      "correct_index": 1,
+      "explanation": "Signs use the -s form."
+    },
+    {
+      "prompt": "Han ___ fyret i går.",
+      "options": [
+        "blev",
+        "bliver",
+        "er"
+      ],
+      "correct_index": 0,
+      "explanation": "What happened yesterday: blev."
+    },
+    {
+      "prompt": "Maden ___ lavet lige nu.",
+      "options": [
+        "er",
+        "har",
+        "bliver"
+      ],
+      "correct_index": 2,
+      "explanation": "It is going on: bliver."
+    },
+    {
+      "prompt": "Butikken ___ lukket om søndagen. (state)",
+      "options": [
+        "har",
+        "blev",
+        "er"
+      ],
+      "correct_index": 2,
+      "explanation": "A state: er."
+    },
+    {
+      "prompt": "Opgaven kan ___ på en time.",
+      "options": [
+        "løses",
+        "løste",
+        "løser"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"kan\" use the -s form."
+    },
+    {
+      "prompt": "Kagen blev ___ af min mor.",
+      "options": [
+        "bages",
+        "bagte",
+        "bagt"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"blev\" comes the form in -t: bagt."
+    },
+    {
+      "prompt": "Der ___ ikke ryges her.",
+      "options": [
+        "er",
+        "må",
+        "har"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Must not be smoked\" is \"må ikke ryges\"."
+    },
+    {
+      "prompt": "\"The letter was sent yesterday\" is ___.",
+      "options": [
+        "Brevet var sender i går",
+        "Brevet sendte i går",
+        "Brevet blev sendt i går"
+      ],
+      "correct_index": 2,
+      "explanation": "Blev + sendt."
+    },
+    {
+      "prompt": "Osten skal ___ i køleskabet.",
+      "options": [
+        "opbevaret",
+        "opbevares",
+        "opbevarer"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"skal\" use the -s form."
+    },
+    {
+      "prompt": "De er ___ inviteret til festen.",
+      "options": [
+        "blive",
+        "blevet",
+        "været blevet"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Have been invited\": er blevet inviteret."
+    },
+    {
+      "prompt": "Dansk ___ i Danmark.",
+      "options": [
+        "taler",
+        "tales",
+        "tale"
+      ],
+      "correct_index": 1,
+      "explanation": "A general truth: the -s form."
+    },
+    {
+      "prompt": "Tyven blev ___ af politiet.",
+      "options": [
+        "fangede",
+        "fanget",
+        "fange"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"blev\" comes the form in -et."
+    }
+  ]
+}

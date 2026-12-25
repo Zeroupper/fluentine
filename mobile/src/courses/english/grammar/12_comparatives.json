@@ -1,0 +1,552 @@
+{
+  "id": "comparatives",
+  "title": "Fokozás: comparative és superlative",
+  "subtitle": "bigger, the biggest",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Rövid melléknevek: -er / -est",
+      "body": "Egy szótagú (és néhány kétszótagú) melléknévnél: középfok -er + than, felsőfok the + -est. Ha rövid magánhangzó + mássalhangzó a vég, a mássalhangzót duplázzuk (big → bigger).",
+      "examples": [
+        {
+          "target": "This box is bigger than that one.",
+          "known": "Ez a doboz nagyobb, mint az."
+        },
+        {
+          "target": "Today is the hottest day.",
+          "known": "Ma van a legmelegebb nap."
+        }
+      ]
+    },
+    {
+      "heading": "Hosszú melléknevek: more / most",
+      "body": "A legtöbb két vagy több szótagú melléknévnél nem toldalékolunk (kivéve az -y végűeket: easy → easier → the easiest), hanem: középfok more + melléknév + than, felsőfok the most + melléknév.",
+      "examples": [
+        {
+          "target": "This film is more interesting than that one.",
+          "known": "Ez a film érdekesebb, mint az."
+        },
+        {
+          "target": "She is the most intelligent student.",
+          "known": "Ő a legokosabb diák."
+        }
+      ]
+    },
+    {
+      "heading": "Rendhagyó alakok",
+      "body": "Néhány gyakori melléknév rendhagyó: good → better → the best; bad → worse → the worst; far → further → the furthest.",
+      "examples": [
+        {
+          "target": "This is better than before.",
+          "known": "Ez jobb, mint korábban."
+        },
+        {
+          "target": "It was the worst day of my life.",
+          "known": "Életem legrosszabb napja volt."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "This apple is ___ than that one.",
+      "options": [
+        "more red",
+        "redder",
+        "reddest"
+      ],
+      "correct_index": 1,
+      "explanation": "Rövid, egy szótagú melléknév: 'red' → 'redder'."
+    },
+    {
+      "prompt": "She is ___ student in the class.",
+      "options": [
+        "the most intelligent",
+        "more intelligent",
+        "intelligenter"
+      ],
+      "correct_index": 0,
+      "explanation": "Hosszú melléknév felsőfoka: 'the most intelligent'."
+    },
+    {
+      "prompt": "This coffee is ___ than yesterday's coffee.",
+      "options": [
+        "hotter",
+        "more hot",
+        "hottest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Hot' egy szótagú, rövid magánhangzó + mássalhangzó: 't' duplázzuk."
+    },
+    {
+      "prompt": "My sister is ___ than my brother.",
+      "options": [
+        "more tall",
+        "taller",
+        "tallest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Tall' egy szótagú: középfok 'taller'."
+    },
+    {
+      "prompt": "This is ___ book I have ever read.",
+      "options": [
+        "the worst",
+        "worse",
+        "most worst"
+      ],
+      "correct_index": 0,
+      "explanation": "Rendhagyó: bad → worse → the worst; felsőfok 'the worst'."
+    },
+    {
+      "prompt": "The weather today is ___ than yesterday.",
+      "options": [
+        "more better",
+        "better",
+        "gooder"
+      ],
+      "correct_index": 1,
+      "explanation": "Rendhagyó: good → better; középfok 'better'."
+    },
+    {
+      "prompt": "This building is ___ than the old one.",
+      "options": [
+        "more modern",
+        "moderner",
+        "most modern"
+      ],
+      "correct_index": 0,
+      "explanation": "'Modern' kétszótagú: 'more modern'."
+    },
+    {
+      "prompt": "She is the ___ person I know.",
+      "options": [
+        "more kind",
+        "kindest",
+        "most kindly"
+      ],
+      "correct_index": 1,
+      "explanation": "'Kind' egy szótagú: felsőfok 'kindest'."
+    },
+    {
+      "prompt": "This task is ___ than the previous one.",
+      "options": [
+        "more difficult",
+        "difficultier",
+        "difficultestest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Difficult' hosszú melléknév: 'more difficult'."
+    },
+    {
+      "prompt": "The blue car is ___ than the red one.",
+      "options": [
+        "more fast",
+        "faster",
+        "fastest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Fast' egy szótagú: középfok 'faster'."
+    },
+    {
+      "prompt": "This is the ___ restaurant in the city.",
+      "options": [
+        "most expensive",
+        "more expensive",
+        "expensivest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Expensive' hosszú melléknév: felsőfok 'the most expensive'."
+    },
+    {
+      "prompt": "My house is ___ than yours.",
+      "options": [
+        "more big",
+        "bigger",
+        "bigg"
+      ],
+      "correct_index": 1,
+      "explanation": "'Big' egy szótagú: végén rövid magánhangzó + 'g', duplázzuk: 'bigger'."
+    },
+    {
+      "prompt": "This problem is ___ than I thought.",
+      "options": [
+        "more serious",
+        "seriousier",
+        "seriouser"
+      ],
+      "correct_index": 0,
+      "explanation": "'Serious' hosszú melléknév: 'more serious'."
+    },
+    {
+      "prompt": "He is the ___ student in the school.",
+      "options": [
+        "more clever",
+        "cleverest",
+        "cleverer"
+      ],
+      "correct_index": 1,
+      "explanation": "'Clever' kétszótagú, rövid magánhangzó: 'cleverest'."
+    },
+    {
+      "prompt": "This movie is ___ than the other one.",
+      "options": [
+        "more interesting",
+        "interestinger",
+        "interestingest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Interesting' hosszú melléknév: 'more interesting'."
+    },
+    {
+      "prompt": "That hotel is ___ the first one.",
+      "options": [
+        "better than",
+        "more better than",
+        "bestest than"
+      ],
+      "correct_index": 0,
+      "explanation": "Rendhagyó: good → better; középfok 'better than'."
+    },
+    {
+      "prompt": "My job is ___ than yours.",
+      "options": [
+        "more easy",
+        "easier",
+        "easiest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Easy' kétszótagú: végén 'y': 'y' → 'i' + 'er': 'easier'."
+    },
+    {
+      "prompt": "This is the ___ painting in the gallery.",
+      "options": [
+        "more beautiful",
+        "beautifulest",
+        "most beautiful"
+      ],
+      "correct_index": 2,
+      "explanation": "'Beautiful' hosszú melléknév: felsőfok 'the most beautiful'."
+    },
+    {
+      "prompt": "The new phone is ___ than the old one.",
+      "options": [
+        "more cheap",
+        "cheaper",
+        "cheapest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Cheap' egy szótagú: középfok 'cheaper'."
+    },
+    {
+      "prompt": "She is ___ than her sister.",
+      "options": [
+        "more intelligent",
+        "intelligenter",
+        "intelligentter"
+      ],
+      "correct_index": 0,
+      "explanation": "'Intelligent' hosszú melléknév: 'more intelligent'."
+    },
+    {
+      "prompt": "This is the ___ weather we have had all year.",
+      "options": [
+        "worst",
+        "more bad",
+        "badest"
+      ],
+      "correct_index": 0,
+      "explanation": "Rendhagyó: bad → worse → the worst; felsőfok 'the worst'."
+    },
+    {
+      "prompt": "The road is ___ than I expected.",
+      "options": [
+        "narrower",
+        "narrow",
+        "narrowest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Narrow' kétszótagú: 'narrower'."
+    },
+    {
+      "prompt": "He is the ___ person in the office.",
+      "options": [
+        "busiest",
+        "more busy",
+        "most busy"
+      ],
+      "correct_index": 0,
+      "explanation": "'Busy' kétszótagú: 'y' → 'i' + 'est': 'busiest'."
+    },
+    {
+      "prompt": "This coffee is ___ than the other cup.",
+      "options": [
+        "more strong",
+        "stronger",
+        "stronggest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Strong' egy szótagú: középfok 'stronger'."
+    },
+    {
+      "prompt": "That is the ___ idea I have ever heard.",
+      "options": [
+        "more stupid",
+        "stupidest",
+        "stupider"
+      ],
+      "correct_index": 1,
+      "explanation": "'Stupid' kétszótagú, -est végződéssel: 'stupidest'."
+    },
+    {
+      "prompt": "The winter here is ___ than in my country.",
+      "options": [
+        "more cold",
+        "colder",
+        "coldest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Cold' egy szótagú: középfok 'colder'."
+    },
+    {
+      "prompt": "This is the ___ book in the series.",
+      "options": [
+        "more interesting",
+        "most interesting",
+        "interestingestest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Interesting' hosszú melléknév: felsőfok 'the most interesting'."
+    },
+    {
+      "prompt": "My car is ___ than yours.",
+      "options": [
+        "more old",
+        "older",
+        "olddest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Old' egy szótagú: középfok 'older'."
+    },
+    {
+      "prompt": "This job is ___ than the last one.",
+      "options": [
+        "more stressful",
+        "stressfuller",
+        "stressfulest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Stressful' hosszú melléknév: 'more stressful'."
+    },
+    {
+      "prompt": "She has the ___ house on the street.",
+      "options": [
+        "prettier",
+        "most pretty",
+        "prettiest"
+      ],
+      "correct_index": 2,
+      "explanation": "'Pretty' kétszótagú: 'y' → 'i' + 'est': 'prettiest'."
+    },
+    {
+      "prompt": "This problem is ___ than before.",
+      "options": [
+        "worse",
+        "more bad",
+        "badder"
+      ],
+      "correct_index": 0,
+      "explanation": "Rendhagyó: bad → worse; középfok 'worse'."
+    },
+    {
+      "prompt": "My house is ___ from the station than yours.",
+      "options": [
+        "further",
+        "farthest",
+        "more far"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'far' rendhagyó: far → further → furthest."
+    },
+    {
+      "prompt": "This is the ___ view from the mountain.",
+      "options": [
+        "more beautiful",
+        "beautifulest",
+        "most beautiful"
+      ],
+      "correct_index": 2,
+      "explanation": "'Beautiful' hosszú melléknév: felsőfok 'the most beautiful'."
+    },
+    {
+      "prompt": "The blue dress is ___ than the red one.",
+      "options": [
+        "more pretty",
+        "prettier",
+        "prettyest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Pretty' kétszótagú: 'y' → 'i' + 'er': 'prettier'."
+    },
+    {
+      "prompt": "This is the ___ restaurant in town.",
+      "options": [
+        "most popular",
+        "more popular",
+        "popularest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Popular' hosszú melléknév: felsőfok 'the most popular'."
+    },
+    {
+      "prompt": "My room is ___ than yours.",
+      "options": [
+        "tidier",
+        "more tidy",
+        "tidyest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Tidy' kétszótagú: 'y' → 'i' + 'er': 'tidier'."
+    },
+    {
+      "prompt": "This pen is ___ than that one.",
+      "options": [
+        "more thick",
+        "thicker",
+        "thickest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Thick' egy szótagú: középfok 'thicker'."
+    },
+    {
+      "prompt": "She is the ___ student in class.",
+      "options": [
+        "most hard-working",
+        "more hard-working",
+        "harder-working"
+      ],
+      "correct_index": 0,
+      "explanation": "Összetett hosszú melléknév: felsőfok 'the most hard-working'."
+    },
+    {
+      "prompt": "The new bike is ___ than the old one.",
+      "options": [
+        "more light",
+        "lighter",
+        "lightest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Light' egy szótagú: középfok 'lighter'."
+    },
+    {
+      "prompt": "This is the ___ movie I have seen.",
+      "options": [
+        "most boring",
+        "more boring",
+        "boringest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Boring' hosszú melléknév: felsőfok 'the most boring'."
+    },
+    {
+      "prompt": "My coffee is ___ than yours.",
+      "options": [
+        "hotter",
+        "most hot",
+        "more hot"
+      ],
+      "correct_index": 0,
+      "explanation": "'Hot' egy szótagú: végén 't', duplázzuk + 'er': 'hotter'."
+    },
+    {
+      "prompt": "This is the ___ day of the year.",
+      "options": [
+        "most hot",
+        "hottest",
+        "more hot"
+      ],
+      "correct_index": 1,
+      "explanation": "'Hot' egy szótagú: felsőfok 't' duplázzuk + 'est': 'hottest'."
+    },
+    {
+      "prompt": "He is ___ than she is.",
+      "options": [
+        "more smart",
+        "smarter",
+        "smartest"
+      ],
+      "correct_index": 1,
+      "explanation": "'Smart' egy szótagú: középfok 'smarter'."
+    },
+    {
+      "prompt": "This is the ___ box we have.",
+      "options": [
+        "more heavy",
+        "heaviest",
+        "heavyer"
+      ],
+      "correct_index": 1,
+      "explanation": "'Heavy' kétszótagú: 'y' → 'i' + 'est': 'heaviest'."
+    },
+    {
+      "prompt": "The new plan is ___ than the old one.",
+      "options": [
+        "more practical",
+        "practicalest",
+        "practicalier"
+      ],
+      "correct_index": 0,
+      "explanation": "'Practical' hosszú melléknév: 'more practical'."
+    },
+    {
+      "prompt": "This story is ___ than that one.",
+      "options": [
+        "sadder",
+        "most sad",
+        "more sad"
+      ],
+      "correct_index": 0,
+      "explanation": "'Sad' egy szótagú: végén 'd', duplázzuk + 'er': 'sadder'."
+    },
+    {
+      "prompt": "She is the ___ worker in the team.",
+      "options": [
+        "most productive",
+        "more productive",
+        "productivest"
+      ],
+      "correct_index": 0,
+      "explanation": "'Productive' hosszú melléknév: felsőfok 'the most productive'."
+    },
+    {
+      "prompt": "This exercise is ___ than I expected.",
+      "options": [
+        "difficult",
+        "more difficult",
+        "the most difficult"
+      ],
+      "correct_index": 1,
+      "explanation": "'Difficult' hosszú melléknév: 'more difficult' + than."
+    },
+    {
+      "prompt": "The ___ mistake was forgetting to call.",
+      "options": [
+        "worse",
+        "worst",
+        "bad"
+      ],
+      "correct_index": 1,
+      "explanation": "'Bad' rendhagyó alakban felsőfok: 'the worst'."
+    },
+    {
+      "prompt": "My apartment is ___ than my friend's.",
+      "options": [
+        "smaller",
+        "small",
+        "the smallest"
+      ],
+      "correct_index": 0,
+      "explanation": "Egy szótagú melléknév középfokú formája -er + than: 'smaller'."
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "id": "pronouns",
+  "title": "Személyes névmások: he / she / it",
+  "subtitle": "A magyar „ő” háromféle angolul",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "A nagy különbség",
+      "body": "A magyarban egyetlen „ő” van, az angolban viszont a 3. személy nemtől függ: he = ő (férfi), she = ő (nő), it = az (tárgy, állat, elvont dolog). Ez a magyar anyanyelvűek egyik leggyakoribb hibája!",
+      "examples": [
+        {
+          "target": "He is my brother.",
+          "known": "Ő a bátyám. (férfi)"
+        },
+        {
+          "target": "She is my mother.",
+          "known": "Ő az anyám. (nő)"
+        },
+        {
+          "target": "It is a cat.",
+          "known": "Ez egy macska. (állat/tárgy)"
+        }
+      ]
+    },
+    {
+      "heading": "Tárgyeset: him / her / it",
+      "body": "Amikor a névmás a mondat tárgya (valakit/valamit), az alak megváltozik: he → him, she → her, it → it.",
+      "examples": [
+        {
+          "target": "I know him.",
+          "known": "Ismerem őt. (férfit)"
+        },
+        {
+          "target": "I saw her.",
+          "known": "Láttam őt. (nőt)"
+        },
+        {
+          "target": "I like it.",
+          "known": "Tetszik (nekem)."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "My brother is here. ___ is very tall.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi családtag, ezért 'he'."
+    },
+    {
+      "prompt": "The soup is ready. ___ is very hot.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'soup' tárgy, ezért 'it'."
+    },
+    {
+      "prompt": "I have a sister. ___ works as a doctor.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Nő családtag, ezért 'she'."
+    },
+    {
+      "prompt": "Do you know Tom? ___ is my friend.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi név (Tom), ezért 'he'."
+    },
+    {
+      "prompt": "This is a table. ___ is made of wood.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (table), ezért 'it'."
+    },
+    {
+      "prompt": "I like Maria. ___ is very kind.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Női név (Maria), ezért 'she'."
+    },
+    {
+      "prompt": "The radio is on. ___ is very loud.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'radio' tárgy, ezért 'it'."
+    },
+    {
+      "prompt": "My teacher is Mr. Johnson. ___ teaches English.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi (Mr.), ezért 'he'."
+    },
+    {
+      "prompt": "I see Peter. ___ is coming to the party.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi név (Peter), ezért 'he'."
+    },
+    {
+      "prompt": "This book is interesting. ___ has many pages.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (book), ezért 'it'."
+    },
+    {
+      "prompt": "My mother is at home. ___ is cooking dinner.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Nő családtag (mother), ezért 'she'."
+    },
+    {
+      "prompt": "The car is red. ___ is very fast.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (car), ezért 'it'."
+    },
+    {
+      "prompt": "Anna is my friend. ___ likes pizza.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Női név (Anna), ezért 'she'."
+    },
+    {
+      "prompt": "I know Paul. ___ is from London.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi név (Paul), ezért 'he'."
+    },
+    {
+      "prompt": "The phone is on the table. ___ is ringing.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (phone), ezért 'it'."
+    },
+    {
+      "prompt": "My father is a teacher. ___ works at school.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi családtag (father), ezért 'he'."
+    },
+    {
+      "prompt": "The window is open. ___ is very big.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (window), ezért 'it'."
+    },
+    {
+      "prompt": "Lucy is a nurse. ___ helps people.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Női név (Lucy), ezért 'she'."
+    },
+    {
+      "prompt": "I meet John at the bus stop. ___ is always late.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi név (John), ezért 'he'."
+    },
+    {
+      "prompt": "The tree is very old. ___ is in the garden.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (tree), ezért 'it'."
+    },
+    {
+      "prompt": "I know ___ very well.",
+      "options": [
+        "he",
+        "him",
+        "it"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "Do you see ___? He is over there.",
+      "options": [
+        "he",
+        "him",
+        "her"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "I love ___. She is wonderful.",
+      "options": [
+        "she",
+        "her",
+        "it"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'she' → 'her'."
+    },
+    {
+      "prompt": "Can you help ___? He is lost.",
+      "options": [
+        "he",
+        "him",
+        "it"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "Look at ___! It is beautiful.",
+      "options": [
+        "he",
+        "she",
+        "it"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgyeset, tárgy: 'it'."
+    },
+    {
+      "prompt": "I see ___. She is my sister.",
+      "options": [
+        "she",
+        "her",
+        "it"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'she' → 'her'."
+    },
+    {
+      "prompt": "Do you know ___? He works here.",
+      "options": [
+        "he",
+        "him",
+        "she"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "I like ___. It is very good.",
+      "options": [
+        "he",
+        "she",
+        "it"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgyeset, tárgy: 'it'."
+    },
+    {
+      "prompt": "Can you call ___? She is my friend.",
+      "options": [
+        "she",
+        "her",
+        "he"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'she' → 'her'."
+    },
+    {
+      "prompt": "I found ___. He is my dog.",
+      "options": [
+        "he",
+        "him",
+        "it"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "My brother is a pilot. ___ flies planes.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi (brother), ezért 'he'."
+    },
+    {
+      "prompt": "The bicycle is broken. ___ needs repair.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (bicycle), ezért 'it'."
+    },
+    {
+      "prompt": "Sarah is a painter. ___ paints beautiful pictures.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Női név (Sarah), ezért 'she'."
+    },
+    {
+      "prompt": "I like Tom. ___ is my best friend.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi név (Tom), ezért 'he'."
+    },
+    {
+      "prompt": "The door is closed. ___ is locked.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (door), ezért 'it'."
+    },
+    {
+      "prompt": "My aunt is a doctor. ___ is very smart.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 1,
+      "explanation": "Nő családtag (aunt), ezért 'she'."
+    },
+    {
+      "prompt": "I see Michael. ___ is waving at me.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 0,
+      "explanation": "Férfi név (Michael), ezért 'he'."
+    },
+    {
+      "prompt": "The apple is red. ___ looks delicious.",
+      "options": [
+        "He",
+        "She",
+        "It"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgy (apple), ezért 'it'."
+    },
+    {
+      "prompt": "Please give the book to ___. He asked for it.",
+      "options": [
+        "he",
+        "his",
+        "him"
+      ],
+      "correct_index": 2,
+      "explanation": "Elöljáró ('to') után tárgyesetű névmás áll: 'him'."
+    },
+    {
+      "prompt": "I want to talk to ___. She is here.",
+      "options": [
+        "she",
+        "her",
+        "he"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'she' → 'her'."
+    },
+    {
+      "prompt": "Can you pass ___? It is on the shelf.",
+      "options": [
+        "he",
+        "she",
+        "it"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgyeset, tárgy: 'it'."
+    },
+    {
+      "prompt": "I am waiting for ___. He is coming soon.",
+      "options": [
+        "he",
+        "him",
+        "she"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "Do you remember ___? She was at the party.",
+      "options": [
+        "she",
+        "her",
+        "he"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'she' → 'her'."
+    },
+    {
+      "prompt": "Let me carry ___. It is too heavy.",
+      "options": [
+        "he",
+        "she",
+        "it"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgyeset, tárgy: 'it'."
+    },
+    {
+      "prompt": "I want to see ___. He is my cousin.",
+      "options": [
+        "he",
+        "him",
+        "it"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "She called ___. He picked up the phone.",
+      "options": [
+        "he",
+        "him",
+        "she"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'he' → 'him'."
+    },
+    {
+      "prompt": "I like ___ very much. It is my favorite.",
+      "options": [
+        "he",
+        "she",
+        "it"
+      ],
+      "correct_index": 2,
+      "explanation": "Tárgyeset, tárgy: 'it'."
+    },
+    {
+      "prompt": "I know ___ well. She is nice.",
+      "options": [
+        "she",
+        "her",
+        "he"
+      ],
+      "correct_index": 1,
+      "explanation": "Tárgyeset: 'she' → 'her'."
+    },
+    {
+      "prompt": "Paul is ___ friend.",
+      "options": [
+        "she",
+        "he",
+        "my"
+      ],
+      "correct_index": 2,
+      "explanation": "Személyes birtokos névmás szükséges."
+    },
+    {
+      "prompt": "My brother and ___ are playing in the garden.",
+      "options": [
+        "me",
+        "I",
+        "my"
+      ],
+      "correct_index": 1,
+      "explanation": "A mondat alanya, ezért alanyesetű névmás kell: 'I'."
+    }
+  ]
+}

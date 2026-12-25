@@ -1,0 +1,212 @@
+{
+  "id": "reflexive",
+  "title": "Jeg glæder mig",
+  "subtitle": "Verbs with \"myself\"",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "More of them than in English",
+      "body": "Many Danish verbs need \"mig\", \"dig\", \"sig\" where English has nothing.",
+      "examples": [
+        {
+          "target": "Jeg glæder mig.",
+          "known": "I am looking forward to it."
+        },
+        {
+          "target": "Hun skynder sig.",
+          "known": "She is hurrying."
+        },
+        {
+          "target": "Sæt dig ned!",
+          "known": "Sit down!"
+        }
+      ]
+    },
+    {
+      "heading": "The forms",
+      "body": "jeg – mig, du – dig, han/hun – sig, vi – os, I – jer, de – sig.",
+      "examples": [
+        {
+          "target": "Han barberer sig.",
+          "known": "He is shaving."
+        },
+        {
+          "target": "Vi keder os.",
+          "known": "We are bored."
+        }
+      ]
+    },
+    {
+      "heading": "The common ones",
+      "body": "at glæde sig, at skynde sig, at sætte sig, at lægge sig, at kede sig, at more sig, at gifte sig, at føle sig, at vaske sig, at bekymre sig.",
+      "examples": [
+        {
+          "target": "De skal giftes, og vi glæder os.",
+          "known": "They are getting married, and we are looking forward to it."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg glæder ___ til ferien.",
+      "options": [
+        "sig",
+        "min",
+        "mig"
+      ],
+      "correct_index": 2,
+      "explanation": "With \"jeg\" it is \"mig\"."
+    },
+    {
+      "prompt": "Hun keder ___. (she is bored)",
+      "options": [
+        "sig",
+        "mig",
+        "hende"
+      ],
+      "correct_index": 0,
+      "explanation": "With \"hun\" it is \"sig\", not \"hende\"."
+    },
+    {
+      "prompt": "Vi skynder ___.",
+      "options": [
+        "os",
+        "vi",
+        "sig"
+      ],
+      "correct_index": 0,
+      "explanation": "With \"vi\" it is \"os\"."
+    },
+    {
+      "prompt": "Sæt ___ ned, Peter!",
+      "options": [
+        "sig",
+        "dig",
+        "du"
+      ],
+      "correct_index": 1,
+      "explanation": "To one person: dig."
+    },
+    {
+      "prompt": "De morede ___ til festen. (they had fun)",
+      "options": [
+        "dem",
+        "os",
+        "sig"
+      ],
+      "correct_index": 2,
+      "explanation": "With \"de\" it is \"sig\", not \"dem\"."
+    },
+    {
+      "prompt": "Skynd ___, børn!",
+      "options": [
+        "jer",
+        "sig",
+        "dig"
+      ],
+      "correct_index": 0,
+      "explanation": "To several people: jer."
+    },
+    {
+      "prompt": "Han barberer ___ hver morgen. (himself)",
+      "options": [
+        "hans",
+        "sig",
+        "ham"
+      ],
+      "correct_index": 1,
+      "explanation": "With \"han\" it is \"sig\"."
+    },
+    {
+      "prompt": "Bekymrer du ___?",
+      "options": [
+        "din",
+        "sig",
+        "dig"
+      ],
+      "correct_index": 2,
+      "explanation": "With \"du\" it is \"dig\"."
+    },
+    {
+      "prompt": "\"I look forward to seeing you\" is ___.",
+      "options": [
+        "Jeg glæder mig til at se dig",
+        "Jeg ser frem at se dig",
+        "Jeg glæder til at se dig"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Glæde sig til\" needs \"mig\"."
+    },
+    {
+      "prompt": "De gifter ___ i maj. (they get married)",
+      "options": [
+        "deres",
+        "dem",
+        "sig"
+      ],
+      "correct_index": 2,
+      "explanation": "With \"de\" it is \"sig\"."
+    },
+    {
+      "prompt": "Jeg føler ___ træt.",
+      "options": [
+        "mig",
+        "jeg",
+        "sig"
+      ],
+      "correct_index": 0,
+      "explanation": "With \"jeg\" it is \"mig\"."
+    },
+    {
+      "prompt": "Vi sætter ___ i sofaen.",
+      "options": [
+        "vores",
+        "sig",
+        "os"
+      ],
+      "correct_index": 2,
+      "explanation": "With \"vi\" it is \"os\"."
+    },
+    {
+      "prompt": "Hun lagde ___ i sengen. (she lay down)",
+      "options": [
+        "sig",
+        "mig",
+        "hende"
+      ],
+      "correct_index": 0,
+      "explanation": "With \"hun\" it is \"sig\"."
+    },
+    {
+      "prompt": "Hvorfor skynder I ___?",
+      "options": [
+        "sig",
+        "jer",
+        "os"
+      ],
+      "correct_index": 1,
+      "explanation": "With \"I\" it is \"jer\"."
+    },
+    {
+      "prompt": "Jeg skal ___ til festen.",
+      "options": [
+        "glæde",
+        "glæder mig",
+        "glæde mig"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"skal\" the plain verb, with \"mig\"."
+    },
+    {
+      "prompt": "\"He hurried home\" is ___.",
+      "options": [
+        "Han skyndte ham hjem",
+        "Han skyndte hjem",
+        "Han skyndte sig hjem"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Skynde sig\" needs \"sig\"."
+    }
+  ]
+}

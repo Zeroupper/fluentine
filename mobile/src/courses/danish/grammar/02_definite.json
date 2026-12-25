@@ -1,0 +1,230 @@
+{
+  "id": "definite",
+  "title": "Hus, huset",
+  "subtitle": "\"The\" goes on the end",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "\"The\" is an ending",
+      "body": "Danish has no separate word for \"the\" in front of a plain noun. The article moves to the end: \"en bil\" becomes \"bilen\", \"et hus\" becomes \"huset\".",
+      "examples": [
+        {
+          "target": "en bil – bilen",
+          "known": "a car – the car"
+        },
+        {
+          "target": "et hus – huset",
+          "known": "a house – the house"
+        },
+        {
+          "target": "en stol – stolen",
+          "known": "a chair – the chair"
+        }
+      ]
+    },
+    {
+      "heading": "Nouns that end in -e",
+      "body": "They only need the last letter: -n or -t.",
+      "examples": [
+        {
+          "target": "en kvinde – kvinden",
+          "known": "a woman – the woman"
+        },
+        {
+          "target": "et æble – æblet",
+          "known": "an apple – the apple"
+        }
+      ]
+    },
+    {
+      "heading": "Double consonants",
+      "body": "After a short vowel the last consonant is doubled.",
+      "examples": [
+        {
+          "target": "en kat – katten",
+          "known": "a cat – the cat"
+        },
+        {
+          "target": "en bus – bussen",
+          "known": "a bus – the bus"
+        },
+        {
+          "target": "et glas – glasset",
+          "known": "a glass – the glass"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "\"The car\" is ___.",
+      "options": [
+        "bilet",
+        "bilen",
+        "den bil"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En bil\" takes -en: bilen."
+    },
+    {
+      "prompt": "\"The house\" is ___.",
+      "options": [
+        "det hus",
+        "huset",
+        "husen"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et hus\" takes -et: huset."
+    },
+    {
+      "prompt": "\"The table\" is ___.",
+      "options": [
+        "borden",
+        "bordet",
+        "det bord"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et bord\" takes -et: bordet."
+    },
+    {
+      "prompt": "\"The book\" is ___.",
+      "options": [
+        "boget",
+        "den bog",
+        "bogen"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En bog\" takes -en: bogen."
+    },
+    {
+      "prompt": "\"The woman\" is ___.",
+      "options": [
+        "kvindeen",
+        "kvinden",
+        "kvindet"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Kvinde\" already ends in -e, so add only -n."
+    },
+    {
+      "prompt": "\"The apple\" is ___.",
+      "options": [
+        "æblet",
+        "æblen",
+        "æbleet"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et æble\" already ends in -e, so add only -t."
+    },
+    {
+      "prompt": "\"The cat\" is ___.",
+      "options": [
+        "katen",
+        "katten",
+        "kattet"
+      ],
+      "correct_index": 1,
+      "explanation": "After a short vowel the consonant is doubled: katten."
+    },
+    {
+      "prompt": "\"The bus\" is ___.",
+      "options": [
+        "busset",
+        "busen",
+        "bussen"
+      ],
+      "correct_index": 2,
+      "explanation": "After a short vowel the consonant is doubled: bussen."
+    },
+    {
+      "prompt": "Hvor er ___? (the key)",
+      "options": [
+        "nøgleen",
+        "nøglen",
+        "nøglet"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En nøgle\" ends in -e, so add only -n."
+    },
+    {
+      "prompt": "Luk ___! (the door)",
+      "options": [
+        "den dør",
+        "døret",
+        "døren"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En dør\" takes -en: døren."
+    },
+    {
+      "prompt": "Jeg kan ikke finde ___. (the letter)",
+      "options": [
+        "breven",
+        "det brev",
+        "brevet"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Et brev\" takes -et: brevet."
+    },
+    {
+      "prompt": "___ er rødt. (the glass)",
+      "options": [
+        "Glasset",
+        "Glassen",
+        "Glaset"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et glas\" takes -et and doubles the s: glasset."
+    },
+    {
+      "prompt": "___ sover. (the child)",
+      "options": [
+        "Det barn",
+        "Barnet",
+        "Barnen"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et barn\" takes -et: barnet."
+    },
+    {
+      "prompt": "___ er sulten. (the dog)",
+      "options": [
+        "Den hund",
+        "Hunden",
+        "Hundet"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En hund\" takes -en: hunden."
+    },
+    {
+      "prompt": "Vi går i ___. (the park)",
+      "options": [
+        "parket",
+        "en parken",
+        "parken"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En park\" takes -en, and a word never has both articles."
+    },
+    {
+      "prompt": "Hun åbner ___. (the window)",
+      "options": [
+        "det vindue",
+        "vinduet",
+        "vinduen"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et vindue\" ends in -e, so add only -t."
+    },
+    {
+      "prompt": "___ er forsinket. (the train)",
+      "options": [
+        "Togen",
+        "Toget",
+        "Det tog"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et tog\" takes -et: toget."
+    }
+  ]
+}

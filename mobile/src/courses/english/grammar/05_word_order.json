@@ -1,0 +1,542 @@
+{
+  "id": "word_order",
+  "title": "Szórend: alany–állítmány–tárgy",
+  "subtitle": "Az angol kötött szórendje",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "SVO: a fő szabály",
+      "body": "Az angol szórend kötött: Alany (Subject) → Ige (Verb) → Tárgy (Object). A magyarban szabadon cserélgethetjük a szavakat, az angolban NEM — a sorrend hordozza a jelentést!",
+      "examples": [
+        {
+          "target": "The dog bites the man.",
+          "known": "A kutya megharapja az embert."
+        },
+        {
+          "target": "The man bites the dog.",
+          "known": "Az ember megharapja a kutyát. (fordított jelentés!)"
+        },
+        {
+          "target": "I love you.",
+          "known": "Szeretlek."
+        }
+      ]
+    },
+    {
+      "heading": "Hely és idő a mondat végén",
+      "body": "A helyet és időt jellemzően a mondat végére tesszük, méghozzá gyakran helyet, majd időt: alany + ige + tárgy + hely + idő.",
+      "examples": [
+        {
+          "target": "I study English at home every day.",
+          "known": "Otthon tanulok angolul minden nap."
+        },
+        {
+          "target": "She went to school yesterday.",
+          "known": "Tegnap iskolába ment."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "John ___ his breakfast every morning.",
+      "options": [
+        "eats",
+        "eat",
+        "eating"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes számban az ige -s végződést kap: 'eats'."
+    },
+    {
+      "prompt": "The cat ___ the bird in the garden.",
+      "options": [
+        "chase",
+        "chases",
+        "chasing"
+      ],
+      "correct_index": 1,
+      "explanation": "Present simple harmadik személyű egyes számban 's' végződés."
+    },
+    {
+      "prompt": "We ___ our homework at home.",
+      "options": [
+        "do",
+        "does",
+        "doing"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes számban 'do' használunk."
+    },
+    {
+      "prompt": "She ___ a letter to her friend yesterday.",
+      "options": [
+        "writes",
+        "wrote",
+        "write"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' (tegnap) múlt időt jelent, így 'wrote'."
+    },
+    {
+      "prompt": "They ___ football in the park every Saturday.",
+      "options": [
+        "plays",
+        "play",
+        "playing"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 'play' (nem 'plays')."
+    },
+    {
+      "prompt": "The dog ___ the ball in the yard.",
+      "options": [
+        "fetch",
+        "fetches",
+        "fetching"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes számban 'fetches'."
+    },
+    {
+      "prompt": "My brother ___ a book in his room every night.",
+      "options": [
+        "reads",
+        "read",
+        "reading"
+      ],
+      "correct_index": 0,
+      "explanation": "Present simple harmadik személyű egyes számban 'reads'."
+    },
+    {
+      "prompt": "You ___ your keys on the table.",
+      "options": [
+        "leaves",
+        "leave",
+        "leaving"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' után 'leave' (nincs 's')."
+    },
+    {
+      "prompt": "The students ___ their exams at school.",
+      "options": [
+        "takes",
+        "take",
+        "taking"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 'take' (nem 'takes')."
+    },
+    {
+      "prompt": "She ___ to music in her bedroom every evening.",
+      "options": [
+        "listens",
+        "listen",
+        "listening"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes számban 'listens'."
+    },
+    {
+      "prompt": "He ___ his lunch at noon in the office.",
+      "options": [
+        "eat",
+        "eats",
+        "eating"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes szám 'eats'."
+    },
+    {
+      "prompt": "We ___ our friends at the restaurant on Friday.",
+      "options": [
+        "meets",
+        "meet",
+        "meeting"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 'meet' (nem 'meets')."
+    },
+    {
+      "prompt": "The teacher ___ the lesson in the classroom.",
+      "options": [
+        "explains",
+        "explain",
+        "explaining"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'explains'."
+    },
+    {
+      "prompt": "Tom ___ his car in the garage every night.",
+      "options": [
+        "park",
+        "parks",
+        "parking"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes szám 'parks'."
+    },
+    {
+      "prompt": "I ___ my sister at the station in the afternoon.",
+      "options": [
+        "meets",
+        "meet",
+        "meeting"
+      ],
+      "correct_index": 1,
+      "explanation": "Első személyű egyes szám 'meet' (nincs 's')."
+    },
+    {
+      "prompt": "They ___ their house yesterday.",
+      "options": [
+        "paint",
+        "painted",
+        "painting"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' múlt időt jelent, így 'painted'."
+    },
+    {
+      "prompt": "The children ___ in the playground after school.",
+      "options": [
+        "plays",
+        "play",
+        "playing"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám present simple 'play'."
+    },
+    {
+      "prompt": "My mother ___ the dinner in the kitchen every day.",
+      "options": [
+        "prepares",
+        "prepare",
+        "preparing"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'prepares'."
+    },
+    {
+      "prompt": "You ___ your phone at the office.",
+      "options": [
+        "uses",
+        "use",
+        "using"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' után 'use' (nincs 's')."
+    },
+    {
+      "prompt": "She ___ flowers in the garden on Sunday.",
+      "options": [
+        "waters",
+        "water",
+        "watering"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'waters'."
+    },
+    {
+      "prompt": "The boy ___ a picture in art class last week.",
+      "options": [
+        "draws",
+        "drew",
+        "drawing"
+      ],
+      "correct_index": 1,
+      "explanation": "'Last week' múlt időt jelent, így 'drew'."
+    },
+    {
+      "prompt": "We ___ our bikes at the park every weekend.",
+      "options": [
+        "rides",
+        "ride",
+        "riding"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 'ride' (nem 'rides')."
+    },
+    {
+      "prompt": "He ___ his teeth before bed every night.",
+      "options": [
+        "brushes",
+        "brush",
+        "brushing"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'brushes'."
+    },
+    {
+      "prompt": "I ___ my clothes in the laundry on Saturday morning.",
+      "options": [
+        "wash",
+        "washes",
+        "washing"
+      ],
+      "correct_index": 0,
+      "explanation": "Első személyű egyes szám 'wash' (nincs 's')."
+    },
+    {
+      "prompt": "The bird ___ its nest in the tree.",
+      "options": [
+        "build",
+        "builds",
+        "building"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes szám 'builds'."
+    },
+    {
+      "prompt": "They ___ the project at the office.",
+      "options": [
+        "complete",
+        "completes",
+        "completing"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám 'complete' (nem 'completes')."
+    },
+    {
+      "prompt": "My sister ___ a new job in the city last month.",
+      "options": [
+        "start",
+        "started",
+        "starting"
+      ],
+      "correct_index": 1,
+      "explanation": "'Last month' múlt időt jelent, így 'started'."
+    },
+    {
+      "prompt": "You ___ your bag at home every morning.",
+      "options": [
+        "forgets",
+        "forget",
+        "forgetting"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' után 'forget' (nincs 's')."
+    },
+    {
+      "prompt": "The farmers ___ their crops in the field.",
+      "options": [
+        "grows",
+        "grow",
+        "growing"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 'grow' (nem 'grows')."
+    },
+    {
+      "prompt": "She ___ her grandmother in the afternoon yesterday.",
+      "options": [
+        "visits",
+        "visit",
+        "visited"
+      ],
+      "correct_index": 2,
+      "explanation": "'Yesterday' múlt időt jelent, így 'visited'."
+    },
+    {
+      "prompt": "He ___ the news on TV every evening.",
+      "options": [
+        "watches",
+        "watch",
+        "watching"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'watches'."
+    },
+    {
+      "prompt": "I ___ my bag at the train station yesterday.",
+      "options": [
+        "finds",
+        "found",
+        "finding"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'yesterday' múlt idő: find → found. Sorrend: alany + ige + tárgy + hely + idő."
+    },
+    {
+      "prompt": "The musicians ___ their instruments in the concert hall.",
+      "options": [
+        "plays",
+        "play",
+        "playing"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 'play' (nem 'plays')."
+    },
+    {
+      "prompt": "My father ___ his newspaper at breakfast time.",
+      "options": [
+        "read",
+        "reads",
+        "reading"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes szám 'reads'."
+    },
+    {
+      "prompt": "We ___ the game at the stadium last night.",
+      "options": [
+        "watched",
+        "watch",
+        "watching"
+      ],
+      "correct_index": 0,
+      "explanation": "'Last night' múlt időt jelent, így 'watched'."
+    },
+    {
+      "prompt": "You ___ your friends at the coffee shop on Tuesday.",
+      "options": [
+        "meet",
+        "meets",
+        "meeting"
+      ],
+      "correct_index": 0,
+      "explanation": "'You' után 'meet' (nincs 's')."
+    },
+    {
+      "prompt": "The cat ___ the mouse in the kitchen.",
+      "options": [
+        "catches",
+        "catch",
+        "catching"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'catches'."
+    },
+    {
+      "prompt": "They ___ the letter in the mailbox this morning.",
+      "options": [
+        "put",
+        "puts",
+        "putting"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám 'put' (nem 'puts')."
+    },
+    {
+      "prompt": "She ___ flowers at the market on Saturday.",
+      "options": [
+        "buy",
+        "bought",
+        "buying"
+      ],
+      "correct_index": 1,
+      "explanation": "'On Saturday' (múlt időről beszélünk) 'bought'."
+    },
+    {
+      "prompt": "I ___ my work at my desk in the office.",
+      "options": [
+        "does",
+        "do",
+        "doing"
+      ],
+      "correct_index": 1,
+      "explanation": "Első személyű egyes szám 'do' (nincs 's')."
+    },
+    {
+      "prompt": "The swimmer ___ in the pool every morning at 6 AM.",
+      "options": [
+        "swims",
+        "swim",
+        "swimming"
+      ],
+      "correct_index": 0,
+      "explanation": "Harmadik személyű egyes szám 'swims'."
+    },
+    {
+      "prompt": "We ___ pizza at the restaurant on Friday night.",
+      "options": [
+        "eat",
+        "eats",
+        "eating"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám 'eat' (nem 'eats')."
+    },
+    {
+      "prompt": "He ___ the window in the living room every week.",
+      "options": [
+        "clean",
+        "cleans",
+        "cleaning"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes szám 'cleans'."
+    },
+    {
+      "prompt": "You ___ your glasses at home every day.",
+      "options": [
+        "wear",
+        "wears",
+        "wearing"
+      ],
+      "correct_index": 0,
+      "explanation": "'You' után 'wear' (nincs 's')."
+    },
+    {
+      "prompt": "The students ___ their assignments in the library yesterday.",
+      "options": [
+        "complete",
+        "completed",
+        "completing"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' múlt időt jelent, így 'completed'."
+    },
+    {
+      "prompt": "My aunt ___ a delicious cake in the kitchen for the party.",
+      "options": [
+        "make",
+        "makes",
+        "making"
+      ],
+      "correct_index": 1,
+      "explanation": "Harmadik személyű egyes szám 'makes'."
+    },
+    {
+      "prompt": "The children ___ their toys in the living room every afternoon.",
+      "options": [
+        "put",
+        "puts",
+        "putting"
+      ],
+      "correct_index": 0,
+      "explanation": "A többes szám 3. személyhez 'put' alapalak szükséges, nem 'puts'."
+    },
+    {
+      "prompt": "I ___ my lunch in the kitchen at noon.",
+      "options": [
+        "eat",
+        "eats",
+        "eating"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 1. személy egyes számhoz 'eat' alapalak szükséges, nem 'eats'."
+    },
+    {
+      "prompt": "She ___ her passport at the airport yesterday.",
+      "options": [
+        "find",
+        "finding",
+        "found"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'yesterday' múlt időt jelent, ezért past tense 'found' szükséges."
+    },
+    {
+      "prompt": "They ___ their bags in the hotel room every morning.",
+      "options": [
+        "pack",
+        "packs",
+        "packing"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes számú alany ('they') egyszerű jelenben alapalakot kap: 'pack'."
+    }
+  ]
+}

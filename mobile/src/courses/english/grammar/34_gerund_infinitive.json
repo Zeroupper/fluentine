@@ -1,0 +1,538 @@
+{
+  "id": "gerund_infinitive",
+  "title": "Gerund és infinitív: igevonzatok",
+  "subtitle": "stop doing vs stop to do – jelentésváltás",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Igevonzatok: -ing vagy to",
+      "body": "Egyes igék -ing-et (avoid, suggest, mind), mások to-infinitívet (agree, refuse, manage) vonzanak. Elöljáró után mindig -ing.",
+      "examples": [
+        {
+          "target": "I avoid driving at night.",
+          "known": "Kerülöm az éjszakai vezetést."
+        },
+        {
+          "target": "He agreed to help.",
+          "known": "Beleegyezett, hogy segít."
+        }
+      ]
+    },
+    {
+      "heading": "Jelentésváltó igék: stop, remember, try",
+      "body": "Néhány ige mindkettőt vonzza, de MÁS jelentéssel. stop doing = abbahagy; stop to do = megáll, hogy megtegyen valamit.",
+      "examples": [
+        {
+          "target": "I stopped smoking.",
+          "known": "Leszoktam a dohányzásról."
+        },
+        {
+          "target": "I stopped to smoke.",
+          "known": "Megálltam rágyújtani."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "He suggested ___ a taxi.",
+      "options": [
+        "taking",
+        "to take",
+        "take"
+      ],
+      "correct_index": 0,
+      "explanation": "'suggest' után -ing."
+    },
+    {
+      "prompt": "She refused ___ the money.",
+      "options": [
+        "taking",
+        "to take",
+        "take"
+      ],
+      "correct_index": 1,
+      "explanation": "'refuse' után 'to + alapige'."
+    },
+    {
+      "prompt": "Remember ___ the door when you leave.",
+      "options": [
+        "locking",
+        "to lock",
+        "lock"
+      ],
+      "correct_index": 1,
+      "explanation": "'remember to do' = jövőbeli teendő."
+    },
+    {
+      "prompt": "I appreciate ___ your help with this project.",
+      "options": [
+        "to receive",
+        "receiving",
+        "receive"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'appreciate' ige -ing-et vonz."
+    },
+    {
+      "prompt": "They agreed ___ meet us at the restaurant.",
+      "options": [
+        "to",
+        "ing",
+        "-"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'agree' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "He avoided ___ the question during the interview.",
+      "options": [
+        "to answer",
+        "answering",
+        "answer"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'avoid' ige -ing-et vonz."
+    },
+    {
+      "prompt": "She managed ___ finish the report on time.",
+      "options": [
+        "to",
+        "ing",
+        "-"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'manage' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "We stopped ___ a break after working for hours.",
+      "options": [
+        "to take",
+        "taking",
+        "take"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'stop to do' kifejezés azt jelenti, hogy megállunk valaminek a céljából."
+    },
+    {
+      "prompt": "Don't forget ___ your keys before leaving.",
+      "options": [
+        "to take",
+        "taking",
+        "take"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'forget' ige to-infinitívet vonz, ha jövőbeli cselekvésről van szó."
+    },
+    {
+      "prompt": "I tried ___ the door, but it was locked.",
+      "options": [
+        "to open",
+        "open",
+        "opened"
+      ],
+      "correct_index": 0,
+      "explanation": "try + to = megpróbál, igyekszik valamit megtenni."
+    },
+    {
+      "prompt": "They denied ___ in the accident.",
+      "options": [
+        "to be involved",
+        "being involved",
+        "be involved"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'deny' ige -ing-et vonz."
+    },
+    {
+      "prompt": "He suggested ___ earlier to avoid traffic.",
+      "options": [
+        "to leave",
+        "leaving",
+        "leave"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'suggest' ige -ing-et vonz."
+    },
+    {
+      "prompt": "Can you imagine ___ in Paris?",
+      "options": [
+        "to live",
+        "living",
+        "live"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'imagine' ige -ing-et vonz."
+    },
+    {
+      "prompt": "She refused ___ my apology.",
+      "options": [
+        "to accept",
+        "accepting",
+        "accept"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'refuse' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "I don't mind ___ the children this afternoon.",
+      "options": [
+        "to watch",
+        "watching",
+        "watch"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'mind' ige -ing-et vonz."
+    },
+    {
+      "prompt": "They decided ___ abroad for their vacation.",
+      "options": [
+        "to go",
+        "going",
+        "go"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'decide' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "He keeps ___ me about the deadline.",
+      "options": [
+        "to remind",
+        "reminding",
+        "remind"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'keep' ige -ing-et vonz."
+    },
+    {
+      "prompt": "We enjoy ___ on weekends.",
+      "options": [
+        "to hike",
+        "hiking",
+        "hike"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'enjoy' ige -ing-et vonz."
+    },
+    {
+      "prompt": "After ___ dinner, they went for a walk.",
+      "options": [
+        "to finish",
+        "finishing",
+        "finish"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'after' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "Before ___ the house, they cleaned it thoroughly.",
+      "options": [
+        "to sell",
+        "selling",
+        "sell"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'before' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "He risked ___ his job by speaking up.",
+      "options": [
+        "to lose",
+        "losing",
+        "lose"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'risk' ige -ing-et vonz."
+    },
+    {
+      "prompt": "I failed ___ the exam on my first try.",
+      "options": [
+        "to pass",
+        "passing",
+        "pass"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'fail' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "She postponed ___ the meeting until next week.",
+      "options": [
+        "to have",
+        "having",
+        "have"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'postpone' ige -ing-et vonz."
+    },
+    {
+      "prompt": "Instead of ___ at home, we went out.",
+      "options": [
+        "to stay",
+        "staying",
+        "stay"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'instead of' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "I don't mind ___ the extra work.",
+      "options": [
+        "to do",
+        "doing",
+        "do"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'mind' ige -ing-et vonz."
+    },
+    {
+      "prompt": "They admitted ___ the mistake in the document.",
+      "options": [
+        "to make",
+        "making",
+        "make"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'admit' ige -ing-et vonz."
+    },
+    {
+      "prompt": "He promised ___ home early.",
+      "options": [
+        "to come",
+        "coming",
+        "come"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'promise' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "We discussed ___ a new office.",
+      "options": [
+        "to open",
+        "opening",
+        "open"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'discuss' ige -ing-et vonz."
+    },
+    {
+      "prompt": "She hesitated ___ the difficult question.",
+      "options": [
+        "to answer",
+        "answering",
+        "answer"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'hesitate' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "I finished ___ the novel last night.",
+      "options": [
+        "to read",
+        "reading",
+        "read"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'finish' ige -ing-et vonz."
+    },
+    {
+      "prompt": "They considered ___ a new car.",
+      "options": [
+        "to buy",
+        "buying",
+        "buy"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'consider' ige -ing-et vonz."
+    },
+    {
+      "prompt": "He insisted on ___ for dinner.",
+      "options": [
+        "to pay",
+        "paying",
+        "pay"
+      ],
+      "correct_index": 1,
+      "explanation": "Elöljáró ('on') után mindig -ing alak áll."
+    },
+    {
+      "prompt": "Without ___ hard, you won't succeed.",
+      "options": [
+        "to work",
+        "working",
+        "work"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'without' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "She resisted ___ in to his demands.",
+      "options": [
+        "to give",
+        "giving",
+        "give"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'resist' ige -ing-et vonz."
+    },
+    {
+      "prompt": "They planned ___ in Italy for two weeks.",
+      "options": [
+        "to stay",
+        "staying",
+        "stay"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'plan' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "I recall ___ him at the conference.",
+      "options": [
+        "to meet",
+        "meeting",
+        "meet"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'recall' ige -ing-et vonz múltbeli eseménynél."
+    },
+    {
+      "prompt": "He attempted ___ the problem alone.",
+      "options": [
+        "to solve",
+        "solving",
+        "solve"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'attempt' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "By ___ regularly, you'll improve your skills.",
+      "options": [
+        "to practice",
+        "practicing",
+        "practice"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'by' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "She delayed ___ the news to her family.",
+      "options": [
+        "to tell",
+        "telling",
+        "tell"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'delay' ige -ing-et vonz."
+    },
+    {
+      "prompt": "They aimed ___ the target successfully.",
+      "options": [
+        "to hit",
+        "hitting",
+        "hit"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'aim' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "I stopped ___ once I understood the topic.",
+      "options": [
+        "to worry",
+        "worrying",
+        "worry"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'stop doing' kifejezés azt jelenti, hogy véglegesen abbahagyjuk valamit."
+    },
+    {
+      "prompt": "He couldn't afford ___ a vacation this year.",
+      "options": [
+        "taking",
+        "take",
+        "to take"
+      ],
+      "correct_index": 2,
+      "explanation": "Az 'afford' után 'to' + ige áll."
+    },
+    {
+      "prompt": "We began ___ on the project in January.",
+      "options": [
+        "working",
+        "work",
+        "worked"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'begin' után -ing (vagy 'to' + ige) áll, puszta alapige nem."
+    },
+    {
+      "prompt": "She expects ___ the results tomorrow.",
+      "options": [
+        "to receive",
+        "receiving",
+        "receive"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'expect' ige to-infinitívet vonz."
+    },
+    {
+      "prompt": "After ___ the exam, we felt relieved.",
+      "options": [
+        "to finish",
+        "finishing",
+        "finish"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'after' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "He tried ___ understand, but it was too complex.",
+      "options": [
+        "to",
+        "ing",
+        "-"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'try' ige to-infinitívet vonz, ha erőfeszítésről van szó."
+    },
+    {
+      "prompt": "They recommended ___ this restaurant to everyone.",
+      "options": [
+        "to visit",
+        "visiting",
+        "visit"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'recommend' ige -ing-et vonz."
+    },
+    {
+      "prompt": "I appreciate you ___ the time to help.",
+      "options": [
+        "to take",
+        "took",
+        "taking"
+      ],
+      "correct_index": 2,
+      "explanation": "Az 'appreciate' után -ing alak áll."
+    },
+    {
+      "prompt": "Upon ___ the news, she started crying.",
+      "options": [
+        "to hear",
+        "hearing",
+        "hear"
+      ],
+      "correct_index": 1,
+      "explanation": "Az elöljáró 'upon' után mindig -ing-et használunk."
+    },
+    {
+      "prompt": "He tends ___ mistakes when he's tired.",
+      "options": [
+        "to make",
+        "making",
+        "make"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'tend' ige to-infinitívet vonz."
+    }
+  ]
+}
