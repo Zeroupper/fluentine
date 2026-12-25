@@ -122,7 +122,7 @@
         "had already"
       ],
       "correct_index": 2,
-      "explanation": "Past perfect continuous: 'had already' + múltbeli esemény."
+      "explanation": "Past perfect: 'had already' + 3. alak, a korábbi eseményre."
     },
     {
       "prompt": "He said that he ___ seen that film three times.",
@@ -275,7 +275,7 @@
       "explanation": "Past perfect sorrend: 'had' + discussed."
     },
     {
-      "prompt": "The restaurant was full because the game ___started.",
+      "prompt": "The restaurant was full because the game ___ started.",
       "options": [
         "have just",
         "has just",
@@ -402,7 +402,7 @@
         "has"
       ],
       "correct_index": 1,
-      "explanation": "Múltbeli hálázat: past perfect 'had' + helped."
+      "explanation": "Az ok korábban történt: past perfect 'had' + helped."
     },
     {
       "prompt": "The explorer claimed that he ___ discovered a new island.",
@@ -455,7 +455,7 @@
       "explanation": "'Before' + cselekvés: past perfect 'had' + studied."
     },
     {
-      "prompt": "When the police arrived, the suspect ___vanished.",
+      "prompt": "When the police arrived, the suspect ___ vanished.",
       "options": [
         "have",
         "had",
@@ -505,7 +505,7 @@
       "explanation": "Múltbeli bizonyítás: past perfect 'had' + seen."
     },
     {
-      "prompt": "After the king ___died, his son took the throne.",
+      "prompt": "After the king ___ died, his son took the throne.",
       "options": [
         "have",
         "had",

@@ -47,11 +47,11 @@
     {
       "prompt": "If you heat water, it ___.",
       "options": [
+        "boil",
         "boils",
-        "will boil",
         "would boil"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Zero conditional: jelen + jelen."
     },
     {
@@ -98,7 +98,7 @@
       "prompt": "If she ___ taller, she could play basketball.",
       "options": [
         "is",
-        "was",
+        "would be",
         "were"
       ],
       "correct_index": 2,
@@ -115,7 +115,7 @@
       "explanation": "Zero conditional, szabály és tény jelen időben."
     },
     {
-      "prompt": "If I won the lottery, I ___ travel around the world.",
+      "prompt": "If I won the lottery, I ___ around the world.",
       "options": [
         "would travel",
         "travel",
@@ -138,7 +138,7 @@
       "prompt": "If he ___ more confident, he would speak in public.",
       "options": [
         "is",
-        "was",
+        "would be",
         "were"
       ],
       "correct_index": 2,
@@ -155,13 +155,13 @@
       "explanation": "Zero conditional, szabály és tény jelen időben."
     },
     {
-      "prompt": "If I had a million dollars, I ___ buy a yacht.",
+      "prompt": "If I had a million dollars, I ___ a yacht.",
       "options": [
-        "would",
         "would buy",
+        "will buy",
         "buy"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Second conditional, would + alapige teljes forma."
     },
     {
@@ -178,7 +178,7 @@
       "prompt": "If she ___ a doctor, she would help sick people.",
       "options": [
         "is",
-        "was",
+        "would be",
         "were"
       ],
       "correct_index": 2,
@@ -219,7 +219,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan jelen helyzet, 'were' a helyes."
@@ -259,7 +259,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' minden személyben."
@@ -279,7 +279,7 @@
       "options": [
         "were",
         "am",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, elképzelt helyzet, 'were' a helyes."
@@ -299,7 +299,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
@@ -319,7 +319,7 @@
       "options": [
         "were",
         "am",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, elképzelt helyzet, 'were' a helyes."
@@ -339,19 +339,19 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
     },
     {
-      "prompt": "If alcohol ___ at 100 degrees Celsius, water boils at the same temperature.",
+      "prompt": "If water ___ 100 degrees Celsius, it boils.",
       "options": [
-        "boils",
-        "would boil",
-        "boiled"
+        "would reach",
+        "reaches",
+        "reached"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Zero conditional, tudományos tény jelen időben."
     },
     {
@@ -359,7 +359,7 @@
       "options": [
         "were",
         "am",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, klasszikus kifejezés 'were' minden személyben."
@@ -379,7 +379,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
@@ -399,7 +399,7 @@
       "options": [
         "were",
         "am",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, elképzelt helyzet, 'were' a helyes."
@@ -419,7 +419,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
@@ -439,7 +439,7 @@
       "options": [
         "were",
         "am",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, elképzelt helyzet, 'were' a helyes."
@@ -459,7 +459,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
@@ -479,7 +479,7 @@
       "options": [
         "were",
         "am",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, 'I were you' klasszikus kifejezés."
@@ -499,7 +499,7 @@
       "options": [
         "were",
         "is",
-        "was"
+        "would be"
       ],
       "correct_index": 0,
       "explanation": "Second conditional, valótlan helyzet, 'were' a helyes."
@@ -512,7 +512,7 @@
         "left"
       ],
       "correct_index": 0,
-      "explanation": "Zero conditional: jelen idő az if után, jelen idő az akkor után. 'leave' igaz általános szabály."
+      "explanation": "First conditional: az 'if' után jelen idő, a főmondatban 'will'."
     },
     {
       "prompt": "If I ___ a map, I would not get lost in the city.",
@@ -532,7 +532,7 @@
         "followed"
       ],
       "correct_index": 1,
-      "explanation": "Zero conditional: általános igazság. Jelen idő mindkét részben, többes szám 'follow'."
+      "explanation": "First conditional: az 'if' után jelen idő, a főmondatban 'will'."
     }
   ]
 }

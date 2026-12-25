@@ -201,7 +201,7 @@
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 1,
       "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an' szükséges."
@@ -211,7 +211,7 @@
       "options": [
         "an",
         "a",
-        "the"
+        "–"
       ],
       "correct_index": 1,
       "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a' szükséges."
@@ -224,7 +224,7 @@
         "–"
       ],
       "correct_index": 2,
-      "explanation": "Adjektívum után nem szükséges a névelő."
+      "explanation": "Ha a melléknév után nem áll főnév, nem kell névelő."
     },
     {
       "prompt": "They are ___ happy today.",
@@ -234,14 +234,14 @@
         "–"
       ],
       "correct_index": 2,
-      "explanation": "Adjektívum előtt nincs névelő."
+      "explanation": "Ha a melléknév után nem áll főnév, nem kell névelő."
     },
     {
       "prompt": "You're ___ good student.",
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 0,
       "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a' szükséges."
@@ -251,7 +251,7 @@
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 0,
       "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a' szükséges."
@@ -269,9 +269,9 @@
     {
       "prompt": "I ___ a student and she ___ a teacher.",
       "options": [
-        "am, is",
-        "are, is",
-        "is, am"
+        "am / is",
+        "are / is",
+        "is / am"
       ],
       "correct_index": 0,
       "explanation": "I után 'am', she után 'is' szükséges."
@@ -371,7 +371,7 @@
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 0,
       "explanation": "A 'pianist' mássalhangzó-hanggal kezdődik, ezért 'a'."
@@ -394,7 +394,7 @@
         "–"
       ],
       "correct_index": 2,
-      "explanation": "Adjektívum után nem szükséges a névelő."
+      "explanation": "Ha a melléknév után nem áll főnév, nem kell névelő."
     },
     {
       "prompt": "We're ___ friends.",
@@ -431,7 +431,7 @@
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 1,
       "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an' szükséges."
@@ -441,7 +441,7 @@
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 0,
       "explanation": "A 'doctor' mássalhangzó-hanggal kezdődik, ezért 'a'."
@@ -459,9 +459,9 @@
     {
       "prompt": "He ___ not ___ teacher.",
       "options": [
-        "is, a",
-        "is, an",
-        "are, a"
+        "is / a",
+        "is / an",
+        "are / a"
       ],
       "correct_index": 0,
       "explanation": "He után 'is' szükséges, 'teacher' előtt 'a' szükséges."
@@ -479,9 +479,9 @@
     {
       "prompt": "It ___ not ___ problem.",
       "options": [
-        "is, a",
-        "is, an",
-        "are, a"
+        "is / a",
+        "is / an",
+        "are / a"
       ],
       "correct_index": 0,
       "explanation": "It után 'is' szükséges, 'problem' előtt 'a' szükséges."
@@ -509,7 +509,7 @@
     {
       "prompt": "I am ___ student.",
       "options": [
-        "the",
+        "–",
         "an",
         "a"
       ],
@@ -524,7 +524,7 @@
         "–"
       ],
       "correct_index": 2,
-      "explanation": "Adjektívum után nem szükséges a névelő."
+      "explanation": "Ha a melléknév után nem áll főnév, nem kell névelő."
     },
     {
       "prompt": "You ___ very talented.",
@@ -544,7 +544,7 @@
         "am"
       ],
       "correct_index": 1,
-      "explanation": "A 'we' (mi) harmadik személyi többes, ezért 'are'."
+      "explanation": "A 'we' többes szám 1. személy, ezért 'are'."
     },
     {
       "prompt": "___ you and your friend ready for the exam?",

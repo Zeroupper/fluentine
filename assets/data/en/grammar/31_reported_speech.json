@@ -137,12 +137,12 @@
     {
       "prompt": "He ___ that he didn't like coffee.",
       "options": [
-        "told me",
-        "said to me",
-        "said"
+        "told",
+        "said",
+        "said me"
       ],
-      "correct_index": 2,
-      "explanation": "'Say' után nem kell személy, így 'said'."
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ working on the project.",
@@ -158,8 +158,8 @@
       "prompt": "She said she would ___ me ___ she got home.",
       "options": [
         "call / when",
-        "tell / if",
-        "ask / where"
+        "called / when",
+        "call / what"
       ],
       "correct_index": 0,
       "explanation": "'Call me when' a megfelelő szerkezet."
@@ -197,12 +197,12 @@
     {
       "prompt": "He ___ he was going to university.",
       "options": [
-        "said me",
-        "told me",
-        "said"
+        "told",
+        "said",
+        "said me"
       ],
-      "correct_index": 2,
-      "explanation": "'Say' után nem áll személy."
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ already eaten lunch.",
@@ -225,14 +225,14 @@
       "explanation": "Past simple a függő beszédben."
     },
     {
-      "prompt": "He told me that now ___ then.",
+      "prompt": "He told me that he ___ a new car the day before.",
       "options": [
-        "becomes",
-        "became",
-        "had become"
+        "has bought",
+        "had bought",
+        "buys"
       ],
-      "correct_index": 2,
-      "explanation": "'Now' → 'then', time shift a függő beszédben."
+      "correct_index": 1,
+      "explanation": "Függő beszédben egy idővel visszalépünk: 'bought' → 'had bought'."
     },
     {
       "prompt": "They said they ___ understand the question.",
@@ -257,12 +257,12 @@
     {
       "prompt": "He ___ that he had never seen such a thing.",
       "options": [
-        "told me",
-        "said to me",
-        "said"
+        "told",
+        "said",
+        "said me"
       ],
-      "correct_index": 2,
-      "explanation": "'Say' után nem kell személy."
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ been waiting for hours.",
@@ -285,14 +285,14 @@
       "explanation": "Present → past, 'can't' → 'couldn't'."
     },
     {
-      "prompt": "He told me that today ___ that day.",
+      "prompt": "She said that she ___ ill that day.",
       "options": [
-        "was",
         "is",
-        "becomes"
+        "was",
+        "be"
       ],
-      "correct_index": 0,
-      "explanation": "'Today' időhatározó 'that day'-re változik függő beszédben."
+      "correct_index": 1,
+      "explanation": "Függő beszédben egy idővel visszalépünk: 'am' → 'was'."
     },
     {
       "prompt": "They said they ___ to school every day.",
@@ -317,12 +317,12 @@
     {
       "prompt": "He ___ he couldn't come.",
       "options": [
-        "told me",
+        "told",
         "said",
-        "says"
+        "said me"
       ],
       "correct_index": 1,
-      "explanation": "'Say' után nem áll személy."
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ the news.",
@@ -335,13 +335,13 @@
       "explanation": "Past simple a függő beszédben."
     },
     {
-      "prompt": "She said she ___ ever tasted sushi before.",
+      "prompt": "She said she ___ tasted sushi before.",
       "options": [
-        "has never",
         "had never",
-        "never"
+        "has never",
+        "never has"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Present perfect → past perfect, így 'had never'."
     },
     {
@@ -377,12 +377,12 @@
     {
       "prompt": "He ___ that the weather was nice.",
       "options": [
-        "told me",
-        "said to me",
-        "said"
+        "told",
+        "said",
+        "said me"
       ],
-      "correct_index": 2,
-      "explanation": "'Say' után nem kell személyjelölés."
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ arrive by midnight.",
@@ -405,14 +405,14 @@
       "explanation": "Present → past, így 'didn't'."
     },
     {
-      "prompt": "He told me that yesterday ___ the day before.",
+      "prompt": "He told me that he ___ his keys the day before.",
       "options": [
-        "was",
-        "is",
-        "becomes"
+        "has lost",
+        "had lost",
+        "loses"
       ],
-      "correct_index": 0,
-      "explanation": "'Yesterday' → 'the day before' függő beszédben."
+      "correct_index": 1,
+      "explanation": "Függő beszédben egy idővel visszalépünk: 'lost' → 'had lost'."
     },
     {
       "prompt": "They said they ___ playing football when I called.",
@@ -437,12 +437,12 @@
     {
       "prompt": "He ___ he was sorry.",
       "options": [
-        "told me",
-        "said to me",
-        "said"
+        "told",
+        "said",
+        "said me"
       ],
-      "correct_index": 2,
-      "explanation": "'Say' után nem szükséges a személy."
+      "correct_index": 1,
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ already seen that film.",
@@ -457,11 +457,11 @@
     {
       "prompt": "She said she ___ go if she had time.",
       "options": [
-        "will",
         "would",
-        "could"
+        "will",
+        "can"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Feltételes mód függő beszédben."
     },
     {
@@ -497,12 +497,12 @@
     {
       "prompt": "He ___ that he would help us.",
       "options": [
-        "told me",
+        "told",
         "said",
-        "told"
+        "said me"
       ],
       "correct_index": 1,
-      "explanation": "'Say' a helyes, nem 'tell' személyjelölés nélkül."
+      "explanation": "A 'say' után nem áll közvetlenül személy; a 'tell' után viszont kötelező (told me)."
     },
     {
       "prompt": "They told us they ___ there the week before.",
@@ -512,7 +512,7 @@
         "will be"
       ],
       "correct_index": 0,
-      "explanation": "Past simple → past simple, és 'that week' → 'the week before'."
+      "explanation": "'Last week' → 'the week before', és az ige múlt időben áll: 'were'."
     },
     {
       "prompt": "She told me that she ___ to call me the next day.",

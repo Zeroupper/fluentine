@@ -65,7 +65,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Are"
       ],
       "correct_index": 0,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -75,7 +75,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'She' harmadik személyre 'Does' jelen időben."
@@ -85,7 +85,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'They' többes szám, jelen időben 'Do'."
@@ -94,7 +94,7 @@
       "prompt": "___ he eat breakfast in the morning?",
       "options": [
         "Does",
-        "Did",
+        "Is",
         "Do"
       ],
       "correct_index": 0,
@@ -115,7 +115,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'I' első személyre 'Do' jelen időben."
@@ -123,7 +123,7 @@
     {
       "prompt": "___ they understand English?",
       "options": [
-        "Did",
+        "Are",
         "Does",
         "Do"
       ],
@@ -145,7 +145,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -155,7 +155,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'She' harmadik személyre 'Does' jelen időben."
@@ -163,7 +163,7 @@
     {
       "prompt": "___ we have enough time?",
       "options": [
-        "Did",
+        "Are",
         "Do",
         "Does"
       ],
@@ -175,7 +175,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'He' harmadik személyre 'Does' jelen időben."
@@ -184,7 +184,7 @@
       "prompt": "___ you go to the gym?",
       "options": [
         "Does",
-        "Did",
+        "Are",
         "Do"
       ],
       "correct_index": 2,
@@ -205,13 +205,13 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Is"
       ],
       "correct_index": 0,
       "explanation": "'It' harmadik személyre 'Does' jelen időben."
     },
     {
-      "prompt": "___ they finish their homework?",
+      "prompt": "___ they finish their homework last night?",
       "options": [
         "Did",
         "Does",
@@ -225,7 +225,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Are"
       ],
       "correct_index": 0,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -235,7 +235,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'He' harmadik személyre 'Does' jelen időben."
@@ -244,7 +244,7 @@
       "prompt": "___ they know the answer?",
       "options": [
         "Does",
-        "Did",
+        "Are",
         "Do"
       ],
       "correct_index": 2,
@@ -265,7 +265,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -285,7 +285,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'He' harmadik személyre 'Does' jelen időben."
@@ -295,7 +295,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -303,7 +303,7 @@
     {
       "prompt": "___ they come from Italy?",
       "options": [
-        "Did",
+        "Are",
         "Does",
         "Do"
       ],
@@ -325,7 +325,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -335,13 +335,13 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'He' harmadik személyre 'Does' jelen időben."
     },
     {
-      "prompt": "___ they arrive on time?",
+      "prompt": "___ they arrive on time yesterday?",
       "options": [
         "Did",
         "Does",
@@ -355,7 +355,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'She' harmadik személyre 'Does' jelen időben."
@@ -365,7 +365,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -375,7 +375,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'It' harmadik személyre 'Does' jelen időben."
@@ -383,7 +383,7 @@
     {
       "prompt": "___ they attend school?",
       "options": [
-        "Did",
+        "Are",
         "Does",
         "Do"
       ],
@@ -405,7 +405,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -415,7 +415,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'She' harmadik személyre 'Does' jelen időben."
@@ -423,7 +423,7 @@
     {
       "prompt": "___ they read books?",
       "options": [
-        "Did",
+        "Are",
         "Does",
         "Do"
       ],
@@ -435,7 +435,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'It' harmadik személyre 'Does' jelen időben."
@@ -445,7 +445,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -455,7 +455,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'He' harmadik személyre 'Does' jelen időben."
@@ -475,7 +475,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
       "correct_index": 1,
       "explanation": "'They' többes szám, jelen időben 'Do'."
@@ -485,7 +485,7 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Are"
       ],
       "correct_index": 0,
       "explanation": "'You' személyjelentés, jelen időben 'Do'."
@@ -495,7 +495,7 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Is"
       ],
       "correct_index": 0,
       "explanation": "'He' harmadik személyre 'Does' jelen időben."
@@ -505,13 +505,13 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'It' harmadik személyre 'Does' jelen időben."
     },
     {
-      "prompt": "___ they explain it clearly?",
+      "prompt": "___ they explain it clearly yesterday?",
       "options": [
         "Did",
         "Does",
@@ -525,17 +525,17 @@
       "options": [
         "Does",
         "Do",
-        "Did"
+        "Are"
       ],
-      "correct_index": 2,
-      "explanation": "A mondat múlt időt fejez ki, 'Did'."
+      "correct_index": 1,
+      "explanation": "Most emlékszel-e: egyszerű jelen, 'you' mellett 'Do'."
     },
     {
       "prompt": "___ she collect stamps?",
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Is"
       ],
       "correct_index": 1,
       "explanation": "'She' harmadik személyre 'Does' jelen időben."
@@ -545,20 +545,20 @@
       "options": [
         "Do",
         "Does",
-        "Did"
+        "Are"
       ],
       "correct_index": 0,
       "explanation": "Többes szám 3. személyben (your parents) jelen időben 'Do' a segédige."
     },
     {
-      "prompt": "___ the children eat their lunch yet?",
+      "prompt": "___ the children eat their lunch yesterday?",
       "options": [
-        "Did",
         "Do",
+        "Did",
         "Does"
       ],
       "correct_index": 1,
-      "explanation": "Többes szám 3. személyben (the children) jelen időben 'Do' a segédige."
+      "explanation": "A 'yesterday' múlt időt jelez, ezért 'Did' + alapige."
     }
   ]
 }

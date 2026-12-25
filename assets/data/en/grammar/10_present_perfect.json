@@ -65,7 +65,7 @@
     {
       "prompt": "She ___ her homework already.",
       "options": [
-        "finished",
+        "have finished",
         "has finished",
         "finishes"
       ],
@@ -75,11 +75,11 @@
     {
       "prompt": "We ___ this movie three times.",
       "options": [
-        "saw",
-        "have seen",
-        "see"
+        "has seen",
+        "see",
+        "have seen"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Meghatározatlan időpontban történt, de az eredmény (tapasztalat) most számít, present perfect kell."
     },
     {
@@ -95,7 +95,7 @@
     {
       "prompt": "They ___ in this city for five years.",
       "options": [
-        "lived",
+        "has lived",
         "have lived",
         "live"
       ],
@@ -123,13 +123,13 @@
       "explanation": "Az \"an hour ago\" konkrét időpontot jelöl, past simple szükséges."
     },
     {
-      "prompt": "You ___ ever ___ to London?",
+      "prompt": "___ you ever ___ to London?",
       "options": [
-        "have/been",
-        "has/been",
-        "did/go"
+        "Has/been",
+        "Have/been",
+        "Have/go"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Az \"ever\" present perfect-et igényel, és \"have\" a helyes forma a 2. személyhez."
     },
     {
@@ -155,11 +155,11 @@
     {
       "prompt": "He ___ his breakfast yet.",
       "options": [
+        "haven't eaten",
         "hasn't eaten",
-        "didn't eat",
         "doesn't eat"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A \"yet\" present perfect formát igényel, és negatív alakú."
     },
     {
@@ -193,14 +193,14 @@
       "explanation": "Az \"just\" present perfect-et igényel, és \"has\" a helyes forma a 3. személyhez."
     },
     {
-      "prompt": "You ___ your phone at home this morning.",
+      "prompt": "You ___ your phone at home yesterday morning.",
       "options": [
         "have left",
         "left",
         "leave"
       ],
       "correct_index": 1,
-      "explanation": "\"This morning\" már konkrét múltbeli időpontnak számít, past simple szükséges."
+      "explanation": "A 'yesterday morning' konkrét múltbeli időpont, ezért past simple szükséges."
     },
     {
       "prompt": "We ___ never ___ such delicious food.",
@@ -236,7 +236,7 @@
       "prompt": "I ___ that book twice already.",
       "options": [
         "have read",
-        "read",
+        "has read",
         "reads"
       ],
       "correct_index": 0,
@@ -253,13 +253,13 @@
       "explanation": "A \"two days ago\" konkrét időpontot jelöl múltban, past simple helyes."
     },
     {
-      "prompt": "You ___ ever ___ in an airplane?",
+      "prompt": "___ you ever ___ in an airplane?",
       "options": [
-        "have/flown",
-        "has/flown",
-        "did/fly"
+        "Has/flown",
+        "Have/flew",
+        "Have/flown"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Az \"ever\" present perfect formát igényel, és \"have\" a helyes forma."
     },
     {
@@ -315,11 +315,11 @@
     {
       "prompt": "I ___ three emails this morning.",
       "options": [
-        "have sent",
-        "sent",
-        "send"
+        "has sent",
+        "send",
+        "have sent"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "\"This morning\" még a mai naphoz kapcsolódik, ezért present perfect szükséges."
     },
     {
@@ -333,13 +333,13 @@
       "explanation": "A \"2019\" konkrét év, past simple szükséges."
     },
     {
-      "prompt": "You ___ ever ___ to Asia?",
+      "prompt": "___ you ever ___ to Asia?",
       "options": [
-        "have/traveled",
-        "has/traveled",
-        "did/travel"
+        "Has/traveled",
+        "Have/traveled",
+        "Have/travel"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Az \"ever\" present perfect-et igényel, és \"have\" a helyes forma a 2. személyhez."
     },
     {
@@ -356,7 +356,7 @@
       "prompt": "I ___ this restaurant many times.",
       "options": [
         "have visited",
-        "visited",
+        "has visited",
         "visit"
       ],
       "correct_index": 0,
@@ -375,11 +375,11 @@
     {
       "prompt": "We ___ this problem yet.",
       "options": [
-        "haven't solved",
-        "didn't solve",
-        "don't solve"
+        "hasn't solved",
+        "don't solve",
+        "haven't solved"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A \"yet\" present perfect tagadott formájával használatos."
     },
     {
@@ -416,7 +416,7 @@
       "prompt": "He ___ his driving test twice already.",
       "options": [
         "has failed",
-        "failed",
+        "have failed",
         "fails"
       ],
       "correct_index": 0,
@@ -463,13 +463,13 @@
       "explanation": "Az \"an hour ago\" konkrét múltbeli időpontot jelöl, past simple kell."
     },
     {
-      "prompt": "You ___ ever ___ to Brazil?",
+      "prompt": "___ you ever ___ to Brazil?",
       "options": [
-        "have/been",
-        "has/been",
-        "did/go"
+        "Has/been",
+        "Have/be",
+        "Have/been"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Az \"ever\" present perfect-et igényel az 1. és 2. személyhez."
     },
     {

@@ -53,14 +53,14 @@
       "explanation": "Férfi családtag, ezért 'he'."
     },
     {
-      "prompt": "The cat is sleeping. ___ is very cute.",
+      "prompt": "The soup is ready. ___ is very hot.",
       "options": [
         "He",
         "She",
         "It"
       ],
       "correct_index": 2,
-      "explanation": "Животное (macska) tárgy, nem él a nemnek, ezért 'it'."
+      "explanation": "A 'soup' tárgy, ezért 'it'."
     },
     {
       "prompt": "I have a sister. ___ works as a doctor.",
@@ -103,14 +103,14 @@
       "explanation": "Női név (Maria), ezért 'she'."
     },
     {
-      "prompt": "The dog is barking. ___ is very loud.",
+      "prompt": "The radio is on. ___ is very loud.",
       "options": [
         "He",
         "She",
         "It"
       ],
       "correct_index": 2,
-      "explanation": "Állat, ezért 'it'."
+      "explanation": "A 'radio' tárgy, ezért 'it'."
     },
     {
       "prompt": "My teacher is Mr. Johnson. ___ teaches English.",
@@ -423,14 +423,14 @@
       "explanation": "Tárgy (apple), ezért 'it'."
     },
     {
-      "prompt": "Please give me ___. He asked for it.",
+      "prompt": "Please give the book to ___. He asked for it.",
       "options": [
         "he",
-        "him",
-        "it"
+        "his",
+        "him"
       ],
-      "correct_index": 1,
-      "explanation": "Tárgyeset: 'he' → 'him'."
+      "correct_index": 2,
+      "explanation": "Elöljáró ('to') után tárgyesetű névmás áll: 'him'."
     },
     {
       "prompt": "I want to talk to ___. She is here.",
@@ -473,7 +473,7 @@
       "explanation": "Tárgyeset: 'she' → 'her'."
     },
     {
-      "prompt": "Let me help ___. It is too heavy.",
+      "prompt": "Let me carry ___. It is too heavy.",
       "options": [
         "he",
         "she",
@@ -533,14 +533,14 @@
       "explanation": "Személyes birtokos névmás szükséges."
     },
     {
-      "prompt": "The cat and ___ are playing in the garden.",
+      "prompt": "My brother and ___ are playing in the garden.",
       "options": [
-        "he",
-        "it",
-        "them"
+        "me",
+        "I",
+        "my"
       ],
       "correct_index": 1,
-      "explanation": "Állat (cat) egyes szám, ezért 'it'."
+      "explanation": "A mondat alanya, ezért alanyesetű névmás kell: 'I'."
     }
   ]
 }

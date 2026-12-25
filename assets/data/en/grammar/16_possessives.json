@@ -135,7 +135,7 @@
       "explanation": "A birtokos névmás 'your' a főnév előtt áll."
     },
     {
-      "prompt": "___sister is a teacher.",
+      "prompt": "___ sister is a teacher.",
       "options": [
         "My",
         "Me",
@@ -425,7 +425,7 @@
       "explanation": "A birtokos névmás 'her' a főnév előtt áll."
     },
     {
-      "prompt": "The boys's room is messy. ___ room needs cleaning.",
+      "prompt": "The boys' room is messy. ___ room needs cleaning.",
       "options": [
         "Their",
         "Theirs",
@@ -525,14 +525,14 @@
       "explanation": "A 'hers' az abszolút birtokos névmás mondatvégi pozícióban."
     },
     {
-      "prompt": "The teacher loves ___ students very much.",
+      "prompt": "The teachers love ___ students very much.",
       "options": [
-        "her",
-        "his",
-        "their"
+        "theirs",
+        "their",
+        "them"
       ],
-      "correct_index": 2,
-      "explanation": "Többes szám 3. személyben a birtokos névmás 'their'."
+      "correct_index": 1,
+      "explanation": "Több tanár ('the teachers'), főnév előtt: 'their'."
     }
   ]
 }

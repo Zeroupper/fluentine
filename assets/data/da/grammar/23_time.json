@@ -79,9 +79,9 @@
     {
       "prompt": "Hun ringede ___ en time ___.",
       "options": [
-        "i, siden",
-        "for, siden",
-        "om, før"
+        "i / siden",
+        "for / siden",
+        "om / før"
       ],
       "correct_index": 1,
       "explanation": "How long ago: for ... siden."

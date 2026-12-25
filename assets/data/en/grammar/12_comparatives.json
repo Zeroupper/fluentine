@@ -20,7 +20,7 @@
     },
     {
       "heading": "Hosszú melléknevek: more / most",
-      "body": "Két vagy több szótagú melléknévnél nem toldalékolunk, hanem: középfok more + melléknév + than, felsőfok the most + melléknév.",
+      "body": "A legtöbb két vagy több szótagú melléknévnél nem toldalékolunk (kivéve az -y végűeket: easy → easier → the easiest), hanem: középfok more + melléknév + than, felsőfok the most + melléknév.",
       "examples": [
         {
           "target": "This film is more interesting than that one.",
@@ -261,11 +261,11 @@
     {
       "prompt": "The road is ___ than I expected.",
       "options": [
-        "more narrow",
         "narrower",
+        "narrow",
         "narrowest"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "'Narrow' kétszótagú: 'narrower'."
     },
     {
@@ -296,7 +296,7 @@
         "stupider"
       ],
       "correct_index": 1,
-      "explanation": "'Stupid' kétszótagú, rövid magánhangzó: 'd' duplázzuk + 'est': 'stupidest'."
+      "explanation": "'Stupid' kétszótagú, -est végződéssel: 'stupidest'."
     },
     {
       "prompt": "The winter here is ___ than in my country.",
@@ -349,7 +349,7 @@
       "explanation": "'Pretty' kétszótagú: 'y' → 'i' + 'est': 'prettiest'."
     },
     {
-      "prompt": "This is ___ problem than before.",
+      "prompt": "This problem is ___ than before.",
       "options": [
         "worse",
         "more bad",
@@ -359,14 +359,14 @@
       "explanation": "Rendhagyó: bad → worse; középfok 'worse'."
     },
     {
-      "prompt": "He is ___ than his brother.",
+      "prompt": "My house is ___ from the station than yours.",
       "options": [
         "further",
         "farthest",
         "more far"
       ],
       "correct_index": 0,
-      "explanation": "Rendhagyó: far → further → the furthest; középfok 'further'."
+      "explanation": "A 'far' rendhagyó: far → further → furthest."
     },
     {
       "prompt": "This is the ___ view from the mountain.",
@@ -416,7 +416,7 @@
         "thickest"
       ],
       "correct_index": 1,
-      "explanation": "'Thick' egy szótagú: rövid magánhangzó + 'k', duplázzuk: 'thicker'."
+      "explanation": "'Thick' egy szótagú: középfok 'thicker'."
     },
     {
       "prompt": "She is the ___ student in class.",
@@ -526,7 +526,7 @@
         "the most difficult"
       ],
       "correct_index": 1,
-      "explanation": "Kétszótagú melléknév középfokú formája 'more' + melléknév + 'than'."
+      "explanation": "'Difficult' hosszú melléknév: 'more difficult' + than."
     },
     {
       "prompt": "The ___ mistake was forgetting to call.",

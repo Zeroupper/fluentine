@@ -73,41 +73,41 @@
     {
       "prompt": "Do you have ___ milk for the coffee?",
       "options": [
-        "some",
-        "much",
-        "many"
+        "many",
+        "any",
+        "a"
       ],
       "correct_index": 1,
-      "explanation": "Kérdésben megszámlálhatatlannal 'much'."
+      "explanation": "Kérdésben, megszámlálhatatlan főnévvel ('milk') 'any' áll."
     },
     {
       "prompt": "There aren't ___ chairs in the classroom.",
       "options": [
-        "many",
         "much",
-        "a lot of"
+        "some",
+        "many"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Tagadásban megszámlálhatóval 'many'."
     },
     {
       "prompt": "She drinks ___ water every day.",
       "options": [
+        "some",
         "many",
-        "much",
-        "some"
+        "a"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation": "Állító mondatban megszámlálhatatlannal 'some'."
     },
     {
       "prompt": "Do you need ___ sugar for the tea?",
       "options": [
+        "many",
         "any",
-        "some",
-        "many"
+        "a"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Kérdésben 'any'."
     },
     {
@@ -133,11 +133,11 @@
     {
       "prompt": "He ate ___ bread at breakfast.",
       "options": [
-        "much",
         "many",
-        "some"
+        "some",
+        "a"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation": "Állító mondatban megszámlálhatatlannal 'some'."
     },
     {
@@ -173,11 +173,11 @@
     {
       "prompt": "Did you see ___ interesting films?",
       "options": [
-        "any",
-        "some",
-        "much"
+        "much",
+        "a",
+        "any"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Kérdésben 'any'."
     },
     {
@@ -191,14 +191,14 @@
       "explanation": "Tagadásban 'any'."
     },
     {
-      "prompt": "She has ___ experience in teaching.",
+      "prompt": "She doesn't have ___ experience in teaching.",
       "options": [
         "many",
         "some",
         "much"
       ],
       "correct_index": 2,
-      "explanation": "Állító mondatban nem számolható szóval 'some' vagy 'much'."
+      "explanation": "Tagadásban, megszámlálhatatlan főnévvel ('experience') 'much' áll."
     },
     {
       "prompt": "How ___ money do you need?",
@@ -234,7 +234,7 @@
       "prompt": "Is there ___ juice in the fridge?",
       "options": [
         "many",
-        "some",
+        "a",
         "much"
       ],
       "correct_index": 2,
@@ -271,21 +271,21 @@
       "explanation": "Kérdésben megszámlálhatóval 'many'."
     },
     {
-      "prompt": "There is ___ salt in this soup.",
+      "prompt": "There isn't ___ salt in this soup.",
       "options": [
-        "many",
         "much",
-        "any"
+        "many",
+        "a"
       ],
-      "correct_index": 1,
-      "explanation": "Állító mondatban nem számolható szóval 'much'."
+      "correct_index": 0,
+      "explanation": "Tagadásban, megszámlálhatatlan főnévvel ('salt') 'much' áll."
     },
     {
       "prompt": "Do they have ___ problems at work?",
       "options": [
         "much",
         "any",
-        "some"
+        "a"
       ],
       "correct_index": 1,
       "explanation": "Kérdésben 'any'."
@@ -301,21 +301,21 @@
       "explanation": "Tagadásban 'any'."
     },
     {
-      "prompt": "We have ___ homework to do tonight.",
+      "prompt": "We don't have ___ homework to do tonight.",
       "options": [
         "many",
         "much",
         "some"
       ],
       "correct_index": 1,
-      "explanation": "Állító mondatban nem számolható szóval 'much'."
+      "explanation": "Tagadásban, megszámlálhatatlan főnévvel ('homework') 'much' áll."
     },
     {
       "prompt": "Are there ___ students in your class?",
       "options": [
         "much",
         "any",
-        "some"
+        "a"
       ],
       "correct_index": 1,
       "explanation": "Kérdésben 'any'."
@@ -324,7 +324,7 @@
       "prompt": "I don't have ___ dollars in my wallet.",
       "options": [
         "much",
-        "any",
+        "a",
         "many"
       ],
       "correct_index": 2,
@@ -343,21 +343,21 @@
     {
       "prompt": "Did you find ___ mistakes in the test?",
       "options": [
+        "much",
         "any",
-        "some",
-        "much"
+        "a"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Kérdésben 'any'."
     },
     {
       "prompt": "There wasn't ___ rain last summer.",
       "options": [
         "many",
-        "much",
-        "any"
+        "a",
+        "much"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Tagadásban nem számolható szóval 'much'."
     },
     {
@@ -374,20 +374,20 @@
       "prompt": "Is there ___ chocolate left?",
       "options": [
         "many",
-        "any",
-        "much"
+        "much",
+        "a"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation": "Kérdésben nem számolható szóval 'much'."
     },
     {
       "prompt": "They don't have ___ furniture in their apartment.",
       "options": [
-        "any",
-        "much",
-        "many"
+        "many",
+        "a",
+        "much"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Tagadásban nem számolható szóval 'much'."
     },
     {
@@ -433,9 +433,9 @@
     {
       "prompt": "Do you have ___ experience with computers?",
       "options": [
-        "any",
+        "many",
         "much",
-        "many"
+        "a"
       ],
       "correct_index": 1,
       "explanation": "Kérdésben nem számolható szóval 'much'."
@@ -444,7 +444,7 @@
       "prompt": "There wasn't ___ traffic on the highway.",
       "options": [
         "many",
-        "any",
+        "a",
         "much"
       ],
       "correct_index": 2,
@@ -463,18 +463,18 @@
     {
       "prompt": "Did you hear ___ complaints from the customers?",
       "options": [
+        "much",
         "any",
-        "some",
-        "much"
+        "a"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Kérdésben 'any'."
     },
     {
       "prompt": "I don't have ___ energy today.",
       "options": [
         "many",
-        "any",
+        "a",
         "much"
       ],
       "correct_index": 2,
@@ -498,13 +498,13 @@
         "any"
       ],
       "correct_index": 1,
-      "explanation": "Kérdésben beszámlálhatóval 'many'."
+      "explanation": "Kérdésben megszámlálhatóval 'many'."
     },
     {
       "prompt": "There isn't ___ medicine left in the bottle.",
       "options": [
         "many",
-        "any",
+        "a",
         "much"
       ],
       "correct_index": 2,
@@ -523,32 +523,32 @@
     {
       "prompt": "Do they need ___ assistance with the move?",
       "options": [
+        "many",
         "any",
-        "much",
-        "many"
+        "a"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Kérdésben 'any'."
     },
     {
       "prompt": "We didn't see ___ wildlife during the safari.",
       "options": [
+        "many",
         "some",
-        "any",
-        "much"
+        "any"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Tagadásban 'any'."
     },
     {
       "prompt": "Can I have ___ information about the flight times?",
       "options": [
         "some",
-        "any",
-        "many"
+        "many",
+        "a"
       ],
       "correct_index": 0,
-      "explanation": "Kérésben (Can I have...) 'some'-et használunk polite kérésnél, nem 'any'-t."
+      "explanation": "Udvarias kérésben (Can I have…) 'some' áll, nem 'any'."
     },
     {
       "prompt": "How ___ sugar do you want in your coffee?",

@@ -139,7 +139,7 @@
       "explanation": "Általános igazság, többes szám, ezért 'are'."
     },
     {
-      "prompt": "We ___ usually on Sundays.",
+      "prompt": "We usually ___ on Sundays.",
       "options": [
         "relax",
         "are relaxing",
@@ -369,7 +369,7 @@
       "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen."
     },
     {
-      "prompt": "She ___ usually early.",
+      "prompt": "She usually ___ early.",
       "options": [
         "wakes up",
         "is waking up",
@@ -409,7 +409,7 @@
       "explanation": "Az 'at the moment' az éppen zajló cselekvést jelzi, így folyamatos jelen."
     },
     {
-      "prompt": "Birds ___ south in winter.",
+      "prompt": "Birds ___ south every winter.",
       "options": [
         "fly",
         "are flying",
@@ -459,7 +459,7 @@
       "explanation": "Az 'now' az éppen zajló cselekvést jelzi, így folyamatos jelen szükséges."
     },
     {
-      "prompt": "I ___ usually on weekends.",
+      "prompt": "I usually ___ on weekends.",
       "options": [
         "shop",
         "am shopping",

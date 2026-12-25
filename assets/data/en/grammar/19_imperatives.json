@@ -355,7 +355,7 @@
       "explanation": "Felszólító mód = alapalak alany nélkül."
     },
     {
-      "prompt": "Don't ___ the floor; it's slippery.",
+      "prompt": "Don't ___ on the floor; it's slippery.",
       "options": [
         "run",
         "runs",
@@ -375,14 +375,14 @@
       "explanation": "Az imperatívusz alapalakot igényel."
     },
     {
-      "prompt": "___ me a favour and ___ the document.",
+      "prompt": "___ me a favour and close the window.",
       "options": [
-        "do",
-        "doing",
-        "does"
+        "Does",
+        "Do",
+        "Doing"
       ],
-      "correct_index": 0,
-      "explanation": "Felszólító mód: alapalak alany nélkül."
+      "correct_index": 1,
+      "explanation": "Felszólításban az ige alapalakja áll: 'Do me a favour'."
     },
     {
       "prompt": "Don't ___ so much sugar in your coffee.",
@@ -405,13 +405,13 @@
       "explanation": "Az imperatívusz az ige alapformájával indul."
     },
     {
-      "prompt": "___ your phone and follow me.",
+      "prompt": "___ your phone away and follow me.",
       "options": [
-        "put",
-        "puts",
-        "putting"
+        "Puts",
+        "Put",
+        "Putting"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Felszólító mód = alapalak alany nélkül."
     },
     {
@@ -437,11 +437,11 @@
     {
       "prompt": "___ us at the station tomorrow morning.",
       "options": [
-        "meet",
-        "meets",
-        "meeting"
+        "Meets",
+        "Meet",
+        "Meeting"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Felszólító mód: alapalak alany nélkül."
     },
     {
@@ -497,11 +497,11 @@
     {
       "prompt": "___ your homework before dinner.",
       "options": [
-        "finish",
-        "finishes",
-        "finished"
+        "Finishes",
+        "Finish",
+        "Finished"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Felszólító mód: alapalak alany nélkül."
     },
     {

@@ -67,11 +67,11 @@
     {
       "prompt": "He loves ___ football with his friends.",
       "options": [
-        "play",
         "playing",
-        "to play"
+        "play",
+        "played"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Az 'love' ige után -ing alak következik."
     },
     {
@@ -97,11 +97,11 @@
     {
       "prompt": "I hate ___ early in the morning.",
       "options": [
-        "to wake up",
         "waking up",
-        "wake up"
+        "wake up",
+        "woke up"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "A 'hate' ige után -ing alak következik."
     },
     {
@@ -115,14 +115,14 @@
       "explanation": "A 'would like' után 'to' + alapige áll."
     },
     {
-      "prompt": "They stopped ___ at the restaurant.",
+      "prompt": "They were full, so they stopped ___.",
       "options": [
         "eat",
         "eating",
         "to eat"
       ],
       "correct_index": 1,
-      "explanation": "A 'stop' ige után -ing alak következik."
+      "explanation": "stop + -ing = abbahagy valamit. (stop + to = megáll, hogy valamit tegyen.)"
     },
     {
       "prompt": "My parents decided ___ a new house.",
@@ -147,11 +147,11 @@
     {
       "prompt": "Does he like ___ with his dog?",
       "options": [
-        "running",
-        "to run",
-        "run"
+        "run",
+        "ran",
+        "running"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A 'like' ige után -ing alak következik."
     },
     {
@@ -207,11 +207,11 @@
     {
       "prompt": "They hate ___ in traffic.",
       "options": [
-        "sitting",
-        "to sit",
-        "sit"
+        "sit",
+        "sat",
+        "sitting"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A 'hate' ige után -ing alak következik."
     },
     {
@@ -252,16 +252,16 @@
         "meet"
       ],
       "correct_index": 1,
-      "explanation": "A 'hope' iga után 'to' + alapige áll."
+      "explanation": "A 'hope' ige után 'to' + alapige áll."
     },
     {
       "prompt": "Do you like ___ museums?",
       "options": [
+        "visit",
         "visiting",
-        "to visit",
-        "visit"
+        "visited"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'like' ige után -ing alak következik."
     },
     {
@@ -277,11 +277,11 @@
     {
       "prompt": "We love ___ together as a family.",
       "options": [
-        "to spend time",
         "spending time",
-        "spend time"
+        "spend time",
+        "spent time"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Az 'love' ige után -ing alak következik."
     },
     {
@@ -327,11 +327,11 @@
     {
       "prompt": "They hate ___ in winter.",
       "options": [
-        "to travel",
-        "traveling",
-        "travel"
+        "travel",
+        "traveled",
+        "traveling"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "A 'hate' ige után -ing alak következik."
     },
     {
@@ -347,9 +347,9 @@
     {
       "prompt": "He stopped ___ at the traffic light.",
       "options": [
-        "to run",
+        "run",
         "running",
-        "run"
+        "ran"
       ],
       "correct_index": 1,
       "explanation": "A 'stop' ige után -ing alak következik."
@@ -377,11 +377,11 @@
     {
       "prompt": "Do you like ___ to music?",
       "options": [
+        "listen",
         "listening",
-        "to listen",
-        "listen"
+        "listened"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'like' ige után -ing alak következik."
     },
     {
@@ -398,8 +398,8 @@
       "prompt": "We love ___ on the beach.",
       "options": [
         "relaxing",
-        "to relax",
-        "relax"
+        "relax",
+        "relaxed"
       ],
       "correct_index": 0,
       "explanation": "Az 'love' ige után -ing alak következik."
@@ -447,11 +447,11 @@
     {
       "prompt": "They hate ___ in long meetings.",
       "options": [
-        "sitting",
-        "to sit",
-        "sit"
+        "sit",
+        "sat",
+        "sitting"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A 'hate' ige után -ing alak következik."
     },
     {
@@ -467,9 +467,9 @@
     {
       "prompt": "He stopped ___ at the store.",
       "options": [
-        "to shop",
+        "shop",
         "shopping",
-        "shop"
+        "shopped"
       ],
       "correct_index": 1,
       "explanation": "A 'stop' ige után -ing alak következik."
@@ -497,11 +497,11 @@
     {
       "prompt": "Do you like ___ sports?",
       "options": [
+        "play",
         "playing",
-        "to play",
-        "play"
+        "played"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'like' ige után -ing alak következik."
     },
     {
@@ -519,7 +519,7 @@
       "options": [
         "playing",
         "play",
-        "to play"
+        "played"
       ],
       "correct_index": 0,
       "explanation": "'Love' után -ing alak áll, nem 'to + alapige'."

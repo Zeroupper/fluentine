@@ -105,7 +105,7 @@
       "explanation": "Elöljáró után tárgyesetű névmás szükséges."
     },
     {
-      "prompt": "Do you know ___?",
+      "prompt": "Do you know ___? She is my sister.",
       "options": [
         "she",
         "her",

@@ -85,7 +85,7 @@
       "explanation": "A melléknév a főnév előtt álló alakban nem változik meg."
     },
     {
-      "prompt": "The book is ___ .",
+      "prompt": "The book is ___.",
       "options": [
         "interesting",
         "interestingly",
@@ -95,7 +95,7 @@
       "explanation": "A 'be' ige után állítmányként a melléknév áll."
     },
     {
-      "prompt": "These apples are ___ .",
+      "prompt": "These apples are ___.",
       "options": [
         "sweet",
         "sweetly",
@@ -129,7 +129,7 @@
       "options": [
         "green",
         "greens",
-        "greenish"
+        "greenly"
       ],
       "correct_index": 0,
       "explanation": "A melléknév a főnév előtt nem flektálódik."
@@ -145,7 +145,7 @@
       "explanation": "A melléknév a főnév előtt álló pozícióban nem változik."
     },
     {
-      "prompt": "The movie is ___ .",
+      "prompt": "The movie is ___.",
       "options": [
         "boring",
         "boringly",
@@ -165,7 +165,7 @@
       "explanation": "A melléknév a főnév előtt nem kap többes -s-t."
     },
     {
-      "prompt": "The sky is ___ .",
+      "prompt": "The sky is ___.",
       "options": [
         "clear",
         "clearlys",
@@ -185,7 +185,7 @@
       "explanation": "A melléknév a főnév előtt áll és nem flektálódik."
     },
     {
-      "prompt": "This water is ___ .",
+      "prompt": "This water is ___.",
       "options": [
         "dirty",
         "dirtys",
@@ -205,7 +205,7 @@
       "explanation": "A melléknév a főnév előtt nem kap -s végzést."
     },
     {
-      "prompt": "The road is ___ .",
+      "prompt": "The road is ___.",
       "options": [
         "long",
         "longs",
@@ -225,7 +225,7 @@
       "explanation": "A melléknév a főnév előtt nem változik."
     },
     {
-      "prompt": "The music is ___ .",
+      "prompt": "The music is ___.",
       "options": [
         "loud",
         "louds",
@@ -245,7 +245,7 @@
       "explanation": "A melléknév a főnév előtt álló helyzetben nem flektálódik."
     },
     {
-      "prompt": "This room is ___ .",
+      "prompt": "This room is ___.",
       "options": [
         "small",
         "smalls",
@@ -265,13 +265,13 @@
       "explanation": "A számnév (számlálójellegű melléknév) a főnév előtt áll és nem változik."
     },
     {
-      "prompt": "The building is ___ .",
+      "prompt": "The building is ___.",
       "options": [
-        "tall",
         "talls",
-        "taller"
+        "tallness",
+        "tall"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A 'be' ige után melléknév használatos, nem fokozás."
     },
     {
@@ -285,7 +285,7 @@
       "explanation": "A melléknév a főnév előtt nem kap -s-t."
     },
     {
-      "prompt": "The sun is ___ .",
+      "prompt": "The sun is ___.",
       "options": [
         "bright",
         "brights",
@@ -305,7 +305,7 @@
       "explanation": "A melléknév a főnév előtt nem flektálódik."
     },
     {
-      "prompt": "The table is ___ .",
+      "prompt": "The table is ___.",
       "options": [
         "round",
         "rounds",
@@ -325,7 +325,7 @@
       "explanation": "A melléknév a főnév előtt nem kap végzést."
     },
     {
-      "prompt": "This pen is ___ .",
+      "prompt": "This pen is ___.",
       "options": [
         "black",
         "blacks",
@@ -345,14 +345,14 @@
       "explanation": "A melléknév a főnév előtt nem flektálódik."
     },
     {
-      "prompt": "The room feels ___ .",
+      "prompt": "The room feels ___.",
       "options": [
         "warm",
         "warms",
         "warmness"
       ],
       "correct_index": 0,
-      "explanation": "A 'be' ige után melléknév használatos."
+      "explanation": "A 'feel' ige után melléknév áll, nem határozó."
     },
     {
       "prompt": "He has ___ eyes.",
@@ -365,7 +365,7 @@
       "explanation": "A melléknév a főnév előtt áll és nem kap -s-t."
     },
     {
-      "prompt": "The lake is ___ .",
+      "prompt": "The lake is ___.",
       "options": [
         "deep",
         "deeps",
@@ -377,15 +377,15 @@
     {
       "prompt": "They wear ___ clothes.",
       "options": [
-        "warm",
         "warms",
-        "warmish"
+        "warm",
+        "warmly"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A melléknév a főnév előtt nem flektálódik."
     },
     {
-      "prompt": "The box is ___ .",
+      "prompt": "The box is ___.",
       "options": [
         "heavy",
         "heavys",
@@ -405,14 +405,14 @@
       "explanation": "A melléknév a főnév előtt nem kap -s végzést."
     },
     {
-      "prompt": "The coffee tastes ___ .",
+      "prompt": "The coffee tastes ___.",
       "options": [
         "bitter",
         "bitters",
         "bitterly"
       ],
       "correct_index": 0,
-      "explanation": "A 'be' ige után az állítmányi melléknév."
+      "explanation": "A 'taste' ige után melléknév áll, nem határozó."
     },
     {
       "prompt": "He has ___ hands.",
@@ -425,7 +425,7 @@
       "explanation": "A melléknév a főnév előtt nem flektálódik."
     },
     {
-      "prompt": "The air is ___ .",
+      "prompt": "The air is ___.",
       "options": [
         "fresh",
         "freshs",
@@ -445,7 +445,7 @@
       "explanation": "A melléknév a főnév előtt áll és nem kap végzést."
     },
     {
-      "prompt": "This soup is ___ .",
+      "prompt": "This soup is ___.",
       "options": [
         "hot",
         "hots",
@@ -465,7 +465,7 @@
       "explanation": "A melléknév a főnév előtt nem flektálódik."
     },
     {
-      "prompt": "The window is ___ .",
+      "prompt": "The window is ___.",
       "options": [
         "open",
         "opens",
@@ -485,7 +485,7 @@
       "explanation": "A melléknév a főnév előtt nem kap -s-t."
     },
     {
-      "prompt": "The floor is ___ .",
+      "prompt": "The floor is ___.",
       "options": [
         "clean",
         "cleans",
@@ -505,7 +505,7 @@
       "explanation": "A melléknév a főnév előtt áll és nem flektálódik."
     },
     {
-      "prompt": "The view is ___ .",
+      "prompt": "The view is ___.",
       "options": [
         "wonderful",
         "wonderfuls",
@@ -515,7 +515,7 @@
       "explanation": "A 'be' ige után melléknév áll."
     },
     {
-      "prompt": "The cookies taste ___ .",
+      "prompt": "The cookies taste ___.",
       "options": [
         "sweet",
         "sweetly",

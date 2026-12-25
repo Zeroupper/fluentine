@@ -67,11 +67,11 @@
     {
       "prompt": "He ___ got a new bicycle.",
       "options": [
-        "have",
         "has",
-        "had"
+        "have",
+        "is"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "He/she/it után 'has got' használatos."
     },
     {
@@ -79,7 +79,7 @@
       "options": [
         "has",
         "have",
-        "hadn't"
+        "are"
       ],
       "correct_index": 1,
       "explanation": "We (többes szám) után 'have got' a helyes."
@@ -109,7 +109,7 @@
       "options": [
         "have",
         "got",
-        "had"
+        "has"
       ],
       "correct_index": 1,
       "explanation": "I've got = I have got, rövid alakban 'got' jön."
@@ -148,10 +148,10 @@
       "prompt": "It ___ got a nice design.",
       "options": [
         "have",
-        "has",
-        "had"
+        "is",
+        "has"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "It (3. személyű egyes szám) után 'has got'."
     },
     {
@@ -175,23 +175,23 @@
       "explanation": "You-val kérdésben 'Have got' a helyes kérdőforma."
     },
     {
-      "prompt": "Mary's ___ a beautiful garden.",
+      "prompt": "Mary ___ got a beautiful garden.",
       "options": [
         "have",
-        "has",
-        "had"
+        "is",
+        "has"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Mary (3. személyű egyes szám) után 'has got'."
     },
     {
       "prompt": "They've ___ three dogs at home.",
       "options": [
-        "have",
         "got",
-        "had"
+        "have",
+        "has"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "They've got = they have got, rövid alakban 'got' jön."
     },
     {
@@ -277,11 +277,11 @@
     {
       "prompt": "Tom ___ got a guitar.",
       "options": [
-        "have",
         "has",
-        "hadn't"
+        "have",
+        "is"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Tom (3. személyű egyes szám) után 'has got'."
     },
     {
@@ -297,12 +297,12 @@
     {
       "prompt": "I ___ got any concerns about this.",
       "options": [
-        "have",
         "hasn't",
+        "have",
         "haven't"
       ],
-      "correct_index": 0,
-      "explanation": "I-vel tagadásban 'have not got' vagy röviden 'haven't got'."
+      "correct_index": 2,
+      "explanation": "Az 'any' tagadást kíván, 'I' mellett 'haven't got'."
     },
     {
       "prompt": "___ it got all the features?",
@@ -377,12 +377,12 @@
     {
       "prompt": "It ___ got any colour.",
       "options": [
-        "have",
+        "haven't",
         "hasn't",
         "has"
       ],
-      "correct_index": 2,
-      "explanation": "It (3. személyű egyes szám) után tagadásban 'hasn't got'."
+      "correct_index": 1,
+      "explanation": "Az 'any' tagadást kíván, 'it' mellett 'hasn't got'."
     },
     {
       "prompt": "I've ___ some news to share.",

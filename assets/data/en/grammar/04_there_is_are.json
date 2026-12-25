@@ -343,7 +343,7 @@
       "options": [
         "a",
         "an",
-        "the"
+        "–"
       ],
       "correct_index": 1,
       "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an'."
@@ -402,11 +402,11 @@
       "prompt": "There isn't ___ reason to worry.",
       "options": [
         "a",
-        "any",
+        "an",
         "some"
       ],
       "correct_index": 0,
-      "explanation": "Szinguláris forma után 'a' vagy 'any', de tagadásban 'any' vagy semmi."
+      "explanation": "Egyes számú, megszámlálható főnév ('reason') előtt 'a' áll."
     },
     {
       "prompt": "There aren't ___ tables available in the restaurant.",
@@ -466,7 +466,7 @@
         "some"
       ],
       "correct_index": 1,
-      "explanation": "Tagadásban 'any' vagy semmi."
+      "explanation": "Tagadásban, megszámlálhatatlan főnévvel 'any' áll."
     },
     {
       "prompt": "There are not ___ cookies left in the jar.",
@@ -526,7 +526,7 @@
         "are"
       ],
       "correct_index": 0,
-      "explanation": "Kérdésban a „there"
+      "explanation": "Kérdésben a 'there' az 'is' után áll: 'Is there…?'"
     },
     {
       "prompt": "There ___ some chairs in the conference room.",

@@ -38,8 +38,8 @@
       "prompt": "The letter ___ written yesterday.",
       "options": [
         "was",
-        "is",
-        "has"
+        "were",
+        "did"
       ],
       "correct_index": 0,
       "explanation": "Múlt idejű passzív: was + 3. alak."
@@ -47,11 +47,11 @@
     {
       "prompt": "English ___ spoken in many countries.",
       "options": [
-        "is",
         "are",
-        "has"
+        "is",
+        "does"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Jelen passzív, egyes szám: 'is spoken'."
     },
     {
@@ -68,8 +68,8 @@
       "prompt": "The cake ___ made by my mother.",
       "options": [
         "was",
-        "is",
-        "are"
+        "were",
+        "did"
       ],
       "correct_index": 0,
       "explanation": "Múlt idő egyes szám 3. személyében 'was'."
@@ -79,7 +79,7 @@
       "options": [
         "was",
         "were",
-        "is"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Többes szám múlt időben 'were'."
@@ -87,11 +87,11 @@
     {
       "prompt": "The report ___ be finished by tomorrow.",
       "options": [
-        "must",
-        "have",
-        "could"
+        "has",
+        "is",
+        "must"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Szükséges cselekvést kifejezi: must be + past participle."
     },
     {
@@ -99,7 +99,7 @@
       "options": [
         "was",
         "were",
-        "is"
+        "did"
       ],
       "correct_index": 0,
       "explanation": "Egyes szám, múlt idő: 'was directed'."
@@ -109,7 +109,7 @@
       "options": [
         "is",
         "are",
-        "am"
+        "do"
       ],
       "correct_index": 1,
       "explanation": "Többes szám, jelen idő: 'are trained'."
@@ -118,20 +118,20 @@
       "prompt": "The windows ___ cleaned yesterday morning.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were cleaned'."
     },
     {
       "prompt": "This book ___ published in 1995.",
       "options": [
-        "were",
         "was",
-        "are"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was published'."
     },
     {
@@ -139,7 +139,7 @@
       "options": [
         "were",
         "was",
-        "is"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was patented'."
@@ -147,21 +147,21 @@
     {
       "prompt": "Coffee ___ grown in Brazil and Colombia.",
       "options": [
-        "is",
         "are",
-        "were"
+        "does",
+        "is"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Tömegfogalom, jelen idő: 'is grown'."
     },
     {
       "prompt": "The website ___ updated every week.",
       "options": [
-        "are",
         "is",
-        "were"
+        "are",
+        "does"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám, jelen idő: 'is updated'."
     },
     {
@@ -169,7 +169,7 @@
       "options": [
         "was",
         "were",
-        "is"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Többes szám múlt idő: 'were signed'."
@@ -187,11 +187,11 @@
     {
       "prompt": "The tickets ___ sold out within hours.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Többes szám múlt idő: 'were sold'."
     },
     {
@@ -199,7 +199,7 @@
       "options": [
         "were",
         "was",
-        "are"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was built'."
@@ -208,20 +208,20 @@
       "prompt": "The speech ___ given by the president.",
       "options": [
         "were",
-        "was",
-        "is"
+        "did",
+        "was"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Egyes szám múlt idő: 'was given'."
     },
     {
       "prompt": "The flowers ___ arranged beautifully for the event.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Többes szám múlt idő: 'were arranged'."
     },
     {
@@ -229,7 +229,7 @@
       "options": [
         "was",
         "were",
-        "is"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Többes szám múlt idő: 'were explained'."
@@ -238,40 +238,40 @@
       "prompt": "The project ___ completed on time.",
       "options": [
         "were",
-        "was",
-        "is"
+        "did",
+        "was"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Egyes szám múlt idő: 'was completed'."
     },
     {
       "prompt": "The car ___ repaired by a professional mechanic.",
       "options": [
-        "were",
         "was",
-        "are"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was repaired'."
     },
     {
       "prompt": "The exam ___ postponed to next week.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was postponed'."
     },
     {
       "prompt": "The sculptures ___ created by an Italian artist.",
       "options": [
-        "were",
         "was",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were created'."
     },
     {
@@ -279,7 +279,7 @@
       "options": [
         "was",
         "were",
-        "is"
+        "did"
       ],
       "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was sent'."
@@ -287,189 +287,189 @@
     {
       "prompt": "The contract ___ signed yesterday by both parties.",
       "options": [
-        "was",
         "were",
-        "are"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was signed'."
     },
     {
       "prompt": "The instructions ___ followed carefully by the team.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were followed'."
     },
     {
       "prompt": "The painting ___ stolen from the museum.",
       "options": [
-        "were",
         "was",
-        "are"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was stolen'."
     },
     {
       "prompt": "The test ___ taken by hundreds of students.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was taken'."
     },
     {
       "prompt": "The supplies ___ delivered to the warehouse.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were delivered'."
     },
     {
       "prompt": "The concert ___ attended by thousands of people.",
       "options": [
-        "were",
         "was",
-        "is"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was attended'."
     },
     {
       "prompt": "The goal ___ achieved through hard work and dedication.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was achieved'."
     },
     {
       "prompt": "The decisions ___ made without consulting the staff.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were made'."
     },
     {
-      "prompt": "The virus ___ spread rapidly through the population.",
+      "prompt": "The virus ___ discovered in 2019.",
       "options": [
-        "were",
         "was",
-        "is"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
-      "explanation": "Egyes szám múlt idő: 'was spread'."
+      "correct_index": 0,
+      "explanation": "Egyes szám múlt idő: 'was discovered'."
     },
     {
       "prompt": "The novel ___ translated into fifteen languages.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was translated'."
     },
     {
       "prompt": "The awards ___ presented at the ceremony last night.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were presented'."
     },
     {
       "prompt": "The error ___ discovered during the review process.",
       "options": [
-        "were",
         "was",
-        "is"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was discovered'."
     },
     {
       "prompt": "The design ___ inspired by nature and ancient civilizations.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was inspired'."
     },
     {
       "prompt": "The machines ___ operated by trained technicians.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
-      "explanation": "Többes szám, jelen idő: 'are operated'."
+      "correct_index": 2,
+      "explanation": "Többes szám múlt idő: 'were operated'."
     },
     {
       "prompt": "The plan ___ approved by the board of directors.",
       "options": [
-        "were",
         "was",
-        "is"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was approved'."
     },
     {
       "prompt": "The forest ___ destroyed by the wildfire.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was destroyed'."
     },
     {
       "prompt": "The evidence ___ collected carefully by the investigators.",
       "options": [
-        "was",
         "were",
-        "is"
+        "did",
+        "was"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Egyes szám múlt idő: 'was collected'."
     },
     {
       "prompt": "The products ___ manufactured in several countries.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was",
+        "did"
       ],
-      "correct_index": 1,
-      "explanation": "Többes szám, jelen idő: 'are manufactured'."
+      "correct_index": 0,
+      "explanation": "Többes szám múlt idő: 'were manufactured'."
     },
     {
       "prompt": "The question ___ answered comprehensively during the discussion.",
       "options": [
         "were",
         "was",
-        "is"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was answered'."
@@ -478,40 +478,40 @@
       "prompt": "The medals ___ awarded to the winners.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were awarded'."
     },
     {
       "prompt": "The proposal ___ rejected by the committee.",
       "options": [
-        "were",
         "was",
-        "is"
+        "were",
+        "did"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was rejected'."
     },
     {
       "prompt": "The tradition ___ celebrated every year in our community.",
       "options": [
-        "were",
-        "was",
-        "is"
+        "are",
+        "is",
+        "does"
       ],
       "correct_index": 1,
-      "explanation": "Egyes szám, jelen idő: 'is celebrated'."
+      "explanation": "Az 'every year' ismétlődő jelen: present simple passive, egyes számban 'is'."
     },
     {
       "prompt": "The samples ___ analyzed by the laboratory experts.",
       "options": [
         "was",
-        "were",
-        "is"
+        "did",
+        "were"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Többes szám múlt idő: 'were analyzed'."
     },
     {
@@ -519,7 +519,7 @@
       "options": [
         "was",
         "were",
-        "is"
+        "did"
       ],
       "correct_index": 0,
       "explanation": "Egyes szám múlt idő: 'was ignored'."
@@ -529,7 +529,7 @@
       "options": [
         "were",
         "was",
-        "is"
+        "did"
       ],
       "correct_index": 1,
       "explanation": "Egyes szám múlt idő: 'was proven'."

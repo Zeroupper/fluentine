@@ -125,14 +125,14 @@
       "explanation": "A 'forget' ige to-infinitívet vonz, ha jövőbeli cselekvésről van szó."
     },
     {
-      "prompt": "I tried ___ the new restaurant last week.",
+      "prompt": "I tried ___ the door, but it was locked.",
       "options": [
-        "to visit",
-        "visiting",
-        "visit"
+        "to open",
+        "open",
+        "opened"
       ],
       "correct_index": 0,
-      "explanation": "A 'try' ige to-infinitívet vonz, ha erőfeszítésről van szó."
+      "explanation": "try + to = megpróbál, igyekszik valamit megtenni."
     },
     {
       "prompt": "They denied ___ in the accident.",
@@ -175,7 +175,7 @@
       "explanation": "A 'refuse' ige to-infinitívet vonz."
     },
     {
-      "prompt": "I mind ___ the children this afternoon.",
+      "prompt": "I don't mind ___ the children this afternoon.",
       "options": [
         "to watch",
         "watching",
@@ -282,7 +282,7 @@
         "do"
       ],
       "correct_index": 1,
-      "explanation": "A 'mind' iga -ing-et vonz."
+      "explanation": "A 'mind' ige -ing-et vonz."
     },
     {
       "prompt": "They admitted ___ the mistake in the document.",
@@ -345,14 +345,14 @@
       "explanation": "A 'consider' ige -ing-et vonz."
     },
     {
-      "prompt": "He insisted ___ pay for dinner.",
+      "prompt": "He insisted on ___ for dinner.",
       "options": [
-        "to",
-        "ing",
-        "-"
+        "to pay",
+        "paying",
+        "pay"
       ],
-      "correct_index": 0,
-      "explanation": "Az 'insist' ige to-infinitívet vonz."
+      "correct_index": 1,
+      "explanation": "Elöljáró ('on') után mindig -ing alak áll."
     },
     {
       "prompt": "Without ___ hard, you won't succeed.",
@@ -365,7 +365,7 @@
       "explanation": "Az elöljáró 'without' után mindig -ing-et használunk."
     },
     {
-      "prompt": "She resisted ___ to his demands.",
+      "prompt": "She resisted ___ in to his demands.",
       "options": [
         "to give",
         "giving",
@@ -447,22 +447,22 @@
     {
       "prompt": "He couldn't afford ___ a vacation this year.",
       "options": [
-        "to take",
         "taking",
-        "take"
+        "take",
+        "to take"
       ],
-      "correct_index": 1,
-      "explanation": "Az 'afford' ige -ing-et vonz."
+      "correct_index": 2,
+      "explanation": "Az 'afford' után 'to' + ige áll."
     },
     {
-      "prompt": "We began ___ the project in January.",
+      "prompt": "We began ___ on the project in January.",
       "options": [
-        "to work",
         "working",
-        "work"
+        "work",
+        "worked"
       ],
-      "correct_index": 1,
-      "explanation": "A 'begin' ige Both -ing-et és to-infinitívet vonzhat, de itt -ing helyesebb."
+      "correct_index": 0,
+      "explanation": "A 'begin' után -ing (vagy 'to' + ige) áll, puszta alapige nem."
     },
     {
       "prompt": "She expects ___ the results tomorrow.",
@@ -485,7 +485,7 @@
       "explanation": "Az elöljáró 'after' után mindig -ing-et használunk."
     },
     {
-      "prompt": "He tried ___ to understand, but it was too complex.",
+      "prompt": "He tried ___ understand, but it was too complex.",
       "options": [
         "to",
         "ing",
@@ -505,14 +505,14 @@
       "explanation": "A 'recommend' ige -ing-et vonz."
     },
     {
-      "prompt": "I appreciate ___ your time and patience.",
+      "prompt": "I appreciate you ___ the time to help.",
       "options": [
         "to take",
-        "taking",
-        "take"
+        "took",
+        "taking"
       ],
-      "correct_index": 1,
-      "explanation": "Az 'appreciate' ige -ing-et vonz."
+      "correct_index": 2,
+      "explanation": "Az 'appreciate' után -ing alak áll."
     },
     {
       "prompt": "Upon ___ the news, she started crying.",

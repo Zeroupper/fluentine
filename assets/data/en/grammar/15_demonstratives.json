@@ -87,22 +87,22 @@
     {
       "prompt": "Do you like ___? It's a very nice watch.",
       "options": [
-        "this",
-        "that",
-        "these"
+        "these",
+        "those",
+        "this"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Közeli tárgy önálló használata: 'this'."
     },
     {
       "prompt": "___ shoes over there are too big for me.",
       "options": [
-        "This",
+        "Those",
         "These",
         "That"
       ],
-      "correct_index": 1,
-      "explanation": "Távolabbi, többes számú tárgy: 'those' helyett 'These' nem jó – inkább 'Those' kellene, de nincsen opció, így 'These' a legközelebbi."
+      "correct_index": 0,
+      "explanation": "Távoli ('over there') többes számú főnév, ezért 'those'."
     },
     {
       "prompt": "Can you pass me ___? I need that book.",
@@ -155,19 +155,19 @@
       "explanation": "Közeli, többes számú főnév: 'these'."
     },
     {
-      "prompt": "Who owns ___? Those keys are on the table.",
+      "prompt": "Who owns ___ keys over there?",
       "options": [
+        "those",
         "this",
-        "that",
-        "these"
+        "that"
       ],
-      "correct_index": 1,
-      "explanation": "Távolabbi, többes számú tárgy önálló használata: 'those' helyett opcióból 'that'."
+      "correct_index": 0,
+      "explanation": "Távoli ('over there') többes számú főnév, ezért 'those'."
     },
     {
       "prompt": "___ pen doesn't work. I need another one.",
       "options": [
-        "That",
+        "These",
         "This",
         "Those"
       ],
@@ -185,11 +185,11 @@
       "explanation": "Közeli, többes számú tárgy többes számú igével: 'these'."
     },
     {
-      "prompt": "___ music in your room is very loud!",
+      "prompt": "___ music is very loud!",
       "options": [
         "This",
-        "That",
-        "These"
+        "These",
+        "Those"
       ],
       "correct_index": 0,
       "explanation": "Közeli, egyes számú főnév: 'this'."
@@ -197,9 +197,9 @@
     {
       "prompt": "Do you want ___? It's a delicious apple.",
       "options": [
-        "that",
+        "these",
         "this",
-        "these"
+        "those"
       ],
       "correct_index": 1,
       "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
@@ -218,8 +218,8 @@
       "prompt": "I can't read ___. The letters are too small.",
       "options": [
         "this",
-        "that",
-        "these"
+        "these",
+        "those"
       ],
       "correct_index": 0,
       "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
@@ -232,7 +232,7 @@
         "Those"
       ],
       "correct_index": 0,
-      "explanation": "Közeli, egyes számú főnév: 'this'."
+      "explanation": "Távoli ('at the end of the street'), egyes számú főnév: 'that'."
     },
     {
       "prompt": "Are ___ your socks? They're on the floor.",
@@ -257,11 +257,11 @@
     {
       "prompt": "I love ___! It's my favorite song.",
       "options": [
+        "these",
         "this",
-        "that",
         "those"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Közeli, egyes számú tárgy önálló használata: 'this'."
     },
     {
@@ -278,8 +278,8 @@
       "prompt": "What is ___? I've never seen it before.",
       "options": [
         "this",
-        "that",
-        "these"
+        "these",
+        "those"
       ],
       "correct_index": 0,
       "explanation": "Közeli, egyes számú tárgy kérdésben: 'this'."
@@ -297,11 +297,11 @@
     {
       "prompt": "Can I have ___? It looks delicious.",
       "options": [
-        "that",
-        "this",
-        "those"
+        "these",
+        "those",
+        "this"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Közeli, egyes számú tárgy: 'this'."
     },
     {
@@ -317,7 +317,7 @@
     {
       "prompt": "___ room is too cold. Can you close the window?",
       "options": [
-        "That",
+        "These",
         "This",
         "Those"
       ],
@@ -347,21 +347,21 @@
     {
       "prompt": "I don't understand ___. Can you explain it?",
       "options": [
+        "these",
         "this",
-        "that",
         "those"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Közeli, egyes számú tárgy: 'this'."
     },
     {
       "prompt": "___ glass is broken. Be careful!",
       "options": [
-        "That",
-        "This",
-        "These"
+        "These",
+        "Those",
+        "This"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Közeli, egyes számú főnév: 'this'."
     },
     {
@@ -387,11 +387,11 @@
     {
       "prompt": "Where did you buy ___? It's wonderful.",
       "options": [
-        "this",
-        "that",
-        "these"
+        "these",
+        "those",
+        "this"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Közeli, egyes számú tárgy: 'this'."
     },
     {
@@ -407,9 +407,9 @@
     {
       "prompt": "___ weather is perfect for swimming.",
       "options": [
-        "That",
+        "These",
         "This",
-        "These"
+        "Those"
       ],
       "correct_index": 1,
       "explanation": "Közeli, egyes számú főnév: 'this'."
@@ -417,11 +417,11 @@
     {
       "prompt": "Are you going to ___ party next week?",
       "options": [
-        "this",
-        "that",
-        "these"
+        "these",
+        "those",
+        "this"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "Közeli esemény: 'this'."
     },
     {
@@ -437,29 +437,29 @@
     {
       "prompt": "Did you paint ___? It's beautiful.",
       "options": [
+        "these",
         "this",
-        "that",
         "those"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "Közeli, egyes számú tárgy: 'this'."
     },
     {
       "prompt": "___ country has many beautiful mountains.",
       "options": [
-        "That",
-        "This",
-        "These"
+        "These",
+        "Those",
+        "That"
       ],
-      "correct_index": 0,
-      "explanation": "Közeli, egyes számú főnév: 'this'."
+      "correct_index": 2,
+      "explanation": "Egyes számú főnév előtt 'that' áll; a 'these' és a 'those' többes számú."
     },
     {
       "prompt": "Have you tried ___? It's a new recipe.",
       "options": [
         "this",
-        "that",
-        "these"
+        "these",
+        "those"
       ],
       "correct_index": 0,
       "explanation": "Közeli, egyes számú tárgy: 'this'."
@@ -477,19 +477,19 @@
     {
       "prompt": "___ elephant in the zoo is very large.",
       "options": [
-        "That",
-        "This",
-        "These"
+        "These",
+        "Those",
+        "That"
       ],
-      "correct_index": 0,
-      "explanation": "Közeli, egyes számú főnév: 'this'."
+      "correct_index": 2,
+      "explanation": "Egyes számú főnév előtt 'that' áll; a 'these' és a 'those' többes számú."
     },
     {
       "prompt": "Do you like ___? It's a new style.",
       "options": [
         "this",
-        "that",
-        "these"
+        "these",
+        "those"
       ],
       "correct_index": 0,
       "explanation": "Közeli, egyes számú tárgy: 'this'."
@@ -507,12 +507,12 @@
     {
       "prompt": "___ door leads to the kitchen.",
       "options": [
-        "That",
-        "This",
-        "These"
+        "These",
+        "Those",
+        "That"
       ],
-      "correct_index": 0,
-      "explanation": "Közeli, egyes számú főnév: 'this'."
+      "correct_index": 2,
+      "explanation": "Egyes számú főnév előtt 'that' áll; a 'these' és a 'those' többes számú."
     },
     {
       "prompt": "___ house over there is where my grandmother lives.",

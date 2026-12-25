@@ -46,20 +46,20 @@
       "prompt": "You ___ drive without a license.",
       "options": [
         "cannot",
-        "can not",
+        "can to",
         "cant"
       ],
       "correct_index": 0,
       "explanation": "A 'cannot' a helyes forma; a módbeli segédige után nincs 'to'."
     },
     {
-      "prompt": "If you study hard, you ___ pass the exam.",
+      "prompt": "If you study hard, you ___ the exam.",
       "options": [
+        "passes",
         "will pass",
-        "pass",
-        "are passing"
+        "passing"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "First conditional: 'will' + alapige a főmondatban."
     },
     {
@@ -73,11 +73,11 @@
       "explanation": "Módbeli segédige után alapalak, nem kaphat -s-t."
     },
     {
-      "prompt": "If it rains tomorrow, we ___ cancel the picnic.",
+      "prompt": "If it rains tomorrow, we ___ the picnic.",
       "options": [
         "will cancel",
         "cancels",
-        "are cancelling"
+        "cancelled"
       ],
       "correct_index": 0,
       "explanation": "First conditional: főmondatban 'will' + alapige."
@@ -93,13 +93,13 @@
       "explanation": "'Should' után alapalak 'to' nélkül."
     },
     {
-      "prompt": "If you arrive late, your boss ___ be angry.",
+      "prompt": "If you arrive late, your boss ___ angry.",
       "options": [
-        "will be",
-        "is",
-        "be"
+        "be",
+        "been",
+        "will be"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "First conditional: főmondatban 'will' + alapige."
     },
     {
@@ -167,7 +167,7 @@
       "options": [
         "must",
         "musts",
-        "can"
+        "must to"
       ],
       "correct_index": 0,
       "explanation": "'Must' = kell, szükséges; mögötte alapalak."
@@ -200,7 +200,7 @@
         "will be"
       ],
       "correct_index": 0,
-      "explanation": "First conditional: 'If I were' szokás, de itt jelen: 'if I am'."
+      "explanation": "Second conditional: 'If I were you' (a helyedben), a főmondatban 'would'."
     },
     {
       "prompt": "They ___ solve this problem without help.",
@@ -227,7 +227,7 @@
       "options": [
         "must",
         "musts",
-        "have to"
+        "must to"
       ],
       "correct_index": 0,
       "explanation": "'Must' = kell; után alapalak."
@@ -243,13 +243,13 @@
       "explanation": "If tagmondatban jelen idő."
     },
     {
-      "prompt": "He ___ not speak English well.",
+      "prompt": "He ___ speak English well.",
       "options": [
-        "cannot",
-        "can not",
-        "cans not"
+        "can to",
+        "cans not",
+        "cannot"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "'Cannot' tagadás: segédige + not + alapige."
     },
     {
@@ -347,7 +347,7 @@
       "options": [
         "must",
         "musts",
-        "should"
+        "must to"
       ],
       "correct_index": 0,
       "explanation": "'Must not' = tilos; mögötte alapalak."
@@ -445,11 +445,11 @@
     {
       "prompt": "Children ___ not stay up late on school nights.",
       "options": [
+        "shoulds",
         "should",
-        "musts",
-        "can"
+        "should to"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "'Should not' tanács; segédige + not + alapige."
     },
     {
@@ -485,11 +485,11 @@
     {
       "prompt": "They ___ park here; the sign says no parking.",
       "options": [
-        "cannot",
-        "can not",
-        "cans not"
+        "can to",
+        "cans not",
+        "cannot"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "'Cannot' tagadás: segédige + not + alapige."
     },
     {

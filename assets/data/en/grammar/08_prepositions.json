@@ -55,11 +55,11 @@
     {
       "prompt": "I will meet you ___ the station tomorrow.",
       "options": [
-        "in",
         "on",
-        "at"
+        "at",
+        "to"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation": "Konkrét ponthoz érkezéskor 'at'."
     },
     {
@@ -176,10 +176,10 @@
       "prompt": "She is ___ the office right now.",
       "options": [
         "on",
-        "at",
-        "in"
+        "in",
+        "to"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation": "Zárt tér 'in' elöljáróval."
     },
     {
@@ -216,7 +216,7 @@
       "prompt": "The children are playing ___ the park.",
       "options": [
         "on",
-        "at",
+        "to",
         "in"
       ],
       "correct_index": 2,
@@ -246,7 +246,7 @@
       "prompt": "The painting is ___ the museum.",
       "options": [
         "on",
-        "at",
+        "to",
         "in"
       ],
       "correct_index": 2,
@@ -276,11 +276,11 @@
       "prompt": "I usually sleep ___ night.",
       "options": [
         "on",
-        "at",
-        "in"
+        "in",
+        "at"
       ],
       "correct_index": 2,
-      "explanation": "Napszak 'in' elöljáróval."
+      "explanation": "Állandó kifejezés: 'at night' (de: 'in the morning / evening')."
     },
     {
       "prompt": "She is standing ___ the door.",
@@ -326,10 +326,10 @@
       "prompt": "The restaurant is ___ the city centre.",
       "options": [
         "on",
-        "at",
-        "in"
+        "in",
+        "to"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation": "Város része 'in' elöljáróval."
     },
     {
@@ -345,11 +345,11 @@
     {
       "prompt": "The bird is ___ the tree.",
       "options": [
-        "at",
         "in",
-        "on"
+        "at",
+        "to"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Fa belseje 'in' elöljáróval."
     },
     {
@@ -386,10 +386,10 @@
       "prompt": "She works ___ the hospital.",
       "options": [
         "on",
-        "at",
-        "in"
+        "in",
+        "to"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation": "Épület belseje 'in' elöljáróval."
     },
     {
@@ -489,45 +489,45 @@
         "on",
         "at"
       ],
-      "correct_index": 0,
-      "explanation": "Rendezvény 'in' elöljáróval."
+      "correct_index": 2,
+      "explanation": "Eseménynél 'at' áll: 'at the conference', 'at the party'."
     },
     {
-      "prompt": "The sign is ___ the top of the building.",
+      "prompt": "The sign is ___ the roof of the building.",
       "options": [
         "on",
         "in",
         "at"
       ],
       "correct_index": 0,
-      "explanation": "Felület 'on' elöljáróval."
+      "explanation": "Felületen van, ezért 'on'."
     },
     {
-      "prompt": "I will see you ___ the weekend.",
+      "prompt": "I will see you ___ Saturday evening.",
       "options": [
-        "on",
         "at",
+        "on",
         "in"
       ],
-      "correct_index": 0,
-      "explanation": "Weekend 'on' elöljáróval."
+      "correct_index": 1,
+      "explanation": "Napok és napszakkal bővített napok előtt 'on' áll."
     },
     {
-      "prompt": "The children are ___ the school playground.",
+      "prompt": "The children are ___ the classroom.",
       "options": [
         "on",
-        "at",
+        "to",
         "in"
       ],
       "correct_index": 2,
-      "explanation": "Nagyobb tér 'in' elöljáróval."
+      "explanation": "Zárt térben vannak, ezért 'in'."
     },
     {
       "prompt": "The keys are ___ the desk ___ the bedroom.",
       "options": [
-        "on, in",
-        "in, on",
-        "at, in"
+        "on / in",
+        "in / on",
+        "at / in"
       ],
       "correct_index": 0,
       "explanation": "Az 'on' a felületre utal (asztal), az 'in' pedig a zárt térre (szoba)."
@@ -535,9 +535,9 @@
     {
       "prompt": "I have a meeting ___ 3 p.m. ___ Friday.",
       "options": [
-        "at, on",
-        "in, at",
-        "on, at"
+        "at / on",
+        "in / at",
+        "on / at"
       ],
       "correct_index": 0,
       "explanation": "Az 'at' a pontos időpontra (3 p.m.), az 'on' pedig a napra (Friday) utal."

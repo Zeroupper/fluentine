@@ -69,7 +69,7 @@
       "options": [
         "can",
         "cans",
-        "cannot"
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' után a főige alapalakban áll, és nem kap -s-t."
@@ -85,51 +85,51 @@
       "explanation": "A 'can' a képességet fejezi ki, és főige alapalakban követi."
     },
     {
-      "prompt": "They ___ not understand the lesson.",
+      "prompt": "They ___ understand the lesson.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' használunk, nem 'do'."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "___ she cook well?",
       "options": [
-        "Does",
         "Can",
+        "Cans",
         "Is"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "A 'can' kérdés formában nem használ 'do' segédigét."
     },
     {
       "prompt": "I ___ play tennis.",
       "options": [
-        "cannot",
-        "can't",
-        "both"
+        "cans",
+        "can",
+        "can to"
       ],
-      "correct_index": 2,
-      "explanation": "Mind 'cannot' mind 'can't' helyes, de csak az egyik lehetőség van, ezért 'both' vagy 'can't'."
+      "correct_index": 1,
+      "explanation": "A 'can' minden személyben változatlan, utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "You ___ read this book easily.",
       "options": [
-        "can",
         "cans",
-        "cannot"
+        "can to",
+        "can"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A 'can' után a főige alapalakban, 'to' nélkül."
     },
     {
       "prompt": "She ___ sing beautifully.",
       "options": [
         "can",
-        "does",
-        "is"
+        "cans",
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' képességet fejez ki."
@@ -137,89 +137,89 @@
     {
       "prompt": "___ they run fast?",
       "options": [
-        "Do",
-        "Are",
-        "Can"
-      ],
-      "correct_index": 2,
-      "explanation": "Kérdésben a 'can' sem 'do' sem 'does' nélkül fordul elő."
-    },
-    {
-      "prompt": "It ___ not work properly.",
-      "options": [
-        "can",
-        "does",
-        "is"
-      ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'can' + 'not' a helyes forma."
-    },
-    {
-      "prompt": "___ you help me?",
-      "options": [
-        "Do",
+        "Cans",
         "Can",
         "Are"
       ],
       "correct_index": 1,
+      "explanation": "Kérdésben a 'can' az alany elé kerül, 'do' nélkül."
+    },
+    {
+      "prompt": "It ___ work properly.",
+      "options": [
+        "can't to",
+        "don't can",
+        "can't"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
+    },
+    {
+      "prompt": "___ you help me?",
+      "options": [
+        "Can",
+        "Cans",
+        "Are"
+      ],
+      "correct_index": 0,
       "explanation": "Kérdésben 'Can you' a helyes forma."
     },
     {
-      "prompt": "We ___ not finish this today.",
+      "prompt": "We ___ finish this today.",
       "options": [
-        "can",
-        "do",
-        "are"
+        "can't to",
+        "can't",
+        "don't can"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' használunk."
+      "correct_index": 1,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "He ___ jump very high.",
       "options": [
-        "can",
-        "does",
-        "cans"
+        "cans",
+        "can to",
+        "can"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "A 'can' után a főige alapalakban, he/she/it után sem kap -s-t."
     },
     {
       "prompt": "___ I borrow your pen?",
       "options": [
-        "Do",
         "Can",
+        "Cans",
         "Am"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Kérdésben a 'can' nem használ 'do' segédigét."
     },
     {
       "prompt": "They ___ dance very well.",
       "options": [
+        "cans",
         "can",
-        "does",
-        "cans"
+        "can to"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'can' után a főige alapalakban."
     },
     {
-      "prompt": "She ___ not find her keys.",
+      "prompt": "She ___ find her keys.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' a helyes forma."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "I ___ see the mountains from here.",
       "options": [
         "can",
         "cans",
-        "does"
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' képességet fejez ki, és után a főige alapalak."
@@ -227,7 +227,7 @@
     {
       "prompt": "___ he swim?",
       "options": [
-        "Does",
+        "Cans",
         "Can",
         "Is"
       ],
@@ -235,29 +235,29 @@
       "explanation": "Kérdésben a 'can' önmagában fordul elő."
     },
     {
-      "prompt": "You ___ not park here.",
+      "prompt": "You ___ park here.",
       "options": [
-        "can",
-        "do",
-        "are"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tilalom tagadásban 'cannot' vagy 'can't' formában."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "We ___ understand Chinese.",
       "options": [
-        "cannot",
         "can't",
-        "both are correct"
+        "can't to",
+        "don't can"
       ],
-      "correct_index": 1,
-      "explanation": "'Can't' a 'cannot' rövidítése."
+      "correct_index": 0,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "___ you cook pasta?",
       "options": [
-        "Do",
+        "Cans",
         "Can",
         "Are"
       ],
@@ -265,21 +265,21 @@
       "explanation": "Kérdésben 'Can you' a helyes forma."
     },
     {
-      "prompt": "He ___ not remember the address.",
+      "prompt": "He ___ remember the address.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'can' + 'not' vagy 'can't'."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "I ___ ride a bicycle.",
       "options": [
         "can",
-        "does",
-        "am"
+        "cans",
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' képességet fejez ki, és után a főige alapalak."
@@ -287,119 +287,119 @@
     {
       "prompt": "They ___ build this house in two weeks.",
       "options": [
-        "can",
         "cans",
-        "do"
+        "can",
+        "can to"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'can' a képességet fejezi ki."
     },
     {
       "prompt": "___ she write English well?",
       "options": [
-        "Does",
-        "Can",
-        "Is"
+        "Cans",
+        "Is",
+        "Can"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation": "Kérdésben a 'can' nem használ 'do' segédigét."
     },
     {
-      "prompt": "We ___ not hear you clearly.",
+      "prompt": "We ___ hear you clearly.",
       "options": [
-        "can",
-        "do",
-        "are"
+        "can't",
+        "can't to",
+        "don't can"
       ],
       "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' formában."
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "You ___ open this door with that key.",
       "options": [
-        "can",
         "cans",
-        "do"
+        "can",
+        "can to"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'can' képességet fejez ki."
     },
     {
-      "prompt": "She ___ not solve this problem.",
+      "prompt": "She ___ solve this problem.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' a helyes forma."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "___ they see the movie tonight?",
       "options": [
-        "Do",
         "Can",
+        "Cans",
         "Are"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Kérdésben a 'can' önmagában használatos."
     },
     {
       "prompt": "I ___ type very quickly.",
       "options": [
+        "cans",
         "can",
-        "does",
-        "am"
+        "can to"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'can' képességet fejez ki, és után a főige alapalak."
     },
     {
-      "prompt": "He ___ not carry this box alone.",
+      "prompt": "He ___ carry this box alone.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' formában."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "___ you dance like that?",
       "options": [
-        "Do",
         "Can",
+        "Cans",
         "Are"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "Kérdésben 'Can you' a helyes forma."
     },
     {
       "prompt": "They ___ speak three languages.",
       "options": [
+        "cans",
         "can",
-        "does",
-        "cans"
+        "can to"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "A 'can' után a főige alapalakban."
     },
     {
-      "prompt": "She ___ not fix the computer.",
+      "prompt": "She ___ fix the computer.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' a helyes forma."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "We ___ travel to Europe next year.",
       "options": [
         "can",
         "cans",
-        "do"
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' képességet fejez ki."
@@ -407,7 +407,7 @@
     {
       "prompt": "___ I ask a question?",
       "options": [
-        "Do",
+        "Cans",
         "Can",
         "Am"
       ],
@@ -415,21 +415,21 @@
       "explanation": "Kérdésben a 'can' nem használ 'do' segédigét."
     },
     {
-      "prompt": "You ___ not use your phone in class.",
+      "prompt": "You ___ use your phone in class.",
       "options": [
-        "can",
-        "do",
-        "are"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tilalom tagadásban 'cannot' vagy 'can't' formában."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "He ___ paint very well.",
       "options": [
         "can",
-        "does",
-        "is"
+        "cans",
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' képességet fejez ki, és után a főige alapalak."
@@ -437,7 +437,7 @@
     {
       "prompt": "___ we leave early today?",
       "options": [
-        "Do",
+        "Cans",
         "Can",
         "Are"
       ],
@@ -445,21 +445,21 @@
       "explanation": "Kérdésben a 'can' önmagában fordul elő."
     },
     {
-      "prompt": "I ___ not find my wallet.",
+      "prompt": "I ___ find my wallet.",
       "options": [
-        "can",
-        "do",
-        "does"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' a helyes forma."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "She ___ run a marathon.",
       "options": [
         "can",
         "cans",
-        "does"
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' után a főige alapalakban."
@@ -467,7 +467,7 @@
     {
       "prompt": "___ they sing in English?",
       "options": [
-        "Do",
+        "Cans",
         "Can",
         "Are"
       ],
@@ -475,21 +475,21 @@
       "explanation": "Kérdésben a 'can' nem használ 'do' segédigét."
     },
     {
-      "prompt": "We ___ not afford this car.",
+      "prompt": "We ___ afford this car.",
       "options": [
-        "can",
-        "do",
-        "are"
+        "can't to",
+        "don't can",
+        "can't"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' formában."
+      "correct_index": 2,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     },
     {
       "prompt": "You ___ draw very nicely.",
       "options": [
         "can",
         "cans",
-        "does"
+        "can to"
       ],
       "correct_index": 0,
       "explanation": "A 'can' képességet fejez ki."
@@ -497,7 +497,7 @@
     {
       "prompt": "___ he play the guitar?",
       "options": [
-        "Does",
+        "Cans",
         "Can",
         "Is"
       ],
@@ -507,32 +507,32 @@
     {
       "prompt": "My brother ___ fix his own car.",
       "options": [
-        "can",
         "cans",
-        "cannot"
+        "can to",
+        "can"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation": "'Can' képességet fejez ki, és he után nem kap -s-t: 'can', nem 'cans'."
     },
     {
       "prompt": "___ they climb that mountain without help?",
       "options": [
-        "Do",
         "Can",
-        "Does"
+        "Cans",
+        "Are"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation": "'Can' nem használ do/does segédigét kérdésben: 'Can they…?'"
     },
     {
-      "prompt": "I ___ not speak German, but I am learning it.",
+      "prompt": "I ___ speak German, but I am learning it.",
       "options": [
-        "can",
-        "do",
-        "am"
+        "can't to",
+        "can't",
+        "don't can"
       ],
-      "correct_index": 0,
-      "explanation": "Tagadásban 'cannot' vagy 'can't' használunk, nem 'do not'."
+      "correct_index": 1,
+      "explanation": "A 'can' tagadása 'can't' (vagy 'cannot'), utána 'to' nélkül áll az ige."
     }
   ]
 }

@@ -277,12 +277,12 @@
     {
       "prompt": "I am ready for the exam, ___?",
       "options": [
-        "am not I",
         "aren't I",
-        "am I"
+        "am I",
+        "am not I"
       ],
-      "correct_index": 2,
-      "explanation": "Állító mondat után tagadó tag, és a segédige 'am' - az egyetlen helyes alak 'am I'."
+      "correct_index": 0,
+      "explanation": "Állító mondat után tagadó utókérdés; az 'I am' párja rendhagyó: 'aren't I?'"
     },
     {
       "prompt": "He couldn't find his keys, ___?",

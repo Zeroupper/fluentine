@@ -46,14 +46,14 @@
         "eating"
       ],
       "correct_index": 0,
-      "explanation": "Harmadik személyű egyes számban a múlt idő után 'eats'."
+      "explanation": "Harmadik személyű egyes számban az ige -s végződést kap: 'eats'."
     },
     {
       "prompt": "The cat ___ the bird in the garden.",
       "options": [
         "chase",
         "chases",
-        "chased"
+        "chasing"
       ],
       "correct_index": 1,
       "explanation": "Present simple harmadik személyű egyes számban 's' végződés."
@@ -99,7 +99,7 @@
       "explanation": "Harmadik személyű egyes számban 'fetches'."
     },
     {
-      "prompt": "My brother ___ a book in his room right now.",
+      "prompt": "My brother ___ a book in his room every night.",
       "options": [
         "reads",
         "read",
@@ -203,7 +203,7 @@
       "options": [
         "plays",
         "play",
-        "played"
+        "playing"
       ],
       "correct_index": 1,
       "explanation": "Többes szám present simple 'play'."
@@ -349,14 +349,14 @@
       "explanation": "Harmadik személyű egyes szám 'watches'."
     },
     {
-      "prompt": "I ___ my bag at the train station.",
+      "prompt": "I ___ my bag at the train station yesterday.",
       "options": [
-        "find",
         "finds",
+        "found",
         "finding"
       ],
-      "correct_index": 0,
-      "explanation": "Első személyű egyes szám 'find' (nincs 's')."
+      "correct_index": 1,
+      "explanation": "A 'yesterday' múlt idő: find → found. Sorrend: alany + ige + tárgy + hely + idő."
     },
     {
       "prompt": "The musicians ___ their instruments in the concert hall.",
@@ -459,7 +459,7 @@
       "explanation": "Többes szám 'eat' (nem 'eats')."
     },
     {
-      "prompt": "He ___ the window in the living room this afternoon.",
+      "prompt": "He ___ the window in the living room every week.",
       "options": [
         "clean",
         "cleans",
