@@ -3,13 +3,14 @@ import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import LottieView from "lottie-react-native";
 import { useEffect, useState, type ReactNode } from "react";
-import { Animated, Easing, Pressable, StyleSheet, View } from "react-native";
+import { Animated, Easing, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Thunderstorm } from "../components/thunderstorm";
 import { celebrate } from "../device/celebration";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
-import { Text } from "../ui/text";
+import { Button } from "../ui/button";
+import { fonts, Text } from "../ui/text";
 
 /** Shown after the first exercise of the day. */
 export default function Streak() {
@@ -63,15 +64,7 @@ export default function Streak() {
           </FadeIn>
         </View>
         <FadeIn delay={1900}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.back()}
-            style={{ borderRadius: 16, padding: 18, backgroundColor: "#ffffff" }}
-          >
-            <Text variant="label" color="#e64a19" center>
-              {tr("Continue")}
-            </Text>
-          </Pressable>
+          <Button kind="white" label={tr("Continue")} onPress={() => router.back()} />
         </FadeIn>
       </View>
       <Flash />
@@ -138,7 +131,7 @@ const Digits = (props: { value: number; opacity: Animated.AnimatedInterpolation<
       height: digitHeight,
       lineHeight: digitHeight,
       fontSize: 88,
-      fontWeight: "900",
+      fontFamily: fonts[900],
       textAlign: "center",
       color: "#ffffff",
       opacity: props.opacity,

@@ -10,12 +10,15 @@ import {
   type CardChoice,
 } from "../../state/cards";
 import { Button } from "../../ui/button";
+import { Card } from "../../ui/card";
 import { Chips, levelOptions } from "../../ui/choice";
 import { Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
+import { useTheme } from "../../ui/theme";
 
 export default function Cards() {
   const { known, target } = useApp((s) => s.course);
+  const { primary, onPrimary } = useTheme();
   const [choice, setChoice] = useState(cardChoice);
   const [count, setCount] = useState(0);
 
@@ -34,6 +37,7 @@ export default function Cards() {
 
   return (
     <Screen>
+      <Text variant="headline">{tr("Cards")}</Text>
       <Text variant="title">{tr("I answer in")}</Text>
       <Chips<CardChoice["answerIn"]>
         options={[
@@ -44,7 +48,7 @@ export default function Cards() {
         selected={[choice.answerIn]}
         onPress={(answerIn) => choose({ answerIn })}
       />
-      <Text variant="title" style={{ marginTop: 12 }}>
+      <Text variant="title" style={{ marginTop: 8 }}>
         {tr("Level")}
       </Text>
       <Chips
@@ -56,10 +60,12 @@ export default function Cards() {
           else if (rest.length > 0) choose({ levels: rest });
         }}
       />
-      <Text variant="large" style={{ marginTop: 12 }}>
-        {tr("Cards in this session: {0}", count)}
-      </Text>
-      <Button label={tr("Start")} onPress={() => startCards(choice)} />
+      <Card color={primary} style={{ gap: 12, marginTop: 8 }}>
+        <Text variant="heading" color={onPrimary}>
+          {tr("Cards in this session: {0}", count)}
+        </Text>
+        <Button kind="white" label={tr("Start")} onPress={() => startCards(choice)} />
+      </Card>
     </Screen>
   );
 }

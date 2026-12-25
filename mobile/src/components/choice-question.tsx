@@ -1,7 +1,7 @@
 import { Pressable, View } from "react-native";
 import { Icon } from "../ui/icon";
 import { Text } from "../ui/text";
-import { useTheme } from "../ui/theme";
+import { raised, useTheme } from "../ui/theme";
 
 type Props = {
   question: string;
@@ -32,18 +32,19 @@ export function ChoiceQuestion({ question, options, correctIndex, chosen, onChoo
             accessibilityRole="button"
             disabled={answered}
             onPress={() => onChoose(i)}
-            android_ripple={{ color: `${theme.primary}33`, foreground: true }}
-            style={{
-              minHeight: 56,
-              flexDirection: "row",
-              alignItems: "center",
-              padding: 16,
-              borderRadius: 16,
-              borderWidth: 2,
-              overflow: "hidden",
-              borderColor: tint?.text ?? theme.outline,
-              backgroundColor: tint?.background,
-            }}
+            style={({ pressed }) => [
+              {
+                minHeight: 60,
+                flexDirection: "row",
+                alignItems: "center",
+                padding: 16,
+                borderRadius: 18,
+                borderWidth: 2,
+                borderColor: tint?.text ?? theme.line,
+                backgroundColor: tint?.background ?? theme.card,
+              },
+              raised({ edge: tint?.text ?? theme.line }, pressed),
+            ]}
           >
             <Text variant="label" color={tint?.text} style={{ flex: 1 }}>
               {option}

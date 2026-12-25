@@ -1,10 +1,9 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { Keyboard, Pressable, View } from "react-native";
+import { Keyboard, View } from "react-native";
 import { canListen, listen, type Listening } from "../device/microphone";
 import { tr } from "../languages/tr";
-import { Icon } from "../ui/icon";
 import { Text } from "../ui/text";
-import { useTheme } from "../ui/theme";
+import { MicButton } from "./mic-button";
 
 /** The engine gives up after a few silent seconds, while the learner may still
  * be thinking. */
@@ -27,7 +26,6 @@ type Props = {
 /** A microphone button. Renders nothing when speech cannot be recognized. */
 export function DictationButton(props: Props) {
   const { ref, locale, isAuto, onAutoChange, onHeard, onUnavailable } = props;
-  const theme = useTheme();
   const [available, setAvailable] = useState(false);
   const [listening, setListening] = useState(false);
   const round = useRef<Listening>(null);
@@ -91,22 +89,7 @@ export function DictationButton(props: Props) {
   if (!available) return null;
   return (
     <View style={{ alignItems: "center", gap: 8, marginTop: 12 }}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={listening ? tr("Stop") : tr("Speak")}
-        onPress={toggle}
-        style={{
-          padding: 20,
-          borderRadius: 42,
-          backgroundColor: listening ? theme.error : theme.primaryContainer,
-        }}
-      >
-        <Icon
-          name={listening ? "mic" : "mic-none"}
-          size={44}
-          color={listening ? theme.onError : theme.onPrimaryContainer}
-        />
-      </Pressable>
+      <MicButton listening={listening} onPress={toggle} />
       <Text>{listening ? tr("Listening… say it") : tr("Tap to say it")}</Text>
     </View>
   );

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Animated, PanResponder, View, type ViewInstance } from "react-native";
 import { Text } from "../ui/text";
-import { useTheme } from "../ui/theme";
+import { raised, useTheme } from "../ui/theme";
 
 type Props = {
   tiles: string[];
@@ -41,9 +41,9 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
         style={{
           minHeight: 120,
           padding: 8,
-          borderWidth: 1,
-          borderColor: theme.outline,
-          borderRadius: 12,
+          borderWidth: 2,
+          borderColor: theme.line,
+          borderRadius: 18,
           flexDirection: "row",
           flexWrap: "wrap",
           alignContent: "flex-start",
@@ -121,17 +121,18 @@ function Tile({ text, locked, onTap, onDrop }: TileProps) {
       accessibilityActions={[{ name: "activate" }]}
       onAccessibilityAction={onTap}
       style={{
+        ...raised({ edge: theme.line }),
         minHeight: 48,
         justifyContent: "center",
         paddingHorizontal: 14,
-        borderRadius: 24,
-        borderWidth: 1,
-        borderColor: theme.outline,
+        borderRadius: 14,
+        borderWidth: 2,
+        borderColor: theme.line,
         backgroundColor: theme.card,
         transform: offset.getTranslateTransform(),
       }}
     >
-      <Text size={20}>{text}</Text>
+      <Text size={20} weight={800}>{text}</Text>
     </Animated.View>
   );
 }

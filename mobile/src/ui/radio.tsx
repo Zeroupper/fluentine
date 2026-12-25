@@ -8,7 +8,7 @@ type Props = { label: string; about?: string; selected: boolean; onPress: () => 
 
 /** One of a list of options, of which one is selected. */
 export function Radio({ label, about, selected, onPress }: Props) {
-  const { primary } = useTheme();
+  const { accent } = useTheme();
   return (
     <Pressable
       accessibilityRole="radio"
@@ -19,7 +19,7 @@ export function Radio({ label, about, selected, onPress }: Props) {
       <Row>
         <Icon
           name={selected ? "radio-button-checked" : "radio-button-unchecked"}
-          color={selected ? primary : undefined}
+          color={selected ? accent : undefined}
         />
         <Fill>
           <Text>{label}</Text>

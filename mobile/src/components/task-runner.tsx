@@ -173,7 +173,7 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
         <Text variant="heading">{meaning}</Text>
       ) : (
         <Button
-          kind="tonal"
+          hue="blue"
           icon="volume-up"
           label={tr("Listen again")}
           onPress={() => speak(sentence)}

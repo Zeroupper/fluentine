@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Animated, Pressable, View } from "react-native";
+import { Animated, View } from "react-native";
+import { MicButton } from "../components/mic-button";
 import { topics } from "../core/answers";
 import { levels } from "../core/level";
 import {
@@ -210,7 +211,7 @@ export default function Speaking() {
             if (count === 0) return null;
             return (
               <Row key={l}>
-                <Text color={l === level ? theme.primary : undefined}>{l.toUpperCase()}</Text>
+                <Text color={l === level ? theme.accent : undefined}>{l.toUpperCase()}</Text>
                 <Fill>
                   <ProgressBar value={done / count} />
                 </Fill>
@@ -222,7 +223,7 @@ export default function Speaking() {
           })}
         </Card>
         {!available && (
-          <Text color={theme.error}>
+          <Text color={theme.verdicts.wrong.text}>
             {tr(
               "Speech recognition is unavailable. Allow microphone access and install Google speech recognition.",
             )}
@@ -231,7 +232,7 @@ export default function Speaking() {
         <Text>{tr("Say it out loud:")}</Text>
         <Card>
           <Row>
-            <Text size={26} style={{ flex: 1, fontWeight: "600" }}>
+            <Text size={26} weight={800} style={{ flex: 1 }}>
               {target.split(/\s+/).map((word, i) => (
                 <Text
                   key={i}
@@ -243,7 +244,7 @@ export default function Speaking() {
                         ? theme.verdicts.wrong.text
                         : undefined
                   }
-                  style={{ fontWeight: "600" }}
+                  weight={800}
                 >
                   {word}{" "}
                 </Text>
@@ -259,25 +260,7 @@ export default function Speaking() {
           </>
         ) : (
           <>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={listening ? tr("Stop") : tr("Speak")}
-              disabled={!available}
-              onPress={toggle}
-              style={{
-                alignSelf: "center",
-                padding: 20,
-                borderRadius: 44,
-                opacity: available ? 1 : 0.4,
-                backgroundColor: listening ? theme.error : theme.primary,
-              }}
-            >
-              <Icon
-                name={listening ? "stop" : "mic"}
-                size={48}
-                color={listening ? theme.onError : theme.onPrimary}
-              />
-            </Pressable>
+            <MicButton listening={listening} disabled={!available} onPress={toggle} />
             <Text variant="small" center>
               {listening ? tr("Speak now… tap when you are done") : tr("Tap the microphone")}
             </Text>
@@ -314,7 +297,7 @@ export default function Speaking() {
 function Result({ right, text }: { right: boolean; text: string }) {
   const tint = useTheme().verdicts[right ? "correct" : "wrong"];
   return (
-    <Row style={{ padding: 12, borderRadius: 12, backgroundColor: tint.background }}>
+    <Row style={{ padding: 14, borderRadius: 16, backgroundColor: tint.background }}>
       <Icon name={right ? "check-circle" : "cancel"} color={tint.text} />
       <Text color={tint.text} style={{ flex: 1 }}>
         {text}

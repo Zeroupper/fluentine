@@ -16,6 +16,8 @@ export type Stats = {
   reviewsToday: number;
   /** Exercises completed. Exactly 1 when the day's first one lands. */
   exercisesToday: number;
+  /** Midnight at the start of each day with an exercise. */
+  activeDays: number[];
   streak: number;
   hearts: number;
   /** 0 when the hearts are full. */
@@ -58,6 +60,7 @@ export function computeStats(h: History, now: number): Stats {
     due: h.states.filter((s) => s.dueAt !== null && s.dueAt <= now).length,
     reviewsToday: h.reviewTimes.filter((t) => t >= today).length,
     exercisesToday: h.exerciseTimes.filter((t) => t >= today).length,
+    activeDays: [...new Set(h.exerciseTimes.map(dayOf))],
     streak,
     hearts,
     wordsToNextHeart: hearts >= maxHearts ? 0 : wordsPerHeart - (learned % wordsPerHeart),

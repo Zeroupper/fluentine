@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
-import { useTheme } from "./theme";
+import { raised, useTheme } from "./theme";
 
 type Props = {
   children: ReactNode;
@@ -10,29 +10,27 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
+/** One that can be pressed stands out. */
 export function Card({ children, onPress, disabled, color, style }: Props) {
   const theme = useTheme();
-  const look: StyleProp<ViewStyle> = [
-    {
-      backgroundColor: color ?? theme.card,
-      borderColor: theme.cardBorder,
-      borderWidth: 1,
-      borderRadius: 20,
-      padding: 16,
-      marginVertical: 6,
-      overflow: "hidden",
-      opacity: disabled ? 0.5 : 1,
-    },
-    style,
-  ];
-  if (!onPress) return <View style={look}>{children}</View>;
+  const look: ViewStyle = {
+    backgroundColor: color ?? theme.card,
+    borderRadius: 22,
+    padding: 18,
+    opacity: disabled ? 0.5 : 1,
+  };
+  if (!onPress) return <View style={[look, style]}>{children}</View>;
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       disabled={disabled}
-      android_ripple={{ color: `${theme.onSurface}22`, foreground: true }}
-      style={look}
+      style={({ pressed }) => [
+        look,
+        { borderWidth: 2, borderColor: theme.line },
+        raised({ edge: theme.line }, pressed),
+        style,
+      ]}
     >
       {children}
     </Pressable>
@@ -56,8 +54,6 @@ export const Fill = ({ children }: { children: ReactNode }) => (
 );
 
 export function Divider() {
-  const { outlineVariant } = useTheme();
-  return (
-    <View style={{ height: 1, backgroundColor: outlineVariant, opacity: 0.4, marginVertical: 16 }} />
-  );
+  const { line } = useTheme();
+  return <View style={{ height: 2, backgroundColor: line, marginVertical: 12 }} />;
 }

@@ -3,38 +3,50 @@ import { Text as NativeText, TextInput, type TextProps } from "react-native";
 import { useApp } from "../state/app";
 import { useTheme } from "./theme";
 
+/** Each weight is a font of its own. */
+export const fonts = {
+  600: "Nunito_600SemiBold",
+  800: "Nunito_800ExtraBold",
+  900: "Nunito_900Black",
+} as const;
+
 const variants = {
-  small: { fontSize: 14 },
-  body: { fontSize: 16 },
-  large: { fontSize: 18 },
-  label: { fontSize: 17, fontWeight: "700" },
-  title: { fontSize: 18, fontWeight: "700" },
-  heading: { fontSize: 22, fontWeight: "800" },
-  headline: { fontSize: 24, fontWeight: "800" },
-  word: { fontSize: 40, fontWeight: "800" },
+  small: { fontSize: 14, weight: 600 },
+  body: { fontSize: 16, weight: 600 },
+  large: { fontSize: 18, weight: 600 },
+  label: { fontSize: 17, weight: 800 },
+  title: { fontSize: 18, weight: 800 },
+  heading: { fontSize: 22, weight: 900 },
+  headline: { fontSize: 25, weight: 900 },
+  word: { fontSize: 40, weight: 900 },
 } as const;
 
 type Props = TextProps & {
   variant?: keyof typeof variants;
-  /** Instead of the size of the variant. */
+  /** Instead of the ones of the variant. */
   size?: number;
+  weight?: keyof typeof fonts;
   color?: string;
   center?: boolean;
 };
 
 /** Text at the size chosen in Settings, which replaces the phone's own. */
-export function Text({ variant = "body", size, color, center, style, ...props }: Props) {
+export function Text({ variant = "body", size, weight, color, center, style, ...props }: Props) {
   const { onSurface } = useTheme();
   const scale = useApp((s) => s.textScale);
-  const { fontSize, ...font } = variants[variant];
-  const scaled = (size ?? fontSize) * scale;
+  const font = variants[variant];
+  const fontSize = (size ?? font.fontSize) * scale;
   return (
     <NativeText
       allowFontScaling={false}
       {...props}
       style={[
-        font,
-        { fontSize: scaled, lineHeight: scaled * 1.35, color: color ?? onSurface },
+        {
+          fontFamily: fonts[weight ?? font.weight],
+          fontSize,
+          lineHeight: fontSize * 1.35,
+          color: color ?? onSurface,
+        },
         center && { textAlign: "center" },
         style,
       ]}
@@ -51,14 +63,17 @@ export function Input({ size = 20, style, ...props }: InputProps) {
     <TextInput
       allowFontScaling={false}
       placeholderTextColor={theme.onSurfaceVariant}
-      selectionColor={theme.primaryContainer}
+      selectionColor={theme.primary}
       {...props}
       style={[
         {
+          fontFamily: fonts[600],
           fontSize: size * scale,
           color: theme.onSurface,
-          backgroundColor: theme.field,
-          borderRadius: 16,
+          backgroundColor: theme.card,
+          borderColor: theme.line,
+          borderWidth: 2,
+          borderRadius: 18,
           padding: 16,
         },
         style,

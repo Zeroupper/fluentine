@@ -1,3 +1,7 @@
+import { Nunito_600SemiBold } from "@expo-google-fonts/nunito/600SemiBold";
+import { Nunito_800ExtraBold } from "@expo-google-fonts/nunito/800ExtraBold";
+import { Nunito_900Black } from "@expo-google-fonts/nunito/900Black";
+import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
@@ -15,17 +19,21 @@ export default function App() {
     scheduleReminders();
   }, [opened]);
 
+  // Without them the phone's own font still works.
+  const [loaded, failed] = useFonts({ Nunito_600SemiBold, Nunito_800ExtraBold, Nunito_900Black });
+  if (!loaded && !failed) return null;
+
   const base = theme.dark ? DarkTheme : DefaultTheme;
   const colors = {
     ...base.colors,
     primary: theme.primary,
     background: theme.surface,
-    card: theme.header,
+    card: theme.surface,
     text: theme.onSurface,
   };
   return (
     <ThemeProvider value={{ ...base, colors }}>
-      <StatusBar style={theme.dark || theme.header === theme.primary ? "light" : "dark"} />
+      <StatusBar style={theme.dark ? "light" : "dark"} />
       {/* Another course has other menus, so every screen is built again. */}
       <Stack key={opened} screenOptions={{ ...header, title: "" }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

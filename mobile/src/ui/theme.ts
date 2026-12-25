@@ -3,7 +3,7 @@ import { useApp, type ThemeName } from "../state/app";
 import { palettes, type Palette } from "./palettes";
 
 export const themes: Record<ThemeName, { title: string; about: string }> = {
-  classic: { title: "Classic", about: "Clean, neutral indigo" },
+  classic: { title: "Classic", about: "Bright and playful" },
   rock70: { title: "Rock '70", about: "Burnt orange, gold, avocado" },
 };
 
@@ -12,14 +12,14 @@ type Tint = { background: string; text: string };
 
 const verdicts: Record<"light" | "dark", Record<Verdict, Tint>> = {
   light: {
-    correct: { background: "#e8f5e9", text: "#1b5e20" },
-    almost: { background: "#fff8e1", text: "#6b4500" },
-    wrong: { background: "#ffebee", text: "#b71c1c" },
+    correct: { background: "#dcf7e8", text: "#0b6b3f" },
+    almost: { background: "#fff2cc", text: "#6b4500" },
+    wrong: { background: "#ffe3e7", text: "#b3193a" },
   },
   dark: {
-    correct: { background: "#1b5e2066", text: "#a5d6a7" },
-    almost: { background: "#ff6f0066", text: "#ffe082" },
-    wrong: { background: "#b71c1c66", text: "#ef9a9a" },
+    correct: { background: "#173d33", text: "#63e6a8" },
+    almost: { background: "#43351a", text: "#ffd76b" },
+    wrong: { background: "#45202f", text: "#ff9fac" },
   },
 };
 
@@ -42,3 +42,27 @@ export function useTheme(): Theme {
   const name = useApp((s) => s.theme);
   return built[name][useColorScheme() === "dark" ? "dark" : "light"];
 }
+
+/** The same colour in shadow. */
+const shade = (hex: string) =>
+  hex.replace(/[\da-f]{2}/g, (c) =>
+    Math.round(parseInt(c, 16) * 0.7)
+      .toString(16)
+      .padStart(2, "0"),
+  );
+
+const depth = 5;
+
+/** A thick edge under a surface, which sinks when pressed. The edge is a shade
+ * of `color`, or `edge` itself. */
+export const raised = (look: { color: string } | { edge: string }, pressed = false) => ({
+  marginBottom: depth,
+  boxShadow: [
+    {
+      offsetX: 0,
+      offsetY: pressed ? 1 : depth,
+      color: "edge" in look ? look.edge : shade(look.color),
+    },
+  ],
+  transform: [{ translateY: pressed ? depth - 1 : 0 }],
+});

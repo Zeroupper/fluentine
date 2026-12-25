@@ -5,7 +5,7 @@ import { patternLesson, type PatternLesson } from "../ai/pattern-lesson";
 import { AnswerCard } from "../components/answer-card";
 import { RoundResult } from "../components/round-result";
 import { Rule } from "../components/rule";
-import { skillIcons } from "../components/skills";
+import { skillHues, skillIcons } from "../components/skills";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
 import type { LessonPart } from "../core/lesson";
@@ -16,7 +16,7 @@ import { markSentencesFixed, personalLesson } from "../state/lesson";
 import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
-import { Icon, RoundIcon } from "../ui/icon";
+import { Icon, IconBadge } from "../ui/icon";
 import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 
@@ -114,7 +114,7 @@ export default function Lesson() {
         {parts.map((p) => (
           <Card key={p.title}>
             <Row gap={16} style={{ alignItems: "flex-start" }}>
-              <RoundIcon name={skillIcons[p.skill]} />
+              <IconBadge size={30} hue={skillHues[p.skill]} name={skillIcons[p.skill]} />
               <Fill>
                 <Text variant="title">{p.title}</Text>
                 <Text>{p.about}</Text>

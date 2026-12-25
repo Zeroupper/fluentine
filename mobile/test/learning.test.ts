@@ -1,6 +1,7 @@
 import type { Answer } from "../src/core/answers";
 import { buildSession } from "../src/core/session";
 import { applyReview, newState, quality, type ReviewState } from "../src/core/srs";
+import { weekday, weekStart } from "../src/core/days";
 import { computeStats, streakAndHearts } from "../src/core/stats";
 import { answerCard, nextCard, startStudy } from "../src/core/study";
 import { findWeakSpots } from "../src/core/weak-spots";
@@ -141,4 +142,11 @@ describe("weak spots", () => {
       ["word:1:en_hu", 1, false],
     ]);
   });
+});
+
+test("a week runs from Monday to Sunday", () => {
+  const monday = new Date(2026, 11, 21).getTime();
+  const sunday = new Date(2026, 11, 27, 23, 59).getTime();
+  expect([weekday(monday), weekday(sunday)]).toEqual([0, 6]);
+  expect([weekStart(monday), weekStart(sunday)]).toEqual([monday, monday]);
 });

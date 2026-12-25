@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import { Pressable, View } from "react-native";
 import { speak } from "../device/speech";
 import { tr } from "../languages/tr";
+import type { Hue } from "./palettes";
 import { useTheme } from "./theme";
 
 export type IconName = ComponentProps<typeof MaterialIcons>["name"];
@@ -37,11 +38,12 @@ export const SpeakButton = ({ text, ...icon }: { text: string; size?: number; co
   <IconButton name="volume-up" label={tr("Listen")} onPress={() => speak(text)} {...icon} />
 );
 
-export function RoundIcon({ name }: { name: IconName }) {
-  const { primaryContainer, onPrimaryContainer } = useTheme();
+/** On a square of its own colour. */
+export function IconBadge({ name, hue, size = 22 }: { name: IconName; hue: Hue; size?: number }) {
+  const { hues } = useTheme();
   return (
-    <View style={{ backgroundColor: primaryContainer, borderRadius: 26, padding: 12 }}>
-      <Icon name={name} size={28} color={onPrimaryContainer} />
+    <View style={{ backgroundColor: hues[hue], borderRadius: size * 0.55, padding: size * 0.35 }}>
+      <Icon name={name} size={size} color="#ffffff" />
     </View>
   );
 }

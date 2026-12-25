@@ -4,7 +4,7 @@ import { tr } from "../languages/tr";
 import { setLevel, useApp } from "../state/app";
 import { Icon } from "./icon";
 import { Text } from "./text";
-import { useTheme } from "./theme";
+import { raised, useTheme } from "./theme";
 
 type Props<T> = {
   options: readonly { value: T; label: string }[];
@@ -18,10 +18,10 @@ export function Chips<T extends string | number | null>(props: Props<T>) {
   const { options, selected, onPress, disabled } = props;
   const theme = useTheme();
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
       {options.map(({ value, label }) => {
         const on = selected.includes(value);
-        const color = on ? theme.onSecondaryContainer : theme.onSurface;
+        const color = on ? theme.onPrimary : theme.onSurface;
         return (
           <Pressable
             key={value}
@@ -29,21 +29,26 @@ export function Chips<T extends string | number | null>(props: Props<T>) {
             accessibilityState={{ selected: on, disabled }}
             disabled={disabled}
             onPress={() => onPress(value)}
-            style={{
-              minHeight: 48,
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 6,
-              paddingHorizontal: 16,
-              borderRadius: 24,
-              borderWidth: 1,
-              borderColor: on ? theme.secondaryContainer : theme.outline,
-              backgroundColor: on ? theme.secondaryContainer : "transparent",
-              opacity: disabled ? 0.5 : 1,
-            }}
+            style={({ pressed }) => [
+              {
+                minHeight: 48,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                paddingHorizontal: 16,
+                borderRadius: 16,
+                borderWidth: 2,
+                borderColor: on ? theme.primary : theme.line,
+                backgroundColor: on ? theme.primary : theme.card,
+                opacity: disabled ? 0.5 : 1,
+              },
+              raised(on ? { color: theme.primary } : { edge: theme.line }, pressed),
+            ]}
           >
             {on && <Icon name="check" size={20} color={color} />}
-            <Text color={color}>{label}</Text>
+            <Text variant="label" color={color}>
+              {label}
+            </Text>
           </Pressable>
         );
       })}

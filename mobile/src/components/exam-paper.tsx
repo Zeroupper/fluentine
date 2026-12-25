@@ -52,8 +52,8 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
                 key={page}
                 style={{
                   flex: 1,
-                  height: 6,
-                  borderRadius: 3,
+                  height: 10,
+                  borderRadius: 5,
                   backgroundColor: i <= step ? theme.primary : theme.field,
                 }}
               />
@@ -90,7 +90,7 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
       }
     >
       {parts.map((part, i) => (
-        <View key={i}>
+        <View key={i} style={{ gap: 14 }}>
           {i > 0 && <Divider />}
           <PartIntro part={part} number={parts.length > 1 ? i + 1 : undefined} />
           {part.questions.map((q) => (
@@ -126,7 +126,7 @@ function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
             <Row>
               <Icon name="headphones" />
               <Text style={{ flex: 1 }}>{tr("Listen as many times as you like.")}</Text>
-              <Button kind="tonal" label={tr("Play")} onPress={() => speak(part.passage)} />
+              <Button hue="blue" label={tr("Play")} onPress={() => speak(part.passage)} />
             </Row>
           </Card>
         ) : (

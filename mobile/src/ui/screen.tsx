@@ -36,7 +36,7 @@ export function Screen({ children, top, bottom, scrollKey }: Props) {
           contentContainerStyle={{
             padding: 20,
             paddingBottom: 20 + (bottom ? 0 : insets.bottom),
-            gap: 12,
+            gap: 14,
           }}
         >
           {children}

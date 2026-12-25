@@ -1,17 +1,13 @@
 import { router, Stack } from "expo-router";
 import { useState, type ReactNode } from "react";
-import { Pressable, View } from "react-native";
-import { evaluateWriting } from "../ai/writing";
-import { errorMessage } from "../components/use-request";
+import { Pressable } from "react-native";
 import { courses } from "../courses";
-import { aiModel, defaultModel, setAppSetting } from "../data/settings";
+import { setAppSetting } from "../data/settings";
 import { confirm, toast } from "../device/dialogs";
 import { pickProgress, shareProgress } from "../device/progress-file";
 import { tr } from "../languages/tr";
 import {
-  removeApiKey,
   restoreProgress,
-  setApiKey,
   setTextScale,
   setTheme,
   switchCourse,
@@ -20,187 +16,107 @@ import {
   type ThemeName,
 } from "../state/app";
 import { sessionSize } from "../state/cards";
-import { Button } from "../ui/button";
-import { Card, Divider, Fill, Row } from "../ui/card";
-import { Chips } from "../ui/choice";
-import { Icon, IconButton } from "../ui/icon";
-import { Radio } from "../ui/radio";
+import { Row } from "../ui/card";
+import { Group, ListRow } from "../ui/list";
 import { Screen } from "../ui/screen";
-import { Input, Text } from "../ui/text";
+import { Sheet } from "../ui/sheet";
+import { Text } from "../ui/text";
 import { themes, useTheme } from "../ui/theme";
 
 export default function Settings() {
+  const hasKey = useApp((s) => s.hasKey);
   return (
     <Screen>
       <Stack.Screen options={{ title: tr("Settings") }} />
-      <CourseSetting />
-      <Divider />
-      <ApiKeySetting />
-      <Divider />
-      <TextSizeSetting />
-      <Divider />
-      <SessionSetting />
-      <Divider />
-      <ThemeSetting />
-      <Divider />
+      <Group title={tr("Learning")}>
+        <CourseSetting />
+        <SessionSetting />
+      </Group>
+      <Group title={tr("AI tutor")}>
+        <ListRow
+          icon="vpn-key"
+          hue="purple"
+          title={tr("OpenRouter key")}
+          about={hasKey ? undefined : tr("Needed for writing, reading and exams")}
+          value={hasKey ? tr("Saved") : tr("Add")}
+          onPress={() => router.push("/api-key")}
+        />
+      </Group>
+      <Group title={tr("Look")}>
+        <ThemeSetting />
+        <TextSizeSetting />
+      </Group>
       <ProgressSetting />
-      <Divider />
-      <Advanced />
-      <LinkRow title={tr("About and licences")} onPress={() => router.push("/about")} />
+      <Group title={tr("More")}>
+        <ListRow icon="tune" title={tr("Advanced")} onPress={() => router.push("/advanced")} />
+        <ListRow
+          icon="info"
+          title={tr("About and licences")}
+          onPress={() => router.push("/about")}
+        />
+      </Group>
     </Screen>
   );
 }
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <View style={{ gap: 8 }}>
-    <Text variant="title">{title}</Text>
-    {children}
-  </View>
-);
+type PickerProps<T> = {
+  /** The row that opens it. */
+  row: Omit<Parameters<typeof ListRow>[0], "onPress">;
+  about?: string;
+  options: { value: T; title: string; about?: string; start?: ReactNode }[];
+  selected: T;
+  onPick: (value: T) => void;
+};
 
-function LinkRow({ title, onPress }: { title: string; onPress: () => void }) {
+/** A row that opens a list to pick one from. */
+function Picker<T extends string | number>(props: PickerProps<T>) {
+  const { row, about, options, selected, onPick } = props;
+  const [open, setOpen] = useState(false);
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={{ paddingVertical: 12 }}>
-      <Row>
-        <Text style={{ flex: 1 }}>{title}</Text>
-        <Icon name="chevron-right" />
-      </Row>
-    </Pressable>
+    <>
+      <ListRow {...row} onPress={() => setOpen(true)} />
+      {open && (
+        <Sheet onClose={() => setOpen(false)}>
+          <Text variant="heading">{row.title}</Text>
+          {about && <Text>{about}</Text>}
+          <Group>
+            {options.map(({ value, ...option }) => (
+              <ListRow
+                key={value}
+                {...option}
+                selected={value === selected}
+                onPress={() => {
+                  setOpen(false);
+                  if (value !== selected) onPick(value);
+                }}
+              />
+            ))}
+          </Group>
+        </Sheet>
+      )}
+    </>
   );
 }
 
 function CourseSetting() {
-  const { primary } = useTheme();
   const current = useApp((s) => s.course);
   return (
-    <Section title={tr("I want to learn")}>
-      <Text>{tr("Each language keeps its own progress.")}</Text>
-      {courses.map((course) => (
-        <Card
-          key={course.id}
-          onPress={() => course.id !== current.id && switchCourse(course)}
-        >
-          <Row>
-            <Text variant="headline">{course.flag}</Text>
-            <Text variant="title" style={{ flex: 1 }}>
-              {course.title}
-            </Text>
-            {course.id === current.id && <Icon name="check-circle" size={28} color={primary} />}
-          </Row>
-        </Card>
-      ))}
-    </Section>
-  );
-}
-
-/** The saved key is never shown. */
-function ApiKeySetting() {
-  const { verdicts } = useTheme();
-  const hasKey = useApp((s) => s.hasKey);
-  const [replacing, setReplacing] = useState(false);
-  const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  /** Reports how it went. */
-  async function run(action: () => unknown, success: string) {
-    setBusy(true);
-    try {
-      await action();
-      toast(success);
-    } catch (e) {
-      toast(errorMessage(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const save = () => {
-    setApiKey(text.trim());
-    setText("");
-    setReplacing(false);
-  };
-  const test = () => evaluateWriting({ topic: "test", level: "a1" }, "", "This is a test.");
-
-  return (
-    <Section title={tr("OpenRouter API key")}>
-      <Row gap={8}>
-        <Icon
-          name={hasKey ? "check-circle" : "cancel"}
-          color={hasKey ? verdicts.correct.text : undefined}
-        />
-        <Text>{hasKey ? tr("Your own key is saved.") : tr("Not set.")}</Text>
-      </Row>
-      {hasKey && !replacing ? (
-        <>
-          <Button
-            kind="outlined"
-            label={tr("Test connection")}
-            busy={busy}
-            onPress={() => run(test, tr("Test passed! The key and model work."))}
-          />
-          <Row>
-            <Button
-              kind="text"
-              label={tr("Replace")}
-              disabled={busy}
-              onPress={() => setReplacing(true)}
-            />
-            <Button
-              kind="text"
-              label={tr("Delete")}
-              disabled={busy}
-              onPress={() => run(removeApiKey, tr("Saved API key deleted."))}
-            />
-          </Row>
-        </>
-      ) : (
-        <>
-          <Input
-            value={text}
-            onChangeText={setText}
-            placeholder="sk-or-…"
-            secureTextEntry
-            autoCorrect={false}
-            autoCapitalize="none"
-          />
-          <Text variant="small">{tr("Get a key at openrouter.ai/keys")}</Text>
-          <Button
-            label={tr("Save")}
-            disabled={text.trim() === ""}
-            busy={busy}
-            onPress={() => run(save, tr("API key saved."))}
-          />
-        </>
-      )}
-    </Section>
-  );
-}
-
-const textStep = 0.1;
-
-function TextSizeSetting() {
-  const scale = useApp((s) => s.textScale);
-  const change = (by: number) =>
-    setTextScale(Math.min(textScales.max, Math.max(textScales.min, scale + by)));
-  return (
-    <Section title={tr("Text size")}>
-      <Text>{tr("Preview: text in the app will be this size.")}</Text>
-      <Row gap={20}>
-        <IconButton
-          name="remove-circle-outline"
-          size={40}
-          label={tr("Smaller")}
-          onPress={() => change(-textStep)}
-        />
-        <Text variant="title">{Math.round(scale * 100)}%</Text>
-        <IconButton
-          name="add-circle-outline"
-          size={40}
-          label={tr("Larger")}
-          onPress={() => change(textStep)}
-        />
-      </Row>
-    </Section>
+    <Picker
+      row={{
+        icon: "translate",
+        hue: "blue",
+        title: tr("Language"),
+        value: `${tr(current.target.name)} ${current.flag}`,
+      }}
+      about={tr("Each language keeps its own progress.")}
+      options={courses.map((c) => ({
+        value: c.id,
+        title: c.title,
+        start: <Text variant="headline">{c.flag}</Text>,
+      }))}
+      selected={current.id}
+      onPick={(id) => switchCourse(courses.find((c) => c.id === id)!)}
+    />
   );
 }
 
@@ -209,33 +125,74 @@ function SessionSetting() {
   // Any number could be typed in here once, so the saved one stays on offer.
   const [sizes] = useState(() => [...new Set([10, 20, 30, 50, size])].sort((a, b) => a - b));
   return (
-    <Section title={tr("Cards per session")}>
-      <Chips
-        options={sizes.map((value) => ({ value, label: String(value) }))}
-        selected={[size]}
-        onPress={(next) => {
-          setSize(next);
-          setAppSetting("session_size", String(next));
-        }}
-      />
-    </Section>
+    <Picker
+      row={{ icon: "style", hue: "orange", title: tr("Cards per session"), value: String(size) }}
+      options={sizes.map((value) => ({ value, title: String(value) }))}
+      selected={size}
+      onPick={(next) => {
+        setSize(next);
+        setAppSetting("session_size", String(next));
+      }}
+    />
   );
 }
 
 function ThemeSetting() {
   const theme = useApp((s) => s.theme);
   return (
-    <Section title={tr("Theme")}>
-      {(Object.keys(themes) as ThemeName[]).map((name) => (
-        <Radio
-          key={name}
-          label={tr(themes[name].title)}
-          about={tr(themes[name].about)}
-          selected={theme === name}
-          onPress={() => setTheme(name)}
-        />
-      ))}
-    </Section>
+    <Picker
+      row={{ icon: "palette", hue: "coral", title: tr("Theme"), value: tr(themes[theme].title) }}
+      options={(Object.keys(themes) as ThemeName[]).map((value) => ({
+        value,
+        title: tr(themes[value].title),
+        about: tr(themes[value].about),
+      }))}
+      selected={theme}
+      onPick={setTheme}
+    />
+  );
+}
+
+const textStep = 0.1;
+
+/** The screen itself shows what the size looks like. */
+function TextSizeSetting() {
+  const { field } = useTheme();
+  const scale = useApp((s) => s.textScale);
+  const step = (label: string, size: number, by: number) => (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={() =>
+        setTextScale(Math.min(textScales.max, Math.max(textScales.min, scale + by)))
+      }
+      style={({ pressed }) => ({
+        width: 52,
+        height: 44,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 12,
+        backgroundColor: field,
+        opacity: pressed ? 0.5 : 1,
+      })}
+    >
+      <Text weight={900} style={{ fontSize: size, lineHeight: size * 1.35 }}>
+        A
+      </Text>
+    </Pressable>
+  );
+  return (
+    <ListRow
+      icon="format-size"
+      hue="green"
+      title={tr("Text size")}
+      end={
+        <Row gap={4}>
+          {step(tr("Smaller"), 16, -textStep)}
+          {step(tr("Larger"), 26, textStep)}
+        </Row>
+      }
+    />
   );
 }
 
@@ -263,47 +220,19 @@ function ProgressSetting() {
     });
 
   return (
-    <Section title={tr("Your progress")}>
-      <Text>{tr("Save it to a file to move it to another phone.")}</Text>
-      <Button label={tr("Save progress")} onPress={() => run(() => shareProgress(course))} />
-      <Button kind="outlined" label={tr("Restore progress")} onPress={() => run(restore)} />
-    </Section>
-  );
-}
-
-function Advanced() {
-  const [open, setOpen] = useState(false);
-  const [model, setModel] = useState(aiModel);
-  return (
-    <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(!open)}
-        style={{ paddingVertical: 12 }}
-      >
-        <Row>
-          <Fill>
-            <Text>{tr("Advanced")}</Text>
-          </Fill>
-          <Icon name={open ? "expand-less" : "expand-more"} />
-        </Row>
-      </Pressable>
-      {open && (
-        <>
-          <Text variant="label">{tr("AI model")}</Text>
-          <Input
-            value={model}
-            onChangeText={setModel}
-            onEndEditing={() => setAppSetting("ai_model", model.trim())}
-            autoCorrect={false}
-            autoCapitalize="none"
-            size={16}
-          />
-          <Text variant="small">{tr("e.g. {0}", defaultModel)}</Text>
-          <LinkRow title={tr("View streak screen")} onPress={() => router.push("/streak")} />
-        </>
-      )}
-    </>
+    <Group title={tr("Your progress")}>
+      <ListRow
+        icon="save-alt"
+        hue="blue"
+        title={tr("Save to a file")}
+        onPress={() => run(() => shareProgress(course))}
+      />
+      <ListRow
+        icon="restore"
+        hue="blue"
+        title={tr("Restore from a file")}
+        onPress={() => run(restore)}
+      />
+    </Group>
   );
 }

@@ -30,7 +30,7 @@ export function Line({ verdict, text }: { verdict: "correct" | "wrong"; text: st
   return (
     <Row gap={8} style={{ alignItems: "flex-start" }}>
       <Icon name={verdict === "correct" ? "check" : "close"} color={color} />
-      <Text size={17} color={color} style={{ flex: 1, fontWeight: "600" }}>
+      <Text size={17} weight={800} color={color} style={{ flex: 1 }}>
         {text}
       </Text>
     </Row>

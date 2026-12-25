@@ -9,3 +9,9 @@ export function addDays(ms: number, days: number): number {
   const d = new Date(ms);
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days).getTime();
 }
+
+/** 0 is Monday. */
+export const weekday = (ms: number): number => (new Date(ms).getDay() + 6) % 7;
+
+/** Midnight at the start of the Monday before. */
+export const weekStart = (ms: number): number => addDays(ms, -weekday(ms));

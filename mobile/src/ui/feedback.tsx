@@ -8,6 +8,7 @@ import { useScrollToEnd } from "./screen";
 import { Text } from "./text";
 import { useTheme, type Verdict } from "./theme";
 
+const hues = { correct: "green", almost: "orange", wrong: "coral" } as const;
 const icons = { correct: "check-circle", almost: "info", wrong: "cancel" } as const;
 
 type Props = {
@@ -32,9 +33,7 @@ export function FeedbackCard({ verdict, title, children, button, onNext }: Props
       onLayout={scrollToEnd}
       style={{
         backgroundColor: background,
-        borderColor: text,
-        borderWidth: 2,
-        borderRadius: 20,
+        borderRadius: 22,
         padding: 20,
         gap: 12,
       }}
@@ -46,7 +45,7 @@ export function FeedbackCard({ verdict, title, children, button, onNext }: Props
         </Text>
       </Row>
       {children}
-      <Button label={button} onPress={onNext} />
+      <Button hue={hues[verdict]} label={button} onPress={onNext} />
     </View>
   );
 }
@@ -54,7 +53,7 @@ export function FeedbackCard({ verdict, title, children, button, onNext }: Props
 export function ErrorBox({ message }: { message: string }) {
   const { background, text } = useTheme().verdicts.wrong;
   return (
-    <Row style={{ backgroundColor: background, borderRadius: 12, padding: 12 }}>
+    <Row style={{ backgroundColor: background, borderRadius: 16, padding: 14 }}>
       <Icon name="error-outline" color={text} />
       <Text color={text} style={{ flex: 1 }}>
         {message}

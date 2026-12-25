@@ -35,7 +35,7 @@ const routes = [
   "/grammar",
   "/practice",
   "/lesson",
-  "/mistakes",
+  "/progress",
   "/speaking",
   "/role-play",
   "/writing",
@@ -43,6 +43,8 @@ const routes = [
   "/listening",
   "/exam",
   "/settings",
+  "/api-key",
+  "/advanced",
   "/about",
   "/streak",
 ];
