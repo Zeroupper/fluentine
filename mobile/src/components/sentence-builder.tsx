@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, PanResponder, View, type ViewInstance } from "react-native";
+import { differences, sentenceTiles } from "../core/task";
 import { speak } from "../device/speech";
 import { Text } from "../ui/text";
 import { raised, useTheme } from "../ui/theme";
-import { showWord } from "./words";
+import { showWord, Words } from "./words";
 
 type Props = {
   tiles: string[];
@@ -11,16 +12,30 @@ type Props = {
   picked: number[];
   /** Without it the tiles are locked. */
   onChange?: (picked: number[]) => void;
+  /** The right words in order, once the sentence was wrong: marks the mistakes. */
+  answer?: string[];
 };
 
-/** Word tiles to make a sentence from. Tap one to add or remove it, drag it
- * where it belongs, or hold it to translate it. An added one is said. */
-export function SentenceBuilder({ tiles, picked, onChange }: Props) {
+/** Word tiles to make a sentence from. Tap one to add or remove it, or hold it to
+ * translate it. An added one is said, and can be dragged where it belongs. */
+export function SentenceBuilder({ tiles, picked, onChange, answer }: Props) {
   const theme = useTheme();
   const sentence = useRef<ViewInstance>(null);
   const placed = useRef(new Map<number, ViewInstance>());
 
   const without = (tile: number) => picked.filter((p) => p !== tile);
+
+  const built = picked.map((i) => tiles[i]);
+  const extra = answer && differences(built, answer).extra;
+  // Right words that were left among the others, as often as they are needed.
+  const left = answer?.map((word) => word.toLowerCase()) ?? [];
+  const take = (word: string) => {
+    const at = left.indexOf(word.toLowerCase());
+    if (at >= 0) left.splice(at, 1);
+    return at >= 0;
+  };
+  built.forEach(take);
+  const missed = new Set([...tiles.keys()].filter((i) => !picked.includes(i) && take(tiles[i])));
 
   function drop(tile: number, x: number, y: number) {
     const isUnder = (view: ViewInstance | null | undefined) => {
@@ -29,7 +44,6 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
     };
     const rest = without(tile);
     if (!isUnder(sentence.current)) return onChange?.(rest);
-    if (!picked.includes(tile)) speak(tiles[tile]);
     const onto = picked.findIndex((p) => p !== tile && isUnder(placed.current.get(p)));
     // Taking the index of the tile it lands on puts it after that one when
     // moving forward, and before it otherwise.
@@ -53,7 +67,7 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
           gap: 8,
         }}
       >
-        {picked.map((tile) => (
+        {picked.map((tile, place) => (
           <View
             key={tile}
             ref={(view) => {
@@ -63,9 +77,10 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
           >
             <Tile
               text={tiles[tile]}
+              mark={extra?.has(place) ? "extra" : undefined}
               locked={!onChange}
               onTap={() => onChange?.(without(tile))}
-              onDrop={(x, y) => drop(tile, x, y)}
+              onDrop={onChange && ((x, y) => drop(tile, x, y))}
             />
           </View>
         ))}
@@ -80,13 +95,13 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
           >
             <Tile
               text={text}
+              mark={missed.has(tile) ? "missed" : undefined}
               locked={!onChange}
               onTap={() => {
                 if (!onChange) return;
                 speak(text);
                 onChange([...picked, tile]);
               }}
-              onDrop={(x, y) => drop(tile, x, y)}
             />
           </View>
         ))}
@@ -100,12 +115,15 @@ const holdMs = 500;
 
 type TileProps = {
   text: string;
+  /** `missed` should have been used, `extra` should not be where it is. */
+  mark?: "missed" | "extra";
   locked: boolean;
   onTap: () => void;
-  onDrop: (x: number, y: number) => void;
+  /** Without it the tile can't be dragged, and a swipe on it scrolls. */
+  onDrop?: (x: number, y: number) => void;
 };
 
-function Tile({ text, locked, onTap, onDrop }: TileProps) {
+function Tile({ text, mark, locked, onTap, onDrop }: TileProps) {
   const theme = useTheme();
   const [offset] = useState(() => new Animated.ValueXY());
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -117,8 +135,8 @@ function Tile({ text, locked, onTap, onDrop }: TileProps) {
   useEffect(() => () => clearTimeout(hold.current), []);
   const pan = PanResponder.create({
     onStartShouldSetPanResponder: () => true,
-    // A locked one lets the screen scroll.
-    onPanResponderTerminationRequest: () => locked,
+    onPanResponderTerminationRequest: () => !onDrop,
+    onShouldBlockNativeResponder: () => !!onDrop,
     onPanResponderGrant: () => {
       held.current = false;
       hold.current = setTimeout(() => {
@@ -129,16 +147,17 @@ function Tile({ text, locked, onTap, onDrop }: TileProps) {
     },
     onPanResponderMove: (_, { dx, dy }) => {
       if (Math.hypot(dx, dy) >= tapDistance) clearTimeout(hold.current);
-      if (!locked && !held.current) offset.setValue({ x: dx, y: dy });
+      if (onDrop && !held.current) offset.setValue({ x: dx, y: dy });
     },
     onPanResponderRelease: (_, { dx, dy, moveX, moveY }) => {
       letGo();
       if (locked || held.current) return;
       if (Math.hypot(dx, dy) < tapDistance) onTap();
-      else onDrop(moveX, moveY);
+      else onDrop?.(moveX, moveY);
     },
     onPanResponderTerminate: letGo,
   });
+  const red = mark === "missed" ? theme.verdicts.wrong : undefined;
   return (
     <Animated.View
       {...pan.panHandlers}
@@ -148,18 +167,55 @@ function Tile({ text, locked, onTap, onDrop }: TileProps) {
       accessibilityActions={[{ name: "activate" }]}
       onAccessibilityAction={onTap}
       style={{
-        ...raised({ edge: theme.line }),
+        ...raised({ edge: red ? theme.hues.coral : theme.line }),
+        opacity: mark === "extra" ? 0.5 : 1,
         minHeight: 48,
         justifyContent: "center",
         paddingHorizontal: 14,
         borderRadius: 14,
         borderWidth: 2,
-        borderColor: theme.line,
-        backgroundColor: theme.card,
+        borderColor: red ? theme.hues.coral : theme.line,
+        backgroundColor: red?.background ?? theme.card,
         transform: offset.getTranslateTransform(),
       }}
     >
-      <Text size={20} weight={800}>{text}</Text>
+      <Text
+        size={20}
+        weight={800}
+        color={red?.text}
+        style={mark === "extra" && { textDecorationLine: "line-through" }}
+      >
+        {text}
+      </Text>
     </Animated.View>
+  );
+}
+
+/** The right sentence, with the words that were missing or elsewhere in red. */
+export function Correction({ sentence, built }: { sentence: string; built: string[] }) {
+  const { hues } = useTheme();
+  // A mark that stands alone, as in "Bonjour !", stays with its word.
+  const words = sentence.split(/\s+(?![.,!?;:"]+(?:\s|$))/);
+  const { missed } = differences(built, sentenceTiles(sentence));
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+      {words.map((word, i) => (
+        <Words
+          key={i}
+          variant="heading"
+          color={missed.has(i) ? "#ffffff" : undefined}
+          style={
+            missed.has(i) && {
+              backgroundColor: hues.coral,
+              borderRadius: 8,
+              overflow: "hidden",
+              paddingHorizontal: 6,
+            }
+          }
+        >
+          {word}
+        </Words>
+      ))}
+    </View>
   );
 }

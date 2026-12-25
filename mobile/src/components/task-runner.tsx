@@ -14,7 +14,7 @@ import { ProgressBar } from "../ui/progress";
 import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { ChoiceQuestion } from "./choice-question";
-import { SentenceBuilder } from "./sentence-builder";
+import { Correction, SentenceBuilder } from "./sentence-builder";
 import { WordFeedback, WordQuestion } from "./word-question";
 import { Words } from "./words";
 
@@ -180,10 +180,15 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
           onPress={() => speak(sentence)}
         />
       )}
-      <SentenceBuilder tiles={tiles} picked={picked} onChange={result ? undefined : setPicked} />
+      <SentenceBuilder
+        tiles={tiles}
+        picked={picked}
+        onChange={result ? undefined : setPicked}
+        answer={result?.grade === "wrong" ? sentenceTiles(sentence) : undefined}
+      />
       {result ? (
         <Verdict result={result} onNext={onNext}>
-          <Words variant="heading">{sentence}</Words>
+          <Correction sentence={sentence} built={picked.map((i) => tiles[i])} />
         </Verdict>
       ) : (
         <Bottom>

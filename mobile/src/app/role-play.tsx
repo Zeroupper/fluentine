@@ -4,7 +4,7 @@ import { rolePlay, scenes, type RolePlay, type Turn } from "../ai/role-play";
 import { Line } from "../components/answer-card";
 import { useConfirmLeave } from "../components/confirm";
 import { RoundResult } from "../components/round-result";
-import { SentenceBuilder } from "../components/sentence-builder";
+import { Correction, SentenceBuilder } from "../components/sentence-builder";
 import { useRequest } from "../components/use-request";
 import { Words } from "../components/words";
 import { topics } from "../core/answers";
@@ -234,6 +234,7 @@ function TurnView({ turn, progress, firstTry, onWrong, onNext }: TurnProps) {
         tiles={tiles}
         picked={picked}
         onChange={right === null ? setPicked : undefined}
+        answer={right === false ? turn.answer : undefined}
       />
       {right === null ? (
         <Bottom>
@@ -250,7 +251,7 @@ function TurnView({ turn, progress, firstTry, onWrong, onNext }: TurnProps) {
             setRight(null);
           }}
         >
-          <Words variant="heading">{answer}</Words>
+          <Correction sentence={answer} built={picked.map((i) => tiles[i])} />
         </FeedbackCard>
       )}
     </Screen>

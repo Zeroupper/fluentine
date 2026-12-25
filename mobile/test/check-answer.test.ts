@@ -1,3 +1,4 @@
+import { differences } from "../src/core/task";
 import { checkAnswer } from "../src/core/check-answer";
 import { danish, english, hungarian } from "../src/languages";
 
@@ -54,4 +55,10 @@ test("one slip is almost right, unless it makes another word", () => {
   expect(checkAnswer("hosue", ["house"], english, isWord)).toBe("almost");
   expect(checkAnswer("house", ["horse"], english, isWord)).toBe("wrong");
   expect(checkAnswer("dgo", ["dog"], english, isWord)).toBe("wrong");
+});
+
+test("only the words out of line count as mistakes", () => {
+  const { extra, missed } = differences(["I", "go", "home", "yesterday"], ["I", "went", "home"]);
+  expect([...extra]).toEqual([1, 3]);
+  expect([...missed]).toEqual([1]);
 });
