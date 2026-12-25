@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
 import { MicButton } from "../components/mic-button";
+import { showWord, Words } from "../components/words";
 import { topics } from "../core/answers";
 import { levels } from "../core/level";
 import {
@@ -229,7 +230,7 @@ export default function Speaking() {
             )}
           </Text>
         )}
-        <Text>{tr("Say it out loud:")}</Text>
+        <Words>{tr("Say it out loud:")}</Words>
         <Card>
           <Row>
             <Text size={26} weight={800} style={{ flex: 1 }}>
@@ -245,6 +246,7 @@ export default function Speaking() {
                         : undefined
                   }
                   weight={800}
+                  onLongPress={() => showWord(word)}
                 >
                   {word}{" "}
                 </Text>
@@ -261,15 +263,15 @@ export default function Speaking() {
         ) : (
           <>
             <MicButton listening={listening} disabled={!available} onPress={toggle} />
-            <Text variant="small" center>
+            <Words variant="small" center>
               {listening ? tr("Speak now… tap when you are done") : tr("Tap the microphone")}
-            </Text>
+            </Words>
           </>
         )}
         {heard !== "" && (
           <View>
             <Text variant="label">{tr("I heard:")}</Text>
-            <Text>{`“${heard}”`}</Text>
+            <Words>{`“${heard}”`}</Words>
           </View>
         )}
         {phase === "wrong" && (

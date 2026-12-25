@@ -5,11 +5,9 @@ import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { View } from "react-native";
-import { WordSheet } from "../components/word-sheet";
+import { WordSheet } from "../components/words";
 import { scheduleReminders } from "../device/reminders";
 import { useApp } from "../state/app";
-import { touchWord } from "../state/shown-word";
 import { useHeaderStyle } from "../ui/navigation";
 import { useTheme } from "../ui/theme";
 
@@ -37,14 +35,12 @@ export default function App() {
   return (
     <ThemeProvider value={{ ...base, colors }}>
       <StatusBar style={theme.dark ? "light" : "dark"} />
-      <View style={{ flex: 1 }} onTouchStartCapture={() => touchWord("")}>
-        {/* Another course has other menus, so every screen is built again. */}
-        <Stack key={opened} screenOptions={{ ...header, title: "" }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="streak" options={{ headerShown: false, animation: "fade" }} />
-        </Stack>
-        <WordSheet />
-      </View>
+      {/* Another course has other menus, so every screen is built again. */}
+      <Stack key={opened} screenOptions={{ ...header, title: "" }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="streak" options={{ headerShown: false, animation: "fade" }} />
+      </Stack>
+      <WordSheet />
     </ThemeProvider>
   );
 }

@@ -1,6 +1,8 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
+import { Pressable } from "react-native";
 import { AddKey } from "../../components/add-key";
+import { Words } from "../../components/words";
 import { examResult, minimumPercent, passAveragePercent, passedLevels } from "../../core/exam";
 import { shortDate } from "../../core/lesson";
 import { levels, type Level } from "../../core/level";
@@ -12,7 +14,6 @@ import { Card, Divider, Fill, Row } from "../../ui/card";
 import { Chips, levelOptions } from "../../ui/choice";
 import { Icon } from "../../ui/icon";
 import { Screen } from "../../ui/screen";
-import { Pressable } from "../../ui/pressable";
 import { Text } from "../../ui/text";
 import { useTheme } from "../../ui/theme";
 
@@ -29,11 +30,11 @@ export default function ExamTab() {
   return (
     <Screen>
       <Text variant="headline">{tr("Level exam")}</Text>
-      <Text variant="large">
+      <Words variant="large">
         {tr(
           "Five parts, each on its own screen: 20 grammar, 20 vocabulary, two reading texts, two recordings and two writing tasks. You can move back and forth between screens and submit everything at the end. The AI marks it and explains every mistake.",
         )}
-      </Text>
+      </Words>
       <Text variant="title">{tr("Level")}</Text>
       <Chips options={levelOptions} selected={[level]} onPress={setPicked} />
       {levels.map((l) => {

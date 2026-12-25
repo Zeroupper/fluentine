@@ -16,6 +16,7 @@ import { Text } from "../ui/text";
 import { ChoiceQuestion } from "./choice-question";
 import { SentenceBuilder } from "./sentence-builder";
 import { WordFeedback, WordQuestion } from "./word-question";
+import { Words } from "./words";
 
 /** What the learner did with a task. */
 type Result = { grade: Grade; question: string; given: string; correct: string; note?: string };
@@ -75,7 +76,7 @@ export function TaskRunner({ skill, tasks, onDone }: Props) {
         </Row>
       }
     >
-      {isRepeat && <Text variant="label">{tr("Once more")}</Text>}
+      {isRepeat && <Words variant="label">{tr("Once more")}</Words>}
       {task.kind === "choice" ? (
         <Choice key={index} task={task} {...props} />
       ) : task.kind === "build" ? (
@@ -166,13 +167,11 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
 
   return (
     <>
-      <Text variant="large">
+      <Words variant="large">
         {meaning ? tr("Say this in {0}", tr(target.name)) : tr("Listen, then build the sentence")}
-      </Text>
+      </Words>
       {meaning ? (
-        <Text variant="heading" known>
-          {meaning}
-        </Text>
+        <Text variant="heading">{meaning}</Text>
       ) : (
         <Button
           hue="blue"
@@ -184,7 +183,7 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
       <SentenceBuilder tiles={tiles} picked={picked} onChange={result ? undefined : setPicked} />
       {result ? (
         <Verdict result={result} onNext={onNext}>
-          <Text variant="heading">{sentence}</Text>
+          <Words variant="heading">{sentence}</Words>
         </Verdict>
       ) : (
         <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />

@@ -79,35 +79,6 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.getByText("1 / 10")).toBeTruthy();
   });
 
-  const hold = (text: string) =>
-    act(async () => {
-      const word = screen.getAllByText(text)[0];
-      fireEvent(word, "touchStart");
-      fireEvent(word, "longPress");
-    });
-  const closeSheet = () =>
-    act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
-
-  test("a word on a button can be held, and the button still works", async () => {
-    await open("/practice");
-    await hold(tr("Speaking"));
-    expect(screen.getByText(tr("Open in Google Translate"))).toBeTruthy();
-    expect(screen.getByText(tr("Say a sentence out loud."))).toBeTruthy();
-    await closeSheet();
-    await act(async () => fireEvent.press(screen.getAllByText(tr("Speaking"))[0]));
-    expect(screen.getByText(tr("Say it out loud:"))).toBeTruthy();
-  });
-
-  test("a flashcard does not give its answer away", async () => {
-    const [card] = sessionCards({ answerIn: "toKnown", levels: ["a1"] });
-    await open("/");
-    await act(async () =>
-      router.push({ pathname: "/study", params: { cards: writeCards([card]) } }),
-    );
-    await hold(useApp.getState().book.byId(card.wordId)!.target);
-    expect(screen.queryByText(tr("Open in Google Translate"))).toBeNull();
-  });
-
   test("holding a word translates it", async () => {
     const { grammar, book } = useApp.getState();
     const examples = grammar.flatMap((g) =>
@@ -117,13 +88,24 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     const example = examples.find((e) => word(e.target))!;
     const held = word(example.target)!;
     await open(`/grammar/${example.id}`);
+    await act(async () => fireEvent(screen.getAllByText(held)[0], "longPress"));
     const meaning = book.byTarget(held)!.known.join(", ");
-    const shown = () => screen.queryAllByText(meaning).length;
-    const before = shown();
-    await hold(held);
-    expect(shown()).toBeGreaterThan(before);
-    await closeSheet();
-    expect(shown()).toBe(before);
+    expect(screen.getByText(meaning)).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
+    expect(screen.queryByText(meaning)).toBeNull();
+  });
+
+  test("only the instructions of a task can be held", async () => {
+    const translation = () => screen.queryByText(tr("Open in Google Translate"));
+    const hold = (text: string) =>
+      act(async () => fireEvent(screen.getAllByText(text)[0], "longPress"));
+    await open("/practice");
+    await hold(tr("Speaking"));
+    expect(translation()).toBeNull();
+    await open("/speaking");
+    await hold(tr("Say it out loud:").split(" ")[0] + " ");
+    expect(translation()).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
   });
 
   test("an exam can be started, handed in and left", async () => {

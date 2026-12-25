@@ -4,6 +4,5 @@ export function translationIn(reply: unknown): string | null {
   return typeof text === "string" && text !== "" ? text : null;
 }
 
-/** A word without the punctuation around it; "A1" is none. */
-export const wordIn = (token: string) =>
-  /\d/.test(token) ? "" : token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
+/** A word without the punctuation around it. */
+export const wordIn = (token: string) => token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");

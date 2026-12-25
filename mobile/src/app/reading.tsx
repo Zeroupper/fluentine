@@ -4,11 +4,11 @@ import { readingExercise, type ReadingExercise } from "../ai/reading";
 import { QuestionSet } from "../components/question-set";
 import { textTopics, TopicPicker } from "../components/topic-picker";
 import { useRequest } from "../components/use-request";
+import { showWord, Words } from "../components/words";
 import { wordIn } from "../core/translate";
 import { speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
-import { showWord, touchedWord } from "../state/shown-word";
 import { Button } from "../ui/button";
 import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
@@ -21,10 +21,9 @@ export default function Reading() {
   useEffect(() => stopSpeaking, []);
 
   /** The glossary has the meaning it has in this text. */
-  function show() {
-    const word = wordIn(touchedWord()).toLowerCase();
-    const meaning = exercise?.glossary.find((g) => g.target.toLowerCase() === word)?.known;
-    showWord(word, { meaning });
+  function show(token: string) {
+    const word = wordIn(token).toLowerCase();
+    showWord(word, exercise?.glossary.find((g) => g.target.toLowerCase() === word)?.known);
   }
 
   return (
@@ -32,17 +31,17 @@ export default function Reading() {
       <Stack.Screen options={{ title: tr("Reading") }} />
       {exercise ? (
         <>
-          <Text variant="headline">{exercise.title}</Text>
-          <Text>{tr("Tap a word to see its translation.")}</Text>
+          <Words variant="headline">{exercise.title}</Words>
+          <Words>{tr("Tap a word to see its translation.")}</Words>
           <Button
             hue="blue"
             icon="volume-up"
             label={tr("Read aloud")}
             onPress={() => speak(exercise.text)}
           />
-          <Text size={20} onPress={show} onLongPress={show}>
+          <Words size={20} onPress={show} onLongPress={show}>
             {exercise.text}
-          </Text>
+          </Words>
           <QuestionSet skill="reading" questions={exercise.questions} />
           <Button
             kind="outlined"

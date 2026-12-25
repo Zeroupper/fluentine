@@ -1,6 +1,5 @@
-import { ActivityIndicator, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, Pressable, type StyleProp, type ViewStyle } from "react-native";
 import { Icon, type IconName } from "./icon";
-import { Pressable } from "./pressable";
 import { Text } from "./text";
 import type { Hue } from "./palettes";
 import { raised, useTheme } from "./theme";

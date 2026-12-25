@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { View, type StyleProp, type ViewStyle } from "react-native";
-import { Pressable } from "./pressable";
+import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
 import { raised, useTheme } from "./theme";
 
 type Props = {

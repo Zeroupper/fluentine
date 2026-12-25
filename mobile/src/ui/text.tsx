@@ -1,8 +1,6 @@
-import { Children, createContext, useContext, type ComponentProps, type ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { Text as NativeText, TextInput, type TextProps } from "react-native";
-import { wordIn } from "../core/translate";
 import { useApp } from "../state/app";
-import { showTouchedWord, touchWord } from "../state/shown-word";
 import { useTheme } from "./theme";
 
 /** Each weight is a font of its own. */
@@ -30,42 +28,10 @@ type Props = TextProps & {
   weight?: keyof typeof fonts;
   color?: string;
   center?: boolean;
-  /** All of it is in the known language. */
-  known?: boolean;
 };
 
-/** What notices that a word is held, to translate it. A text would keep taps from
- * the button it is on, so there the button does. Nobody does where it would give
- * an answer away. */
-export const HeldBy = createContext<"text" | "button" | "nobody">("text");
-
-/** Missing from the types of a text, but every component has it. */
-const onTouch = (token: string, known?: boolean) => ({
-  onTouchStart: () => touchWord(token, known),
-});
-
-/** A space belongs to the word before it, so that a finger between two still hits
- * one. */
-const holdable = (children: ReactNode, known?: boolean) =>
-  Children.map(children, (child) =>
-    typeof child !== "string"
-      ? child
-      : child.split(/(?<=[\s—–/])/).map((token, i) =>
-          wordIn(token) ? (
-            <NativeText key={i} allowFontScaling={false} {...onTouch(token, known)}>
-              {token}
-            </NativeText>
-          ) : (
-            token
-          ),
-        ),
-  );
-
-/** Text at the size chosen in Profile, which replaces the phone's own. Hold a word
- * to translate it. */
-export function Text(props: Props) {
-  const { variant = "body", size, weight, color, center, known, style, children, ...rest } = props;
-  const heldBy = useContext(HeldBy);
+/** Text at the size chosen in Settings, which replaces the phone's own. */
+export function Text({ variant = "body", size, weight, color, center, style, ...props }: Props) {
   const { onSurface } = useTheme();
   const scale = useApp((s) => s.textScale);
   const font = variants[variant];
@@ -73,8 +39,7 @@ export function Text(props: Props) {
   return (
     <NativeText
       allowFontScaling={false}
-      onLongPress={heldBy === "text" ? showTouchedWord : undefined}
-      {...rest}
+      {...props}
       style={[
         {
           fontFamily: fonts[weight ?? font.weight],
@@ -85,9 +50,7 @@ export function Text(props: Props) {
         center && { textAlign: "center" },
         style,
       ]}
-    >
-      {heldBy === "nobody" ? children : holdable(children, known)}
-    </NativeText>
+    />
   );
 }
 

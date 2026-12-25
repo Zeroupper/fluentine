@@ -11,9 +11,10 @@ import { ErrorBox } from "../ui/feedback";
 import { Icon } from "../ui/icon";
 import { Radio } from "../ui/radio";
 import { Screen } from "../ui/screen";
-import { HeldBy, Input, Text } from "../ui/text";
+import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { sectionLabel } from "./exam-result";
+import { Words } from "./words";
 
 type Answers = Record<string, string>;
 
@@ -93,18 +94,16 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
         <View key={i} style={{ gap: 14 }}>
           {i > 0 && <Divider />}
           <PartIntro part={part} number={parts.length > 1 ? i + 1 : undefined} />
-          <HeldBy value="nobody">
-            {part.questions.map((q) => (
-              <Question
-                key={q.id}
-                question={q}
-                // Numbered across the page, not per text.
-                number={questions.indexOf(q) + 1}
-                answer={answers[q.id] ?? ""}
-                onAnswer={(answer) => onAnswer(q.id, answer)}
-              />
-            ))}
-          </HeldBy>
+          {part.questions.map((q) => (
+            <Question
+              key={q.id}
+              question={q}
+              // Numbered across the page, not per text.
+              number={questions.indexOf(q) + 1}
+              answer={answers[q.id] ?? ""}
+              onAnswer={(answer) => onAnswer(q.id, answer)}
+            />
+          ))}
         </View>
       ))}
     </Screen>
@@ -120,23 +119,21 @@ function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
           {listening ? tr("Recording {0}", number) : tr("Text {0}", number)}
         </Text>
       )}
-      {part.instructions !== "" && <Text>{part.instructions}</Text>}
+      {part.instructions !== "" && <Words>{part.instructions}</Words>}
       {part.passage !== "" &&
         (listening ? (
           // What is said is never shown.
           <Card>
             <Row>
               <Icon name="headphones" />
-              <Text style={{ flex: 1 }}>{tr("Listen as many times as you like.")}</Text>
+              <Words style={{ flex: 1 }}>{tr("Listen as many times as you like.")}</Words>
               <Button hue="blue" label={tr("Play")} onPress={() => speak(part.passage)} />
             </Row>
           </Card>
         ) : (
           <Card style={{ gap: 8 }}>
-            <HeldBy value="nobody">
-              {part.passage_title !== "" && <Text variant="title">{part.passage_title}</Text>}
-              <Text variant="large">{part.passage}</Text>
-            </HeldBy>
+            {part.passage_title !== "" && <Text variant="title">{part.passage_title}</Text>}
+            <Text variant="large">{part.passage}</Text>
           </Card>
         ))}
     </View>

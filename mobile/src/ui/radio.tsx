@@ -1,6 +1,6 @@
+import { Pressable } from "react-native";
 import { Fill, Row } from "./card";
 import { Icon } from "./icon";
-import { Pressable } from "./pressable";
 import { Text } from "./text";
 import { useTheme } from "./theme";
 
