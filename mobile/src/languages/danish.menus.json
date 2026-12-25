@@ -146,7 +146,6 @@
   "Get a text": "Hent en tekst",
   "Writing your text…": "Skriver din tekst …",
   "Tap a word to see its translation.": "Tryk på et ord for at se, hvad det betyder.",
-  "No match found": "Ordet blev ikke fundet",
   "Read aloud": "Læs højt",
   "New text": "Ny tekst",
   "Slow": "Langsom",
@@ -252,10 +251,6 @@
   "Test passed! The key and model work.": "Testen gik godt! Nøglen og modellen virker.",
   "Your own key is saved.": "Din egen nøgle er gemt.",
   "Test connection": "Test forbindelsen",
-  "Theme": "Tema",
-  "Classic": "Klassisk",
-  "Rock '70": "Rock 70’erne",
-  "Burnt orange, gold, avocado": "Brændt orange, guld, avocado",
   "Text size": "Tekststørrelse",
   "Personal language learning app for levels A1–B1: spaced-repetition flashcards, grammar lessons and AI practice.": "Personlig sprogapp til niveau A1–B1: ordkort med gentagelse, grammatik og øvelser med AI.",
   "Data sources": "Datakilder",
@@ -329,8 +324,10 @@
   "The AI tutor runs on your own OpenRouter account. You only pay for what you use.": "AI-læreren kører på din egen OpenRouter-konto. Du betaler kun for det, du bruger.",
   "Get a key": "Få en nøgle",
   "Paste it here": "Indsæt den her",
-  "Bright and playful": "Farverig og legende",
   "Your words, your week and your mistakes": "Dine ord, din uge og dine fejl",
   "{0} / {1} words learned": "{0} / {1} ord lært",
-  "{0} to repeat today": "{0} skal gentages i dag"
+  "{0} to repeat today": "{0} skal gentages i dag",
+  "Could not translate it here.": "Det kunne ikke oversættes her.",
+  "Open in Google Translate": "Åbn i Google Oversæt",
+  "Translates a word you hold, if it is not in the app. Only that word is sent.": "Oversætter et ord, du holder på, hvis det ikke findes i appen. Kun det ord sendes."
 }

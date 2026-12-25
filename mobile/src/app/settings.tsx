@@ -9,11 +9,9 @@ import { tr } from "../languages/tr";
 import {
   restoreProgress,
   setTextScale,
-  setTheme,
   switchCourse,
   textScales,
   useApp,
-  type ThemeName,
 } from "../state/app";
 import { sessionSize } from "../state/cards";
 import { Row } from "../ui/card";
@@ -21,7 +19,7 @@ import { Group, ListRow } from "../ui/list";
 import { Screen } from "../ui/screen";
 import { Sheet } from "../ui/sheet";
 import { Text } from "../ui/text";
-import { themes, useTheme } from "../ui/theme";
+import { useTheme } from "../ui/theme";
 
 export default function Settings() {
   const hasKey = useApp((s) => s.hasKey);
@@ -43,7 +41,6 @@ export default function Settings() {
         />
       </Group>
       <Group title={tr("Look")}>
-        <ThemeSetting />
         <TextSizeSetting />
       </Group>
       <ProgressSetting />
@@ -133,22 +130,6 @@ function SessionSetting() {
         setSize(next);
         setAppSetting("session_size", String(next));
       }}
-    />
-  );
-}
-
-function ThemeSetting() {
-  const theme = useApp((s) => s.theme);
-  return (
-    <Picker
-      row={{ icon: "palette", hue: "coral", title: tr("Theme"), value: tr(themes[theme].title) }}
-      options={(Object.keys(themes) as ThemeName[]).map((value) => ({
-        value,
-        title: tr(themes[value].title),
-        about: tr(themes[value].about),
-      }))}
-      selected={theme}
-      onPick={setTheme}
     />
   );
 }

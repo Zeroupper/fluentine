@@ -4,6 +4,7 @@ import { speak } from "../device/speech";
 import { Card, Fill, Row } from "../ui/card";
 import { Icon } from "../ui/icon";
 import { Text } from "../ui/text";
+import { Words } from "./words";
 
 /** A grammar rule with its examples; tap one to hear it. */
 export const Rule = ({ section }: { section: GrammarSection }) => (
@@ -20,7 +21,9 @@ export const Rule = ({ section }: { section: GrammarSection }) => (
         <Row>
           <Icon name="volume-up" />
           <Fill>
-            <Text variant="large">{target}</Text>
+            <Words variant="large" onPress={() => speak(target)}>
+              {target}
+            </Words>
             <Text variant="small">{known}</Text>
           </Fill>
         </Row>

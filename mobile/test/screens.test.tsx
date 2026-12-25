@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { courses } from "../src/courses";
 import { promptFor } from "../src/core/prompt";
 import { reviewStates } from "../src/data/reviews";
+import { tr } from "../src/languages/tr";
 import { restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
 
@@ -67,6 +68,22 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     const buttons = screen.getAllByRole("button");
     await act(async () => fireEvent.press(buttons.at(-1)!));
     expect(screen.getByText("1 / 10")).toBeTruthy();
+  });
+
+  test("holding a word translates it", async () => {
+    const { grammar, book } = useApp.getState();
+    const examples = grammar.flatMap((g) =>
+      g.sections.flatMap((s) => (s.examples ?? []).map((e) => ({ id: g.id, target: e.target }))),
+    );
+    const word = (target: string) => target.split(/\s+/).find((w) => /^\p{L}+$/u.test(w) && book.byTarget(w));
+    const example = examples.find((e) => word(e.target))!;
+    const held = word(example.target)!;
+    await open(`/grammar/${example.id}`);
+    await act(async () => fireEvent(screen.getAllByText(held)[0], "longPress"));
+    const meaning = book.byTarget(held)!.known.join(", ");
+    expect(screen.getByText(meaning)).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
+    expect(screen.queryByText(meaning)).toBeNull();
   });
 
   test("a card answered twice at once counts once", async () => {

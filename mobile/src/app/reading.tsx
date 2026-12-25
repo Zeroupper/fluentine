@@ -4,30 +4,34 @@ import { readingExercise, type ReadingExercise } from "../ai/reading";
 import { QuestionSet } from "../components/question-set";
 import { textTopics, TopicPicker } from "../components/topic-picker";
 import { useRequest } from "../components/use-request";
+import { showWord, Words } from "../components/words";
+import { wordIn } from "../core/translate";
 import { speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { Button } from "../ui/button";
-import { Row } from "../ui/card";
-import { SpeakButton } from "../ui/icon";
 import { Screen } from "../ui/screen";
-import { Sheet } from "../ui/sheet";
 import { Text } from "../ui/text";
 
 export default function Reading() {
   const level = useApp((s) => s.level);
   const [topic, setTopic] = useState(textTopics[0]);
   const [exercise, setExercise] = useState<ReadingExercise>();
-  const [word, setWord] = useState<string>();
   const request = useRequest();
   useEffect(() => stopSpeaking, []);
+
+  /** The glossary has the meaning it has in this text. */
+  function show(token: string) {
+    const word = wordIn(token).toLowerCase();
+    showWord(word, exercise?.glossary.find((g) => g.target.toLowerCase() === word)?.known);
+  }
 
   return (
     <Screen scrollKey={exercise?.text}>
       <Stack.Screen options={{ title: tr("Reading") }} />
       {exercise ? (
         <>
-          <Text variant="headline">{exercise.title}</Text>
+          <Words variant="headline">{exercise.title}</Words>
           <Text>{tr("Tap a word to see its translation.")}</Text>
           <Button
             hue="blue"
@@ -35,13 +39,9 @@ export default function Reading() {
             label={tr("Read aloud")}
             onPress={() => speak(exercise.text)}
           />
-          <Text size={20}>
-            {exercise.text.split(/\s+/).map((token, i) => (
-              <Text key={i} size={20} onPress={() => setWord(bare(token))}>
-                {token}{" "}
-              </Text>
-            ))}
-          </Text>
+          <Words size={20} onPress={show} onLongPress={show}>
+            {exercise.text}
+          </Words>
           <QuestionSet skill="reading" questions={exercise.questions} />
           <Button
             kind="outlined"
@@ -51,13 +51,6 @@ export default function Reading() {
               setExercise(undefined);
             }}
           />
-          {word && (
-            <WordSheet
-              word={word}
-              glossary={exercise.glossary}
-              onClose={() => setWord(undefined)}
-            />
-          )}
         </>
       ) : (
         <TopicPicker
@@ -71,34 +64,5 @@ export default function Reading() {
         />
       )}
     </Screen>
-  );
-}
-
-/** Without the punctuation around it. */
-const bare = (token: string) => token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "").toLowerCase();
-
-type SheetProps = {
-  word: string;
-  glossary: ReadingExercise["glossary"];
-  onClose: () => void;
-};
-
-/** What a word means, over the text. */
-function WordSheet({ word, glossary, onClose }: SheetProps) {
-  const book = useApp((s) => s.book);
-  const meaning =
-    glossary.find((g) => g.target.toLowerCase() === word)?.known ??
-    book.byTarget(word)?.known.join(", ") ??
-    tr("No match found");
-  return (
-    <Sheet onClose={onClose}>
-      <Row gap={4}>
-        <Text variant="headline" style={{ flexShrink: 1 }}>
-          {word}
-        </Text>
-        <SpeakButton text={word} />
-      </Row>
-      <Text variant="heading">{meaning}</Text>
-    </Sheet>
   );
 }

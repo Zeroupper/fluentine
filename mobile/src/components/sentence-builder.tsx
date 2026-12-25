@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Animated, PanResponder, View, type ViewInstance } from "react-native";
 import { Text } from "../ui/text";
 import { raised, useTheme } from "../ui/theme";
+import { showWord } from "./words";
 
 type Props = {
   tiles: string[];
@@ -11,8 +12,8 @@ type Props = {
   onChange?: (picked: number[]) => void;
 };
 
-/** Word tiles to make a sentence from. Tap one to add or remove it, or drag it
- * where it belongs. */
+/** Word tiles to make a sentence from. Tap one to add or remove it, drag it
+ * where it belongs, or hold it to translate it. */
 export function SentenceBuilder({ tiles, picked, onChange }: Props) {
   const theme = useTheme();
   const sentence = useRef<ViewInstance>(null);
@@ -89,6 +90,7 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
 }
 
 const tapDistance = 8;
+const holdMs = 500;
 
 type TileProps = {
   text: string;
@@ -100,13 +102,32 @@ type TileProps = {
 function Tile({ text, locked, onTap, onDrop }: TileProps) {
   const theme = useTheme();
   const [offset] = useState(() => new Animated.ValueXY());
-  const letGo = () => offset.setValue({ x: 0, y: 0 });
+  const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const held = useRef(false);
+  const letGo = () => {
+    clearTimeout(hold.current);
+    offset.setValue({ x: 0, y: 0 });
+  };
+  useEffect(() => () => clearTimeout(hold.current), []);
   const pan = PanResponder.create({
-    onStartShouldSetPanResponder: () => !locked,
-    onPanResponderTerminationRequest: () => false,
-    onPanResponderMove: (_, { dx, dy }) => offset.setValue({ x: dx, y: dy }),
+    onStartShouldSetPanResponder: () => true,
+    // A locked one lets the screen scroll.
+    onPanResponderTerminationRequest: () => locked,
+    onPanResponderGrant: () => {
+      held.current = false;
+      hold.current = setTimeout(() => {
+        held.current = true;
+        letGo();
+        showWord(text);
+      }, holdMs);
+    },
+    onPanResponderMove: (_, { dx, dy }) => {
+      if (Math.hypot(dx, dy) >= tapDistance) clearTimeout(hold.current);
+      if (!locked && !held.current) offset.setValue({ x: dx, y: dy });
+    },
     onPanResponderRelease: (_, { dx, dy, moveX, moveY }) => {
       letGo();
+      if (locked || held.current) return;
       if (Math.hypot(dx, dy) < tapDistance) onTap();
       else onDrop(moveX, moveY);
     },

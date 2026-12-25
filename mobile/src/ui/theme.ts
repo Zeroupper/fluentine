@@ -1,11 +1,5 @@
 import { useColorScheme } from "react-native";
-import { useApp, type ThemeName } from "../state/app";
-import { palettes, type Palette } from "./palettes";
-
-export const themes: Record<ThemeName, { title: string; about: string }> = {
-  classic: { title: "Classic", about: "Bright and playful" },
-  rock70: { title: "Rock '70", about: "Burnt orange, gold, avocado" },
-};
+import { hues, palettes, type Palette } from "./palettes";
 
 export type Verdict = "correct" | "almost" | "wrong";
 type Tint = { background: string; text: string };
@@ -23,25 +17,20 @@ const verdicts: Record<"light" | "dark", Record<Verdict, Tint>> = {
   },
 };
 
-export type Theme = Palette & { dark: boolean; verdicts: Record<Verdict, Tint> };
-
-const build = (name: ThemeName, scheme: "light" | "dark"): Theme => ({
-  ...palettes[name][scheme],
-  dark: scheme === "dark",
-  verdicts: verdicts[scheme],
-});
-
-// Built once, so a theme is the same object on every render.
-const built = {
-  classic: { light: build("classic", "light"), dark: build("classic", "dark") },
-  rock70: { light: build("rock70", "light"), dark: build("rock70", "dark") },
+export type Theme = Palette & {
+  dark: boolean;
+  hues: typeof hues;
+  verdicts: Record<Verdict, Tint>;
 };
 
-/** The chosen colours, light or dark like the phone. */
-export function useTheme(): Theme {
-  const name = useApp((s) => s.theme);
-  return built[name][useColorScheme() === "dark" ? "dark" : "light"];
-}
+// Built once, so a theme is the same object on every render.
+const themes: Record<"light" | "dark", Theme> = {
+  light: { ...palettes.light, dark: false, hues, verdicts: verdicts.light },
+  dark: { ...palettes.dark, dark: true, hues, verdicts: verdicts.dark },
+};
+
+/** The colours, light or dark like the phone. */
+export const useTheme = (): Theme => themes[useColorScheme() === "dark" ? "dark" : "light"];
 
 /** The same colour in shadow. */
 const shade = (hex: string) =>

@@ -19,8 +19,6 @@ import {
   setCourseSetting,
 } from "../data/settings";
 
-export type ThemeName = "classic" | "rock70";
-
 export const textScales = { min: 0.9, max: 1.8 };
 const defaultTextScale = 1.3;
 
@@ -35,7 +33,6 @@ type App = {
   finishedLessons: ReadonlySet<string>;
   level: Level;
   hasKey: boolean;
-  theme: ThemeName;
   textScale: number;
   /** Changes when everything on screen has to be built again. */
   opened: number;
@@ -73,22 +70,19 @@ function load(course: Course) {
   };
 }
 
-const look = (): Pick<App, "theme" | "textScale"> => ({
-  theme: appSetting("theme") === "rock70" ? "rock70" : "classic",
-  textScale:
-    Number(appSetting("text_scale")) || Math.max(defaultTextScale, PixelRatio.getFontScale()),
-});
+const savedTextScale = () =>
+  Number(appSetting("text_scale")) || Math.max(defaultTextScale, PixelRatio.getFontScale());
 
 export const useApp = create<App>()(() => ({
   ...load(courses.find((c) => c.id === appSetting("course")) ?? courses[0]),
-  ...look(),
+  textScale: savedTextScale(),
   hasKey: loadApiKey() !== "",
   opened: 0,
 }));
 
 export function switchCourse(course: Course) {
   setAppSetting("course", course.id);
-  useApp.setState((s) => ({ ...load(course), ...look(), opened: s.opened + 1 }));
+  useApp.setState((s) => ({ ...load(course), textScale: savedTextScale(), opened: s.opened + 1 }));
 }
 
 /** Throws if the file is not a backup. */
@@ -109,11 +103,6 @@ export function logAnswer(a: Omit<Answer, "at" | "item" | "note"> & Partial<Answ
 export function setLevel(level: Level) {
   setCourseSetting(useApp.getState().db, "level", level);
   useApp.setState({ level });
-}
-
-export function setTheme(theme: ThemeName) {
-  setAppSetting("theme", theme);
-  useApp.setState({ theme });
 }
 
 export function setTextScale(textScale: number) {

@@ -16,6 +16,7 @@ import { ProgressBar } from "../ui/progress";
 import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
+import { Words } from "./words";
 
 const labels: Record<Section, string> = {
   grammar: "Grammar",
@@ -100,7 +101,7 @@ function MarkCard(props: { question: ExamQuestion; mark?: Mark; given: string })
           name={right ? "check-circle" : "cancel"}
           color={verdicts[right ? "correct" : "wrong"].text}
         />
-        <Text style={{ flex: 1 }}>{question.prompt}</Text>
+        <Words style={{ flex: 1 }}>{question.prompt}</Words>
         {mark && question.options.length === 0 && <Text variant="label">{mark.score}%</Text>}
       </Row>
       <Text>{tr("Your answer: {0}", given || tr("(blank)"))}</Text>

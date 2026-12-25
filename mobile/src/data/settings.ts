@@ -4,7 +4,7 @@ import { database } from "./database";
 
 /** Of the whole app. They live in the first course's database, where they have
  * always been. */
-type AppSetting = "course" | "ai_model" | "session_size" | "text_scale" | "theme";
+type AppSetting = "course" | "ai_model" | "session_size" | "text_scale";
 
 /** Of one course. */
 type CourseSetting =

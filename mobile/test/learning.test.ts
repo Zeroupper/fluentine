@@ -2,6 +2,7 @@ import type { Answer } from "../src/core/answers";
 import { buildSession } from "../src/core/session";
 import { applyReview, newState, quality, type ReviewState } from "../src/core/srs";
 import { weekday, weekStart } from "../src/core/days";
+import { translationIn, wordIn } from "../src/core/translate";
 import { computeStats, streakAndHearts } from "../src/core/stats";
 import { answerCard, nextCard, startStudy } from "../src/core/study";
 import { findWeakSpots } from "../src/core/weak-spots";
@@ -149,4 +150,17 @@ test("a week runs from Monday to Sunday", () => {
   const sunday = new Date(2026, 11, 27, 23, 59).getTime();
   expect([weekday(monday), weekday(sunday)]).toEqual([0, 6]);
   expect([weekStart(monday), weekStart(sunday)]).toEqual([monday, monday]);
+});
+
+test("a translation is the machine's, without markup or punctuation", () => {
+  const reply = (translatedText: string, machine?: string) => ({
+    responseStatus: 200,
+    responseData: { translatedText },
+    matches: machine ? [{ translation: machine, "created-by": "MT!" }] : [],
+  });
+  expect(translationIn(reply('<bpt i="1"/>Eat?', "ate"))).toBe("ate");
+  expect(translationIn(reply("makacs."))).toBe("makacs");
+  expect(translationIn(reply("hotel"))).toBe("hotel");
+  expect(translationIn({ responseStatus: "429" })).toBeNull();
+  expect(["“Hello,”", "it's", "___"].map(wordIn)).toEqual(["Hello", "it's", ""]);
 });
