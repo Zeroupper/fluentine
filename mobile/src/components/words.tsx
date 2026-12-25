@@ -36,10 +36,11 @@ type Props = Omit<ComponentProps<typeof Text>, "children" | "onPress" | "onLongP
 };
 
 /** Text in the language being learnt: hold a word to translate it. What is in
- * brackets is a hint in the known language, like "(worked)". */
+ * brackets is a hint in the known language, like "(worked)". A space belongs to
+ * the word before it, so that a finger between two still hits one. */
 export const Words = ({ children, onPress, onLongPress = showWord, ...props }: Props) => (
   <Text {...props}>
-    {children.split(/(\([^)]*\)|[\s—–/]+)/).map((token, i) =>
+    {children.split(/(\([^)]*\))|(?<=[\s—–/])/).map((token = "", i) =>
       wordIn(token) && !token.startsWith("(") ? (
         <NativeText
           key={i}
