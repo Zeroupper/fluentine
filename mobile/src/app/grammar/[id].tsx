@@ -10,7 +10,7 @@ import { tr } from "../../languages/tr";
 import { useApp } from "../../state/app";
 import { finishExercise } from "../../state/exercise";
 import { Button } from "../../ui/button";
-import { Screen } from "../../ui/screen";
+import { Bottom, Screen } from "../../ui/screen";
 
 const roundSize = 10;
 
@@ -48,7 +48,9 @@ export default function GrammarLessonScreen() {
           {lesson.sections.map((section) => (
             <Rule key={section.heading} section={section} />
           ))}
-          <Button label={tr("Practise")} onPress={practise} />
+          <Bottom>
+            <Button label={tr("Practise")} onPress={practise} />
+          </Bottom>
         </Screen>
       ) : step.is === "round" ? (
         <TaskRunner
@@ -62,12 +64,14 @@ export default function GrammarLessonScreen() {
       ) : (
         <Screen>
           <RoundResult right={step.right} total={step.total} />
-          <Button label={tr("{0} more", roundSize)} onPress={practise} />
-          <Button
-            kind="outlined"
-            label={tr("Read the rule again")}
-            onPress={() => setStep({ is: "rule" })}
-          />
+          <Bottom>
+            <Button label={tr("{0} more", roundSize)} onPress={practise} />
+            <Button
+              kind="outlined"
+              label={tr("Read the rule again")}
+              onPress={() => setStep({ is: "rule" })}
+            />
+          </Bottom>
         </Screen>
       )}
     </>

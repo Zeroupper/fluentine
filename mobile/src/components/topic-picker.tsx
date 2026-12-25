@@ -3,6 +3,7 @@ import { tr } from "../languages/tr";
 import { Button } from "../ui/button";
 import { Chips, LevelPicker } from "../ui/choice";
 import { ErrorBox } from "../ui/feedback";
+import { Bottom } from "../ui/screen";
 import { Text } from "../ui/text";
 
 type Props = {
@@ -29,12 +30,14 @@ export function TopicPicker({ topics, topic, onTopic, request, onStart, ...label
           disabled={request.busy}
         />
       </View>
-      <Button
-        label={request.busy ? labels.busyLabel : labels.label}
-        busy={request.busy}
-        onPress={onStart}
-      />
-      {request.error && <ErrorBox message={request.error} />}
+      <Bottom>
+        {request.error && <ErrorBox message={request.error} />}
+        <Button
+          label={request.busy ? labels.busyLabel : labels.label}
+          busy={request.busy}
+          onPress={onStart}
+        />
+      </Bottom>
     </>
   );
 }

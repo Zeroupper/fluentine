@@ -13,7 +13,7 @@ import { Button } from "../ui/button";
 import { Card, Divider, Fill, Row } from "../ui/card";
 import { Icon } from "../ui/icon";
 import { ProgressBar } from "../ui/progress";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { Words } from "./words";
@@ -85,7 +85,9 @@ export function ExamResult({ attempt, onNew }: { attempt: ExamAttempt; onNew: ()
         .map((q) => (
           <MarkCard key={q.id} question={q} mark={markOf.get(q.id)} given={answers[q.id] ?? ""} />
         ))}
-      <Button kind="outlined" icon="refresh" label={tr("New exam")} onPress={onNew} />
+      <Bottom>
+        <Button kind="outlined" icon="refresh" label={tr("New exam")} onPress={onNew} />
+      </Bottom>
     </Screen>
   );
 }

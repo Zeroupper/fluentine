@@ -19,7 +19,7 @@ import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
 import { SpeakButton } from "../ui/icon";
 import { ProgressBar, ProgressRing } from "../ui/progress";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 
@@ -165,10 +165,10 @@ function Summary({ study: { total, missed }, before, onAgain }: SummaryProps) {
           </Fill>
         </Row>
       </Card>
-      {missed.length === 0 ? (
-        <Button label={tr("Back")} onPress={() => router.back()} />
-      ) : (
-        <>
+      <Bottom>
+        {missed.length === 0 ? (
+          <Button label={tr("Back")} onPress={() => router.back()} />
+        ) : (
           <Button
             label={
               missed.length === 1
@@ -177,6 +177,10 @@ function Summary({ study: { total, missed }, before, onAgain }: SummaryProps) {
             }
             onPress={() => onAgain(missed.map((m) => m.card))}
           />
+        )}
+      </Bottom>
+      {missed.length > 0 && (
+        <>
           <Text variant="heading" style={{ marginTop: 8 }}>
             {tr("Words to work on")}
           </Text>

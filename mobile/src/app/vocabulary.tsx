@@ -12,7 +12,7 @@ import {
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import { Chips, levelOptions } from "../ui/choice";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 
@@ -60,12 +60,14 @@ export default function Vocabulary() {
           else if (rest.length > 0) choose({ levels: rest });
         }}
       />
-      <Card color={primary} style={{ gap: 12, marginTop: 8 }}>
-        <Text variant="heading" color={onPrimary}>
-          {tr("Cards in this session: {0}", count)}
-        </Text>
-        <Button kind="white" label={tr("Start")} onPress={() => startCards(choice)} />
-      </Card>
+      <Bottom>
+        <Card color={primary} style={{ gap: 12 }}>
+          <Text variant="heading" color={onPrimary}>
+            {tr("Cards in this session: {0}", count)}
+          </Text>
+          <Button kind="white" label={tr("Start")} onPress={() => startCards(choice)} />
+        </Card>
+      </Bottom>
     </Screen>
   );
 }

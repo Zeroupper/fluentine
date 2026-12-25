@@ -15,7 +15,7 @@ import { pastExams, startedExam } from "../state/exams";
 import { finishExercise } from "../state/exercise";
 import { Button } from "../ui/button";
 import { ErrorBox } from "../ui/feedback";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 
 type Params = {
@@ -99,7 +99,9 @@ export default function SitExam() {
       ) : request.error ? (
         <Screen>
           <ErrorBox message={request.error} />
-          <Button label={tr("Try again")} onPress={write} />
+          <Bottom>
+            <Button label={tr("Try again")} onPress={write} />
+          </Bottom>
         </Screen>
       ) : exam ? (
         <Busy

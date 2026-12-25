@@ -25,7 +25,7 @@ import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
 import { Icon, IconButton } from "../ui/icon";
 import { ProgressBar } from "../ui/progress";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 
@@ -255,19 +255,6 @@ export default function Speaking() {
             <IconButton name="volume-up" label={tr("Listen")} onPress={example} />
           </Row>
         </Card>
-        {phase === "correct" ? (
-          <>
-            <Result right text={tr("Correct! Well pronounced.")} />
-            <Button icon="skip-next" label={tr("Next sentence")} onPress={next} />
-          </>
-        ) : (
-          <>
-            <MicButton listening={listening} disabled={!available} onPress={toggle} />
-            <Words variant="small" center>
-              {listening ? tr("Speak now… tap when you are done") : tr("Tap the microphone")}
-            </Words>
-          </>
-        )}
         {heard !== "" && (
           <View>
             <Text variant="label">{tr("I heard:")}</Text>
@@ -280,14 +267,29 @@ export default function Speaking() {
             text={tr("Not a match. Try again. (Attempt {0})", failures)}
           />
         )}
-        {phase !== "correct" && failures >= failuresToSkip && (
-          <Button
-            kind="outlined"
-            icon="skip-next"
-            label={tr("Skip — lose the streak")}
-            onPress={skip}
-          />
-        )}
+        <Bottom>
+          {phase === "correct" ? (
+            <>
+              <Result right text={tr("Correct! Well pronounced.")} />
+              <Button icon="skip-next" label={tr("Next sentence")} onPress={next} />
+            </>
+          ) : (
+            <>
+              <MicButton listening={listening} disabled={!available} onPress={toggle} />
+              <Words variant="small" center>
+                {listening ? tr("Speak now… tap when you are done") : tr("Tap the microphone")}
+              </Words>
+            </>
+          )}
+          {phase !== "correct" && failures >= failuresToSkip && (
+            <Button
+              kind="outlined"
+              icon="skip-next"
+              label={tr("Skip — lose the streak")}
+              onPress={skip}
+            />
+          )}
+        </Bottom>
       </Screen>
       {celebration && (
         <PopOver key={celebration} text={celebration} onDone={() => setCelebration(undefined)} />

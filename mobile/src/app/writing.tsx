@@ -16,7 +16,7 @@ import { Card, Row } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
 import { SpeakButton } from "../ui/icon";
 import { ProgressRing } from "../ui/progress";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 
 const topics = ["Travel", "Food", "Work", "Family", "Hobbies", "Weather", "City"];
@@ -125,15 +125,17 @@ function WritingTask({ task, question, onNew }: TaskProps) {
         placeholder={tr("Write your answer in {0}", language)}
         style={{ minHeight: 120, textAlignVertical: "top" }}
       />
-      <Button
-        label={request.busy ? tr("Checking…") : tr("Check my writing")}
-        busy={request.busy}
-        disabled={text.trim() === ""}
-        onPress={check}
-      />
-      {request.error && <ErrorBox message={request.error} />}
       {result && <Feedback {...result} />}
-      {result && <Button kind="outlined" label={tr("New task")} onPress={onNew} />}
+      <Bottom>
+        {request.error && <ErrorBox message={request.error} />}
+        <Button
+          label={request.busy ? tr("Checking…") : tr("Check my writing")}
+          busy={request.busy}
+          disabled={text.trim() === ""}
+          onPress={check}
+        />
+        {result && <Button kind="outlined" label={tr("New task")} onPress={onNew} />}
+      </Bottom>
     </>
   );
 }

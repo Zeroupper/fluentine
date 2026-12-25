@@ -8,6 +8,7 @@ import { Button } from "../ui/button";
 import { Row } from "../ui/card";
 import { FeedbackCard } from "../ui/feedback";
 import { IconButton, SpeakButton } from "../ui/icon";
+import { Bottom } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 import { DictationButton, type Dictation } from "./dictation";
 import { Words } from "./words";
@@ -96,11 +97,13 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
             size={24}
             style={{ textAlign: "center", marginTop: 12 }}
           />
-          {text.trim() ? (
-            <Button label={tr("Check")} onPress={() => submit(text)} />
-          ) : (
-            <Button label={tr("I don't know")} kind="outlined" onPress={() => submit("")} />
-          )}
+          <Bottom>
+            {text.trim() ? (
+              <Button label={tr("Check")} onPress={() => submit(text)} />
+            ) : (
+              <Button label={tr("I don't know")} kind="outlined" onPress={() => submit("")} />
+            )}
+          </Bottom>
           <DictationButton
             ref={mic}
             locale={prompt.answerLanguage.locale}

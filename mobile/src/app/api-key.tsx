@@ -9,7 +9,7 @@ import { removeApiKey, setApiKey, useApp } from "../state/app";
 import { Button } from "../ui/button";
 import { Card, Row } from "../ui/card";
 import { Icon } from "../ui/icon";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 
@@ -93,12 +93,14 @@ export default function ApiKey() {
             autoCorrect={false}
             autoCapitalize="none"
           />
-          <Button
-            label={tr("Save")}
-            disabled={text.trim() === ""}
-            busy={busy}
-            onPress={() => run(save, tr("API key saved."))}
-          />
+          <Bottom>
+            <Button
+              label={tr("Save")}
+              disabled={text.trim() === ""}
+              busy={busy}
+              onPress={() => run(save, tr("API key saved."))}
+            />
+          </Bottom>
         </>
       )}
     </Screen>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { sections, type Exam, type ExamPart, type ExamQuestion } from "../core/exam";
 import { speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
@@ -10,7 +9,7 @@ import { Card, Divider, Fill, Row } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
 import { Icon } from "../ui/icon";
 import { Radio } from "../ui/radio";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { sectionLabel } from "./exam-result";
@@ -29,7 +28,6 @@ type Props = {
 /** Sitting the exam, one section per page. */
 export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
   const theme = useTheme();
-  const insets = useSafeAreaInsets();
   const pages = sections.filter((s) => exam.parts.some((p) => p.section === s));
   // An error means it was just submitted, from the last page.
   const [step, setStep] = useState(error ? pages.length - 1 : 0);
@@ -70,26 +68,24 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
           )}
         </View>
       }
-      bottom={
-        <View style={{ padding: 16, paddingBottom: 16 + insets.bottom, gap: 12 }}>
-          {error && <ErrorBox message={error} />}
-          <Row>
-            {step > 0 && (
-              <Fill>
-                <Button kind="outlined" label={tr("Back")} onPress={() => goTo(step - 1)} />
-              </Fill>
-            )}
-            <Fill>
-              {step === pages.length - 1 ? (
-                <Button icon="check" label={tr("Submit")} onPress={onSubmit} />
-              ) : (
-                <Button label={tr("Next")} onPress={() => goTo(step + 1)} />
-              )}
-            </Fill>
-          </Row>
-        </View>
-      }
     >
+      <Bottom>
+        {error && <ErrorBox message={error} />}
+        <Row>
+          {step > 0 && (
+            <Fill>
+              <Button kind="outlined" label={tr("Back")} onPress={() => goTo(step - 1)} />
+            </Fill>
+          )}
+          <Fill>
+            {step === pages.length - 1 ? (
+              <Button icon="check" label={tr("Submit")} onPress={onSubmit} />
+            ) : (
+              <Button label={tr("Next")} onPress={() => goTo(step + 1)} />
+            )}
+          </Fill>
+        </Row>
+      </Bottom>
       {parts.map((part, i) => (
         <View key={i} style={{ gap: 14 }}>
           {i > 0 && <Divider />}

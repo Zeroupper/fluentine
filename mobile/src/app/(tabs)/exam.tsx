@@ -13,7 +13,7 @@ import { Button } from "../../ui/button";
 import { Card, Divider, Fill, Row } from "../../ui/card";
 import { Chips, levelOptions } from "../../ui/choice";
 import { Icon } from "../../ui/icon";
-import { Screen } from "../../ui/screen";
+import { Bottom, Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
 import { useTheme } from "../../ui/theme";
 
@@ -59,14 +59,16 @@ export default function ExamTab() {
         <Text>{tr("• An average of at least {0}%", passAveragePercent)}</Text>
       </Card>
       {hasKey ? (
-        <Button
-          icon="play-arrow"
-          label={tr("Start exam")}
-          onPress={() => {
-            startedExam.set(level);
-            router.push("/sit-exam");
-          }}
-        />
+        <Bottom>
+          <Button
+            icon="play-arrow"
+            label={tr("Start exam")}
+            onPress={() => {
+              startedExam.set(level);
+              router.push("/sit-exam");
+            }}
+          />
+        </Bottom>
       ) : (
         <AddKey about={tr("Needed for writing, reading and exams")} />
       )}

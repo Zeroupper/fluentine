@@ -17,7 +17,7 @@ import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
 import { Icon, IconBadge } from "../ui/icon";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 
 /** The personal lesson: what it is about, then each part explained and
@@ -90,8 +90,10 @@ export default function Lesson() {
         ) : request.error ? (
           <>
             <ErrorBox message={request.error} />
-            <Button label={tr("Try again")} onPress={() => writePattern(part)} />
-            <Button kind="text" label={tr("Skip this part")} onPress={() => nextPart()} />
+            <Bottom>
+              <Button label={tr("Try again")} onPress={() => writePattern(part)} />
+              <Button kind="text" label={tr("Skip this part")} onPress={() => nextPart()} />
+            </Bottom>
           </>
         ) : (
           <>
@@ -110,7 +112,9 @@ export default function Lesson() {
         <Text variant="large">
           {tr("It picks what keeps going wrong, and what you knew before and then forgot.")}
         </Text>
-        <Button label={tr("Start")} onPress={start} />
+        <Bottom>
+          <Button label={tr("Start")} onPress={start} />
+        </Bottom>
         {parts.map((p) => (
           <Card key={p.title}>
             <Row gap={16} style={{ alignItems: "flex-start" }}>
@@ -144,7 +148,9 @@ function PartOpening({ part, onPractise }: { part: LessonPart; onPractise: () =>
       {part.points.map(({ miss, reason }) => (
         <AnswerCard key={miss.topic + miss.item + miss.at} answer={miss} note={reason} />
       ))}
-      <Button label={tr("Practise")} onPress={onPractise} />
+      <Bottom>
+        <Button label={tr("Practise")} onPress={onPractise} />
+      </Bottom>
     </>
   );
 }
@@ -162,7 +168,9 @@ function PatternOpening({ part, pattern, onPractise }: PatternProps) {
       {pattern.examples.map((i) => (
         <AnswerCard key={i} answer={part.points[i].miss} note={part.points[i].reason} />
       ))}
-      <Button label={tr("Practise")} onPress={onPractise} />
+      <Bottom>
+        <Button label={tr("Practise")} onPress={onPractise} />
+      </Bottom>
     </>
   );
 }
@@ -189,7 +197,9 @@ function Summary({ results }: { results: { part: LessonPart; right: number; tota
           </Row>
         </Card>
       ))}
-      <Button label={tr("Finish")} onPress={() => router.back()} />
+      <Bottom>
+        <Button label={tr("Finish")} onPress={() => router.back()} />
+      </Bottom>
     </>
   );
 }

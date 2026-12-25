@@ -110,6 +110,17 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
   });
 
+  test("the button of a task stays below the part that scrolls", async () => {
+    await open("/vocabulary");
+    const inScroll = (label: string) => {
+      let node = screen.getByText(tr(label)).parent;
+      while (node && node.type !== "RCTScrollView") node = node.parent;
+      return node !== null;
+    };
+    expect(inScroll("Level")).toBe(true);
+    expect(inScroll("Start")).toBe(false);
+  });
+
   test("a word is said when it is added to the sentence", async () => {
     const onChange = jest.fn();
     await render(<SentenceBuilder tiles={["good", "day"]} picked={[]} onChange={onChange} />);

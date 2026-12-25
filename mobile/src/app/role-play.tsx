@@ -21,7 +21,7 @@ import { LevelPicker } from "../ui/choice";
 import { ErrorBox, FeedbackCard } from "../ui/feedback";
 import { Icon, SpeakButton, type IconName } from "../ui/icon";
 import { ProgressBar } from "../ui/progress";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 
 /** Fewer than this rarely share a scene. */
@@ -153,8 +153,10 @@ function Play({ play: { turns }, isReplay, onAgain, onNew }: PlayProps) {
             text={`${word.target} – ${word.known[0]}`}
           />
         ))}
-        <Button label={tr("Play again")} onPress={onAgain} />
-        <Button kind="text" label={tr("New role-play")} onPress={onNew} />
+        <Bottom>
+          <Button label={tr("Play again")} onPress={onAgain} />
+          <Button kind="text" label={tr("New role-play")} onPress={onNew} />
+        </Bottom>
       </Screen>
     );
   }
@@ -234,7 +236,9 @@ function TurnView({ turn, progress, firstTry, onWrong, onNext }: TurnProps) {
         onChange={right === null ? setPicked : undefined}
       />
       {right === null ? (
-        <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />
+        <Bottom>
+          <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />
+        </Bottom>
       ) : (
         <FeedbackCard
           verdict={right ? "correct" : "wrong"}

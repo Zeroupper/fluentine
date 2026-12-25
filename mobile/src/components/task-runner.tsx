@@ -11,7 +11,7 @@ import { Button } from "../ui/button";
 import { Fill, Row } from "../ui/card";
 import { FeedbackCard } from "../ui/feedback";
 import { ProgressBar } from "../ui/progress";
-import { Screen } from "../ui/screen";
+import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { ChoiceQuestion } from "./choice-question";
 import { SentenceBuilder } from "./sentence-builder";
@@ -186,7 +186,9 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
           <Words variant="heading">{sentence}</Words>
         </Verdict>
       ) : (
-        <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />
+        <Bottom>
+          <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />
+        </Bottom>
       )}
     </>
   );
