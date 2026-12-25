@@ -6,18 +6,16 @@ import '../l10n/tr.dart';
 import '../screens/settings_screen.dart';
 
 /// Common scaffold for the top-level screens: title on the left, streak and
-/// learned-word counters on the right, plus the settings gear on the home tab.
+/// learned-word counters and the settings gear on the right.
 class AppShell extends StatelessWidget {
   const AppShell({
     super.key,
     required this.title,
     required this.child,
-    this.showSettings = false,
   });
 
   final String title;
   final Widget child;
-  final bool showSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -48,21 +46,20 @@ class AppShell extends StatelessWidget {
                 : tr('Hearts — words to the next one: {0}',
                     [stats.wordsToNextHeart]),
           ),
-          if (showSettings)
-            IconButton(
-              icon: const Icon(Icons.settings_outlined),
-              tooltip: tr('Settings'),
-              onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const SettingsScreen())),
-            )
-          else
-            const SizedBox(width: 8),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: tr('Settings'),
+            onPressed: () => openSettings(context),
+          ),
         ],
       ),
       body: child,
     );
   }
 }
+
+Future<void> openSettings(BuildContext context) => Navigator.of(context)
+    .push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
 
 class _Counter extends StatelessWidget {
   const _Counter({

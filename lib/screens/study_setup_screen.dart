@@ -1,20 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../controllers/study_controller.dart';
+import '../card_session.dart';
 import '../course.dart';
-import '../data/settings_repository.dart';
-import '../data/srs_repository.dart';
-import '../data/vocab_repository.dart';
 import '../l10n/tr.dart';
-import '../level_choice.dart';
-import '../models/review_state.dart';
 import '../models/vocab_word.dart';
-import '../services/session_builder.dart';
-import 'study_screen.dart';
 import '../widgets/app_shell.dart';
-
-enum _DirChoice { toKnown, toTarget, mixed }
 
 class StudySetupScreen extends StatefulWidget {
   const StudySetupScreen({super.key});
@@ -24,128 +15,55 @@ class StudySetupScreen extends StatefulWidget {
 }
 
 class _StudySetupScreenState extends State<StudySetupScreen> {
-  _DirChoice _dir = _DirChoice.toKnown;
-  late final Set<CefrLevel> _levels = {context.read<LevelChoice>().value};
-  late final SettingsRepository _settings = context.read();
-  bool _loaded = false;
+  CardChoice? _choice;
 
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  /// Brings back the last choices.
-  Future<void> _load() async {
-    final dir = await _settings.get(SettingsRepository.keyCardDirection);
-    final levels = await _settings.get(SettingsRepository.keyCardLevels);
-    if (!mounted) return;
-    setState(() {
-      _dir = _DirChoice.values.asNameMap()[dir] ?? _dir;
-      final saved =
-          levels?.split(',').map((l) => CefrLevel.values.byName(l)).toSet();
-      if (saved != null) {
-        _levels
-          ..clear()
-          ..addAll(saved);
-      }
-      _loaded = true;
+    CardChoice.load(context).then((c) {
+      if (mounted) setState(() => _choice = c);
     });
   }
 
-  void _choose(VoidCallback change) {
-    setState(change);
-    _settings.set(SettingsRepository.keyCardDirection, _dir.name);
-    _settings.set(SettingsRepository.keyCardLevels,
-        _levels.map((l) => l.name).join(','));
-  }
-
-  List<Direction> get _directions => switch (_dir) {
-        _DirChoice.toKnown => [Direction.toKnown],
-        _DirChoice.toTarget => [Direction.toTarget],
-        _DirChoice.mixed => [Direction.toKnown, Direction.toTarget],
-      };
-
-  Future<List<SessionCard>> _buildQueue() async {
-    final vocab = context.read<VocabRepository>();
-    final srs = context.read<SrsRepository>();
-    final settings = context.read<SettingsRepository>();
-    final now = DateTime.now();
-    final dirs = _directions;
-
-    final words =
-        vocab.words.where((w) => _levels.contains(w.level)).toList();
-    final levelIds = words.map((w) => w.id).toSet();
-    final due = (await srs.dueCards(dirs, now))
-        .where((s) => levelIds.contains(s.wordId))
-        .toList();
-    final existing = (await srs.allStates())
-        .map((s) => '${s.wordId}:${s.direction.code}')
-        .toSet();
-    final size = await settings.sessionSize();
-
-    return SessionBuilder.build(
-      words: words,
-      directions: dirs,
-      dueStates: due,
-      existingKeys: existing,
-      sessionSize: size,
-    );
-  }
-
-  Future<void> _start() async {
-    final queue = await _buildQueue();
-    if (!mounted) return;
-    if (queue.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(tr('No cards to practise with these settings.'))));
-      return;
-    }
-    final vocab = context.read<VocabRepository>();
-    final srs = context.read<SrsRepository>();
-    final controller = StudyController.withRepo(
-      queue: queue,
-      lookup: (id) => vocab.byId(id)!,
-      synonyms: vocab.targetSynonyms,
-      isWord: vocab.knows,
-      srs: srs,
-    );
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => StudyScreen(controller: controller)),
-    );
-    setState(() {}); // refresh counts after a session
+  void _choose(CardChoice choice) {
+    setState(() => _choice = choice);
+    choice.save(context.read());
   }
 
   @override
   Widget build(BuildContext context) {
-    final title = Theme.of(context).textTheme.titleMedium;
+    final text = Theme.of(context).textTheme;
+    final choice = _choice;
+    // Recounts the cards when a session or Settings closes on top of this.
+    ModalRoute.isCurrentOf(context);
     return AppShell(
       title: tr('Cards'),
-      child: !_loaded
+      child: choice == null
           ? const SizedBox.shrink()
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                Text(tr('I answer in'), style: title),
+                Text(tr('I answer in'), style: text.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 4,
                   children: [
-                    for (final (dir, label) in [
-                      (_DirChoice.toKnown, tr(Course.current.known.label)),
-                      (_DirChoice.toTarget, tr(Course.current.target.label)),
-                      (_DirChoice.mixed, tr('Both')),
+                    for (final (answerIn, label) in [
+                      (AnswerIn.toKnown, tr(Course.current.known.label)),
+                      (AnswerIn.toTarget, tr(Course.current.target.label)),
+                      (AnswerIn.mixed, tr('Both')),
                     ])
                       ChoiceChip(
                         label: Text(label),
-                        selected: _dir == dir,
-                        onSelected: (_) => _choose(() => _dir = dir),
+                        selected: choice.answerIn == answerIn,
+                        onSelected: (_) =>
+                            _choose(CardChoice(answerIn, choice.levels)),
                       ),
                   ],
                 ),
                 const SizedBox(height: 24),
-                Text(tr('Level'), style: title),
+                Text(tr('Level'), style: text.titleMedium),
                 const SizedBox(height: 8),
                 SegmentedButton<CefrLevel>(
                   multiSelectionEnabled: true,
@@ -153,35 +71,23 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
                     for (final level in CefrLevel.values)
                       ButtonSegment(value: level, label: Text(level.label)),
                   ],
-                  selected: _levels,
-                  onSelectionChanged: (s) => _choose(() => _levels
-                    ..clear()
-                    ..addAll(s)),
+                  selected: choice.levels,
+                  onSelectionChanged: (levels) =>
+                      _choose(CardChoice(choice.answerIn, levels)),
                 ),
                 const SizedBox(height: 24),
-                _CountsRow(buildQueue: _buildQueue),
+                FutureBuilder(
+                  future: choice.queue(context),
+                  builder: (_, cards) => Text(
+                      tr('Cards in this session: {0}',
+                          [cards.data?.length ?? 0]),
+                      style: text.bodyLarge),
+                ),
                 const SizedBox(height: 12),
-                FilledButton(onPressed: _start, child: Text(tr('Start'))),
+                FilledButton(
+                    onPressed: () => choice.start(context), child: Text(tr('Start'))),
               ],
             ),
-    );
-  }
-}
-
-/// Shows how many cards the current selection would produce.
-class _CountsRow extends StatelessWidget {
-  final Future<List<SessionCard>> Function() buildQueue;
-  const _CountsRow({required this.buildQueue});
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<List<SessionCard>>(
-      future: buildQueue(),
-      builder: (context, snap) {
-        final n = snap.data?.length ?? 0;
-        return Text(tr('Cards in this session: {0}', [n]),
-            style: Theme.of(context).textTheme.bodyLarge);
-      },
     );
   }
 }

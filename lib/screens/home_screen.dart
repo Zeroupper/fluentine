@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../card_session.dart';
 import '../controllers/dashboard_controller.dart';
 import '../l10n/tr.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/lesson_card.dart';
-import '../widgets/level_progress_card.dart';
 import '../widgets/progress_ring.dart';
 import '../widgets/week_card.dart';
-import 'study_setup_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -18,7 +17,6 @@ class HomeScreen extends StatelessWidget {
     final s = context.watch<StatsStore>().stats;
     return AppShell(
       title: tr('Home'),
-      showSettings: true,
       child: s == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -27,7 +25,6 @@ class HomeScreen extends StatelessWidget {
                 const LessonCard(),
                 _words(context, s),
                 const WeekCard(),
-                for (final level in s.levels) LevelProgressCard(stat: level),
               ],
             ),
     );
@@ -62,10 +59,24 @@ class HomeScreen extends StatelessWidget {
             ]),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => const StudySetupScreen())),
+              onPressed: () async {
+                final choice = await CardChoice.load(context);
+                if (context.mounted) await choice.start(context);
+              },
               child: Text(tr('Practise words')),
             ),
+            const SizedBox(height: 16),
+            for (final level in s.levels)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(children: [
+                  SizedBox(width: 48, child: Text(level.level.label)),
+                  Expanded(
+                      child: LinearProgressIndicator(value: level.progress)),
+                  const SizedBox(width: 12),
+                  Text('${level.learned} / ${level.total}'),
+                ]),
+              ),
           ],
         ),
       ),

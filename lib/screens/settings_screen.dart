@@ -25,7 +25,10 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   final _model = TextEditingController();
-  final _cap = TextEditingController();
+  int? _sessionSize;
+
+  /// Any number could be typed in here once, so the saved one stays on offer.
+  final _sessionSizes = {10, 20, 30, 50};
 
   @override
   void initState() {
@@ -36,14 +39,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _load() async {
     final settings = context.read<SettingsRepository>();
     _model.text = await settings.model();
-    _cap.text = (await settings.sessionSize()).toString();
-    setState(() {});
+    final size = await settings.sessionSize();
+    if (!mounted) return;
+    setState(() {
+      _sessionSize = size;
+      _sessionSizes.add(size);
+    });
   }
 
   @override
   void dispose() {
     _model.dispose();
-    _cap.dispose();
     super.dispose();
   }
 
@@ -54,13 +60,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-  Future<void> _saveCap() async {
-    final n = int.tryParse(_cap.text.trim());
-    if (n != null && n >= 1) {
-      await context
-          .read<SettingsRepository>()
-          .set(SettingsRepository.keySessionSize, '$n');
-    }
+  void _setSessionSize(int size) {
+    setState(() => _sessionSize = size);
+    context
+        .read<SettingsRepository>()
+        .set(SettingsRepository.keySessionSize, '$size');
   }
 
   @override
@@ -77,55 +81,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 4),
           const _ApiKeySetting(),
           const Divider(height: 32),
-          const _ThemeSetting(),
-          const Divider(height: 32),
           const _FontScaleSetting(),
-          const Divider(height: 32),
-          Text(tr('AI model'), style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          TextField(
-            controller: _model,
-            onEditingComplete: _saveModel,
-            onTapOutside: (_) => _saveModel(),
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(),
-              helperText: tr('e.g. {0}', [SettingsRepository.defaultModel]),
-            ),
-          ),
           const Divider(height: 32),
           Text(tr('Cards per session'),
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          TextField(
-            controller: _cap,
-            keyboardType: TextInputType.number,
-            onEditingComplete: _saveCap,
-            onTapOutside: (_) => _saveCap(),
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(),
-              helperText: tr('Number of cards in one session (due + new)'),
+          if (_sessionSize case final size?)
+            SegmentedButton<int>(
+              showSelectedIcon: false,
+              segments: [
+                for (final n in _sessionSizes.toList()..sort())
+                  ButtonSegment(value: n, label: Text('$n')),
+              ],
+              selected: {size},
+              onSelectionChanged: (s) => _setSessionSize(s.first),
             ),
-          ),
+          const Divider(height: 32),
+          const _ThemeSetting(),
           const Divider(height: 32),
           const _ProgressSetting(),
           const Divider(height: 32),
-          ListTile(
-            leading: const Icon(Icons.local_fire_department,
-                color: Colors.deepOrange),
-            title: Text(tr('View streak screen')),
-            subtitle: Text(tr('The celebration screen without the daily limit')),
-            trailing: const Icon(Icons.chevron_right),
-            contentPadding: EdgeInsets.zero,
-            onTap: () {
-              // Uses the real streak, so it previews exactly what the day's
-              // first finished exercise would show.
-              final streak = context.read<StatsStore>().stats?.streak ?? 0;
-              Navigator.of(context).push(lightningStrikeRoute(
-                StreakCelebrationScreen(streak: streak == 0 ? 1 : streak),
-              ));
-            },
+          ExpansionTile(
+            title: Text(tr('Advanced')),
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.symmetric(vertical: 8),
+            shape: const Border(),
+            children: [
+              TextField(
+                controller: _model,
+                onEditingComplete: _saveModel,
+                onTapOutside: (_) => _saveModel(),
+                decoration: InputDecoration(
+                  border: const OutlineInputBorder(),
+                  labelText: tr('AI model'),
+                  helperText: tr('e.g. {0}', [SettingsRepository.defaultModel]),
+                ),
+              ),
+              const SizedBox(height: 8),
+              ListTile(
+                leading: const Icon(Icons.local_fire_department,
+                    color: Colors.deepOrange),
+                title: Text(tr('View streak screen')),
+                trailing: const Icon(Icons.chevron_right),
+                contentPadding: EdgeInsets.zero,
+                onTap: () {
+                  // Uses the real streak, so it previews exactly what the
+                  // day's first finished exercise would show.
+                  final streak = context.read<StatsStore>().stats?.streak ?? 0;
+                  Navigator.of(context).push(lightningStrikeRoute(
+                    StreakCelebrationScreen(streak: streak == 0 ? 1 : streak),
+                  ));
+                },
+              ),
+            ],
           ),
-          const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(tr('About and licences')),
@@ -230,6 +239,7 @@ class _ApiKeySetting extends StatefulWidget {
 class _ApiKeySettingState extends State<_ApiKeySetting> {
   final _input = TextEditingController();
   bool _busy = false;
+  bool _replacing = false;
 
   @override
   void dispose() {
@@ -257,6 +267,7 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
   Future<void> _save() => _run(() async {
         await context.read<ApiKeyStore>().save(_input.text.trim());
         _input.clear();
+        _replacing = false;
       }, tr('API key saved.'));
 
   Future<void> _delete() =>
@@ -287,41 +298,46 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
           ],
         ),
         const SizedBox(height: 8),
-        TextField(
-          controller: _input,
-          obscureText: true,
-          autocorrect: false,
-          enableSuggestions: false,
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
-            hintText: 'sk-or-…',
-            helperText: apiKey.hasKey
-                ? tr('Saving a new key replaces the old one.')
-                : tr('Get a key at openrouter.ai/keys'),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          children: [
-            ValueListenableBuilder(
-              valueListenable: _input,
-              builder: (_, input, _) => FilledButton(
-                onPressed: _busy || input.text.trim().isEmpty ? null : _save,
-                child: Text(tr('Save')),
+        if (apiKey.hasKey && !_replacing)
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: _busy ? null : _test,
+                child: Text(tr('Test connection')),
               ),
-            ),
-            OutlinedButton(
-              onPressed: _busy || !apiKey.hasKey ? null : _test,
-              child: Text(tr('Test connection')),
-            ),
-            if (apiKey.hasKey)
+              TextButton(
+                onPressed:
+                    _busy ? null : () => setState(() => _replacing = true),
+                child: Text(tr('Replace')),
+              ),
               TextButton(
                 onPressed: _busy ? null : _delete,
                 child: Text(tr('Delete')),
               ),
-          ],
-        ),
+            ],
+          )
+        else ...[
+          TextField(
+            controller: _input,
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              hintText: 'sk-or-…',
+              helperText: tr('Get a key at openrouter.ai/keys'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          ValueListenableBuilder(
+            valueListenable: _input,
+            builder: (_, input, _) => FilledButton(
+              onPressed: _busy || input.text.trim().isEmpty ? null : _save,
+              child: Text(tr('Save')),
+            ),
+          ),
+        ],
       ],
     );
   }

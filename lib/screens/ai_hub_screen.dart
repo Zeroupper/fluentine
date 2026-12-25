@@ -30,8 +30,17 @@ class AiHubScreen extends StatelessWidget {
           if (!hasKey)
             Padding(
               padding: EdgeInsets.all(16),
-              child: Text(tr('To use the rest, add your OpenRouter API key in '
-                  'Settings.')),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(tr('To use the rest, add your OpenRouter API key in '
+                      'Settings.')),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                      onPressed: () => openSettings(context),
+                      child: Text(tr('Open Settings'))),
+                ],
+              ),
             )
           else ...[
             _tile(context, Skill.rolePlay,

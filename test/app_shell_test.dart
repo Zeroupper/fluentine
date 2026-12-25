@@ -64,7 +64,7 @@ void main() {
   testWidgets('shows title, both counters and the settings gear', (t) async {
     final store = await loadedStore(t, withReview: true);
     await pump(t, store,
-        const AppShell(title: 'Home', showSettings: true, child: SizedBox()));
+        const AppShell(title: 'Home', child: SizedBox()));
 
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('1'), findsNWidgets(2)); // streak: 1 day, learned: 1 word
@@ -75,13 +75,12 @@ void main() {
     expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
   });
 
-  testWidgets('zero streak greys the flame; gear hidden off the home tab',
+  testWidgets('zero streak greys the flame',
       (t) async {
     final store = await loadedStore(t);
     await pump(t, store, const AppShell(title: 'Nyelvtan', child: SizedBox()));
 
     expect(find.text('0'), findsNWidgets(2));
-    expect(find.byIcon(Icons.settings_outlined), findsNothing);
     final flame = t.widget<Icon>(find.byIcon(Icons.local_fire_department));
     expect(flame.color, Colors.grey);
   });
