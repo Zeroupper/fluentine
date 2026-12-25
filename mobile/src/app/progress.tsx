@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerCard } from "../components/answer-card";
+import { LevelProgress } from "../components/level-progress";
 import { skillIcons, skillLabel } from "../components/skills";
 import type { Skill } from "../core/answers";
 import { dayOf } from "../core/days";
@@ -72,7 +73,7 @@ export default function Progress() {
 }
 
 function WordsCard() {
-  const { learned, words, mastered, due, levels } = useApp((s) => s.stats);
+  const { learned, words, mastered, due } = useApp((s) => s.stats);
   return (
     <Card style={{ gap: 14 }}>
       <Row gap={20}>
@@ -83,19 +84,7 @@ function WordsCard() {
           {due > 0 && <Text>{tr("{0} to repeat today", due)}</Text>}
         </Fill>
       </Row>
-      {levels
-        .filter((l) => l.words > 0)
-        .map((l) => (
-          <Row key={l.level}>
-            <Text variant="label">{l.level.toUpperCase()}</Text>
-            <Fill>
-              <ProgressBar value={l.learned / l.words} />
-            </Fill>
-            <Text>
-              {l.learned} / {l.words}
-            </Text>
-          </Row>
-        ))}
+      <LevelProgress />
     </Card>
   );
 }

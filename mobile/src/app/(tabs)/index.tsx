@@ -2,6 +2,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { AppState, View } from "react-native";
 import { Buddy } from "../../components/buddy";
+import { LevelProgress } from "../../components/level-progress";
 import { skillHues, skillIcons, skillLabel } from "../../components/skills";
 import { topics } from "../../core/answers";
 import { weekday, weekStart } from "../../core/days";
@@ -14,7 +15,6 @@ import { personalLesson } from "../../state/lesson";
 import { Button } from "../../ui/button";
 import { Card, Row } from "../../ui/card";
 import { Icon } from "../../ui/icon";
-import { ProgressBar } from "../../ui/progress";
 import { Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
 import { raised, useTheme } from "../../ui/theme";
@@ -43,7 +43,10 @@ export default function Home() {
       <Buddy />
       <TodayCard cards={cards} />
       <Tiles lesson={lesson} />
-      <LevelCard />
+      <Card style={{ gap: 10 }}>
+        <Text variant="label">{tr("Words learned")}</Text>
+        <LevelProgress />
+      </Card>
     </Screen>
   );
 }
@@ -191,23 +194,5 @@ function GrammarTile() {
           : router.navigate("/grammar")
       }
     />
-  );
-}
-
-/** How far the learner is in the first level with words left to learn. */
-function LevelCard() {
-  const { onSurfaceVariant } = useTheme();
-  const levels = useApp((s) => s.stats.levels).filter((l) => l.words > 0);
-  const current = levels.find((l) => l.learned < l.words) ?? levels[levels.length - 1];
-  return (
-    <Card style={{ gap: 10 }}>
-      <Row>
-        <Text variant="label" style={{ flex: 1 }}>
-          {tr("Level {0}", current.level.toUpperCase())}
-        </Text>
-        <Text color={onSurfaceVariant}>{tr("{0} / {1} words", current.learned, current.words)}</Text>
-      </Row>
-      <ProgressBar value={current.learned / current.words} />
-    </Card>
   );
 }
