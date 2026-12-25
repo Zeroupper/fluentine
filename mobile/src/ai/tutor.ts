@@ -38,7 +38,7 @@ export async function tutorLesson(record: string): Promise<TutorLesson> {
 - "mistakes": the numbers of the open mistakes that this rule explains; empty if none.
 - "questions": ${questionCount + 3} questions on exactly this, easiest first. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, exactly one correct; the wrong ones are mistakes this student would make. ${gapRules} Vary the position of the correct option.
 - "sentences": 3 short ${target} sentences that use the same rule, with words the student got wrong where they fit. Normal written sentences, each with only one natural word order. "meaning": the ${known} translation.
-Never go above the student's level. Return JSON only.`,
+If the record says what the student learns for, take the sentences from that part of life. Never go above the student's level. Return JSON only.`,
     user: record,
     schema: object({
       message: text,

@@ -1,6 +1,8 @@
+import type { Level } from "../src/core/level";
 import type { Answer, Skill } from "../src/core/answers";
 import {
   betterLevel,
+  placedLevel,
   checksRecord,
   improvement,
   points,
@@ -93,4 +95,16 @@ test("another level is offered after a test that was too easy or too hard", () =
   expect(betterLevel(checks(60), "a2")).toBeUndefined();
   expect(betterLevel(checks(20), "a2")).toBe("a1");
   expect(betterLevel(checks(20), "a1")).toBeUndefined();
+});
+
+test("the level is where the questions got hard, not one that was far too hard", () => {
+  const check = (level: Level, percent: number) => ({ at: 0, level, scores: { words: percent } });
+  expect(placedLevel(check("a2", 0))).toBe("a1");
+  expect(placedLevel(check("a2", 60))).toBe("a2");
+  expect(placedLevel(check("b1", 90))).toBe("b1");
+  expect(placedLevel(check("a1", 0))).toBe("a1");
+  expect(placedLevel({ at: 0, level: "a1", scores: {} })).toBe("a1");
+  // Halfway between the questions and the conversation.
+  expect(placedLevel(check("b1", 90), "a1")).toBe("a2");
+  expect(placedLevel(check("a1", 60), "a2")).toBe("a2");
 });

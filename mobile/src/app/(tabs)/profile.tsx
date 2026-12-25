@@ -46,6 +46,13 @@ export default function Profile() {
           about={tr("A few questions, from easy to hard")}
           onPress={() => router.push("/level-check")}
         />
+        <ListRow
+          icon="flag"
+          hue="coral"
+          title={tr("Your goals")}
+          about={tr("Why you learn and how much time you have")}
+          onPress={() => router.push("/goals")}
+        />
       </Group>
       <Group title={tr("AI tutor")}>
         <ListRow

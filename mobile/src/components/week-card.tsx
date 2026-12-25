@@ -29,6 +29,7 @@ export const plannedLabel = (skill: Skill) =>
 export function startPlanned(skill: Skill) {
   const { hasKey, level } = useApp.getState();
   if (skill === "lesson") router.push("/today");
+  else if (skill === "speaking" && hasKey) router.push("/talk");
   else if (skill !== "exam") router.push(skillRoutes[skill]);
   else if (hasKey) {
     startedExam.set({ level, isWeekly: true });

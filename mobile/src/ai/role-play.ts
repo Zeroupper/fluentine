@@ -10,7 +10,7 @@ import { names } from "./names";
  * `title` and `goal` are translated where they are shown. */
 export type Scene = {
   title: string;
-  icon: "restaurant" | "medical-services" | "work";
+  icon: "restaurant" | "medical-services" | "work" | "hotel" | "shopping-cart" | "waving-hand";
   aiRole: string;
   goal: string;
 };
@@ -33,6 +33,24 @@ export const scenes: Scene[] = [
     icon: "work",
     aiRole: "a friendly manager interviewing the student for a job",
     goal: "Introduce yourself, describe your experience and ask a question about the job.",
+  },
+  {
+    title: "Hotel",
+    icon: "hotel",
+    aiRole: "a receptionist at a hotel where the student has just arrived",
+    goal: "Check in and find out about breakfast and the wifi.",
+  },
+  {
+    title: "Clothes shop",
+    icon: "shopping-cart",
+    aiRole: "a shop assistant in a clothes shop",
+    goal: "Find something in your size, ask what it costs and pay.",
+  },
+  {
+    title: "New neighbour",
+    icon: "waving-hand",
+    aiRole: "a friendly neighbour meeting the student for the first time",
+    goal: "Introduce yourself and get to know your neighbour.",
   },
 ];
 

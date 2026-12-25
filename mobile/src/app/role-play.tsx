@@ -4,6 +4,7 @@ import { rolePlay, scenes, type RolePlay, type Turn } from "../ai/role-play";
 import { Line } from "../components/answer-card";
 import { useConfirmLeave } from "../components/confirm";
 import { RoundResult } from "../components/round-result";
+import { SceneCard } from "../components/scene-card";
 import { Correction, SentenceBuilder } from "../components/sentence-builder";
 import { TaskEnd } from "../components/task-end";
 import { useRequest } from "../components/use-request";
@@ -17,10 +18,10 @@ import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
 import { finishExercise } from "../state/exercise";
 import { Button } from "../ui/button";
-import { Card, Fill, Row } from "../ui/card";
+import { Card, Row } from "../ui/card";
 import { LevelPicker } from "../ui/choice";
 import { ErrorBox, FeedbackCard } from "../ui/feedback";
-import { Icon, SpeakButton, type IconName } from "../ui/icon";
+import { SpeakButton } from "../ui/icon";
 import { ProgressBar } from "../ui/progress";
 import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
@@ -102,27 +103,6 @@ function Setup({ onPlay }: { onPlay: (play: RolePlay) => void }) {
     </Screen>
   );
 }
-
-type SceneProps = {
-  icon: IconName;
-  title: string;
-  about: string;
-  disabled: boolean;
-  onPress: () => void;
-};
-
-const SceneCard = ({ icon, title, about, disabled, onPress }: SceneProps) => (
-  <Card onPress={onPress} disabled={disabled}>
-    <Row gap={16}>
-      <Icon name={icon} size={32} />
-      <Fill>
-        <Text variant="title">{title}</Text>
-        <Text>{about}</Text>
-      </Fill>
-      <Icon name="chevron-right" />
-    </Row>
-  </Card>
-);
 
 type PlayProps = {
   play: RolePlay;

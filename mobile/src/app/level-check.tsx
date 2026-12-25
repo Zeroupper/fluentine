@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useConfirmLeave } from "../components/confirm";
 import { Mascot } from "../components/mascot";
+import { TalkSession } from "../components/talk-session";
 import { TaskRunner } from "../components/task-runner";
-import { passPercent, scoresOf, type Check } from "../core/check";
+import { passPercent, placedLevel, scoresOf, type Check } from "../core/check";
 import { levels, type Level } from "../core/level";
 import { levelAfter } from "../core/speaking";
 import type { Task } from "../core/task";
-import { canListen } from "../device/microphone";
+import { canListen, micWorks } from "../device/microphone";
 import { tr } from "../languages/tr";
 import { setLevel, useApp } from "../state/app";
 import { checkTasks, saveCheck } from "../state/checks";
@@ -30,36 +31,75 @@ type Round = {
   before: number;
 };
 
-/** Finds the level: from the lowest up, until one is too hard. */
+/** Finds the level: from the lowest up, until one is too hard, and then in a
+ * conversation. */
 export default function LevelCheck() {
   const { weekly } = useLocalSearchParams<Params>();
-  const current = useApp((s) => s.level);
+  const { level: current, hasKey } = useApp();
   const [round, setRound] = useState<Round>();
+  const [canTalk, setCanTalk] = useState(false);
+  /** What the questions showed, once the conversation is next. */
+  const [tested, setTested] = useState<Check>();
   const [isOver, setIsOver] = useState(false);
+  const [isLeaving, setIsLeaving] = useState(false);
   useConfirmLeave(round !== undefined && !isOver);
 
-  async function start(level: Level) {
-    const tasks = checkTasks(level, await canListen());
-    setRound({ level, tasks, before: useApp.getState().answers.length });
+  async function begin() {
+    const canSpeak = await canListen();
+    const willTalk = canSpeak && hasKey && !weekly;
+    setCanTalk(willTalk);
+    // The conversation shows how well they speak.
+    start(weekly ? current : levels[0], canSpeak && !willTalk);
   }
 
-  function finish(level: Level, scores: Check["scores"]) {
+  const start = (level: Level, canSpeak: boolean) =>
+    setRound({
+      level,
+      tasks: checkTasks(level, canSpeak),
+      before: useApp.getState().answers.length,
+    });
+
+  /** Kept right away, so that leaving during the conversation loses nothing. */
+  function save(check: Check, level: Level) {
+    saveCheck(check);
+    if (weekly) return;
+    setLevel(level);
+    planAgain();
+  }
+
+  function leave() {
     setIsOver(true);
-    saveCheck({ at: Date.now(), level, scores });
-    if (!weekly) {
-      setLevel(level);
-      planAgain();
-    }
+    setIsLeaving(true);
   }
 
   // The streak goes on top of the plan, if this was the first exercise today.
   useEffect(() => {
-    if (!isOver) return;
+    if (!isLeaving) return;
     router.replace("/week");
-    if (round) finishExercise("exam");
-  }, [isOver, round]);
+    if (round && !tested) finishExercise("exam");
+  }, [isLeaving, round, tested]);
 
   const title = <Stack.Screen options={{ title: weekly ? tr("Weekly test") : tr("Level check") }} />;
+  if (tested) {
+    return (
+      <>
+        {title}
+        <TalkSession
+          level={placedLevel(tested)}
+          onMarked={({ level, percent }) => {
+            const spoken = { at: tested.at, level, scores: { speaking: percent } };
+            save(spoken, placedLevel(tested, level));
+            setIsOver(true);
+          }}
+          onSkip={leave}
+          title={(marks) =>
+            tr("Your level: {0}", placedLevel(tested, marks.level).toUpperCase())
+          }
+          end={<Button label={tr("See my plan for the week")} onPress={() => router.replace("/week")} />}
+        />
+      </>
+    );
+  }
   if (round) {
     const { level, tasks, before } = round;
     return (
@@ -74,8 +114,14 @@ export default function LevelCheck() {
             const answers = useApp.getState().answers.slice(before);
             const passed = (right.length / answers.length) * 100 >= passPercent;
             const harder = levelAfter(level);
-            if (passed && harder && !weekly) start(harder);
-            else finish(level, scoresOf(answers));
+            if (passed && harder && !weekly) {
+              return start(harder, tasks.some((t) => t.kind === "say"));
+            }
+            const check = { at: Date.now(), level, scores: scoresOf(answers) };
+            save(check, placedLevel(check));
+            if (!canTalk) return leave();
+            setTested(check);
+            finishExercise("exam");
           }}
         />
       </>
@@ -94,20 +140,28 @@ export default function LevelCheck() {
       ) : (
         <>
           <Text variant="headline" center>
-            {tr("Hi! I’m your tutor.")}
+            {tr("How good are you?")}
           </Text>
           <Text variant="large" center>
-            {tr("First I want to see how good you are. It starts easy and gets harder. If you don’t know something, just say so.")}
+            {tr("First a few questions. They start easy and get harder. If you don’t know something, just say so.")}
           </Text>
+          {hasKey && micWorks() && (
+            <Text variant="large" center>
+              {tr("Then we talk out loud for a few minutes, and you get your level.")}
+            </Text>
+          )}
         </>
       )}
       <Bottom>
-        <Button label={tr("Start")} onPress={() => start(weekly ? current : levels[0])} />
+        <Button label={tr("Start")} onPress={begin} />
         {!weekly && (
           <Button
             kind="outlined"
             label={tr("I’m a complete beginner")}
-            onPress={() => finish(levels[0], {})}
+            onPress={() => {
+              save({ at: Date.now(), level: levels[0], scores: {} }, levels[0]);
+              leave();
+            }}
           />
         )}
       </Bottom>

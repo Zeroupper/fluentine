@@ -10,6 +10,7 @@ import { reviewStates } from "../data/reviews";
 import { courseSetting, setCourseSetting } from "../data/settings";
 import { fixMistakes, useApp } from "./app";
 import { cardChoice, promptOf, sessionCards, wordChoice } from "./cards";
+import { goalsRecord, lessonSize } from "./goals";
 import { grammarRound } from "./lesson";
 import { currentWeek } from "./week";
 
@@ -20,6 +21,9 @@ const grammarQuestions = 2;
 const sentences = 2;
 const mistakesToRead = 30;
 const week = 7 * 24 * 60 * 60_000;
+
+/** As many as fit in the time the learner has. */
+const fit = (count: number) => Math.floor(count * lessonSize());
 
 /** The one lesson to do next. What the tutor wrote comes first, then the words
  * that went wrong or are due, and a few new ones. Without a tutor, grammar and
@@ -37,14 +41,14 @@ export function todayLesson(tutor?: TutorLesson): Task[] {
     .flatMap((part) => part.tasks)
     // The tutor covers the rest itself.
     .filter((t) => !tutor || t.kind === "word")
-    .slice(0, mistakes);
+    .slice(0, fit(mistakes));
   const fixed = new Set(fixes.map((t) => t.topic));
 
   const started = new Set(reviewStates(db).map(cardKey));
   const cards = sessionCards(cardChoice());
   const others = cards.filter((c) => !fixed.has(topics.word + cardKey(c)));
-  const due = others.filter((c) => started.has(cardKey(c))).slice(0, reviews);
-  const fresh = others.filter((c) => !started.has(cardKey(c))).slice(0, newWords);
+  const due = others.filter((c) => started.has(cardKey(c))).slice(0, fit(reviews));
+  const fresh = others.filter((c) => !started.has(cardKey(c))).slice(0, fit(newWords));
 
   const recall = (card: Card): WordTask => ({
     kind: "word",
@@ -71,7 +75,7 @@ export function todayLesson(tutor?: TutorLesson): Task[] {
           !right.has(`${topics.sentence + s.text} `),
       ),
   )
-    .slice(0, sentences)
+    .slice(0, fit(sentences))
     .map((s): Task => ({
       kind: "build",
       topic: topics.sentence + s.text,
@@ -87,7 +91,7 @@ export function todayLesson(tutor?: TutorLesson): Task[] {
     ...shuffle<Task>([
       ...fresh.map(recall),
       ...due.map(recall),
-      ...(!tutor && next ? grammarRound(next, grammarQuestions) : []),
+      ...(!tutor && next ? grammarRound(next, fit(grammarQuestions)) : []),
       ...(tutor ? [] : heard),
       // A fix that is also a card moves it on, or it would stay due.
       ...fixes.map((t) => ({
@@ -107,7 +111,7 @@ export async function writeLesson(): Promise<WrittenLesson> {
   const shown = mistakeToShow();
   const plan = currentWeek().review?.plan;
   const lesson = await tutorLesson(
-    studentRecord({ answers, mistakes, shown, level, plan }, Date.now()),
+    studentRecord({ answers, mistakes, shown, level, goals: goalsRecord(), plan }, Date.now()),
   );
   const fixes = [shown?.mistake, ...lesson.mistakes.map((i) => mistakes[i])].filter(
     (a) => a !== undefined,

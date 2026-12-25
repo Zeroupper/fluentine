@@ -35,13 +35,21 @@ export default function Practice() {
       {tile("speaking", tr("Say a sentence out loud."))}
       {hasKey ? (
         <>
+          <Tile
+            wide
+            icon="record-voice-over"
+            hue="teal"
+            title={tr("Conversation")}
+            about={tr("Talk with the tutor out loud, about real situations.")}
+            onPress={() => router.push("/talk")}
+          />
           {tile("rolePlay", tr("Talk in a real situation, word by word."))}
           {tile("writing", tr("Write in {0} and see what to fix.", language))}
           {tile("reading", tr("Read a short text at your level."))}
           {tile("listening", tr("Listen, then answer the questions."))}
         </>
       ) : (
-        <AddKey about={tr("Opens role-play, writing, reading, listening and exams")} />
+        <AddKey about={tr("Opens conversations, role-play, writing, reading, listening and exams")} />
       )}
     </Screen>
   );

@@ -2,6 +2,7 @@ import { Stack, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { AddKey } from "../components/add-key";
+import { GoalsCard } from "../components/goals-card";
 import { ImprovementCard, LevelAdvice } from "../components/improvement-card";
 import { Mascot } from "../components/mascot";
 import { skillHues, skillIcons, skillLabel } from "../components/skills";
@@ -74,6 +75,7 @@ export default function WeekPlan() {
           <Button kind="outlined" label={tr("Try again")} onPress={write} />
         </>
       )}
+      <GoalsCard />
       <LevelAdvice />
       {about?.map(({ title, text }) => (
         <Card key={title} style={{ gap: 6 }}>

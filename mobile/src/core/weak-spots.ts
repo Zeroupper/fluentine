@@ -62,7 +62,7 @@ export const sentenceMistakes = (answers: Answer[], since: number): Answer[] =>
       !a.fixedAt &&
       a.given !== "" &&
       a.at > since &&
-      (a.skill === "writing" || a.skill === "exam") &&
+      (a.skill === "writing" || a.skill === "exam" || a.topic === "talk") &&
       // Without the text they ask about, these say nothing.
       a.topic !== "exam:reading" &&
       a.topic !== "exam:listening",

@@ -103,13 +103,15 @@ type Student = {
   /** The one the home page brought up. */
   shown?: Quote;
   level: Level;
+  /** Why they learn, and how much time they have. */
+  goals?: string;
   /** What the tutor planned for this week. */
   plan?: string;
 };
 
 /** How the learner has been doing, for the tutor to read. */
 export function studentRecord(
-  { answers, mistakes, shown, level, plan }: Student,
+  { answers, mistakes, shown, level, goals, plan }: Student,
   now: number,
 ): string {
   const lines = (title: string, items: string[]) =>
@@ -133,6 +135,7 @@ export function studentRecord(
 
   return [
     `Level: ${level.toUpperCase()}`,
+    goals ?? "",
     plan ? `Your plan with the student for this week: ${plan}` : "",
     shown ? `Mistake the student was just shown: ${shown.given} | Correct: ${shown.correct}` : "",
     lines("Right on the first try, last 30 days", scores),

@@ -8,6 +8,7 @@ import { courseSetting, setCourseSetting } from "../data/settings";
 import { micWorks } from "../device/microphone";
 import { useApp } from "./app";
 import { allChecks } from "./checks";
+import { goalsRecord } from "./goals";
 
 const mistakesToRead = 30;
 /** The AI writes the exercises for these. */
@@ -66,7 +67,7 @@ export function learnerRecord(now = Date.now()): string {
   const mistakes = openMistakes(answers).slice(0, mistakesToRead);
   const { doneBefore } = currentWeek(now);
   return [
-    studentRecord({ answers, mistakes, level }, now),
+    studentRecord({ answers, mistakes, level, goals: goalsRecord() }, now),
     checksRecord(allChecks(), now),
     doneBefore === undefined ? "" : `Days of last week's plan that were done: ${doneBefore}/7`,
   ]

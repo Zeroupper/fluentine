@@ -9,8 +9,8 @@ export const SetupCard = () => (
   <Card style={{ gap: 12 }}>
     <Text variant="heading">{tr("Get the most out of your tutor")}</Text>
     <Text>
-      {tr("Show it how good you are. Then it plans every week for you, and you can see how you get better.")}
+      {tr("Tell it why you learn and show it how good you are. Then it plans every week for you, and you can see how you get better.")}
     </Text>
-    <Button label={tr("Set up my tutor")} onPress={() => router.push("/level-check")} />
+    <Button label={tr("Set up my tutor")} onPress={() => router.push({ pathname: "/goals", params: { setup: "1" } })} />
   </Card>
 );

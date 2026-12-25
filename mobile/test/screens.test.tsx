@@ -5,6 +5,7 @@ import { act } from "react";
 import { readFileSync } from "node:fs";
 import { courses } from "../src/courses";
 import { markExam, writeExam } from "../src/ai/exam";
+import { answerTalk, markTalk } from "../src/ai/talk";
 import { SentenceBuilder } from "../src/components/sentence-builder";
 import { TaskRunner } from "../src/components/task-runner";
 import { promptFor } from "../src/core/prompt";
@@ -12,11 +13,13 @@ import type { Task } from "../src/core/task";
 import { reviewStates } from "../src/data/reviews";
 import { saveExam } from "../src/data/settings";
 import { playVerdict } from "../src/device/sounds";
+import { canListen, listen } from "../src/device/microphone";
 import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
 import { logAnswer, restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
 import { allChecks } from "../src/state/checks";
+import { goals, saveGoals } from "../src/state/goals";
 import { currentWeek, writeReview } from "../src/state/week";
 import { finishLesson, writeLesson } from "../src/state/today";
 
@@ -31,9 +34,33 @@ jest.mock("../src/device/speech", () => ({
 }));
 jest.mock("../src/device/sounds", () => ({ playVerdict: jest.fn() }));
 jest.mock("../src/device/microphone", () => ({
-  canListen: async () => false,
+  canListen: jest.fn(async () => false),
   micWorks: () => true,
   listen: jest.fn(),
+}));
+jest.mock("../src/ai/talk", () => ({
+  startTalk: jest.fn(async () => ({
+    title: "At the café",
+    situation: "You are in a café.",
+    role: "a waitress",
+    opening: "Hi. What can I get for you?",
+  })),
+  answerTalk: jest.fn(async () => ({ say: "Here you are. Goodbye!", isOver: true })),
+  markTalk: jest.fn(async () => ({
+    level: "a2",
+    percent: 60,
+    summary: "You got your coffee.",
+    good: "You were polite.",
+    focus: "Articles.",
+    mistakes: [
+      {
+        question: "Hi. What can I get for you?",
+        said: "i want coffee",
+        better: "I want a coffee",
+        why: "A coffee is one cup.",
+      },
+    ],
+  })),
 }));
 jest.mock("../src/ai/exam", () => ({ writeExam: jest.fn(), markExam: jest.fn() }));
 jest.mock("../src/ai/tutor", () => ({
@@ -96,6 +123,8 @@ const routes = [
   "/streak",
   "/week",
   "/level-check",
+  "/goals",
+  "/talk",
 ];
 
 describe.each(courses.map((c) => c.id))("%s", (id) => {
@@ -398,6 +427,46 @@ describe("someone new", () => {
   const press = (label: string) =>
     act(async () => fireEvent.press(screen.getAllByText(tr(label)).at(-1)!));
 
+  const setUp = async () => {
+    await open("/");
+    await press("Set up my tutor");
+    expect(screen).toHavePathname("/goals");
+    await press("Travel");
+    await press("Next");
+    expect(screen).toHavePathname("/goals"); // Not without the time.
+    await press("{0} minutes".replace("{0}", "10"));
+    await press("Next");
+    expect(screen).toHavePathname("/level-check");
+  };
+  const failAll = async () => {
+    while (screen.queryByText(tr("I don't know"))) {
+      await press("I don't know");
+      await press("Next");
+    }
+  };
+  /** The learner says `said` each time the microphone goes on. */
+  const talking = (said: string) => {
+    jest.mocked(canListen).mockResolvedValue(true);
+    jest.mocked(speak).mockImplementation((_, options) => void setTimeout(() => options?.onDone?.()));
+    jest.mocked(listen).mockImplementation((_, { onHeard, onEnd }) => {
+      setTimeout(() => {
+        if (said) onHeard([said]);
+        onEnd();
+      });
+      return { stop: jest.fn(), cancel: jest.fn() };
+    });
+  };
+  /** In steps, as what follows a change only happens after it is on the screen. */
+  const wait = async (ms: number) => {
+    for (let i = 0; i < 20; i++) await act(() => jest.advanceTimersByTimeAsync(ms / 20));
+  };
+
+  afterEach(() => {
+    jest.mocked(canListen).mockResolvedValue(false);
+    jest.mocked(speak).mockReset();
+    jest.mocked(listen).mockReset();
+  });
+
   beforeEach(() => {
     switchCourse(english);
     for (const table of ["settings", "answer_log", "review_log", "review_state"]) {
@@ -407,15 +476,11 @@ describe("someone new", () => {
   });
 
   test("is asked how good they are, and gets a plan", async () => {
-    await open("/");
-    await press("Set up my tutor");
-    expect(screen).toHavePathname("/level-check");
+    await setUp();
+    expect(goals()).toMatchObject({ why: ["Travel"], minutes: 10 });
     await press("Start");
     const { answers } = useApp.getState();
-    while (screen.queryByText(tr("I don't know"))) {
-      await press("I don't know");
-      await press("Next");
-    }
+    await failAll();
     // A miss is not asked again, and nothing harder follows.
     expect(useApp.getState().answers.length - answers.length).toBe(8);
     expect(useApp.getState().level).toBe("a1");
@@ -428,6 +493,117 @@ describe("someone new", () => {
     expect(currentWeek()).toMatchObject({ seen: true, review: { summary: "A good week." } });
     act(() => router.back());
     expect(screen).toHavePathname("/");
+  });
+
+  test("ends the setup with a conversation that gives the level", async () => {
+    await setUp();
+    talking("i want coffee");
+    await press("Start");
+    await failAll();
+    act(() => router.back()); // The streak is on top.
+    expect(screen.getByText("You are in a café.")).toBeTruthy();
+    await press("Start talking");
+    await wait(100);
+    // The partner said goodbye, so it was marked.
+    expect(jest.mocked(answerTalk).mock.lastCall?.[1]).toEqual([
+      { by: "partner", text: "Hi. What can I get for you?" },
+      { by: "learner", text: "i want coffee" },
+    ]);
+    expect(jest.mocked(markTalk).mock.lastCall?.[2]).toContain("Learns for: travel");
+    expect(screen.getByText(tr("Your level: {0}", "A2"))).toBeTruthy();
+    expect(screen.getByText("You got your coffee.")).toBeTruthy();
+    expect(screen.getByText("A coffee is one cup.")).toBeTruthy();
+    expect(useApp.getState().level).toBe("a2");
+    expect(allChecks().map((c) => c.scores)).toEqual([
+      { words: 0, grammar: 0, listening: 0 },
+      { speaking: 60 },
+    ]);
+    expect(useApp.getState().answers.at(-1)).toMatchObject({ topic: "talk", right: false });
+    await press("See my plan for the week");
+    expect(screen).toHavePathname("/week");
+  });
+
+  test("who says nothing gets no marks", async () => {
+    talking("");
+    jest.mocked(markTalk).mockClear();
+    await open("/talk");
+    await press("Surprise me");
+    await press("Start talking");
+    await wait(100);
+    // It waits for a tap after a few silences.
+    expect(listen).toHaveBeenCalledTimes(3);
+    await press("End the conversation");
+    expect(markTalk).not.toHaveBeenCalled();
+    expect(screen.getByText(tr("Pick a scene"))).toBeTruthy();
+  });
+
+  test("a talk goes on after a replay, and ends when the time is up", async () => {
+    talking("i want coffee");
+    jest.mocked(speak).mockImplementation(() => {}); // Stopped, or still speaking.
+    await open("/talk");
+    await press("Surprise me");
+    await press("Start talking");
+    expect(listen).not.toHaveBeenCalled();
+    talking("i want coffee");
+    jest.mocked(answerTalk).mockResolvedValue({ say: "And to drink?", isOver: false });
+    await act(async () => fireEvent.press(screen.getByLabelText(tr("Listen"))));
+    await wait(10);
+    expect(listen).toHaveBeenCalled();
+    jest.mocked(markTalk).mockClear();
+    talking("");
+    await wait(100);
+    expect(markTalk).not.toHaveBeenCalled();
+    await wait(181_000);
+    expect(markTalk).toHaveBeenCalledTimes(1);
+    // The streak is on top.
+    expect(screen.getByText("You got your coffee.", { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  test("a talk whose last answer fails is still marked", async () => {
+    talking("i want coffee");
+    jest.mocked(answerTalk).mockImplementationOnce(async () => {
+      await new Promise((done) => setTimeout(done, 200_000));
+      throw new Error("offline");
+    });
+    jest.mocked(markTalk).mockClear();
+    await open("/talk");
+    await press("Surprise me");
+    await press("Start talking");
+    await wait(100);
+    await wait(190_000);
+    expect(markTalk).not.toHaveBeenCalled();
+    await wait(20_000);
+    expect(markTalk).toHaveBeenCalledTimes(1);
+  });
+
+  test("ending a talk keeps what was just said", async () => {
+    talking("");
+    jest.mocked(listen).mockImplementation((_, { onHeard }) => {
+      setTimeout(() => onHeard(["a tea please"]));
+      return { stop: jest.fn(), cancel: jest.fn() };
+    });
+    await open("/talk");
+    await press("Surprise me");
+    await press("Start talking");
+    await wait(100);
+    await press("End the conversation");
+    expect(jest.mocked(markTalk).mock.lastCall?.[1].at(-1)).toEqual({
+      by: "learner",
+      text: "a tea please",
+    });
+  });
+
+  test("is asked again after four weeks what they learn for", async () => {
+    saveGoals({ why: ["Work"], minutes: 5 });
+    await open("/week");
+    expect(screen.queryByText(tr("Is this still right?"))).toBeNull();
+    const later = Date.now() + 29 * 24 * 60 * 60_000;
+    const clock = jest.spyOn(Date, "now").mockReturnValue(later);
+    await open("/week");
+    await press("Yes, still right");
+    expect(screen.queryByText(tr("Is this still right?"))).toBeNull();
+    expect(goals()).toEqual({ why: ["Work"], minutes: 5, at: later });
+    clock.mockRestore();
   });
 
   test("can learn without setting up the tutor", async () => {
@@ -447,8 +623,7 @@ describe("someone new", () => {
   });
 
   test("can say they are a beginner", async () => {
-    await open("/");
-    await press("Set up my tutor");
+    await setUp();
     await press("I’m a complete beginner");
     expect(allChecks()).toEqual([expect.objectContaining({ level: "a1", scores: {} })]);
     // Saying so is no exercise.

@@ -115,12 +115,23 @@ export function checksRecord(checks: Check[], now: number): string {
   ].join("\n");
 }
 
+/** The level to learn at: where the questions got hard, or the one before if they
+ * were far too hard. A conversation counts as much as they do. */
+export function placedLevel({ level, scores }: Check, spoken?: Level): Level {
+  const isTooHard = mean(Object.values(scores)) < tooHardPercent;
+  const tested = isTooHard ? (levelBefore(level) ?? level) : level;
+  if (!spoken) return tested;
+  return levels[Math.round((levels.indexOf(tested) + levels.indexOf(spoken)) / 2)];
+}
+
 /** The level to change to after the latest test, if any. The first check has
- * already set the level. */
+ * already set the level, and so has one with a conversation, which is kept as two
+ * of the same time. */
 export function betterLevel(checks: Check[], level: Level): Level | undefined {
   const latest = checks.at(-1);
   const percents = Object.values(latest?.scores ?? {});
-  if (checks.length < 2 || latest?.level !== level || percents.length === 0) return undefined;
+  if (checks.length < 2 || checks.at(-2)?.at === latest?.at) return undefined;
+  if (latest?.level !== level || percents.length === 0) return undefined;
   const average = mean(percents);
   if (average >= tooEasyPercent) return levelAfter(level);
   if (average < tooHardPercent) return levelBefore(level);
