@@ -15,7 +15,7 @@ class LearnApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeChoice>();
     return MaterialApp(
-      title: 'Learn English',
+      title: 'OpenFluent',
       theme: theme.light,
       darkTheme: theme.dark,
       themeMode: ThemeMode.system,

@@ -23,12 +23,17 @@ Because CEFR-J, wordfreq and Wiktionary are all CC BY-SA 4.0, the derived
 Authored for this project from the standard A1–B1 English grammar syllabus;
 explanations in Hungarian, examples in English. Original content.
 
+## Music and animations
+
+The files in `assets/audio/` and `assets/animations/` are third-party works.
+They are **not** covered by the project's MIT license and remain the property
+of their owners.
+
 ## Runtime services
 
 - **Text-to-speech** — the device's platform TTS engine via `flutter_tts`.
 - **AI sentence evaluation & reading generation** — OpenRouter (OpenAI-compatible
-  API), using a user-supplied API key set in Settings or at build time via
-  `--dart-define=OPENROUTER_API_KEY`.
+  API), using the user's own API key set in Settings.
 
 ## Rebuilding vocabulary.json
 
