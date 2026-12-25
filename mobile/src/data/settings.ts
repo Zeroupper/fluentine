@@ -13,6 +13,7 @@ type CourseSetting =
   | "card_levels"
   | "speaking_progress"
   | "speaking_best"
+  | "last_lesson"
   | "sentences_fixed_at";
 
 export const defaultModel = "openai/gpt-6-luna";

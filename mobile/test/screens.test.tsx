@@ -27,6 +27,24 @@ jest.mock("../src/device/speech", () => ({
 jest.mock("../src/device/sounds", () => ({ playVerdict: jest.fn() }));
 jest.mock("../src/device/microphone", () => ({ canListen: async () => false, listen: jest.fn() }));
 jest.mock("../src/ai/exam", () => ({ writeExam: jest.fn(), markExam: jest.fn() }));
+jest.mock("../src/ai/tutor", () => ({
+  tutorLesson: async () => ({
+    message: "You keep leaving out “to”.",
+    title: "Verbs with to",
+    about: "I want to go.",
+    tasks: [
+      {
+        kind: "choice",
+        topic: "tutor:Verbs with to",
+        item: "",
+        question: "I want ___ go.",
+        options: ["to", "for", "at"],
+        correctIndex: 0,
+        explanation: "want to",
+      },
+    ],
+  }),
+}));
 jest.mock("expo-secure-store", () => ({
   getItem: () => "sk-or-test",
   setItem: jest.fn(),
@@ -43,6 +61,7 @@ const routes = [
   "/grammar",
   "/practice",
   "/lesson",
+  "/today",
   "/progress",
   "/speaking",
   "/role-play",
@@ -82,6 +101,14 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     await open("/");
     await act(async () => fireEvent.press(screen.getByLabelText(tr("Study buddy"))));
     expect(screen.getByText(tr("Hihi, that tickles!"))).toBeTruthy();
+  });
+
+  test("one tap on home starts the lesson", async () => {
+    await open("/");
+    await act(async () => fireEvent.press(screen.getByText(tr("Start lesson"))));
+    expect(screen.getByText("You keep leaving out “to”.")).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByText(tr("Practise"))));
+    expect(screen.getByText("I want ___ go.")).toBeTruthy();
   });
 
   test("a grammar lesson can be practised", async () => {

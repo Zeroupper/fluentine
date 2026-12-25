@@ -1,8 +1,9 @@
 import { router } from "expo-router";
+import type { Grade } from "../core/check-answer";
 import { levels, type Level } from "../core/level";
 import { buildSession, cardKey, type Card } from "../core/session";
-import { directionOf, type Direction } from "../core/srs";
-import { reviewStates } from "../data/reviews";
+import { applyReview, directionOf, newState, quality, type Direction } from "../core/srs";
+import { reviewStates, saveReview } from "../data/reviews";
 import { appSetting, courseSetting, setCourseSetting } from "../data/settings";
 import { toast } from "../device/dialogs";
 import { tr } from "../languages/tr";
@@ -45,6 +46,17 @@ export function sessionCards(choice: CardChoice): Card[] {
     size: sessionSize(),
     now: Date.now(),
   });
+}
+
+const qualities = { correct: quality.correct, almost: quality.accentOnly, wrong: quality.wrong };
+
+/** Schedules the card by how the first answer to it went. */
+export function saveFirstTry(card: Card, grade: Grade) {
+  const { db } = useApp.getState();
+  const state =
+    reviewStates(db).find((s) => cardKey(s) === cardKey(card)) ??
+    newState(card.wordId, card.direction);
+  saveReview(db, applyReview(state, qualities[grade], Date.now()), qualities[grade]);
 }
 
 export function startCards(choice: CardChoice) {

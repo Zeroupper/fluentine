@@ -4,16 +4,15 @@ import { View } from "react-native";
 import { useConfirmLeave } from "../components/confirm";
 import { WordFeedback, WordQuestion } from "../components/word-question";
 import { topics } from "../core/answers";
-import { checkAnswer, type Grade } from "../core/check-answer";
+import { checkAnswer } from "../core/check-answer";
 import { promptFor } from "../core/prompt";
 import { cardKey, type Card as StudyCard } from "../core/session";
-import { applyReview, newState, quality } from "../core/srs";
 import { answerCard, nextCard, startStudy, type Study } from "../core/study";
-import { missCounts, reviewStates, saveReview } from "../data/reviews";
+import { missCounts } from "../data/reviews";
 import { praise, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
-import { readCards } from "../state/cards";
+import { readCards, saveFirstTry } from "../state/cards";
 import { finishExercise } from "../state/exercise";
 import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
@@ -27,16 +26,6 @@ const ask = (card: StudyCard) => {
   const { book, course } = useApp.getState();
   return promptFor(book.byId(card.wordId)!, card.direction, { course, book });
 };
-
-const qualities = { correct: quality.correct, almost: quality.accentOnly, wrong: quality.wrong };
-
-function saveFirstTry(card: StudyCard, grade: Grade) {
-  const { db } = useApp.getState();
-  const state =
-    reviewStates(db).find((s) => cardKey(s) === cardKey(card)) ??
-    newState(card.wordId, card.direction);
-  saveReview(db, applyReview(state, qualities[grade], Date.now()), qualities[grade]);
-}
 
 export default function StudyScreen() {
   const { cards } = useLocalSearchParams<{ cards: string }>();
@@ -144,7 +133,8 @@ function Summary({ study: { total, missed }, before, onAgain }: SummaryProps) {
   const learned = now.learned - before.learned;
   const mastered = now.mastered - before.mastered;
   const notes = [
-    learned > 0 && (learned === 1 ? tr("1 new word learned") : tr("{0} new words learned", learned)),
+    learned > 0 &&
+      (learned === 1 ? tr("1 new word learned") : tr("{0} new words learned", learned)),
     mastered > 0 && tr("{0} mastered", mastered),
     now.due > 0 && (now.due === 1 ? tr("1 card still due") : tr("{0} cards still due", now.due)),
   ].filter((n) => n !== false);

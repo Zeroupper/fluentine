@@ -1,13 +1,17 @@
 import type { GrammarLesson } from "../courses";
 import { topics } from "./answers";
 import type { Prompt } from "./prompt";
+import type { Card } from "./session";
 import { shuffle } from "./shuffle";
 
-/** What a wrong answer is logged under. */
-type Logged = { topic: string; item: string };
+/** What a wrong answer is logged under, and the card the first answer counts
+ * for. */
+type Logged = { topic: string; item: string; card?: Card };
 
 export type ChoiceTask = Logged & {
   kind: "choice";
+  /** Says what to do, where the question doesn't. */
+  instruction?: string;
   question: string;
   options: string[];
   correctIndex: number;

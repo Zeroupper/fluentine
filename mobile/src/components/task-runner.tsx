@@ -7,6 +7,7 @@ import { sentenceTiles, type BuildTask, type ChoiceTask, type Task } from "../co
 import { praise, speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
+import { saveFirstTry } from "../state/cards";
 import { Button } from "../ui/button";
 import { Fill, Row } from "../ui/card";
 import { FeedbackCard } from "../ui/feedback";
@@ -50,7 +51,8 @@ export function TaskRunner({ skill, tasks, onDone }: Props) {
     } else if (!isRepeat) {
       setQueue([...queue, task]);
     }
-    const { topic, item } = task;
+    const { topic, item, card } = task;
+    if (card && !isRepeat) saveFirstTry(card, grade);
     logAnswer({ skill, topic, item, note, ...given, right: isRight, firstTry: !isRepeat });
   }
 
@@ -119,6 +121,7 @@ function Choice({ task, result, onAnswer, onNext }: TaskProps<ChoiceTask>) {
   const { question, options, correctIndex, explanation } = task;
   return (
     <>
+      {task.instruction && <Words variant="large">{task.instruction}</Words>}
       <ChoiceQuestion
         question={question}
         options={options}

@@ -1,35 +1,45 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { AppState, View } from "react-native";
+import { AddKey } from "../../components/add-key";
 import { Buddy } from "../../components/buddy";
 import { LevelProgress } from "../../components/level-progress";
-import { skillHues, skillIcons, skillLabel } from "../../components/skills";
 import { topics } from "../../core/answers";
-import { weekday, weekStart } from "../../core/days";
-import type { LessonPart } from "../../core/lesson";
-import { findWeakSpots } from "../../core/weak-spots";
+import { dayOf } from "../../core/days";
 import { tr } from "../../languages/tr";
 import { refreshProgress, useApp } from "../../state/app";
-import { cardChoice, sessionCards, startCards } from "../../state/cards";
-import { personalLesson } from "../../state/lesson";
+import { lastLesson, mistakeToShow, todayLesson } from "../../state/today";
 import { Button } from "../../ui/button";
-import { Card, Row } from "../../ui/card";
-import { Icon } from "../../ui/icon";
-import { Screen } from "../../ui/screen";
+import { Card, Fill, Row } from "../../ui/card";
+import { Bottom, Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
-import { raised, useTheme } from "../../ui/theme";
-import { Tile, TilePair } from "../../ui/tile";
+import { useTheme } from "../../ui/theme";
 
-const next = () => ({ cards: sessionCards(cardChoice()).length, lesson: personalLesson() });
+const secondsPerTask = 20;
+const tutorTasks = 7;
+const unwritten = { message: "", title: "", about: "", tasks: [] };
 
+function read() {
+  const tutored = useApp.getState().hasKey;
+  const lesson = todayLesson(tutored ? unwritten : undefined);
+  return {
+    lesson,
+    size: lesson.tasks.length + (tutored ? tutorTasks : 0),
+    last: lastLesson(),
+    mistake: mistakeToShow(tutored ? undefined : lesson.tasks),
+  };
+}
+
+/** One thing to do, and why it is this learner's. */
 export default function Home() {
-  const [{ cards, lesson }, setNext] = useState(next);
+  const [{ lesson, size, last, mistake }, setNext] = useState(read);
+  const hasKey = useApp((s) => s.hasKey);
   // The day may have changed since, and with it what is due.
   useFocusEffect(
     useCallback(() => {
       const refresh = () => {
         refreshProgress();
-        setNext(next());
+        setNext(read());
       };
       refresh();
       const opened = AppState.addEventListener("change", (state) => {
@@ -38,161 +48,81 @@ export default function Home() {
       return () => opened.remove();
     }, []),
   );
+  const done = last !== undefined && dayOf(last.endedAt) === dayOf(Date.now());
+  const grammar = lesson.tasks.some(
+    (t) => t.topic.startsWith(topics.grammar) || t.topic.startsWith(topics.sentence),
+  );
+  const steps = [
+    hasKey && (mistake ? tr("The rule behind your mistake") : tr("The rule you need most")),
+    hasKey && tr("Practice written for you"),
+    !hasKey && lesson.mistakes > 0 && tr("Mistakes to fix: {0}", lesson.mistakes),
+    !hasKey && grammar && tr("Grammar and sentences"),
+    lesson.newWords > 0 && tr("New words: {0}", lesson.newWords),
+    lesson.reviews > 0 && tr("Words to review: {0}", lesson.reviews),
+  ].filter((step) => typeof step === "string");
   return (
     <Screen>
-      <Buddy />
-      <TodayCard cards={cards} />
-      <Tiles lesson={lesson} />
+      <Buddy
+        news={
+          !done && mistake
+            ? tr(
+                "You answered “{0}”. Right is “{1}”. Let’s fix that!",
+                mistake.given,
+                mistake.correct,
+              )
+            : undefined
+        }
+      />
+      <Card style={{ gap: 12 }}>
+        <Text variant="headline">{done ? tr("Today is done!") : tr("Today’s lesson")}</Text>
+        {steps.map((step, i) => (
+          <Step key={step} number={i + 1} text={step} />
+        ))}
+        <Text variant="small">{tr("About {0} min", Math.ceil((size * secondsPerTask) / 60))}</Text>
+      </Card>
+      {!hasKey && <AddKey about={tr("Your lessons are then written from your own mistakes")} />}
       <Card style={{ gap: 10 }}>
+        {last && (
+          <Text>
+            {last.title
+              ? tr("Last lesson, {0}: {1} of {2} right", last.title, last.right, last.total)
+              : tr("Last lesson: {0} of {1} right", last.right, last.total)}
+          </Text>
+        )}
         <Text variant="label">{tr("Words learned")}</Text>
         <LevelProgress />
       </Card>
+      <Bottom>
+        <Button
+          label={done ? tr("One more lesson") : tr("Start lesson")}
+          onPress={() => router.push("/today")}
+        />
+      </Bottom>
     </Screen>
   );
 }
 
-const secondsPerCard = 15;
-
-/** The streak, and the one thing to do now. */
-function TodayCard({ cards }: { cards: number }) {
+function Step({ number, text }: { number: number; text: string }) {
   const { primary, onPrimary } = useTheme();
-  const { streak, exercisesToday } = useApp((s) => s.stats);
-  const title =
-    exercisesToday > 0
-      ? tr("Today is done!")
-      : streak > 0
-        ? tr("Keep the fire going!")
-        : tr("Light the fire!");
   return (
-    <Card color={primary} style={[{ gap: 4 }, raised({ color: primary })]}>
-      <Text variant="headline" color={onPrimary}>
-        {title}
-      </Text>
-      <Text weight={800} color={onPrimary}>
-        {cards > 0
-          ? tr("{0} cards, about {1} min", cards, Math.ceil((cards * secondsPerCard) / 60))
-          : tr("No cards to practise with these settings.")}
-      </Text>
-      <Week />
-      {cards > 0 ? (
-        <Button
-          kind="white"
-          label={exercisesToday > 0 ? tr("One more round") : tr("Let’s go")}
-          onPress={() => startCards(cardChoice())}
-        />
-      ) : (
-        <Button
-          kind="white"
-          label={tr("Choose cards")}
-          onPress={() => router.push("/vocabulary")}
-        />
-      )}
-    </Card>
-  );
-}
-
-/** Monday to Sunday, with a tick on every day something was finished. */
-function Week() {
-  const { primary, onPrimary } = useTheme();
-  const activeDays = useApp((s) => s.stats.activeDays);
-  const monday = weekStart(Date.now());
-  const today = weekday(Date.now());
-  return (
-    <Row gap={0} style={{ justifyContent: "space-between", marginVertical: 14 }}>
-      {tr("M T W T F S S")
-        .split(" ")
-        .map((letter, i) => {
-          const done = activeDays.some((d) => weekStart(d) === monday && weekday(d) === i);
-          return (
-            <View key={i} style={{ alignItems: "center", gap: 4 }}>
-              <View
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 17,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderWidth: i === today ? 3 : 0,
-                  borderColor: onPrimary,
-                  backgroundColor: done ? onPrimary : `${onPrimary}26`,
-                }}
-              >
-                {done && <Icon name="check" size={20} color={primary} />}
-              </View>
-              <Text variant="small" weight={800} color={onPrimary}>
-                {letter}
-              </Text>
-            </View>
-          );
-        })}
+    <Row>
+      <View
+        style={{
+          width: 28,
+          height: 28,
+          borderRadius: 14,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: primary,
+        }}
+      >
+        <Text variant="small" weight={900} color={onPrimary}>
+          {number}
+        </Text>
+      </View>
+      <Fill>
+        <Text weight={800}>{text}</Text>
+      </Fill>
     </Row>
-  );
-}
-
-function Tiles({ lesson }: { lesson: LessonPart[] }) {
-  const hasKey = useApp((s) => s.hasKey);
-  const needsKey = tr("Needs your key");
-  return (
-    <View style={{ gap: 14 }}>
-      <TilePair>
-        {lesson.length > 0 ? (
-          <Tile
-            icon="auto-fix-high"
-            hue="coral"
-            title={tr("Fix mistakes")}
-            about={lesson.map((part) => part.title).join(", ")}
-            onPress={() => router.push("/lesson")}
-          />
-        ) : (
-          <Tile
-            icon={skillIcons.reading}
-            hue="coral"
-            title={skillLabel("reading")}
-            about={hasKey ? tr("A short text") : needsKey}
-            onPress={() => router.push(hasKey ? "/reading" : "/api-key")}
-          />
-        )}
-        <GrammarTile />
-      </TilePair>
-      <TilePair>
-        <Tile
-          icon={skillIcons.speaking}
-          hue={skillHues.speaking}
-          title={skillLabel("speaking")}
-          about={tr("Say a sentence")}
-          onPress={() => router.push("/speaking")}
-        />
-        <Tile
-          icon={skillIcons.rolePlay}
-          hue={skillHues.rolePlay}
-          title={skillLabel("rolePlay")}
-          about={hasKey ? tr("Pick a scene") : needsKey}
-          onPress={() => router.push(hasKey ? "/role-play" : "/api-key")}
-        />
-      </TilePair>
-    </View>
-  );
-}
-
-/** The first lesson that is not done yet, or else the one that needs it most. */
-function GrammarTile() {
-  const { grammar, finishedLessons, answers } = useApp();
-  const lesson =
-    grammar.find((l) => !finishedLessons.has(l.id)) ??
-    findWeakSpots(answers, Date.now())
-      .map((spot) => grammar.find((l) => topics.grammar + l.id === spot.topic))
-      .find((l) => l !== undefined);
-  return (
-    <Tile
-      icon={skillIcons.grammar}
-      hue={skillHues.grammar}
-      title={skillLabel("grammar")}
-      about={lesson?.title ?? tr("All lessons done")}
-      onPress={() =>
-        lesson
-          ? router.push({ pathname: "/grammar/[id]", params: { id: lesson.id } })
-          : router.navigate("/grammar")
-      }
-    />
   );
 }

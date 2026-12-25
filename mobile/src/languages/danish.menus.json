@@ -339,5 +339,22 @@
   "{0} days without you. I missed you!": "{0} dage uden dig. Jeg har savnet dig!",
   "Good night! See you tomorrow.": "Godnat! Vi ses i morgen.",
   "Still up? One round, then bed.": "Er du stadig oppe? En runde, og så i seng.",
-  "Backup": "Sikkerhedskopi"
+  "Backup": "Sikkerhedskopi",
+  "Today’s lesson": "Dagens lektion",
+  "Mistakes to fix: {0}": "Fejl at rette: {0}",
+  "New words: {0}": "Nye ord: {0}",
+  "Words to review: {0}": "Ord at repetere: {0}",
+  "About {0} min": "Cirka {0} min",
+  "One more lesson": "En lektion mere",
+  "Start lesson": "Start lektionen",
+  "Practise without the tutor": "Øv uden læreren",
+  "Your tutor is looking at your answers…": "Din lærer ser på dine svar…",
+  "Your lessons are then written from your own mistakes": "Så skrives dine lektioner ud fra dine egne fejl",
+  "You answered “{0}”. Right is “{1}”. Let’s fix that!": "Du svarede “{0}”. Det rigtige er “{1}”. Lad os rette det!",
+  "The rule behind your mistake": "Reglen bag din fejl",
+  "The rule you need most": "Den regel, du mest har brug for",
+  "Practice written for you": "Øvelser skrevet til dig",
+  "Grammar and sentences": "Grammatik og sætninger",
+  "Last lesson, {0}: {1} of {2} right": "Sidste lektion, {0}: {1} af {2} rigtige",
+  "Last lesson: {0} of {1} right": "Sidste lektion: {0} af {1} rigtige"
 }

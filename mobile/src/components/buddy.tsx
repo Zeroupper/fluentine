@@ -38,8 +38,9 @@ function words(mood: Mood, { activeDays, streak }: Stats, now: number): string {
 const size = 144;
 const pettedMs = 3000;
 
-/** The mascot, standing on the card below. Petting it cheers it up. */
-export function Buddy() {
+/** The mascot, standing on the card below. Petting it cheers it up. `news`
+ * replaces its everyday greeting. */
+export function Buddy({ news }: { news?: string }) {
   const { card } = useTheme();
   const stats = useApp((s) => s.stats);
   const playing = useIsFocused();
@@ -83,7 +84,7 @@ export function Buddy() {
         />
         <View style={{ flexShrink: 1, backgroundColor: card, borderRadius: 22, padding: 14 }}>
           <Text weight={800}>
-            {pets > 0 ? tr("Hihi, that tickles!") : words(mood, stats, now)}
+            {pets > 0 ? tr("Hihi, that tickles!") : news || words(mood, stats, now)}
           </Text>
         </View>
       </View>
