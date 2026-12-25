@@ -12,7 +12,10 @@ export function speak(
   { rate = speeds.normal, onDone }: { rate?: number; onDone?: () => void } = {},
 ) {
   Speech.stop();
-  Speech.speak(text, { language: currentCourse().target.locale, rate, onDone, onError: onDone });
+  // Without the region: on Android expo-speech takes "en" but not "en-US", and
+  // then uses the voice of the phone's own language.
+  const [language] = currentCourse().target.locale.split("-");
+  Speech.speak(text, { language, rate, onDone, onError: onDone });
 }
 
 export const stopSpeaking = () => void Speech.stop();
