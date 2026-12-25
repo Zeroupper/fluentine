@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { ConfirmSheet } from "../components/confirm";
 import { WordSheet } from "../components/words";
 import { scheduleReminders } from "../device/reminders";
+import { useLiveUpdates } from "../device/updates";
 import { useApp } from "../state/app";
 import { useHeaderStyle } from "../ui/navigation";
 import { useTheme } from "../ui/theme";
@@ -16,6 +17,7 @@ export default function App() {
   const theme = useTheme();
   const header = useHeaderStyle();
   const opened = useApp((s) => s.opened);
+  useLiveUpdates();
 
   useEffect(() => {
     scheduleReminders();
