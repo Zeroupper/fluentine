@@ -8,15 +8,20 @@ export function translationIn(reply: unknown): string | null {
 export const wordIn = (token: string) => token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
 
 /** A word in the text around it. */
-export type Place = { tokens: string[]; index: number };
+export type Place = {
+  tokens: string[];
+  index: number;
+  /** In the language already known, like what the tutor says. */
+  isKnown?: boolean;
+};
 
 /** The words of a text and what is between them. A space belongs to the word
  * before it, so that a finger between two still hits one. What is in brackets
- * is a hint in the known language, like "(worked)". */
-export const tokensOf = (text: string) =>
-  text.split(/(\([^)]*\))|(?<=[\s—–/])/).filter((token) => token);
+ * is a hint in the known language, like "(worked)", unless all of it is. */
+export const tokensOf = (text: string, isKnown = false) =>
+  text.split(isKnown ? /(?<=[\s—–/(])/ : /(\([^)]*\))|(?<=[\s—–/])/).filter((token) => token);
 
-const isHint = (token: string) => token.startsWith("(");
+const isHint = (token: string) => token.startsWith("(") && token !== "(";
 
 export const isWord = (token: string) => !isHint(token) && wordIn(token) !== "";
 
@@ -24,7 +29,7 @@ export const isWord = (token: string) => !isHint(token) && wordIn(token) !== "";
 const abbreviation = /^["“‘(]?(mr|mrs|ms|dr|st|hr|frk|nr|kl|ca|f\.eks|bl\.a)\.\s$/i;
 
 /** Only the sentence that the word is in. */
-export function sentenceAround({ tokens, index }: Place): Place {
+export function sentenceAround({ tokens, index, isKnown }: Place): Place {
   const starts = (i: number) =>
     i === 0 ||
     tokens[i - 1].endsWith("\n") ||
@@ -35,7 +40,7 @@ export function sentenceAround({ tokens, index }: Place): Place {
   while (!starts(from)) from--;
   let to = index + 1;
   while (to < tokens.length && !starts(to)) to++;
-  return { tokens: tokens.slice(from, to), index: index - from };
+  return { tokens: tokens.slice(from, to), index: index - from, isKnown };
 }
 
 /** What to translate: a single word without its punctuation, more as written. */

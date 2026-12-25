@@ -3,6 +3,7 @@ import { buildSession } from "../src/core/session";
 import { applyReview, newState, quality, type ReviewState } from "../src/core/srs";
 import { weekday, weekStart } from "../src/core/days";
 import {
+  isWord,
   phraseOf,
   sentenceAround,
   tokensOf,
@@ -173,6 +174,12 @@ test("words held together are translated as they are written, within their sente
     "My teacher is Mr. Johnson.",
     "___ taught him.",
   ]);
+});
+
+test("brackets are no hint in what the tutor says", () => {
+  const tokens = tokensOf("Szép (the dog) volt.", true);
+  expect(tokens.filter(isWord).map(wordIn)).toEqual(["Szép", "the", "dog", "volt"]);
+  expect(phraseOf(tokens)).toBe("Szép (the dog) volt.");
 });
 
 test("a held word is translated without its punctuation", () => {

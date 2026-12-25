@@ -5,6 +5,7 @@ import { useConfirmLeave } from "../components/confirm";
 import { Mascot } from "../components/mascot";
 import { TalkSession } from "../components/talk-session";
 import { TaskRunner } from "../components/task-runner";
+import { Words } from "../components/words";
 import { passPercent, placedLevel, scoresOf, type Check } from "../core/check";
 import { levels, type Level } from "../core/level";
 import { levelAfter } from "../core/speaking";
@@ -17,7 +18,6 @@ import { finishExercise } from "../state/exercise";
 import { planAgain } from "../state/week";
 import { Button } from "../ui/button";
 import { Bottom, Screen } from "../ui/screen";
-import { Text } from "../ui/text";
 
 type Params = {
   /** Only the current level, as the test of the week. */
@@ -134,21 +134,21 @@ export default function LevelCheck() {
         <Mascot pose="waving" scarf={false} size={150} playing />
       </View>
       {weekly ? (
-        <Text variant="large" center>
+        <Words variant="large" center>
           {tr("Let’s see what stuck this week: a few words, grammar, listening and speaking.")}
-        </Text>
+        </Words>
       ) : (
         <>
-          <Text variant="headline" center>
+          <Words variant="headline" center>
             {tr("How good are you?")}
-          </Text>
-          <Text variant="large" center>
+          </Words>
+          <Words variant="large" center>
             {tr("First a few questions. They start easy and get harder. If you don’t know something, just say so.")}
-          </Text>
+          </Words>
           {hasKey && micWorks() && (
-            <Text variant="large" center>
+            <Words variant="large" center>
               {tr("Then we talk out loud for a few minutes, and you get your level.")}
-            </Text>
+            </Words>
           )}
         </>
       )}

@@ -118,7 +118,7 @@ function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
           {listening ? tr("Recording {0}", number) : tr("Text {0}", number)}
         </Text>
       )}
-      {part.instructions !== "" && <Words>{part.instructions}</Words>}
+      {part.instructions !== "" && <Words isKnown>{part.instructions}</Words>}
       {part.passage !== "" &&
         (listening ? (
           // What is said is never shown.

@@ -9,6 +9,7 @@ import { skillHues, skillIcons } from "../components/skills";
 import { TaskEnd } from "../components/task-end";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
+import { Words } from "../components/words";
 import { isLearned, taskId } from "../core/answers";
 import type { LessonPart } from "../core/lesson";
 import type { Task } from "../core/task";
@@ -128,9 +129,9 @@ export default function Lesson() {
       <Screen>
         {title}
         <Text variant="headline">{tr("Made from your own mistakes")}</Text>
-        <Text variant="large">
+        <Words variant="large">
           {tr("It picks what keeps going wrong, and what you knew before and then forgot.")}
-        </Text>
+        </Words>
         <Bottom>
           <Button label={tr("Start")} onPress={start} />
         </Bottom>
@@ -140,7 +141,7 @@ export default function Lesson() {
               <IconBadge size={30} hue={skillHues[p.skill]} name={skillIcons[p.skill]} />
               <Fill>
                 <Text variant="title">{p.title}</Text>
-                <Text>{p.about}</Text>
+                <Words>{p.about}</Words>
               </Fill>
             </Row>
           </Card>
@@ -159,7 +160,7 @@ export default function Lesson() {
 function PartOpening({ part, onPractise }: { part: LessonPart; onPractise: () => void }) {
   return (
     <>
-      <Text variant="large">{part.about}</Text>
+      <Words variant="large">{part.about}</Words>
       {part.rules.map((section) => (
         <Rule key={section.heading} section={section} />
       ))}
@@ -180,8 +181,8 @@ function PatternOpening({ part, pattern, onPractise }: PatternProps) {
   return (
     <>
       <Card style={{ gap: 8 }}>
-        <Text variant="heading">{pattern.title}</Text>
-        <Text variant="large">{pattern.about}</Text>
+        <Words isKnown variant="heading">{pattern.title}</Words>
+        <Words isKnown variant="large">{pattern.about}</Words>
       </Card>
       <Text variant="title">{tr("What went wrong")}</Text>
       {pattern.examples.slice(0, maxExamples).map((i) => (

@@ -2,13 +2,13 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { Mascot } from "../components/mascot";
+import { Words } from "../components/words";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { dailyMinutes, goals, reasons, saveGoals, type Reason } from "../state/goals";
 import { Button } from "../ui/button";
 import { Chips } from "../ui/choice";
 import { Bottom, Screen } from "../ui/screen";
-import { Text } from "../ui/text";
 
 type Params = {
   /** The first step of the setup, with the level check next. */
@@ -35,16 +35,16 @@ export default function GoalsScreen() {
       <View style={{ alignItems: "center" }}>
         <Mascot pose="waving" scarf={false} size={130} playing />
       </View>
-      <Text variant="heading">{tr("Why are you learning {0}?", language)}</Text>
-      <Text>{tr("Pick all that fit. Your lessons and conversations will be about them.")}</Text>
+      <Words variant="heading">{tr("Why are you learning {0}?", language)}</Words>
+      <Words>{tr("Pick all that fit. Your lessons and conversations will be about them.")}</Words>
       <Chips
         options={reasons.map((value) => ({ value, label: tr(value) }))}
         selected={why}
         onPress={(r) => setWhy(why.includes(r) ? why.filter((w) => w !== r) : [...why, r])}
       />
-      <Text variant="heading" style={{ marginTop: 12 }}>
+      <Words variant="heading" style={{ marginTop: 12 }}>
         {tr("How much time do you have a day?")}
-      </Text>
+      </Words>
       <Chips
         options={dailyMinutes.map((value) => ({ value, label: tr("{0} minutes", value) }))}
         selected={minutes ? [minutes] : []}

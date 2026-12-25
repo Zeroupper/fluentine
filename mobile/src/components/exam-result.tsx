@@ -53,7 +53,7 @@ export function ExamResult({ attempt, onAgain }: { attempt: ExamAttempt; onAgain
       {feedback !== "" && (
         <Card style={{ gap: 8 }}>
           <Text variant="title">{tr("Feedback")}</Text>
-          <Text>{feedback}</Text>
+          <Words isKnown>{feedback}</Words>
         </Card>
       )}
       {sections.map(({ section, percent }) => {
@@ -117,9 +117,9 @@ function MarkCard(props: { question: ExamQuestion; mark?: Mark; given: string })
       </Row>
       <Text>{tr("Your answer: {0}", given || tr("(blank)"))}</Text>
       {!right && mark?.expected && (
-        <Text weight={800}>{tr("Correct answer: {0}", mark.expected)}</Text>
+        <Words weight={800}>{tr("Correct answer: {0}", mark.expected)}</Words>
       )}
-      {!!mark?.explanation && <Text>{mark.explanation}</Text>}
+      {!!mark?.explanation && <Words isKnown>{mark.explanation}</Words>}
     </Card>
   );
 }

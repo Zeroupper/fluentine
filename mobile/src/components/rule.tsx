@@ -9,8 +9,8 @@ import { Words } from "./words";
 /** A grammar rule with its examples; tap one to hear it. */
 export const Rule = ({ section }: { section: GrammarSection }) => (
   <Card style={{ gap: 8 }}>
-    <Text variant="title">{section.heading}</Text>
-    <Text>{section.body}</Text>
+    <Words isKnown variant="title">{section.heading}</Words>
+    <Words isKnown>{section.body}</Words>
     {section.examples?.map(({ target, known }) => (
       <Pressable
         key={target}

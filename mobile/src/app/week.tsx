@@ -8,6 +8,7 @@ import { Mascot } from "../components/mascot";
 import { skillHues, skillIcons, skillLabel } from "../components/skills";
 import { plannedLabel, startPlanned, weekdayName } from "../components/week-card";
 import { useRequest } from "../components/use-request";
+import { Words } from "../components/words";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { markSeen, weekPlan, writeReview } from "../state/week";
@@ -53,21 +54,21 @@ export default function WeekPlan() {
         <Mascot pose="pointing" scarf={false} size={130} playing />
       </View>
       {review ? (
-        <Text variant="large">{review.summary}</Text>
+        <Words isKnown variant="large">{review.summary}</Words>
       ) : request.busy ? (
         <>
           <ActivityIndicator size="large" />
           <Text center>{tr("Your tutor is looking at your answers…")}</Text>
         </>
       ) : (
-        <Text variant="large">
+        <Words variant="large">
           {tr(
             "You are at level {0}. This week we work most on: {1}, {2}.",
             level.toUpperCase(),
             skillLabel(focus[0]),
             skillLabel(focus[1]),
           )}
-        </Text>
+        </Words>
       )}
       {request.error && (
         <>
@@ -79,8 +80,8 @@ export default function WeekPlan() {
       <LevelAdvice />
       {about?.map(({ title, text }) => (
         <Card key={title} style={{ gap: 6 }}>
-          <Text variant="heading">{title}</Text>
-          <Text>{text}</Text>
+          <Words variant="heading">{title}</Words>
+          <Words isKnown>{text}</Words>
         </Card>
       ))}
       <Group title={tr("The plan")}>

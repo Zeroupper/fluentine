@@ -4,7 +4,7 @@ import { tr } from "../languages/tr";
 import { goals, saveGoals, shouldAskGoals } from "../state/goals";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
-import { Text } from "../ui/text";
+import { Words } from "./words";
 
 const read = () => (shouldAskGoals() ? { known: goals() } : undefined);
 
@@ -17,12 +17,12 @@ export function GoalsCard() {
   const change = () => router.push("/goals");
   return (
     <Card style={{ gap: 12 }}>
-      <Text variant="heading">{known ? tr("Is this still right?") : tr("What do you learn for?")}</Text>
-      <Text>
+      <Words variant="heading">{known ? tr("Is this still right?") : tr("What do you learn for?")}</Words>
+      <Words>
         {known
           ? `${known.why.map((w) => tr(w)).join(", ")} · ${tr("{0} minutes a day", known.minutes)}`
           : tr("Tell me why you learn and how much time you have, and I fit your lessons to it.")}
-      </Text>
+      </Words>
       {known ? (
         <>
           <Button

@@ -164,7 +164,7 @@ function Feedback(props: { evaluation: Evaluation; mistakes: Answer[] }) {
       {props.mistakes.map((m, i) => (
         <AnswerCard key={i} answer={m} note={m.note} />
       ))}
-      {explanation !== "" && <Text variant="large">{explanation}</Text>}
+      {explanation !== "" && <Words isKnown variant="large">{explanation}</Words>}
     </>
   );
 }

@@ -7,6 +7,7 @@ import { RoundResult } from "../components/round-result";
 import { TaskEnd } from "../components/task-end";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
+import { Words } from "../components/words";
 import type { Task } from "../core/task";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
@@ -42,11 +43,16 @@ export default function Today() {
         {title}
         <RoundResult right={result.right} total={tasks.length} />
         {tutor && !isReplay && (
-          <Text variant="large" center>
-            {result.learned
-              ? tr("You learned this: {0}. It only comes back if it goes wrong again.", tutor.title)
-              : tr("Not quite there yet: {0}. We’ll practise it again.", tutor.title)}
-          </Text>
+          <>
+            <Words isKnown variant="heading" center>
+              {tutor.title}
+            </Words>
+            <Words variant="large" center>
+              {result.learned
+                ? tr("You learned this. It only comes back if it goes wrong again.")
+                : tr("Not quite there yet. We’ll practise it again.")}
+            </Words>
+          </>
         )}
         <TaskEnd
           onAgain={() => {
@@ -93,12 +99,12 @@ export default function Today() {
       </View>
       {tutor ? (
         <>
-          <Text variant="large" center>
+          <Words isKnown variant="large" center>
             {tutor.message}
-          </Text>
+          </Words>
           <Card style={{ gap: 8 }}>
-            <Text variant="heading">{tutor.title}</Text>
-            <Text variant="large">{tutor.about}</Text>
+            <Words isKnown variant="heading">{tutor.title}</Words>
+            <Words isKnown variant="large">{tutor.about}</Words>
           </Card>
           <Bottom>
             <Button label={tr("Practise")} onPress={() => setTasks(todayLesson(tutor))} />

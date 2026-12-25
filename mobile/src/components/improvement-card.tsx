@@ -12,6 +12,7 @@ import { Icon } from "../ui/icon";
 import { ProgressBar } from "../ui/progress";
 import { Text } from "../ui/text";
 import { skillIcons, skillLabel } from "./skills";
+import { Words } from "./words";
 
 const name = ({ level, percent }: Score) => `${level.toUpperCase()} ${percent}%`;
 
@@ -30,12 +31,12 @@ export function ImprovementCard() {
   return (
     <Card style={{ gap: 14 }}>
       <View>
-        <Text variant="heading">{isCompared ? tr("From the start until now") : tr("Where you start")}</Text>
-        <Text variant="small">
+        <Words variant="heading">{isCompared ? tr("From the start until now") : tr("Where you start")}</Words>
+        <Words variant="small">
           {isCompared
             ? tr("Your first test and your latest one")
             : tr("Your next test shows how much better you got")}
-        </Text>
+        </Words>
       </View>
       {skills.map(({ skill, first, latest, times }) => (
         <View key={skill} style={{ gap: 6 }}>
@@ -49,13 +50,13 @@ export function ImprovementCard() {
           <ProgressBar value={points(latest) / maxPoints} />
         </View>
       ))}
-      <Text variant="small">
+      <Words variant="small">
         {tr(
           "The bar goes from {0} to {1}.",
           levels[0].toUpperCase(),
           levels[levels.length - 1].toUpperCase(),
         )}
-      </Text>
+      </Words>
     </Card>
   );
 }
@@ -69,11 +70,11 @@ export function LevelAdvice() {
   const isHarder = levels.indexOf(better) > levels.indexOf(level);
   return (
     <Card style={{ gap: 12 }}>
-      <Text variant="title">
+      <Words variant="title">
         {isHarder
           ? tr("{0} is getting easy for you. Ready for {1}?", level.toUpperCase(), better.toUpperCase())
           : tr("{0} is still hard. A step back to {1} makes it stick.", level.toUpperCase(), better.toUpperCase())}
-      </Text>
+      </Words>
       <Button label={tr("Change to {0}", better.toUpperCase())} onPress={() => setLevel(better)} />
     </Card>
   );

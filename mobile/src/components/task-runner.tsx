@@ -175,7 +175,7 @@ function Choice({ task, result, isTest, onAnswer, onNext }: TaskProps<ChoiceTask
           {task.why ? (
             <Reason option={options[correctIndex]} why={explanation} />
           ) : (
-            <Text>{explanation}</Text>
+            <Words isKnown>{explanation}</Words>
           )}
         </Verdict>
       )}
@@ -194,8 +194,8 @@ const Pass = ({ onPress }: { onPress: () => void }) => (
 
 const Reason = ({ option, why }: { option: string; why: string }) => (
   <View>
-    <Text weight={900}>{option}</Text>
-    <Text>{why}</Text>
+    <Words weight={900}>{option}</Words>
+    <Words isKnown>{why}</Words>
   </View>
 );
 
@@ -293,7 +293,7 @@ function Say({ task: { sentence }, result, onAnswer, onNext }: TaskProps<SayTask
       {heard !== "" && <Text>{`${tr("I heard:")} “${heard}”`}</Text>}
       {result ? (
         <Verdict result={result} onNext={onNext}>
-          <Text weight={800}>{sentence}</Text>
+          <Words weight={800}>{sentence}</Words>
         </Verdict>
       ) : (
         <Bottom>

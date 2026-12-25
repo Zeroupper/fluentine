@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { answerTalk } from "../ai/talk";
 import type { Level } from "../core/level";
 import { talkSeconds, type Talk, type TalkLine } from "../core/talk";
+import type { Place } from "../core/translate";
 import { keepAwake } from "../device/keep-awake";
 import { speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
@@ -93,8 +94,11 @@ export function Conversation({ talk, level, onDone }: Props) {
     });
   }
 
-  /** To look up a word. The learner goes on by tapping the microphone. */
-  function pause() {
+  /** The learner goes on by tapping the microphone. Not while the partner
+   * thinks, or its answer would talk over the translation. */
+  function lookUp(place: Place) {
+    if (isOver || request.busy) return;
+    showWord(place);
     stopSpeaking();
     reset();
     setIsSpeaking(false);
@@ -140,11 +144,13 @@ export function Conversation({ talk, level, onDone }: Props) {
         </Row>
       }
     >
-      <Text>{talk.situation}</Text>
+      <Words isKnown onLongPress={lookUp}>
+        {talk.situation}
+      </Words>
       <Lines
         lines={all}
         onReplay={listening || request.busy || request.error ? undefined : say}
-        onLookUp={isOver ? undefined : pause}
+        onLookUp={lookUp}
       />
       <Bottom>
         {request.error ? (
@@ -182,23 +188,19 @@ export function Conversation({ talk, level, onDone }: Props) {
 type LinesProps = {
   lines: TalkLine[];
   onReplay?: (text: string) => void;
-  onLookUp?: () => void;
+  onLookUp: (place: Place) => void;
 };
 
 function Lines({ lines, onReplay, onLookUp }: LinesProps) {
   const { field } = useTheme();
   const scrollToEnd = useScrollToEnd();
-  const lookUp = (place: Parameters<typeof showWord>[0]) => {
-    onLookUp?.();
-    showWord(place);
-  };
   return (
     <View style={{ gap: 12 }} onLayout={scrollToEnd}>
       {lines.map(({ by, text }, i) =>
         by === "partner" ? (
           <Card key={i} style={{ marginRight: 32 }}>
             <Row>
-              <Words variant="title" style={{ flex: 1 }} onLongPress={onLookUp ? lookUp : () => {}}>
+              <Words variant="title" style={{ flex: 1 }} onLongPress={onLookUp}>
                 {text}
               </Words>
               {onReplay && (
@@ -208,7 +210,9 @@ function Lines({ lines, onReplay, onLookUp }: LinesProps) {
           </Card>
         ) : (
           <Card key={i} color={field} style={{ marginLeft: 32 }}>
-            <Text variant="title">{text}</Text>
+            <Words variant="title" onLongPress={onLookUp}>
+              {text}
+            </Words>
           </Card>
         ),
       )}

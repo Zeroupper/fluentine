@@ -15,11 +15,13 @@ type Props = { answer: Answer; note: string; showSkill?: boolean };
 
 /** A logged mistake: the question, what was answered, and what is right. */
 export function AnswerCard({ answer, note, showSkill }: Props) {
-  const { topic, question, given, correct } = answer;
+  const { topic, item, question, given, correct } = answer;
   const toKnown = isAnsweredInKnown(answer);
   const toTarget =
-    topic.startsWith(topics.sentence) || (topic.startsWith(topics.word) && !toKnown);
-  const Question = toTarget ? Text : Words;
+    topic.startsWith(topics.sentence) ||
+    (topic.startsWith(topics.word) && !toKnown) ||
+    // A sentence of the tutor, built from its translation.
+    item === correct;
   return (
     <Card style={{ gap: 6 }}>
       {showSkill && (
@@ -28,10 +30,12 @@ export function AnswerCard({ answer, note, showSkill }: Props) {
           <Text variant="small">{skillLabel(answer.skill)}</Text>
         </Row>
       )}
-      <Question variant="title">{question}</Question>
+      <Words isKnown={toTarget} variant="title">
+        {question}
+      </Words>
       {given !== "" && <Line verdict="wrong" text={given} inTarget={!toKnown} />}
       <Line verdict="correct" text={correct} inTarget={!toKnown} />
-      {note !== "" && <Text variant="small">{note}</Text>}
+      {note !== "" && <Words isKnown variant="small">{note}</Words>}
     </Card>
   );
 }
@@ -44,14 +48,13 @@ type LineProps = {
 };
 
 export function Line({ verdict, text, inTarget }: LineProps) {
-  const Content = inTarget ? Words : Text;
   const color = useTheme().verdicts[verdict].text;
   return (
     <Row gap={8} style={{ alignItems: "flex-start" }}>
       <Icon name={verdict === "correct" ? "check" : "close"} color={color} />
-      <Content size={17} weight={800} color={color} style={{ flex: 1 }}>
+      <Words isKnown={!inTarget} size={17} weight={800} color={color} style={{ flex: 1 }}>
         {text}
-      </Content>
+      </Words>
     </Row>
   );
 }

@@ -250,6 +250,33 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     asked.mockRestore();
   });
 
+  test("what the tutor says is translated into the language being learnt", async () => {
+    const asked = jest.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+      const query = new URL(String(url)).searchParams;
+      // Google leaves a word that is not in the language it comes from.
+      const isQuoted = query.get("q") === "to";
+      return Response.json([isQuoted && query.get("sl") === known ? "to" : `in ${query.get("tl")}`]);
+    });
+    const { course, hasKey } = useApp.getState();
+    const [target, known] = [course.target, course.known].map((l) => l.locale.split("-")[0]);
+    useApp.setState({ hasKey: true });
+    await open("/today");
+    const hold = async (text: string) => {
+      await act(async () => fireEvent(screen.getByText(text), "longPress"));
+      await act(async () => {});
+    };
+    const close = () =>
+      act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
+    await hold("leaving ");
+    expect(screen.getByText(`in ${target}`)).toBeTruthy();
+    await close();
+    await hold("“to”.");
+    expect(screen.getByText(`in ${known}`)).toBeTruthy();
+    await close();
+    useApp.setState({ hasKey });
+    asked.mockRestore();
+  });
+
   test("words on Home can be held", async () => {
     await open("/");
     const first = tr("Mistakes left: {0}").split(/(?<=\s)/)[0];

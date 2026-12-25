@@ -16,6 +16,7 @@ import { Text } from "../ui/text";
 import { AnswerCard } from "./answer-card";
 import { Conversation } from "./conversation";
 import { useRequest } from "./use-request";
+import { Words } from "./words";
 
 type Props = {
   level: Level;
@@ -62,7 +63,7 @@ export function TalkSession({ level, scene, onMarked, onSkip, title, end }: Prop
   if (marks) {
     return (
       <Screen>
-        <Text variant="headline">{title(marks)}</Text>
+        <Words variant="headline">{title(marks)}</Words>
         <Marks marks={marks} />
         <Bottom>{end}</Bottom>
       </Screen>
@@ -75,13 +76,13 @@ export function TalkSession({ level, scene, onMarked, onSkip, title, end }: Prop
   if (talk && !said) {
     return (
       <Screen>
-        <Text variant="headline">{talk.title}</Text>
+        <Words variant="headline">{talk.title}</Words>
         <Card>
-          <Text variant="large">{talk.situation}</Text>
+          <Words isKnown variant="large">{talk.situation}</Words>
         </Card>
-        <Text>
+        <Words>
           {tr("You have up to 3 minutes. The microphone turns on by itself when it is your turn.")}
-        </Text>
+        </Words>
         <Bottom>
           <Button icon="mic" label={tr("Start talking")} onPress={() => setIsTalking(true)} />
           {skip}
@@ -138,18 +139,18 @@ function logTalk({ mistakes }: TalkMarks, lines: TalkLine[]) {
 function Marks({ marks: { summary, good, focus, mistakes } }: { marks: TalkMarks }) {
   const part = (title: string, text: string) => (
     <Card style={{ gap: 6 }}>
-      <Text variant="heading">{title}</Text>
-      <Text>{text}</Text>
+      <Words variant="heading">{title}</Words>
+      <Words isKnown>{text}</Words>
     </Card>
   );
   return (
     <>
-      <Text variant="large">{summary}</Text>
+      <Words isKnown variant="large">{summary}</Words>
       {part(tr("What went well"), good)}
       {part(tr("What to work on"), focus)}
-      <Text variant="heading" style={{ marginTop: 12 }}>
+      <Words variant="heading" style={{ marginTop: 12 }}>
         {mistakes.length > 0 ? tr("Your mistakes") : tr("I found no mistakes.")}
-      </Text>
+      </Words>
       {mistakes.map((m, i) => (
         <AnswerCard
           key={i}
