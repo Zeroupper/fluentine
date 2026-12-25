@@ -1,4 +1,4 @@
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { markExam, writeExam } from "../ai/exam";
@@ -6,13 +6,12 @@ import { ExamPaper } from "../components/exam-paper";
 import { ExamResult } from "../components/exam-result";
 import { useRequest } from "../components/use-request";
 import { isRight, type Exam, type ExamAttempt } from "../core/exam";
-import type { Level } from "../core/level";
 import { saveExam } from "../data/settings";
 import { confirm, useConfirmLeave } from "../device/dialogs";
 import { stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
-import { pastExams } from "../state/exams";
+import { pastExams, startedExam } from "../state/exams";
 import { finishExercise } from "../state/exercise";
 import { Button } from "../ui/button";
 import { ErrorBox } from "../ui/feedback";
@@ -20,14 +19,13 @@ import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 
 type Params = {
-  /** For a new exam. */
-  level?: Level;
-  /** Or when a past one was taken, to see it again. */
+  /** When a past exam was taken, to see it again. */
   taken?: string;
 };
 
 export default function SitExam() {
-  const { level = useApp.getState().level, taken } = useLocalSearchParams<Params>();
+  const { taken } = useLocalSearchParams<Params>();
+  const [level] = useState(startedExam.get);
   const [exam, setExam] = useState<Exam>();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [attempt, setAttempt] = useState<ExamAttempt | undefined>(() =>
@@ -36,9 +34,10 @@ export default function SitExam() {
   const request = useRequest();
   useConfirmLeave(exam !== undefined);
 
-  const write = () => request.run(() => writeExam(level), setExam);
+  const write = () => request.run(() => writeExam(level!), setExam);
   useEffect(() => {
-    if (!attempt) write();
+    startedExam.set(undefined);
+    if (level) write();
     return stopSpeaking;
     // Once, when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -76,6 +75,8 @@ export default function SitExam() {
       },
     );
   }
+
+  if (!attempt && !level) return <Redirect href="/exam" />;
 
   const title = attempt
     ? tr("Result")

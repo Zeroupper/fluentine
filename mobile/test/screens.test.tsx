@@ -134,6 +134,13 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.getByText(tr("Start exam"))).toBeTruthy();
   });
 
+  test("a link can't start an exam", async () => {
+    jest.mocked(writeExam).mockClear();
+    await open("/sit-exam?level=a2&taken=never");
+    expect(screen.getByText(tr("Start exam"))).toBeTruthy();
+    expect(writeExam).not.toHaveBeenCalled();
+  });
+
   test("a past exam opens from its tab", async () => {
     const taken_at = new Date().toISOString();
     const exam = { level: "a2", parts: [] };

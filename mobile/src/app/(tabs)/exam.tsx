@@ -8,7 +8,7 @@ import { shortDate } from "../../core/lesson";
 import { levels, type Level } from "../../core/level";
 import { tr } from "../../languages/tr";
 import { useApp } from "../../state/app";
-import { pastExams } from "../../state/exams";
+import { pastExams, startedExam } from "../../state/exams";
 import { Button } from "../../ui/button";
 import { Card, Divider, Fill, Row } from "../../ui/card";
 import { Chips, levelOptions } from "../../ui/choice";
@@ -62,7 +62,10 @@ export default function ExamTab() {
         <Button
           icon="play-arrow"
           label={tr("Start exam")}
-          onPress={() => router.push({ pathname: "/sit-exam", params: { level } })}
+          onPress={() => {
+            startedExam.set(level);
+            router.push("/sit-exam");
+          }}
         />
       ) : (
         <AddKey about={tr("Needed for writing, reading and exams")} />
