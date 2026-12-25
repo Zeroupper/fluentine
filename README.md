@@ -1,6 +1,6 @@
-<img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="OpenFluent icon">
+<img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="Fluentine icon">
 
-# OpenFluent
+# Fluentine
 
 **An open source, personalized AI language tutor for everyone.**
 
@@ -42,7 +42,7 @@ storage and is never built into the APK.
 ## Install
 
 Android 7 or newer: download the APK from
-[Releases](https://github.com/Zeroupper/openfluent/releases).
+[Releases](https://github.com/Zeroupper/fluentine/releases).
 
 ## Development
 
