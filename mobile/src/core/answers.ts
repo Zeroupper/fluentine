@@ -31,11 +31,12 @@ export type Answer = {
   fixedAt?: number;
 };
 
-/** The same for a task asked at another time. Corrections of one text only
- * differ in what is correct; a word is worded differently over time. */
+/** The same for a task asked at another time. Words, grammar and sentences can
+ * be asked in another way; corrections of one text only differ in what is
+ * correct. */
 export const taskId = (a: Pick<Answer, "topic" | "item" | "question" | "correct">) =>
-  a.topic.startsWith(topics.word)
-    ? a.topic
+  Object.values(topics).some((prefix) => a.topic.startsWith(prefix))
+    ? `${a.topic} ${a.item}`
     : JSON.stringify([a.topic, a.item, a.question, a.correct]);
 
 /** Whether a round went well enough to call its subject learned. */

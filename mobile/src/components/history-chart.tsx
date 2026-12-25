@@ -1,26 +1,25 @@
 import { useState } from "react";
 import { View } from "react-native";
-import Svg, { Circle, Line, Polygon, Polyline } from "react-native-svg";
+import Svg, { Circle, Line, Polygon, Polyline, Text as SvgText } from "react-native-svg";
 import { dayOf } from "../core/days";
-import { history } from "../core/history";
+import { history, ticks } from "../core/history";
 import { shortDate } from "../core/lesson";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { Row } from "../ui/card";
-import { Text } from "../ui/text";
+import { fonts, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 
-const height = 150;
-const margin = 9;
-/** How much of the height the mistakes get, so they stay below the words. */
-const mistakesShare = 0.45;
+const height = 170;
+const margin = 10;
 
-/** The words learned so far and the mistakes of each day. Touch a day for its
- * numbers. Each line has its own scale. */
+/** The words learned so far and the mistakes still to fix, on one scale. Touch
+ * a day for its numbers. */
 export function HistoryChart() {
   const theme = useTheme();
   const learnedAt = useApp((s) => s.stats.learnedAt);
   const answers = useApp((s) => s.answers);
+  const textScale = useApp((s) => s.textScale);
   const [width, setWidth] = useState(0);
   const [picked, setPicked] = useState<number>();
   const days = history(learnedAt, answers, Date.now());
@@ -30,17 +29,15 @@ export function HistoryChart() {
   const yellow = theme.primary;
   const red = theme.hues.coral;
 
-  const step = (width - 2 * margin) / last;
-  const x = (i: number) => margin + i * step;
-  const y = (share: number) => height - margin - share * (height - 2 * margin);
-  const lowest = days[0].words - days[0].newWords;
-  const gained = Math.max(1, days[last].words - lowest);
-  const mostMistakes = Math.max(1, ...days.map((d) => d.mistakes));
-  const words = days.map((d, i) => ({ x: x(i), y: y((d.words - lowest) / gained) }));
-  const mistakes = days.map((d, i) => ({
-    x: x(i),
-    y: y((d.mistakes / mostMistakes) * mistakesShare),
-  }));
+  const scale = ticks(Math.max(...days.flatMap((d) => [d.words, d.mistakes])));
+  const top = scale[scale.length - 1];
+  const fontSize = 12 * textScale;
+  const left = String(top).length * fontSize * 0.62 + 8 + margin;
+  const step = (width - left - margin) / last;
+  const x = (i: number) => left + i * step;
+  const y = (value: number) => height - margin - (value / top) * (height - 2 * margin);
+  const words = days.map((d, i) => ({ x: x(i), y: y(d.words) }));
+  const mistakes = days.map((d, i) => ({ x: x(i), y: y(d.mistakes) }));
   const line = (points: { x: number; y: number }[]) => points.map((p) => `${p.x},${p.y}`).join(" ");
   const stroke = {
     fill: "none",
@@ -51,7 +48,7 @@ export function HistoryChart() {
 
   const name = (at: number) => (at === dayOf(Date.now()) ? tr("Today") : shortDate(at));
   const pick = (touchX: number) =>
-    setPicked(Math.max(0, Math.min(last, Math.round((touchX - margin) / step))));
+    setPicked(Math.max(0, Math.min(last, Math.round((touchX - left) / step))));
   return (
     <View style={{ gap: 10 }}>
       <View accessible accessibilityLiveRegion="polite" style={{ gap: 2 }}>
@@ -60,7 +57,7 @@ export function HistoryChart() {
           {tr("{0} words learned", day.words)}
           {day.newWords > 0 && ` (+${day.newWords})`}
         </Legend>
-        <Legend color={red}>{tr("Mistakes: {0}", day.mistakes)}</Legend>
+        <Legend color={red}>{tr("Mistakes left: {0}", day.mistakes)}</Legend>
       </View>
       <View
         testID="history"
@@ -82,6 +79,30 @@ export function HistoryChart() {
       >
         {width > 0 && (
           <Svg width={width} height={height} pointerEvents="none">
+            {scale.map((value) => (
+              <Line
+                key={value}
+                x1={left}
+                x2={width - margin}
+                y1={y(value)}
+                y2={y(value)}
+                stroke={theme.line}
+                strokeWidth={1}
+              />
+            ))}
+            {scale.map((value) => (
+              <SvgText
+                key={value}
+                x={left - margin - 4}
+                y={y(value) + fontSize * 0.35}
+                textAnchor="end"
+                fontFamily={fonts[600]}
+                fontSize={fontSize}
+                fill={theme.onSurfaceVariant}
+              >
+                {value}
+              </SvgText>
+            ))}
             <Polygon
               points={`${x(0)},${y(0)} ${line(words)} ${x(last)},${y(0)}`}
               fill={yellow}
@@ -114,7 +135,7 @@ export function HistoryChart() {
           </Svg>
         )}
       </View>
-      <Row style={{ justifyContent: "space-between" }}>
+      <Row style={{ justifyContent: "space-between", paddingLeft: left - margin }}>
         <Text variant="small">{shortDate(days[0].day)}</Text>
         <Text variant="small">{tr("Today")}</Text>
       </Row>

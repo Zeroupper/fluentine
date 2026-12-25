@@ -9,7 +9,7 @@ import { names, teacher } from "./names";
 export type PatternLesson = {
   title: string;
   about: string;
-  /** Indexes of the mistakes that show it. */
+  /** Indexes of the mistakes it explains, the clearest first. */
   examples: number[];
   tasks: ChoiceTask[];
 };
@@ -30,7 +30,7 @@ export async function patternLesson(mistakes: Answer[]): Promise<PatternLesson> 
     system: `${teacher()} You get the student's numbered mistakes. Find the ONE weakness that explains the most of them (a ${target} rule or a habit from ${known}, not a single word) and write a short lesson about it.
 - "title": the weakness in 2-5 ${known} words.
 - "about": 2-4 short, encouraging sentences in simple ${known}: what goes wrong, and the rule that fixes it, with one ${target} example.
-- "examples": the numbers of the 1-3 mistakes that show it best.
+- "examples": the numbers of all the mistakes that this weakness explains, the clearest first.
 - "tasks": ${taskCount + 3} questions that practise exactly this, no harder than the student's own sentences. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, of which exactly one is correct; the wrong ones are the mistakes this student would make. ${gapRules} Vary the position of the correct option.
 Return JSON only.`,
     user: mistakes

@@ -7,17 +7,44 @@ const maxQuote = 60;
 const day = 24 * 60 * 60_000;
 const scored = 30 * day;
 
-/** What still goes wrong, newest first, each task once. `answers` are oldest
- * first. */
-export function openMistakes(answers: Answer[]): Answer[] {
-  const settled = new Set<string>();
-  return [...answers].reverse().filter((a) => {
+/** A task that went wrong, and from when until when it was not put right. */
+export type OpenSpan = { mistake: Answer; from: number; to: number };
+
+/** A mistake is put right by a right first try, or by a lesson about it that
+ * went well. `answers` are oldest first. */
+export function openSpans(answers: Answer[]): OpenSpan[] {
+  const spans: OpenSpan[] = [];
+  const latest = new Map<string, OpenSpan>();
+  for (const a of answers) {
     const id = taskId(a);
-    if (settled.has(id) || (a.right && !a.firstTry)) return false;
-    settled.add(id);
-    return !a.right && !a.fixedAt;
-  });
+    const span = latest.get(id);
+    const isOpen = span !== undefined && span.to > a.at;
+    if (a.right) {
+      if (isOpen && a.firstTry) span.to = a.at;
+      continue;
+    }
+    const to = a.fixedAt ?? Infinity;
+    if (isOpen) {
+      Object.assign(span, { mistake: a, to });
+    } else {
+      const next = { mistake: a, from: a.at, to };
+      spans.push(next);
+      latest.set(id, next);
+    }
+  }
+  return spans;
 }
+
+/** What still goes wrong, newest first, each task once. */
+export const openMistakes = (answers: Answer[]): Answer[] =>
+  openSpans(answers)
+    .filter((s) => s.to === Infinity)
+    .map((s) => s.mistake)
+    .sort((a, b) => b.at - a.at);
+
+/** Asked about a text, so without it the question says nothing, and it is never
+ * asked again. */
+export const isAboutText = (a: Answer) => /^(exam:)?(reading|listening)$/.test(a.topic);
 
 /** A mistake as it is quoted to the learner. */
 export type Quote = { mistake: Answer; given: string; correct: string };
@@ -30,13 +57,7 @@ export function quotableMistake(
   wanted: (a: Answer) => boolean,
 ): Quote | undefined {
   const mistake = openMistakes(answers).find(
-    (a) =>
-      a.at >= since &&
-      a.given &&
-      a.given.length <= maxQuote &&
-      // Without the text they ask about, these say nothing.
-      !/reading|listening/.test(`${a.skill} ${a.topic}`) &&
-      wanted(a),
+    (a) => a.at >= since && a.given && a.given.length <= maxQuote && !isAboutText(a) && wanted(a),
   );
   if (!mistake) return undefined;
   const { question, given, correct } = mistake;

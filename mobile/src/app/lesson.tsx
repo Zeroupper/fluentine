@@ -14,13 +14,15 @@ import type { Task } from "../core/task";
 import { tr } from "../languages/tr";
 import { fixMistakes } from "../state/app";
 import { finishExercise } from "../state/exercise";
-import { markSentencesFixed, personalLesson } from "../state/lesson";
+import { personalLesson } from "../state/lesson";
 import { Button } from "../ui/button";
 import { Card, Fill, Row } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
 import { Icon, IconBadge } from "../ui/icon";
 import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
+
+const maxExamples = 3;
 
 /** The personal lesson: what it is about, then each part explained and
  * practised, then what still needs work. */
@@ -70,9 +72,8 @@ export default function Lesson() {
             // Below that, it is still there for the next lesson.
             if (isLearned(right.length, tasks.length)) {
               if (part.tasks.length === 0) {
-                markSentencesFixed();
-                const shown = new Set(pattern?.examples.map((i) => taskId(part.points[i].miss)));
-                fixMistakes((a) => shown.has(taskId(a)));
+                const taught = new Set(pattern?.examples.map((i) => taskId(part.points[i].miss)));
+                fixMistakes((a) => taught.has(taskId(a)));
               }
               if (part.skill === "grammar") fixMistakes((a) => a.topic === tasks[0].topic);
             }
@@ -174,7 +175,7 @@ function PatternOpening({ part, pattern, onPractise }: PatternProps) {
         <Text variant="large">{pattern.about}</Text>
       </Card>
       <Text variant="title">{tr("What went wrong")}</Text>
-      {pattern.examples.map((i) => (
+      {pattern.examples.slice(0, maxExamples).map((i) => (
         <AnswerCard key={i} answer={part.points[i].miss} note={part.points[i].reason} />
       ))}
       <Bottom>
