@@ -4,18 +4,27 @@
     "slug": "fluentine",
     "scheme": "fluentine",
     "version": "2.0.0",
-    "runtimeVersion": { "policy": "fingerprint" },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "app.fluentine",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Fluentine turns what you say into text to check it.",
+        "NSMicrophoneUsageDescription": "Fluentine listens when you practise speaking or dictate an answer."
+      }
     },
     "android": {
       "package": "app.fluentine",
       "versionCode": 10,
       "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -24,9 +33,18 @@
         "backgroundColor": "#4F46E5",
         "foregroundImage": "./assets/bubble.png",
         "monochromeImage": "./assets/bubble.png"
-      }
+      },
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
-    "experiments": { "reactCompiler": true, "typedRoutes": true },
+    "experiments": {
+      "reactCompiler": true,
+      "typedRoutes": true
+    },
     "plugins": [
       "expo-router",
       "expo-sqlite",
@@ -34,7 +52,14 @@
       "expo-sharing",
       "expo-font",
       "expo-system-ui",
-      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
       [
         "expo-speech-recognition",
         {
@@ -44,9 +69,37 @@
       ],
       [
         "expo-notifications",
-        { "icon": "./assets/notification.png", "color": "#4F46E5", "enableRemoteNotifications": false }
+        {
+          "icon": "./assets/notification.png",
+          "color": "#4F46E5",
+          "enableRemoteNotifications": false
+        }
       ],
-      ["expo-splash-screen", { "image": "./assets/bubble.png", "backgroundColor": "#4F46E5", "imageWidth": 200 }]
-    ]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/bubble.png",
+          "backgroundColor": "#4F46E5",
+          "imageWidth": 200
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "dce7f72d-30f2-4626-a064-f0a989dd9a77"
+      }
+    },
+    "owner": "zeroupper",
+    "updates": {
+      "url": "https://u.expo.dev/dce7f72d-30f2-4626-a064-f0a989dd9a77",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
+    }
   }
 }

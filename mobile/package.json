@@ -44,7 +44,8 @@
     "start": "expo start",
     "android": "expo run:android",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "release": "npx eas-cli update --channel production --environment production --platform android"
   },
   "private": true,
   "license": "MIT",

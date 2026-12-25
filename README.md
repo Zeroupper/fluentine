@@ -60,8 +60,13 @@ npm install
 npm run android     # on a phone or an emulator
 npm test
 npm run typecheck
+npm run release -- -m "What changed"   # live update to every phone
 ../deploy.sh        # signed release APK onto the connected phone
 ```
+
+A live update carries code, content and assets. It reaches only APKs with the
+same native side, so a new native package, permission or Expo SDK needs a new
+APK from `deploy.sh`.
 
 | Folder in `mobile/src/` | What is in it |
 |---|---|
