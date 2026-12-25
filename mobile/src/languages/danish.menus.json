@@ -356,5 +356,14 @@
   "Practice written for you": "Øvelser skrevet til dig",
   "Grammar and sentences": "Grammatik og sætninger",
   "Last lesson, {0}: {1} of {2} right": "Sidste lektion, {0}: {1} af {2} rigtige",
-  "Last lesson: {0} of {1} right": "Sidste lektion: {0} af {1} rigtige"
+  "Last lesson: {0} of {1} right": "Sidste lektion: {0} af {1} rigtige",
+  "Overall": "Samlet",
+  "Word strength": "Ordstyrke",
+  "{0} words learned": "{0} ord lært",
+  "Mistakes: {0}": "Fejl: {0}",
+  "words": "ord",
+  "Strong": "Stærke",
+  "Getting there": "På vej",
+  "You learned this: {0}. It only comes back if it goes wrong again.": "Det har du lært: {0}. Det kommer kun igen, hvis det går galt igen.",
+  "Not quite there yet: {0}. We’ll practise it again.": "Ikke helt på plads endnu: {0}. Vi øver det igen."
 }

@@ -1,12 +1,12 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 import { PixelRatio } from "react-native";
 import { create } from "zustand";
-import type { Answer } from "../core/answers";
+import { topics, type Answer } from "../core/answers";
 import { levels, type Level } from "../core/level";
 import { computeStats, type Stats } from "../core/stats";
 import { wordBook, type WordBook } from "../core/word-book";
 import { courses, setCurrentCourse, type Course, type GrammarLesson } from "../courses";
-import { recentAnswers, saveAnswer } from "../data/answers";
+import { recentAnswers, saveAnswer, saveFixed } from "../data/answers";
 import { deleteApiKey, loadApiKey, saveApiKey } from "../data/api-key";
 import { database, restore } from "../data/database";
 import { correctAnswers, reviewStates, reviewTimes } from "../data/reviews";
@@ -98,6 +98,18 @@ export function logAnswer(a: Omit<Answer, "at" | "item" | "note"> & Partial<Answ
   const answer: Answer = { item: "", note: "", at: Date.now(), ...a };
   saveAnswer(useApp.getState().db, answer);
   useApp.setState((s) => ({ answers: [...s.answers, answer] }));
+}
+
+/** Marks mistakes as learned from. Words are left out: they have their own
+ * schedule, and have to be remembered one by one. */
+export function fixMistakes(which: (a: Answer) => boolean) {
+  const { db, answers } = useApp.getState();
+  const fixedAt = Date.now();
+  const fixed = new Set(
+    answers.filter((a) => !a.right && !a.fixedAt && !a.topic.startsWith(topics.word) && which(a)),
+  );
+  db.withTransactionSync(() => fixed.forEach((a) => saveFixed(db, a, fixedAt)));
+  useApp.setState({ answers: answers.map((a) => (fixed.has(a) ? { ...a, fixedAt } : a)) });
 }
 
 export function setLevel(level: Level) {

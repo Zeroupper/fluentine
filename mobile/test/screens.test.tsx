@@ -12,8 +12,9 @@ import { saveExam } from "../src/data/settings";
 import { playVerdict } from "../src/device/sounds";
 import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
-import { restoreProgress, switchCourse, useApp } from "../src/state/app";
+import { logAnswer, restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
+import { finishLesson, writeLesson } from "../src/state/today";
 
 jest.mock("lottie-react-native", () => "LottieView");
 jest.mock("../src/device/celebration", () => ({ celebrate: () => () => {} }));
@@ -32,6 +33,7 @@ jest.mock("../src/ai/tutor", () => ({
     message: "You keep leaving out “to”.",
     title: "Verbs with to",
     about: "I want to go.",
+    mistakes: [0],
     tasks: [
       {
         kind: "choice",
@@ -91,6 +93,7 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
 
   test("home shows every level that has words", async () => {
     await open("/");
+    await act(async () => fireEvent.press(screen.getByText(tr("Word strength"))));
     const withWords = useApp.getState().stats.levels.filter((l) => l.words > 0);
     for (const { level } of withWords) {
       expect(screen.getByText(level.toUpperCase())).toBeTruthy();
@@ -109,6 +112,32 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.getByText("You keep leaving out “to”.")).toBeTruthy();
     await act(async () => fireEvent.press(screen.getByText(tr("Practise"))));
     expect(screen.getByText("I want ___ go.")).toBeTruthy();
+  });
+
+  test("a day of the chart can be touched", async () => {
+    await open("/");
+    const chart = screen.getByTestId("history");
+    await act(async () => fireEvent(chart, "layout", { nativeEvent: { layout: { width: 300 } } }));
+    await act(async () => fireEvent(chart, "responderGrant", { nativeEvent: { locationX: 0 } }));
+    expect(chart.props.accessibilityValue.text).not.toBe(tr("Today"));
+    await act(async () => fireEvent(chart, "responderMove", { nativeEvent: { locationX: 299 } }));
+    expect(chart.props.accessibilityValue.text).toBe(tr("Today"));
+  });
+
+  test("a tutor lesson that goes well fixes the mistakes behind it", async () => {
+    const miss = { skill: "grammar", topic: "grammar:x", question: "I want ___ eat." } as const;
+    logAnswer({ ...miss, given: "for", correct: "to", right: false, firstTry: true });
+    const { answers, course } = useApp.getState();
+    const lesson = await writeLesson();
+    // Quoted on the home page, and named by the tutor.
+    expect(lesson.fixes).toEqual(Array(2).fill(expect.objectContaining({ ...miss, correct: "to" })));
+    expect(finishLesson(lesson.tasks, [], lesson)).toBe(false);
+    expect(useApp.getState().answers.at(-1)!.fixedAt).toBeUndefined();
+    expect(finishLesson(lesson.tasks, lesson.tasks, lesson)).toBe(true);
+    expect(useApp.getState().answers).toHaveLength(answers.length);
+    // Also after the app is opened again.
+    switchCourse(course);
+    expect(useApp.getState().answers.at(-1)!.fixedAt).toBeDefined();
   });
 
   test("a grammar lesson can be practised", async () => {

@@ -9,13 +9,18 @@ export type TutorLesson = {
   message: string;
   title: string;
   about: string;
+  /** The numbers of the mistakes it is about. */
+  mistakes: number[];
   tasks: Task[];
 };
+
+const minTasks = 4;
 
 type Raw = {
   message: string;
   title: string;
   about: string;
+  mistakes: number[];
   questions: { question: string; options: string[]; correct_index: number; explanation: string }[];
   sentences: { sentence: string; meaning: string }[];
 };
@@ -28,6 +33,7 @@ export async function tutorLesson(record: string): Promise<TutorLesson> {
 - "message": 1-2 warm sentences in ${known} to the student saying what you noticed, quoting their own mistake if there is one. Never invent a mistake.
 - "title": the subject in 2-5 ${known} words.
 - "about": 2-4 short sentences in simple ${known}: the rule, with one ${target} example.
+- "mistakes": the numbers of the open mistakes that this rule explains; empty if none.
 - "questions": 4 questions on exactly this, easiest first. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, exactly one correct; the wrong ones are mistakes this student would make. "explanation": why, in one short ${known} sentence. Vary the position of the correct option.
 - "sentences": 3 short ${target} sentences that use the same rule, with words the student got wrong where they fit. "meaning": the ${known} translation.
 Never go above the student's level. Return JSON only.`,
@@ -36,6 +42,7 @@ Never go above the student's level. Return JSON only.`,
       message: text,
       title: text,
       about: text,
+      mistakes: list(integer),
       questions: list(
         object({ question: text, options: list(text), correct_index: integer, explanation: text }),
       ),
@@ -66,6 +73,8 @@ Never go above the student's level. Return JSON only.`,
         meaning: s.meaning,
       })),
   ];
-  if (tasks.length === 0) throw new AiError(tr("Could not make this part, try again."));
-  return { message: raw.message, title: raw.title, about: raw.about, tasks };
+  // A lesson of one or two would say too little about what was learned.
+  if (tasks.length < minTasks) throw new AiError(tr("Could not make this part, try again."));
+  const { message, title, about, mistakes } = raw;
+  return { message, title, about, mistakes, tasks };
 }

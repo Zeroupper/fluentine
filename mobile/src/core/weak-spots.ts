@@ -37,8 +37,9 @@ function weakSpot(topic: string, history: Answer[], weekAgo: number): WeakSpot |
   const good = new Set<number>();
   const bad = new Set<number>();
   for (const a of history) {
-    if (!a.right) open.set(a.item, [...(open.get(a.item) ?? []), a]);
-    else if (a.firstTry) open.delete(a.item);
+    if (!a.right) {
+      if (!a.fixedAt) open.set(a.item, [...(open.get(a.item) ?? []), a]);
+    } else if (a.firstTry) open.delete(a.item);
     // A lesson shows the answers first, so it proves nothing about knowing.
     if (a.firstTry && a.skill !== "lesson") (a.right ? good : bad).add(dayOf(a.at));
   }
@@ -58,6 +59,7 @@ export const sentenceMistakes = (answers: Answer[], since: number): Answer[] =>
   answers.filter(
     (a) =>
       !a.right &&
+      !a.fixedAt &&
       a.given !== "" &&
       a.at > since &&
       (a.skill === "writing" || a.skill === "exam") &&

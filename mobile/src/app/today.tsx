@@ -1,18 +1,16 @@
 import { router, Stack } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
-import { tutorLesson, type TutorLesson } from "../ai/tutor";
 import { useConfirmLeave } from "../components/confirm";
 import { Mascot } from "../components/mascot";
 import { RoundResult } from "../components/round-result";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
-import { studentRecord } from "../core/record";
 import type { Task } from "../core/task";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { finishExercise } from "../state/exercise";
-import { mistakeToShow, saveLesson, todayLesson } from "../state/today";
+import { finishLesson, todayLesson, writeLesson, type WrittenLesson } from "../state/today";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
@@ -23,29 +21,31 @@ import { Text } from "../ui/text";
  * key, straight into the tasks. */
 export default function Today() {
   const hasKey = useApp((s) => s.hasKey);
-  const [tutor, setTutor] = useState<TutorLesson>();
+  const [tutor, setTutor] = useState<WrittenLesson>();
   const [tasks, setTasks] = useState<Task[] | null>(() => (hasKey ? null : todayLesson().tasks));
-  const [right, setRight] = useState<number>();
-  const [startedAt] = useState(Date.now);
+  const [result, setResult] = useState<{ right: number; learned: boolean }>();
   const request = useRequest();
-  useConfirmLeave(!!tasks?.length && right === undefined);
+  useConfirmLeave(!!tasks?.length && !result);
 
-  const write = () => {
-    const { answers, level } = useApp.getState();
-    const record = studentRecord(answers, level, Date.now(), mistakeToShow());
-    request.run(() => tutorLesson(record), setTutor);
-  };
+  const write = () => request.run(writeLesson, setTutor);
   useEffect(() => {
     if (hasKey) write();
     // Once: the lesson is about how things stood when it was opened.
   }, []);
 
   const title = <Stack.Screen options={{ title: tr("Your lesson") }} />;
-  if (right !== undefined && tasks) {
+  if (result && tasks) {
     return (
       <Screen scrollKey="result">
         {title}
-        <RoundResult right={right} total={tasks.length} />
+        <RoundResult right={result.right} total={tasks.length} />
+        {tutor && (
+          <Text variant="large" center>
+            {result.learned
+              ? tr("You learned this: {0}. It only comes back if it goes wrong again.", tutor.title)
+              : tr("Not quite there yet: {0}. We’ll practise it again.", tutor.title)}
+          </Text>
+        )}
         <Bottom>
           <Button label={tr("Continue")} onPress={() => router.back()} />
         </Bottom>
@@ -70,11 +70,8 @@ export default function Today() {
         <TaskRunner
           skill="lesson"
           tasks={tasks}
-          onDone={(done) => {
-            const title = tutor?.title;
-            const score = { right: done.length, total: tasks.length, title };
-            saveLesson({ startedAt, endedAt: Date.now(), ...score });
-            setRight(done.length);
+          onDone={(right) => {
+            setResult({ right: right.length, learned: finishLesson(tasks, right, tutor) });
             finishExercise();
           }}
         />

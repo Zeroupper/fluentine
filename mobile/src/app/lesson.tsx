@@ -8,9 +8,11 @@ import { Rule } from "../components/rule";
 import { skillHues, skillIcons } from "../components/skills";
 import { TaskRunner } from "../components/task-runner";
 import { useRequest } from "../components/use-request";
+import { isLearned, taskId } from "../core/answers";
 import type { LessonPart } from "../core/lesson";
 import type { Task } from "../core/task";
 import { tr } from "../languages/tr";
+import { fixMistakes } from "../state/app";
 import { finishExercise } from "../state/exercise";
 import { markSentencesFixed, personalLesson } from "../state/lesson";
 import { Button } from "../ui/button";
@@ -65,8 +67,15 @@ export default function Lesson() {
           skill="lesson"
           tasks={tasks}
           onDone={(right) => {
-            // Mostly wrong means the pattern is still there for the next lesson.
-            if (part.tasks.length === 0 && right.length * 2 >= tasks.length) markSentencesFixed();
+            // Below that, it is still there for the next lesson.
+            if (isLearned(right.length, tasks.length)) {
+              if (part.tasks.length === 0) {
+                markSentencesFixed();
+                const shown = new Set(pattern?.examples.map((i) => taskId(part.points[i].miss)));
+                fixMistakes((a) => shown.has(taskId(a)));
+              }
+              if (part.skill === "grammar") fixMistakes((a) => a.topic === tasks[0].topic);
+            }
             nextPart([...results, { part, right: right.length, total: tasks.length }]);
           }}
         />

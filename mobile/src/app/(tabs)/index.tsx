@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { AppState, View } from "react-native";
 import { AddKey } from "../../components/add-key";
 import { Buddy } from "../../components/buddy";
-import { LevelProgress } from "../../components/level-progress";
+import { ProgressCard } from "../../components/progress-card";
 import { topics } from "../../core/answers";
 import { dayOf } from "../../core/days";
 import { tr } from "../../languages/tr";
@@ -17,7 +17,7 @@ import { useTheme } from "../../ui/theme";
 
 const secondsPerTask = 20;
 const tutorTasks = 7;
-const unwritten = { message: "", title: "", about: "", tasks: [] };
+const unwritten = { tasks: [] };
 
 function read() {
   const tutored = useApp.getState().hasKey;
@@ -73,25 +73,22 @@ export default function Home() {
             : undefined
         }
       />
+      <ProgressCard />
       <Card style={{ gap: 12 }}>
         <Text variant="headline">{done ? tr("Today is done!") : tr("Today’s lesson")}</Text>
         {steps.map((step, i) => (
           <Step key={step} number={i + 1} text={step} />
         ))}
         <Text variant="small">{tr("About {0} min", Math.ceil((size * secondsPerTask) / 60))}</Text>
-      </Card>
-      {!hasKey && <AddKey about={tr("Your lessons are then written from your own mistakes")} />}
-      <Card style={{ gap: 10 }}>
         {last && (
-          <Text>
+          <Text variant="small">
             {last.title
               ? tr("Last lesson, {0}: {1} of {2} right", last.title, last.right, last.total)
               : tr("Last lesson: {0} of {1} right", last.right, last.total)}
           </Text>
         )}
-        <Text variant="label">{tr("Words learned")}</Text>
-        <LevelProgress />
       </Card>
+      {!hasKey && <AddKey about={tr("Your lessons are then written from your own mistakes")} />}
       <Bottom>
         <Button
           label={done ? tr("One more lesson") : tr("Start lesson")}

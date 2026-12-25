@@ -16,7 +16,7 @@ const directory: string =
     ? defaultDatabaseDirectory.replace(/files\/SQLite$/, "databases")
     : defaultDatabaseDirectory;
 
-const version = 3;
+const version = 4;
 const opened = new Map<string, SQLiteDatabase>();
 
 /** The progress in a course. Every course has its own file. */
@@ -63,6 +63,7 @@ export function migrate(db: SQLiteDatabase) {
     if (from === 0) db.execSync(tables + answerLog);
     if (from === 1) db.execSync(answerLog + answersFromReviews);
     if (from === 1 || from === 2) db.execSync(renameExamKeys);
+    db.execSync(fixedMistakes);
     db.execSync(`PRAGMA user_version = ${version}`);
   });
 }
@@ -129,3 +130,5 @@ const renameExamKeys = `
   UPDATE settings SET value = replace(value, '_hu":', '":')
   WHERE key LIKE 'exam_attempt:%';
 `;
+
+const fixedMistakes = "ALTER TABLE answer_log ADD COLUMN fixed_at INTEGER";

@@ -1,8 +1,8 @@
-import type { TutorLesson } from "../ai/tutor";
-import { topics } from "../core/answers";
+import { tutorLesson, type TutorLesson } from "../ai/tutor";
+import { isLearned, taskId, topics, type Answer } from "../core/answers";
 import { buildLesson } from "../core/lesson";
 import { promptFor } from "../core/prompt";
-import { openMistake } from "../core/record";
+import { openMistakes, quotableMistake, studentRecord } from "../core/record";
 import { cardKey, type Card } from "../core/session";
 import { shuffle } from "../core/shuffle";
 import type { ChoiceTask, Task, WordTask } from "../core/task";
@@ -10,7 +10,7 @@ import { findWeakSpots } from "../core/weak-spots";
 import { reviewStates } from "../data/reviews";
 import { courseSetting, setCourseSetting } from "../data/settings";
 import { tr } from "../languages/tr";
-import { useApp } from "./app";
+import { fixMistakes, useApp } from "./app";
 import { cardChoice, sessionCards } from "./cards";
 import { grammarRound } from "./lesson";
 
@@ -19,12 +19,13 @@ const reviews = 4;
 const mistakes = 3;
 const grammarQuestions = 2;
 const sentences = 2;
+const mistakesToRead = 30;
 const week = 7 * 24 * 60 * 60_000;
 
 /** The one lesson to do next. What the tutor wrote comes first, then the words
  * that went wrong or are due, and a few new ones. Without a tutor, grammar and
  * listening take its place. */
-export function todayLesson(tutor?: TutorLesson) {
+export function todayLesson(tutor?: Pick<TutorLesson, "tasks">) {
   const { answers, db, course, book, grammar, level, finishedLessons } = useApp.getState();
 
   const fixes = buildLesson({
@@ -130,8 +131,40 @@ export function todayLesson(tutor?: TutorLesson) {
   };
 }
 
+/** The tutor's lesson, with the mistakes it is meant to fix. */
+export type WrittenLesson = TutorLesson & { fixes: Answer[] };
+
+export async function writeLesson(): Promise<WrittenLesson> {
+  const { answers, level } = useApp.getState();
+  const mistakes = openMistakes(answers).slice(0, mistakesToRead);
+  const shown = mistakeToShow();
+  const lesson = await tutorLesson(studentRecord({ answers, mistakes, shown, level }, Date.now()));
+  const fixes = [shown?.mistake, ...lesson.mistakes.map((i) => mistakes[i])].filter(
+    (a) => a !== undefined,
+  );
+  return { ...lesson, fixes };
+}
+
+/** Keeps the score. Returns whether what the tutor taught is learned now, which
+ * fixes the mistakes behind it. */
+export function finishLesson(tasks: Task[], right: Task[], tutor?: WrittenLesson): boolean {
+  const last: LastLesson = {
+    endedAt: Date.now(),
+    right: right.length,
+    total: tasks.length,
+    title: tutor?.title,
+  };
+  setCourseSetting(useApp.getState().db, "last_lesson", JSON.stringify(last));
+  if (!tutor) return false;
+  const taught = new Set(tutor.tasks);
+  if (!isLearned(right.filter((t) => taught.has(t)).length, taught.size)) return false;
+  const fixed = new Set(tutor.fixes.map(taskId));
+  const topic = tutor.tasks[0].topic;
+  fixMistakes((a) => a.topic === topic || fixed.has(taskId(a)));
+  return true;
+}
+
 export type LastLesson = {
-  startedAt: number;
   endedAt: number;
   right: number;
   total: number;
@@ -144,17 +177,11 @@ export function lastLesson(): LastLesson | undefined {
   return saved ? JSON.parse(saved) : undefined;
 }
 
-export const saveLesson = (lesson: LastLesson) =>
-  setCourseSetting(useApp.getState().db, "last_lesson", JSON.stringify(lesson));
-
-/** The mistake the home page brings up. Without a tutor, only one that the
- * lesson does ask again. */
+/** The mistake the home page brings up: one that `tasks` ask again, or without
+ * them, one with a rule behind it for the tutor to teach. */
 export function mistakeToShow(tasks?: Task[]) {
-  const since = Math.max(Date.now() - week, lastLesson()?.startedAt ?? 0);
   const asked = tasks && new Set(tasks.map((t) => `${t.topic} ${t.item}`));
-  return openMistake(
-    useApp.getState().answers,
-    since,
-    (a) => !asked || asked.has(`${a.topic} ${a.item}`),
+  return quotableMistake(useApp.getState().answers, Date.now() - week, (a) =>
+    asked ? asked.has(`${a.topic} ${a.item}`) : !a.topic.startsWith(topics.word),
   );
 }

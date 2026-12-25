@@ -8,6 +8,12 @@ export const maxHearts = 5;
 const startingHearts = 3;
 const answersToMaster = 3;
 
+/** How well a word is known: missed last time, right since then, or right three
+ * times in a row, over a week or more. */
+export type Strength = "weak" | "growing" | "strong";
+const strengthOf = (repetitions: number): Strength =>
+  repetitions === 0 ? "weak" : repetitions < 3 ? "growing" : "strong";
+
 export type Stats = {
   words: number;
   learned: number;
@@ -22,7 +28,16 @@ export type Stats = {
   hearts: number;
   /** 0 when the hearts are full. */
   wordsToNextHeart: number;
-  levels: { level: Level; words: number; learned: number; mastered: number }[];
+  /** When each word was first right. */
+  learnedAt: number[];
+  levels: {
+    level: Level;
+    words: number;
+    learned: number;
+    mastered: number;
+    /** Of the words practised. */
+    strength: Record<Strength, number>;
+  }[];
 };
 
 type History = {
@@ -37,16 +52,29 @@ type History = {
 
 export function computeStats(h: History, now: number): Stats {
   const count = new Map(h.correct.map((c) => [c.wordId, c.count]));
+  // Asked both ways, a word is as strong as its weaker side.
+  const repetitions = new Map<number, number>();
+  for (const s of h.states) {
+    repetitions.set(s.wordId, Math.min(s.repetitions, repetitions.get(s.wordId) ?? Infinity));
+  }
   const perLevel = levels.map((level) => {
-    const counts = h.words.filter((w) => w.level === level).map((w) => count.get(w.id) ?? 0);
+    const words = h.words.filter((w) => w.level === level);
+    const counts = words.map((w) => count.get(w.id) ?? 0);
+    const strength = { weak: 0, growing: 0, strong: 0 };
+    for (const { id } of words) {
+      const inARow = repetitions.get(id);
+      if (inARow !== undefined) strength[strengthOf(inARow)]++;
+    }
     return {
       level,
       words: counts.length,
       learned: counts.filter((c) => c >= 1).length,
       mastered: counts.filter((c) => c >= answersToMaster).length,
+      strength,
     };
   });
   const learned = perLevel.reduce((sum, l) => sum + l.learned, 0);
+  const known = new Set(h.words.map((w) => w.id));
   const today = dayOf(now);
   const { streak, hearts } = streakAndHearts(
     h.exerciseTimes,
@@ -64,6 +92,7 @@ export function computeStats(h: History, now: number): Stats {
     streak,
     hearts,
     wordsToNextHeart: hearts >= maxHearts ? 0 : wordsPerHeart - (learned % wordsPerHeart),
+    learnedAt: h.correct.filter((c) => known.has(c.wordId)).map((c) => c.firstAt),
     levels: perLevel,
   };
 }

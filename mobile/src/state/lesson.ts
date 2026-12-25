@@ -33,6 +33,7 @@ export function grammarRound(lesson: GrammarLesson, count: number) {
   const known = new Set<string>();
   for (const a of useApp.getState().answers) {
     if (a.topic !== topics.grammar + lesson.id) continue;
+    if (a.fixedAt) continue;
     if (!a.right) {
       failed.add(a.item);
       known.delete(a.item);

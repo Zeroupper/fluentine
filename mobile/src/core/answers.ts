@@ -27,6 +27,18 @@ export type Answer = {
   /** False for a repeat, with the answer still fresh from the screen. */
   firstTry: boolean;
   at: number;
+  /** When a lesson about this mistake went well. */
+  fixedAt?: number;
 };
+
+/** The same for a task asked at another time. Corrections of one text only
+ * differ in what is correct; a word is worded differently over time. */
+export const taskId = (a: Pick<Answer, "topic" | "item" | "question" | "correct">) =>
+  a.topic.startsWith(topics.word)
+    ? a.topic
+    : JSON.stringify([a.topic, a.item, a.question, a.correct]);
+
+/** Whether a round went well enough to call its subject learned. */
+export const isLearned = (right: number, total: number) => total > 0 && right / total >= 0.8;
 
 export const topics = { word: "word:", grammar: "grammar:", sentence: "say:" } as const;

@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
-import { newState } from "../src/core/srs";
+import type { Answer } from "../src/core/answers";
+import { newState, type Direction } from "../src/core/srs";
 import { computeStats } from "../src/core/stats";
 import { wordBook } from "../src/core/word-book";
 import { courses } from "../src/courses";
-import { recentAnswers } from "../src/data/answers";
-import { backup, database, deleteAll, restore } from "../src/data/database";
+import { recentAnswers, saveAnswer, saveFixed } from "../src/data/answers";
+import { backup, database, deleteAll, migrate, restore } from "../src/data/database";
 import { correctAnswers, reviewStates, reviewTimes, saveReview } from "../src/data/reviews";
 import { exerciseTimes, finishedLessons, markExerciseDone, parseTime } from "../src/data/settings";
 
@@ -42,6 +43,48 @@ test("a backup brings progress back, and a wrong file changes nothing", () => {
   expect(reviewStates(database(course))).toHaveLength(1);
   expect(() => restore(course, new TextEncoder().encode("not a database"))).toThrow();
   expect(reviewStates(database(course))).toHaveLength(1);
+});
+
+test("answers from before mistakes could be fixed are kept", () => {
+  const db = database(course);
+  const miss: Answer = {
+    skill: "grammar",
+    topic: "grammar:x",
+    item: "1",
+    question: "I want ___ go.",
+    given: "for",
+    correct: "to",
+    note: "",
+    right: false,
+    firstTry: true,
+    at: Date.now(),
+  };
+  saveAnswer(db, miss);
+  db.execSync("ALTER TABLE answer_log DROP COLUMN fixed_at; PRAGMA user_version = 3");
+  migrate(db);
+  const book = wordBook(course.content().vocabulary, course);
+  expect(recentAnswers(db, book)).toEqual([miss]);
+  saveFixed(db, miss, 5);
+  expect(recentAnswers(db, book)).toEqual([{ ...miss, fixedAt: 5 }]);
+});
+
+test("a word is as strong as its weaker side", () => {
+  const { vocabulary: words } = course.content();
+  const state = (word: number, direction: Direction, repetitions: number) => ({
+    ...newState(words[word].id, direction),
+    repetitions,
+  });
+  const states = [
+    state(0, "toKnown", 4),
+    state(1, "toKnown", 4),
+    state(1, "toTarget", 1),
+    state(2, "toKnown", 0),
+  ];
+  const { levels } = computeStats(
+    { words, states, correct: [], reviewTimes: [], exerciseTimes: [] },
+    Date.now(),
+  );
+  expect(levels[0].strength).toEqual({ strong: 1, growing: 1, weak: 1 });
 });
 
 /** `FLUTTER_BACKUP=file.db npm test` checks a real backup. */

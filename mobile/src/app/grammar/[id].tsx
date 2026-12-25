@@ -3,9 +3,10 @@ import { useState } from "react";
 import { RoundResult } from "../../components/round-result";
 import { Rule } from "../../components/rule";
 import { TaskRunner } from "../../components/task-runner";
+import { isLearned, topics } from "../../core/answers";
 import type { Task } from "../../core/task";
 import { tr } from "../../languages/tr";
-import { useApp } from "../../state/app";
+import { fixMistakes, useApp } from "../../state/app";
 import { finishExercise } from "../../state/exercise";
 import { grammarRound } from "../../state/lesson";
 import { Button } from "../../ui/button";
@@ -41,7 +42,9 @@ export default function GrammarLessonScreen() {
           tasks={step.tasks}
           onDone={(right) => {
             setStep({ is: "result", right: right.length, total: step.tasks.length });
-            finishExercise(lesson.id);
+            const learned = isLearned(right.length, step.tasks.length);
+            if (learned) fixMistakes((a) => a.topic === topics.grammar + lesson.id);
+            finishExercise(learned ? lesson.id : undefined);
           }}
         />
       ) : (

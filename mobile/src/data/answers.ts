@@ -17,6 +17,7 @@ type Row = {
   is_right: number;
   first_try: number;
   answered_at: number;
+  fixed_at: number | null;
 };
 
 /** Every recent answer given anywhere in the app, oldest first. */
@@ -38,6 +39,7 @@ export const recentAnswers = (db: SQLiteDatabase, book: WordBook, now = Date.now
           right: r.is_right === 1,
           firstTry: r.first_try === 1,
           at: r.answered_at,
+          ...(r.fixed_at !== null && { fixedAt: r.fixed_at }),
         },
         book,
       ),
@@ -75,3 +77,11 @@ export function saveAnswer(db: SQLiteDatabase, a: Answer) {
     ],
   );
 }
+
+export const saveFixed = (db: SQLiteDatabase, a: Answer, now: number) =>
+  db.runSync(
+    `UPDATE answer_log SET fixed_at = ?
+     WHERE is_right = 0 AND answered_at = ? AND topic = ? AND item = ? AND question = ?
+       AND correct = ?`,
+    [now, a.at, a.topic, a.item, a.question, a.correct],
+  );
