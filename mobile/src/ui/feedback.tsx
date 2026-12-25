@@ -5,7 +5,7 @@ import { playVerdict } from "../device/sounds";
 import { Button } from "./button";
 import { Row } from "./card";
 import { Icon } from "./icon";
-import { useScrollToEnd } from "./screen";
+import { Bottom, useScrollToEnd } from "./screen";
 import { Text } from "./text";
 import { useTheme, type Verdict } from "./theme";
 
@@ -20,8 +20,8 @@ type Props = {
   onNext: () => void;
 };
 
-/** The verdict on an answer, with the one button that moves on, at the bottom
- * of the screen. */
+/** The verdict on an answer, and below it the one button that moves on, in the
+ * place of the one that checked. */
 export function FeedbackCard({ verdict, title, children, button, onNext }: Props) {
   const { background, text } = useTheme().verdicts[verdict];
   const scrollToEnd = useScrollToEnd();
@@ -49,7 +49,9 @@ export function FeedbackCard({ verdict, title, children, button, onNext }: Props
         </Text>
       </Row>
       {children}
-      <Button hue={hues[verdict]} label={button} onPress={onNext} />
+      <Bottom>
+        <Button hue={hues[verdict]} label={button} onPress={onNext} />
+      </Bottom>
     </View>
   );
 }

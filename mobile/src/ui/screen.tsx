@@ -2,6 +2,7 @@ import { BottomTabBarHeightContext } from "expo-router/js-tabs";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import {
   createContext,
+  useCallback,
   useContext,
   useLayoutEffect,
   useRef,
@@ -42,6 +43,8 @@ export function Screen({ children, top, scrollKey }: Props) {
   const edge = useContext(BottomTabBarHeightContext) === undefined ? insets.bottom : 0;
   const [bottom, setBottom] = useState<ReactNode>(null);
   const scroll = useRef<ScrollViewInstance>(null);
+  // Always the same one: what uses it may set the bottom, which renders this again.
+  const scrollToEnd = useCallback(() => scroll.current?.scrollToEnd(), []);
   return (
     <KeyboardAvoidingView
       behavior="padding"
@@ -49,7 +52,7 @@ export function Screen({ children, top, scrollKey }: Props) {
       style={{ flex: 1 }}
     >
       {top}
-      <ScrollToEnd value={() => scroll.current?.scrollToEnd()}>
+      <ScrollToEnd value={scrollToEnd}>
         <ScrollView
           key={scrollKey}
           ref={scroll}
