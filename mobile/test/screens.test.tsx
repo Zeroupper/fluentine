@@ -63,6 +63,12 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.queryByText(/Unmatched/)).toBeNull();
   });
 
+  test("the study buddy likes to be petted", async () => {
+    await open("/");
+    await act(async () => fireEvent.press(screen.getByLabelText(tr("Study buddy"))));
+    expect(screen.getByText(tr("Hihi, that tickles!"))).toBeTruthy();
+  });
+
   test("a grammar lesson can be practised", async () => {
     await open(`/grammar/${useApp.getState().grammar[0].id}`);
     const buttons = screen.getAllByRole("button");

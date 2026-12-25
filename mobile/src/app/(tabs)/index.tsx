@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { View } from "react-native";
+import { AppState, View } from "react-native";
+import { Buddy } from "../../components/buddy";
 import { skillHues, skillIcons, skillLabel } from "../../components/skills";
 import { topics } from "../../core/answers";
 import { weekday, weekStart } from "../../core/days";
@@ -27,12 +28,20 @@ export default function Home() {
   // The day may have changed since, and with it what is due.
   useFocusEffect(
     useCallback(() => {
-      refreshProgress();
-      setNext(next());
+      const refresh = () => {
+        refreshProgress();
+        setNext(next());
+      };
+      refresh();
+      const opened = AppState.addEventListener("change", (state) => {
+        if (state === "active") refresh();
+      });
+      return () => opened.remove();
     }, []),
   );
   return (
     <Screen>
+      <Buddy />
       <TodayCard cards={cards} />
       <Tiles lesson={lesson} />
       <LevelCard />
