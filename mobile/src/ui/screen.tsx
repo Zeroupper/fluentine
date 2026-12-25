@@ -34,6 +34,7 @@ export function Screen({ children, top, bottom, scrollKey }: Props) {
           ref={scroll}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
+            flexGrow: 1,
             padding: 20,
             paddingBottom: 20 + (bottom ? 0 : insets.bottom),
             gap: 14,

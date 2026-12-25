@@ -19,7 +19,8 @@ type Props = {
   onNext: () => void;
 };
 
-/** The verdict on an answer, with the one button that moves on. */
+/** The verdict on an answer, with the one button that moves on, at the bottom
+ * of the screen. */
 export function FeedbackCard({ verdict, title, children, button, onNext }: Props) {
   const { background, text } = useTheme().verdicts[verdict];
   const scrollToEnd = useScrollToEnd();
@@ -32,6 +33,7 @@ export function FeedbackCard({ verdict, title, children, button, onNext }: Props
     <View
       onLayout={scrollToEnd}
       style={{
+        marginTop: "auto",
         backgroundColor: background,
         borderRadius: 22,
         padding: 20,
