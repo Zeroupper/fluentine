@@ -17,6 +17,7 @@ import { matchedWords, saidRight } from "../core/spoken";
 import { courseSetting, setCourseSetting } from "../data/settings";
 import { toast } from "../device/dialogs";
 import { canListen, listen, type Listening } from "../device/microphone";
+import { playVerdict } from "../device/sounds";
 import { praise, speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
@@ -116,6 +117,7 @@ export default function Speaking() {
       firstTry,
     });
     setPhase(right ? "correct" : "wrong");
+    playVerdict(right);
     if (right) {
       praise();
       if (firstTry) extendStreak();

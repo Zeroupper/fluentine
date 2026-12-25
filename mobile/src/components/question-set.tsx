@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Question } from "../ai/reading";
+import { playVerdict } from "../device/sounds";
 import { logAnswer } from "../state/app";
 import { finishExercise } from "../state/exercise";
 import { ChoiceQuestion } from "./choice-question";
@@ -11,6 +12,7 @@ export function QuestionSet(props: { skill: "reading" | "listening"; questions: 
 
   function choose(i: number, option: number) {
     const { question, options, correct_index } = questions[i];
+    const right = option === correct_index;
     const next = { ...chosen, [i]: option };
     setChosen(next);
     logAnswer({
@@ -19,9 +21,10 @@ export function QuestionSet(props: { skill: "reading" | "listening"; questions: 
       question,
       given: options[option],
       correct: options[correct_index],
-      right: option === correct_index,
+      right,
       firstTry: true,
     });
+    playVerdict(right);
     if (Object.keys(next).length === questions.length) finishExercise();
   }
 

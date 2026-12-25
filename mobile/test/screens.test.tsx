@@ -9,6 +9,7 @@ import { SentenceBuilder } from "../src/components/sentence-builder";
 import { promptFor } from "../src/core/prompt";
 import { reviewStates } from "../src/data/reviews";
 import { saveExam } from "../src/data/settings";
+import { playVerdict } from "../src/device/sounds";
 import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
 import { restoreProgress, switchCourse, useApp } from "../src/state/app";
@@ -23,6 +24,7 @@ jest.mock("../src/device/speech", () => ({
   stopSpeaking: jest.fn(),
   speeds: { slow: 0.6, normal: 0.9, fast: 1.2 },
 }));
+jest.mock("../src/device/sounds", () => ({ playVerdict: jest.fn() }));
 jest.mock("../src/device/microphone", () => ({ canListen: async () => false, listen: jest.fn() }));
 jest.mock("../src/ai/exam", () => ({ writeExam: jest.fn(), markExam: jest.fn() }));
 jest.mock("expo-secure-store", () => ({
@@ -66,6 +68,14 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
   test.each(routes)("%s opens", async (route) => {
     await open(route);
     expect(screen.queryByText(/Unmatched/)).toBeNull();
+  });
+
+  test("home shows every level that has words", async () => {
+    await open("/");
+    const withWords = useApp.getState().stats.levels.filter((l) => l.words > 0);
+    for (const { level } of withWords) {
+      expect(screen.getByText(level.toUpperCase())).toBeTruthy();
+    }
   });
 
   test("the study buddy likes to be petted", async () => {
@@ -196,6 +206,17 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
       (s) => s.wordId === card.wordId && s.direction === card.direction,
     );
     expect(state!.lastReviewedAt).toBeGreaterThan(Date.now() - 60_000);
+    expect(playVerdict).toHaveBeenLastCalledWith(true);
+  });
+
+  test("a wrong answer has its own sound", async () => {
+    await open("/");
+    const [card] = sessionCards({ answerIn: "toKnown", levels: ["a1"] });
+    await act(async () =>
+      router.push({ pathname: "/study", params: { cards: writeCards([card]) } }),
+    );
+    await act(async () => fireEvent.press(screen.getByText(tr("I don't know"))));
+    expect(playVerdict).toHaveBeenLastCalledWith(false);
   });
 });
 

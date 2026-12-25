@@ -1,6 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { useEffect, type ReactNode } from "react";
 import { View } from "react-native";
+import { playVerdict } from "../device/sounds";
 import { Button } from "./button";
 import { Row } from "./card";
 import { Icon } from "./icon";
@@ -25,6 +26,7 @@ export function FeedbackCard({ verdict, title, children, button, onNext }: Props
   const { background, text } = useTheme().verdicts[verdict];
   const scrollToEnd = useScrollToEnd();
   useEffect(() => {
+    playVerdict(verdict !== "wrong");
     Haptics.impactAsync(
       verdict === "wrong" ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Light,
     );
