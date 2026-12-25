@@ -1,6 +1,7 @@
 import type { Answer } from "../core/answers";
 import type { ChoiceTask } from "../core/task";
 import { tr } from "../languages/tr";
+import { choices, choiceTasks, gapRules, type Choices } from "./check-questions";
 import { AiError, chat, integer, list, object, text } from "./chat";
 import { names, teacher } from "./names";
 
@@ -13,11 +14,13 @@ export type PatternLesson = {
   tasks: ChoiceTask[];
 };
 
+const taskCount = 6;
+
 type Raw = {
   title: string;
   about: string;
   examples: number[];
-  tasks: { question: string; options: string[]; correct_index: number; explanation: string }[];
+  tasks: Choices[];
 };
 
 export async function patternLesson(mistakes: Answer[]): Promise<PatternLesson> {
@@ -28,7 +31,7 @@ export async function patternLesson(mistakes: Answer[]): Promise<PatternLesson> 
 - "title": the weakness in 2-5 ${known} words.
 - "about": 2-4 short, encouraging sentences in simple ${known}: what goes wrong, and the rule that fixes it, with one ${target} example.
 - "examples": the numbers of the 1-3 mistakes that show it best.
-- "tasks": 6 questions that practise exactly this, no harder than the student's own sentences. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, of which exactly one is correct; the wrong ones are the mistakes this student would make. "explanation": why, in one short ${known} sentence. Vary the position of the correct option.
+- "tasks": ${taskCount + 3} questions that practise exactly this, no harder than the student's own sentences. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, of which exactly one is correct; the wrong ones are the mistakes this student would make. ${gapRules} Vary the position of the correct option.
 Return JSON only.`,
     user: mistakes
       .map((m, i) => `${i}. Task: ${m.question}\n   Student: ${m.given}\n   Correct: ${m.correct}`)
@@ -37,25 +40,14 @@ Return JSON only.`,
       title: text,
       about: text,
       examples: list(integer),
-      tasks: list(
-        object({ question: text, options: list(text), correct_index: integer, explanation: text }),
-      ),
+      tasks: list(choices),
     }),
     maxTokens: 3072,
   });
-  const tasks = raw.tasks
-    .filter((t) => t.options[t.correct_index])
-    .map(
-      (t): ChoiceTask => ({
-        kind: "choice",
-        topic: `pattern:${raw.title}`,
-        item: "",
-        question: t.question,
-        options: t.options,
-        correctIndex: t.correct_index,
-        explanation: t.explanation,
-      }),
-    );
+  const tasks = (await choiceTasks(raw.tasks, `pattern:${raw.title}`, taskCount)).map((t) => ({
+    ...t,
+    item: "",
+  }));
   if (tasks.length === 0) throw new AiError(tr("Could not make this part, try again."));
   return {
     title: raw.title,

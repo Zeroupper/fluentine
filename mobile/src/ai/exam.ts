@@ -1,6 +1,7 @@
-import { sections, type Exam, type Mark } from "../core/exam";
+import { sections, type Exam, type ExamPart, type Mark } from "../core/exam";
 import type { Level } from "../core/level";
 import { tr } from "../languages/tr";
+import { checkQuestions } from "./check-questions";
 import { AiError, chat, integer, list, object, oneOf, text } from "./chat";
 import { examPrompt, markingPrompt } from "./exam-prompts";
 
@@ -28,7 +29,7 @@ export async function writeExam(level: Level): Promise<Exam> {
       ),
     }),
   });
-  const written = parts.filter((p) => p.questions.length > 0);
+  const written = (await Promise.all(parts.map(fair))).filter((p) => p.questions.length > 0);
   if (written.length === 0) throw new AiError(tr("The exam came back empty. Try again."));
   // Numbered here: the AI sometimes uses an id twice.
   let id = 0;
@@ -37,6 +38,22 @@ export async function writeExam(level: Level): Promise<Exam> {
     parts: written.map((part) => ({
       ...part,
       questions: part.questions.map((q) => ({ ...q, id: String(++id) })),
+    })),
+  };
+}
+
+/** Without the questions that have no single right answer. */
+async function fair(part: ExamPart): Promise<ExamPart> {
+  if (part.section === "writing") return part;
+  const asked = part.questions.map((q) => ({ ...q, question: q.prompt }));
+  const checked = await checkQuestions(asked, part.passage);
+  return {
+    ...part,
+    questions: checked.map(({ id, prompt, options, correct_index }) => ({
+      id,
+      prompt,
+      options,
+      correct_index,
     })),
   };
 }

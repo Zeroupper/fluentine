@@ -1,4 +1,5 @@
 import type { Level } from "../core/level";
+import { gapRules } from "./check-questions";
 import { names } from "./names";
 
 /** Questions in each part. Sections weigh equally in the final score, so these
@@ -97,7 +98,7 @@ LANGUAGE RULES — these matter, do not mix them up:
 PART DETAILS:
 - grammar: gap-fill or choose-the-correct-form sentences testing the ${lv}
   grammar listed above. Write the sentence with a "___" where the gap is.
-  Four options each, exactly one correct.
+  Four options each, exactly one correct. ${gapRules}
 - vocabulary: test ${lv} words from the areas listed above — meaning in context,
   the odd one out, or a ${target} translation of a ${known} word. Four options
   each, exactly one correct.

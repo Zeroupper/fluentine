@@ -140,12 +140,26 @@ function Choice({ task, result, onAnswer, onNext }: TaskProps<ChoiceTask>) {
       />
       {result && (
         <Verdict result={result} onNext={onNext}>
-          <Text>{explanation}</Text>
+          {chosen !== undefined && chosen !== correctIndex && task.why && (
+            <Reason option={options[chosen]} why={task.why[chosen]} />
+          )}
+          {task.why ? (
+            <Reason option={options[correctIndex]} why={explanation} />
+          ) : (
+            <Text>{explanation}</Text>
+          )}
         </Verdict>
       )}
     </>
   );
 }
+
+const Reason = ({ option, why }: { option: string; why: string }) => (
+  <View>
+    <Text weight={900}>{option}</Text>
+    <Text>{why}</Text>
+  </View>
+);
 
 function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
   const { sentence, meaning } = task;
@@ -219,7 +233,7 @@ function Verdict({
       button={tr("Next")}
       onNext={onNext}
     >
-      <View>{children}</View>
+      <View style={{ gap: 10 }}>{children}</View>
     </FeedbackCard>
   );
 }

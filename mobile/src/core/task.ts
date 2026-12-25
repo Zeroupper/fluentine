@@ -16,6 +16,8 @@ export type ChoiceTask = Logged & {
   options: string[];
   correctIndex: number;
   explanation: string;
+  /** What is right or wrong about each option, where that is known. */
+  why?: string[];
 };
 
 /** Typed or spoken. */

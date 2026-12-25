@@ -1,5 +1,6 @@
 import type { Task } from "../core/task";
 import { tr } from "../languages/tr";
+import { choices, choiceTasks, gapRules, type Choices } from "./check-questions";
 import { AiError, chat, integer, list, object, text } from "./chat";
 import { names, teacher } from "./names";
 
@@ -15,13 +16,14 @@ export type TutorLesson = {
 };
 
 const minTasks = 4;
+const questionCount = 4;
 
 type Raw = {
   message: string;
   title: string;
   about: string;
   mistakes: number[];
-  questions: { question: string; options: string[]; correct_index: number; explanation: string }[];
+  questions: Choices[];
   sentences: { sentence: string; meaning: string }[];
 };
 
@@ -34,8 +36,8 @@ export async function tutorLesson(record: string): Promise<TutorLesson> {
 - "title": the subject in 2-5 ${known} words.
 - "about": 2-4 short sentences in simple ${known}: the rule, with one ${target} example.
 - "mistakes": the numbers of the open mistakes that this rule explains; empty if none.
-- "questions": 4 questions on exactly this, easiest first. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, exactly one correct; the wrong ones are mistakes this student would make. "explanation": why, in one short ${known} sentence. Vary the position of the correct option.
-- "sentences": 3 short ${target} sentences that use the same rule, with words the student got wrong where they fit. "meaning": the ${known} translation.
+- "questions": ${questionCount + 3} questions on exactly this, easiest first. "question": a ${target} sentence with one gap written as ___. "options": 3 ${target} ways to fill it, exactly one correct; the wrong ones are mistakes this student would make. ${gapRules} Vary the position of the correct option.
+- "sentences": 3 short ${target} sentences that use the same rule, with words the student got wrong where they fit. Normal written sentences, each with only one natural word order. "meaning": the ${known} translation.
 Never go above the student's level. Return JSON only.`,
     user: record,
     schema: object({
@@ -43,26 +45,14 @@ Never go above the student's level. Return JSON only.`,
       title: text,
       about: text,
       mistakes: list(integer),
-      questions: list(
-        object({ question: text, options: list(text), correct_index: integer, explanation: text }),
-      ),
+      questions: list(choices),
       sentences: list(object({ sentence: text, meaning: text })),
     }),
     maxTokens: 3072,
     timeoutMs: 40_000,
   });
   const tasks: Task[] = [
-    ...raw.questions
-      .filter((q) => q.options[q.correct_index])
-      .map((q): Task => ({
-        kind: "choice",
-        topic: `tutor:${raw.title}`,
-        item: q.question,
-        question: q.question,
-        options: q.options,
-        correctIndex: q.correct_index,
-        explanation: q.explanation,
-      })),
+    ...(await choiceTasks(raw.questions, `tutor:${raw.title}`, questionCount)),
     ...raw.sentences
       .filter((s) => s.sentence.trim() && s.meaning.trim())
       .map((s): Task => ({
