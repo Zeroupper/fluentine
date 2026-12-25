@@ -22,7 +22,7 @@ import { Text } from "../ui/text";
 export default function Today() {
   const hasKey = useApp((s) => s.hasKey);
   const [tutor, setTutor] = useState<WrittenLesson>();
-  const [tasks, setTasks] = useState<Task[] | null>(() => (hasKey ? null : todayLesson().tasks));
+  const [tasks, setTasks] = useState<Task[] | null>(() => (hasKey ? null : todayLesson()));
   const [result, setResult] = useState<{ right: number; learned: boolean }>();
   const request = useRequest();
   useConfirmLeave(!!tasks?.length && !result);
@@ -94,7 +94,7 @@ export default function Today() {
             <Text variant="large">{tutor.about}</Text>
           </Card>
           <Bottom>
-            <Button label={tr("Practise")} onPress={() => setTasks(todayLesson(tutor).tasks)} />
+            <Button label={tr("Practise")} onPress={() => setTasks(todayLesson(tutor))} />
           </Bottom>
         </>
       ) : request.error ? (
@@ -105,7 +105,7 @@ export default function Today() {
             <Button
               kind="text"
               label={tr("Practise without the tutor")}
-              onPress={() => setTasks(todayLesson().tasks)}
+              onPress={() => setTasks(todayLesson())}
             />
           </Bottom>
         </>

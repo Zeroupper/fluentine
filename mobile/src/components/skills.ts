@@ -1,3 +1,4 @@
+import type { Href } from "expo-router";
 import type { Skill } from "../core/answers";
 import { tr } from "../languages/tr";
 import type { IconName } from "../ui/icon";
@@ -25,6 +26,19 @@ export const skillHues: Record<Skill, Hue> = {
   listening: "orange",
   exam: "teal",
   lesson: "coral",
+};
+
+/** Where it is practised. */
+export const skillRoutes: Record<Skill, Href> = {
+  words: "/vocabulary",
+  grammar: "/grammar",
+  speaking: "/speaking",
+  rolePlay: "/role-play",
+  writing: "/writing",
+  reading: "/reading",
+  listening: "/listening",
+  exam: "/exam",
+  lesson: "/lesson",
 };
 
 const labels: Record<Skill, string> = {

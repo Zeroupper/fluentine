@@ -4,8 +4,8 @@ import Svg, { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
 import type { Mood } from "../core/mascot";
 import { useTheme } from "../ui/theme";
 
-/** `flat` is knocked out, lying on its side. */
-export type Pose = Mood | "falling" | "flat" | "clapping";
+/** `flat` is knocked out, lying on its side; `pointing` is at what it stands on. */
+export type Pose = Mood | "pointing" | "falling" | "flat" | "clapping";
 
 /** Everything is drawn on a square of this size. */
 const canvas = 200;
@@ -78,6 +78,12 @@ const moves: Record<Pose, Moves> = {
   },
   sad: { y: still, stretch: wave(1, 0.015, 0.98), leftArm: hanging, rightArm: hanging },
   sleepy: { y: still, stretch: wave(1, 0.025, 0.98), leftArm: hanging, rightArm: hanging },
+  pointing: {
+    y: still,
+    stretch: wave(1, 0.015, 1),
+    leftArm: hanging,
+    rightArm: wave(4, 9, 48),
+  },
   falling: {
     y: still,
     stretch: () => 1,
@@ -145,7 +151,7 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
   const black = useTheme().dark ? "#4a5070" : "#33364a";
   const move = moves[pose];
   const unit = size / canvas;
-  const headY = pose === "sad" ? 6 : 0;
+  const headY = pose === "sad" || pose === "pointing" ? 6 : 0;
   // Close enough for the paws to meet.
   const shoulder = pose === "clapping" ? 28 : 36;
   const sideways = pose === "falling" || pose === "flat";
@@ -299,6 +305,7 @@ const mouths: Record<Pose, string> = {
   worried: "M91 110Q94 105 97 109Q100 113 103 109Q106 105 109 110",
   sad: "M94 112Q100 105 106 112",
   sleepy: "M97 110A3 3 0 0 0 103 110A3 3 0 0 0 97 110Z",
+  pointing: "M94 106Q100 113 106 106",
   falling: "M92 113A8 9 0 0 0 108 113A8 9 0 0 0 92 113Z",
   flat: "M91 110Q94 105 97 109Q100 113 103 109Q106 105 109 110",
   clapping: "M91 105H109Q108 119 100 119Q92 119 91 105Z",
@@ -376,7 +383,13 @@ const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
           transform={`translate(${x} 86)`}
         />
       ) : (
-        <Circle key={side} cx={x - side * 2} cy={82} r={4.6} fill={white} />
+        <Circle
+          key={side}
+          cx={pose === "pointing" ? x + 4 : x - side * 2}
+          cy={pose === "pointing" ? 91 : 82}
+          r={4.6}
+          fill={white}
+        />
       ),
     ];
   });

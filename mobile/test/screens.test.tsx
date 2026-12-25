@@ -106,6 +106,27 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.getByText(tr("Hihi, that tickles!"))).toBeTruthy();
   });
 
+  test("home shows where it goes wrong, and a tap practises that", async () => {
+    const before = useApp.getState().answers;
+    for (const item of ["a", "b"]) {
+      logAnswer({
+        skill: "listening",
+        topic: "listening",
+        item,
+        question: "?",
+        given: "x",
+        correct: "y",
+        right: false,
+        firstTry: true,
+      });
+    }
+    await open("/");
+    expect(screen.getByText(tr("Where it goes wrong").split(/(?<=\s)/)[0])).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByLabelText(`${tr("Listening")}: 2`)));
+    expect(screen.getByText(tr("Start listening"))).toBeTruthy();
+    useApp.setState({ answers: before });
+  });
+
   test("one tap on home starts the lesson", async () => {
     await open("/");
     await act(async () => fireEvent.press(screen.getByText(tr("Start lesson"))));
@@ -182,7 +203,7 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
 
   test("words on Home can be held", async () => {
     await open("/");
-    const first = tr("About {0} min").split(/(?<=\s)/)[0];
+    const first = tr("Mistakes left: {0}").split(/(?<=\s)/)[0];
     await act(async () => fireEvent(screen.getAllByText(first)[0], "longPress"));
     expect(screen.getByText(tr("Open in Google Translate"))).toBeTruthy();
     await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));

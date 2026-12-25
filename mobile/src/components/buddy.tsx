@@ -39,7 +39,7 @@ const size = 144;
 const pettedMs = 3000;
 
 /** The mascot, standing on the card below. Petting it cheers it up. `news`
- * replaces its everyday greeting. */
+ * is about that card, and replaces its everyday greeting. */
 export function Buddy({ news }: { news?: string }) {
   const { card } = useTheme();
   const stats = useApp((s) => s.stats);
@@ -64,7 +64,7 @@ export function Buddy({ news }: { news?: string }) {
         }}
       >
         <Mascot
-          pose={pets > 0 ? "excited" : mood}
+          pose={pets > 0 ? "excited" : news ? "pointing" : mood}
           scarf={stats.learned >= scarfWords}
           size={size}
           playing={playing}

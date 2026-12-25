@@ -7,14 +7,18 @@ import { useTheme } from "../ui/theme";
 import { skillIcons, skillLabel } from "./skills";
 import { Words } from "./words";
 
+/** A word translated into the language already known. */
+export const isAnsweredInKnown = ({ topic }: Answer) =>
+  topic.startsWith(topics.word) && topic.endsWith(directionCode.toKnown);
+
 type Props = { answer: Answer; note: string; showSkill?: boolean };
 
 /** A logged mistake: the question, what was answered, and what is right. */
 export function AnswerCard({ answer, note, showSkill }: Props) {
   const { topic, question, given, correct } = answer;
-  const isWord = topic.startsWith(topics.word);
-  const toKnown = isWord && topic.endsWith(directionCode.toKnown);
-  const toTarget = topic.startsWith(topics.sentence) || (isWord && !toKnown);
+  const toKnown = isAnsweredInKnown(answer);
+  const toTarget =
+    topic.startsWith(topics.sentence) || (topic.startsWith(topics.word) && !toKnown);
   const Question = toTarget ? Text : Words;
   return (
     <Card style={{ gap: 6 }}>

@@ -25,7 +25,7 @@ const week = 7 * 24 * 60 * 60_000;
 /** The one lesson to do next. What the tutor wrote comes first, then the words
  * that went wrong or are due, and a few new ones. Without a tutor, grammar and
  * listening take its place. */
-export function todayLesson(tutor?: Pick<TutorLesson, "tasks">) {
+export function todayLesson(tutor?: TutorLesson): Task[] {
   const { answers, db, course, book, grammar, level, finishedLessons } = useApp.getState();
 
   const fixes = buildLesson({
@@ -109,26 +109,21 @@ export function todayLesson(tutor?: Pick<TutorLesson, "tasks">) {
       meaning: "",
     }));
 
-  return {
-    tasks: [
-      ...(tutor?.tasks ?? []),
-      ...fresh.map(meet),
-      ...shuffle<Task>([
-        ...fresh.map(recall),
-        ...due.map(recall),
-        ...(!tutor && next ? grammarRound(next, grammarQuestions) : []),
-        ...(tutor ? [] : heard),
-        // A fix that is also a card moves it on, or it would stay due.
-        ...fixes.map((t) => ({
-          ...t,
-          card: cards.find((c) => topics.word + cardKey(c) === t.topic),
-        })),
-      ]),
-    ],
-    newWords: fresh.length,
-    reviews: due.length,
-    mistakes: fixes.length,
-  };
+  return [
+    ...(tutor?.tasks ?? []),
+    ...fresh.map(meet),
+    ...shuffle<Task>([
+      ...fresh.map(recall),
+      ...due.map(recall),
+      ...(!tutor && next ? grammarRound(next, grammarQuestions) : []),
+      ...(tutor ? [] : heard),
+      // A fix that is also a card moves it on, or it would stay due.
+      ...fixes.map((t) => ({
+        ...t,
+        card: cards.find((c) => topics.word + cardKey(c) === t.topic),
+      })),
+    ]),
+  ];
 }
 
 /** The tutor's lesson, with the mistakes it is meant to fix. */

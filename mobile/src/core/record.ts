@@ -1,4 +1,4 @@
-import { taskId, type Answer, type Skill } from "./answers";
+import { taskId, topics, type Answer, type Skill } from "./answers";
 import { dayOf } from "./days";
 import type { Level } from "./level";
 import { firstTryScore } from "./weak-spots";
@@ -45,6 +45,35 @@ export const openMistakes = (answers: Answer[]): Answer[] =>
 /** Asked about a text, so without it the question says nothing, and it is never
  * asked again. */
 export const isAboutText = (a: Answer) => /^(exam:)?(reading|listening)$/.test(a.topic);
+
+export type MistakeArea = { skill: Skill; count: number };
+
+const examSkills: Record<string, Skill> = {
+  "exam:grammar": "grammar",
+  "exam:vocabulary": "words",
+  "exam:reading": "reading",
+  "exam:listening": "listening",
+  "exam:writing": "writing",
+};
+
+/** What a mistake was in. Lessons and exams mix all of them. */
+function skillOf({ skill, topic }: Answer): Skill {
+  if (skill === "exam") return examSkills[topic] ?? skill;
+  if (skill !== "lesson") return skill;
+  if (topic.startsWith(topics.word)) return "words";
+  return topic.startsWith(topics.sentence) ? "speaking" : "grammar";
+}
+
+/** Where the open mistakes since then are, most first. */
+export function mistakeAreas(answers: Answer[], since: number): MistakeArea[] {
+  const counts = new Map<Skill, number>();
+  for (const a of openMistakes(answers)) {
+    if (a.at >= since) counts.set(skillOf(a), (counts.get(skillOf(a)) ?? 0) + 1);
+  }
+  return [...counts]
+    .map(([skill, count]) => ({ skill, count }))
+    .sort((a, b) => b.count - a.count);
+}
 
 /** A mistake as it is quoted to the learner. */
 export type Quote = { mistake: Answer; given: string; correct: string };

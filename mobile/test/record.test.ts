@@ -1,6 +1,12 @@
 import type { Answer } from "../src/core/answers";
 import { history, ticks } from "../src/core/history";
-import { isAboutText, openMistakes, quotableMistake, studentRecord } from "../src/core/record";
+import {
+  isAboutText,
+  mistakeAreas,
+  openMistakes,
+  quotableMistake,
+  studentRecord,
+} from "../src/core/record";
 
 const answer = (over: Partial<Answer>): Answer => ({
   skill: "lesson",
@@ -67,6 +73,25 @@ test("a sentence said wrong is fixed by building it", () => {
   const said = answer({ topic: "say:I eat.", question: "Say it out loud" });
   const built = answer({ topic: "say:I eat.", question: "Listen and build", right: true });
   expect(openMistakes([said, built])).toEqual([]);
+});
+
+test("open mistakes are counted by what they were in, also those of lessons and exams", () => {
+  const word = { topic: "word:1:en_hu" };
+  const answers = [
+    answer({ skill: "words", topic: "word:2:en_hu", at: 1 }),
+    answer({}),
+    answer(word),
+    answer({ ...word, skill: "words" }),
+    answer({ skill: "exam", topic: "exam:vocabulary" }),
+    answer({ skill: "listening", topic: "listening" }),
+    answer({ skill: "speaking", topic: "say:I eat." }),
+    answer({ skill: "speaking", topic: "say:I eat.", right: true }),
+  ];
+  expect(mistakeAreas(answers, 2)).toEqual([
+    { skill: "words", count: 2 },
+    { skill: "grammar", count: 1 },
+    { skill: "listening", count: 1 },
+  ]);
 });
 
 test("only questions about a text are about a text", () => {
