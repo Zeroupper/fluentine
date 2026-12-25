@@ -18,7 +18,7 @@ import { ProgressBar } from "../../ui/progress";
 import { Screen } from "../../ui/screen";
 import { Text } from "../../ui/text";
 import { raised, useTheme } from "../../ui/theme";
-import { Tile } from "../../ui/tile";
+import { Tile, TilePair } from "../../ui/tile";
 
 const next = () => ({ cards: sessionCards(cardChoice()).length, lesson: personalLesson() });
 
@@ -131,7 +131,7 @@ function Tiles({ lesson }: { lesson: LessonPart[] }) {
   const needsKey = tr("Needs your key");
   return (
     <View style={{ gap: 14 }}>
-      <Row gap={14} style={{ alignItems: "stretch" }}>
+      <TilePair>
         {lesson.length > 0 ? (
           <Tile
             icon="auto-fix-high"
@@ -150,8 +150,8 @@ function Tiles({ lesson }: { lesson: LessonPart[] }) {
           />
         )}
         <GrammarTile />
-      </Row>
-      <Row gap={14} style={{ alignItems: "stretch" }}>
+      </TilePair>
+      <TilePair>
         <Tile
           icon={skillIcons.speaking}
           hue={skillHues.speaking}
@@ -166,7 +166,7 @@ function Tiles({ lesson }: { lesson: LessonPart[] }) {
           about={hasKey ? tr("Pick a scene") : needsKey}
           onPress={() => router.push(hasKey ? "/role-play" : "/api-key")}
         />
-      </Row>
+      </TilePair>
     </View>
   );
 }

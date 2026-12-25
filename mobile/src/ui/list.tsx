@@ -3,7 +3,7 @@ import { Pressable, View, type ViewStyle } from "react-native";
 import { Fill, Row } from "./card";
 import { Icon, IconBadge, type IconName } from "./icon";
 import type { Hue } from "./palettes";
-import { Text } from "./text";
+import { Text, useBigText } from "./text";
 import { useTheme } from "./theme";
 
 /** Rows that belong together. */
@@ -42,6 +42,12 @@ type Props = {
 export function ListRow(props: Props) {
   const { title, about, start, icon, hue = "grey", value, end, selected, onPress } = props;
   const { card, field, accent, onSurfaceVariant } = useTheme();
+  const big = useBigText();
+  const setTo = value && (
+    <Text variant="small" color={onSurfaceVariant} style={{ flexShrink: 1 }}>
+      {value}
+    </Text>
+  );
   const look: ViewStyle = {
     minHeight: 60,
     justifyContent: "center",
@@ -60,12 +66,9 @@ export function ListRow(props: Props) {
             {about}
           </Text>
         )}
+        {big && setTo}
       </Fill>
-      {value && (
-        <Text variant="small" color={onSurfaceVariant} style={{ flexShrink: 1 }}>
-          {value}
-        </Text>
-      )}
+      {!big && setTo}
       {selected === undefined ? (
         (end ?? <Icon name="chevron-right" />)
       ) : selected ? (

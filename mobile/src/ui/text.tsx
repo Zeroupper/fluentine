@@ -21,6 +21,9 @@ const variants = {
   word: { fontSize: 40, weight: 900 },
 } as const;
 
+/** Whether words are too wide to have something beside them. */
+export const useBigText = () => useApp((s) => s.textScale > 1.4);
+
 type Props = TextProps & {
   variant?: keyof typeof variants;
   /** Instead of the ones of the variant. */

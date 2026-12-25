@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 import { Icon, type IconName } from "./icon";
 import type { Hue } from "./palettes";
-import { Text } from "./text";
+import { Text, useBigText } from "./text";
 import { raised, useTheme } from "./theme";
 
 type Props = {
@@ -14,8 +15,15 @@ type Props = {
   wide?: boolean;
 };
 
+/** Two side by side, or one above the other when the text is big. */
+export const TilePair = ({ children }: { children: ReactNode }) => (
+  <View style={{ flexDirection: useBigText() ? "column" : "row", gap: 14 }}>{children}</View>
+);
+
 /** A big coloured way into something. */
-export function Tile({ icon, hue, title, about, onPress, wide }: Props) {
+export function Tile({ icon, hue, title, about, onPress, ...props }: Props) {
+  const big = useBigText();
+  const wide = props.wide || big;
   const color = useTheme().hues[hue];
   return (
     <Pressable
