@@ -41,6 +41,14 @@ void main() {
     }
   });
 
+  test('a word sharing only a meaning that is not asked is not accepted', () {
+    final hot = w(1, 'hot', ['forró', 'meleg']);
+    final warm = w(2, 'warm', ['meleg']);
+    final vocab = VocabRepository([hot, warm]);
+    expect(vocab.targetSynonyms(hot), ['hot']);
+    expect(vocab.targetSynonyms(warm), containsAll(['warm', 'hot']));
+  });
+
   test('without the deck index a prompt falls back to its own English', () {
     final p = StudyPrompt(just, Direction.toTarget);
     expect(p.accepted, ['just']);

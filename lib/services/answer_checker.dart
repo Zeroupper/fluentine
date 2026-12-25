@@ -179,12 +179,9 @@ class AnswerChecker {
   static int? _harmonyGroup(String s) => _harmonyIndex[_fold(s)];
 
   /// Reduces a Hungarian verb form to its stem so the infinitive (-ni) and the
-  /// 3rd-person (-ik) forms compare equal: látni/lát, dolgozni/dolgozik.
+  /// 3rd-person forms compare equal: látni/lát, mondani/mond, dolgozni/dolgozik.
   // ponytail: heuristic suffix strip, not a full morphology engine; good enough
   // for accepting both dictionary forms of a verb.
-  static String _verbStem(String s) {
-    if (s.length > 3 && s.endsWith('ni')) return s.substring(0, s.length - 2);
-    if (s.length > 3 && s.endsWith('ik')) return s.substring(0, s.length - 2);
-    return s;
-  }
+  static String _verbStem(String s) =>
+      s.length > 3 ? s.replaceFirst(RegExp(r'([ae]?ni|ik)$'), '') : s;
 }

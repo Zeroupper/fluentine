@@ -35,12 +35,12 @@ class VocabRepository {
     return index;
   }
 
-  /// Every word in the deck that shares a meaning with [word]. "csak" is both *just* and *only*, so either answer is right no
-  /// matter which card is on screen.
+  /// Every word in the deck that translates what [word] is asked by: "csak" is
+  /// both *just* and *only*. Its other meanings are not on screen, so a word
+  /// that shares only those is a wrong answer.
   List<String> targetSynonyms(VocabWord word) => {
         word.target,
-        for (final meaning in word.known)
-          ...?_byKnown[meaning.toLowerCase()],
+        ...?_byKnown[word.known.first.toLowerCase()],
       }.toList();
 
   static Future<VocabRepository> load(Course course) async {

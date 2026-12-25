@@ -55,7 +55,11 @@ void main() {
     expect(huCheck('látni', ['lát']), Grade.correct);
     // -ik verbs: dolgozik <-> dolgozni
     expect(huCheck('dolgozik', ['dolgozni']), Grade.correct);
-    // a genuinely different verb is still wrong
+    // linking vowel: mondani <-> mond
+    expect(huCheck('mond', ['mondani']), Grade.correct);
+    expect(huCheck('ért', ['érteni']), Grade.correct);
+    // a genuinely different verb, or the noun, is still wrong
+    expect(huCheck('lépés', ['lépni']), Grade.wrong);
     expect(huCheck('futni', ['úszni']), Grade.wrong);
   });
 

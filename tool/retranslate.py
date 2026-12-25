@@ -5,6 +5,8 @@ Fixes the noisy offline-dictionary inversion with proper LLM translations.
 Reads the API key from .env (OPENROUTER_API_KEY). Hand-verified entries in
 tool/overrides.json always win.
 
+vocabulary.json has been corrected by hand since: running this overwrites that.
+
 Usage: python tool/retranslate.py [--model anthropic/claude-haiku-4.5]
 """
 import argparse
@@ -25,13 +27,13 @@ SYSTEM = (
     "You are an expert English->Hungarian translator making flashcards for a "
     "Hungarian learner (CEFR A1-B1). For each English word return its 2-3 most "
     "common, natural Hungarian translations for the word's MOST COMMON EVERYDAY "
-    "meaning, most common sense first, INCLUDING everyday synonyms so the "
+    "meaning AS THE GIVEN PART OF SPEECH, most common sense first, INCLUDING everyday synonyms so the "
     "learner's answer is accepted. Examples: 'make' -> ['csinálni','készíteni'], "
     "'run' -> ['futni','szaladni'], 'take' -> ['venni','elvinni','fogni'], "
     "'look' -> ['nézni','pillantani'], 'play' -> ['játszani'], 'open' -> "
-    "['kinyitni','nyitni']. If a word is commonly a verb, give the verb sense as "
-    "an infinitive (e.g. 'to eat' -> 'enni'). No slang, no rare senses. Return "
-    "JSON only."
+    "['kinyitni','nyitni']. Give verbs as infinitives and never mix parts of "
+    "speech: 'step' (verb) -> ['lépni'], 'step' (noun) -> ['lépés']. Hungarian "
+    "only. No slang, no rare senses. Return JSON only."
 )
 
 SCHEMA = {
@@ -63,7 +65,7 @@ def api_key():
 
 
 def translate_batch(key, model, batch):
-    ask = [{"id": w["id"], "en": w["target"]} for w in batch]
+    ask = [{"id": w["id"], "en": w["target"], "pos": w["pos"]} for w in batch]
     payload = {
         "model": model,
         "max_tokens": 4096,

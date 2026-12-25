@@ -34,10 +34,11 @@
     "id": 4,
     "target": "out",
     "known": [
-      "-ból",
-      "-ből",
+      "kint",
+      "ki",
       "kívül",
-      "ki"
+      "-ból",
+      "-ből"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -105,8 +106,9 @@
     "id": 11,
     "target": "people",
     "known": [
+      "emberek",
       "ember",
-      "emberek"
+      "nép"
     ],
     "level": "a1",
     "pos": "noun"
@@ -225,7 +227,8 @@
     "target": "back",
     "known": [
       "vissza",
-      "hátul"
+      "hátul",
+      "hátra"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -255,7 +258,7 @@
     "target": "well",
     "known": [
       "jól",
-      "rendben"
+      "egészséges"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -264,8 +267,9 @@
     "id": 27,
     "target": "way",
     "known": [
+      "út",
       "mód",
-      "út"
+      "módszer"
     ],
     "level": "a1",
     "pos": "noun"
@@ -275,7 +279,9 @@
     "target": "much",
     "known": [
       "sok",
-      "sokat"
+      "sokat",
+      "sokkal",
+      "nagyon"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -303,8 +309,7 @@
     "id": 31,
     "target": "may",
     "known": [
-      "lehet",
-      "fellehet"
+      "május"
     ],
     "level": "a1",
     "pos": "noun"
@@ -334,6 +339,7 @@
     "target": "right",
     "known": [
       "helyes",
+      "jobb",
       "jó"
     ],
     "level": "a1",
@@ -380,9 +386,8 @@
     "id": 39,
     "target": "off",
     "known": [
-      "le",
-      "-ról",
-      "-ről"
+      "kikapcsolt",
+      "kikapcsolva"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -400,8 +405,9 @@
     "id": 41,
     "target": "still",
     "known": [
-      "még",
-      "továbbra is"
+      "mozdulatlan",
+      "nyugodt",
+      "csendes"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -411,7 +417,10 @@
     "target": "take",
     "known": [
       "venni",
-      "elvinni"
+      "vinni",
+      "elvinni",
+      "fogni",
+      "elvenni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -421,7 +430,8 @@
     "target": "never",
     "known": [
       "soha",
-      "sose"
+      "sose",
+      "sosem"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -459,7 +469,8 @@
     "target": "down",
     "known": [
       "le",
-      "lefelé"
+      "lefelé",
+      "lent"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -488,7 +499,7 @@
     "target": "love",
     "known": [
       "szeretni",
-      "szerelem"
+      "imádni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -517,7 +528,7 @@
     "target": "long",
     "known": [
       "hosszú",
-      "sokáig"
+      "hosszas"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -556,8 +567,9 @@
     "id": 57,
     "target": "both",
     "known": [
-      "mind",
-      "mindkettő"
+      "mindkettő",
+      "mindkét",
+      "mind"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -615,8 +627,7 @@
     "id": 63,
     "target": "high",
     "known": [
-      "magas",
-      "magasra"
+      "magas"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -645,8 +656,7 @@
     "id": 66,
     "target": "own",
     "known": [
-      "saját",
-      "tulajdonában"
+      "saját"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -693,8 +703,7 @@
     "id": 71,
     "target": "place",
     "known": [
-      "hely",
-      "место"
+      "hely"
     ],
     "level": "a1",
     "pos": "noun"
@@ -723,7 +732,8 @@
     "target": "end",
     "known": [
       "vég",
-      "végződik"
+      "vége",
+      "befejezés"
     ],
     "level": "a1",
     "pos": "noun"
@@ -752,7 +762,7 @@
     "target": "feel",
     "known": [
       "érezni",
-      "érzi"
+      "érez"
     ],
     "level": "a1",
     "pos": "verb"
@@ -810,6 +820,8 @@
     "target": "put",
     "known": [
       "tenni",
+      "rakni",
+      "helyezni",
       "elhelyezni"
     ],
     "level": "a1",
@@ -838,8 +850,7 @@
     "id": 86,
     "target": "second",
     "known": [
-      "második",
-      "másodperc"
+      "második"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -848,8 +859,9 @@
     "id": 87,
     "target": "away",
     "known": [
+      "el",
       "távol",
-      "el"
+      "messze"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -859,7 +871,8 @@
     "target": "left",
     "known": [
       "bal",
-      "maradt"
+      "bal oldali",
+      "megmaradt"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -868,8 +881,7 @@
     "id": 89,
     "target": "number",
     "known": [
-      "szám",
-      "számot"
+      "szám"
     ],
     "level": "a1",
     "pos": "noun"
@@ -926,8 +938,8 @@
     "id": 95,
     "target": "let",
     "known": [
-      "engedni",
-      "hagyni"
+      "hagyni",
+      "engedni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -956,8 +968,9 @@
     "id": 98,
     "target": "set",
     "known": [
-      "készlet",
-      "beállítani"
+      "beállítani",
+      "állítani",
+      "helyezni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -977,7 +990,8 @@
     "target": "top",
     "known": [
       "teteje",
-      "tetőn"
+      "csúcs",
+      "tető"
     ],
     "level": "a1",
     "pos": "noun"
@@ -996,8 +1010,9 @@
     "id": 102,
     "target": "care",
     "known": [
-      "gondozni",
-      "törődni"
+      "törődni",
+      "gondoskodni",
+      "gondozni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1007,7 +1022,10 @@
     "target": "start",
     "known": [
       "kezdeni",
-      "elkezd"
+      "elkezdeni",
+      "indulni",
+      "elindítani",
+      "kezdődni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1025,8 +1043,7 @@
     "id": 105,
     "target": "already",
     "known": [
-      "már",
-      "azonban"
+      "már"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -1036,7 +1053,8 @@
     "target": "case",
     "known": [
       "eset",
-      "esetre"
+      "ügy",
+      "tok"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1055,7 +1073,6 @@
     "id": 108,
     "target": "today",
     "known": [
-      "mai",
       "ma"
     ],
     "level": "a1",
@@ -1066,7 +1083,10 @@
     "target": "change",
     "known": [
       "változtatni",
-      "változni"
+      "változni",
+      "megváltoztatni",
+      "megváltozni",
+      "cserélni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1075,6 +1095,7 @@
     "id": 110,
     "target": "full",
     "known": [
+      "tele",
       "teli",
       "teljes"
     ],
@@ -1144,8 +1165,7 @@
     "id": 117,
     "target": "mean",
     "known": [
-      "jelenteni",
-      "azt jelenti"
+      "jelenteni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1203,7 +1223,7 @@
     "target": "believe",
     "known": [
       "hinni",
-      "feltételezni"
+      "elhinni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1213,6 +1233,7 @@
     "target": "call",
     "known": [
       "hívni",
+      "felhívni",
       "szólítani"
     ],
     "level": "a1",
@@ -1289,8 +1310,7 @@
     "id": 132,
     "target": "later",
     "known": [
-      "később",
-      "utána"
+      "később"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -1309,8 +1329,9 @@
     "id": 134,
     "target": "order",
     "known": [
+      "rendelés",
       "parancs",
-      "rendelés"
+      "sorrend"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1319,8 +1340,10 @@
     "id": 135,
     "target": "party",
     "known": [
+      "buli",
       "parti",
-      "rendezvény"
+      "párt",
+      "ünnepség"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1339,8 +1362,8 @@
     "id": 137,
     "target": "open",
     "known": [
-      "kinyitni",
-      "nyitni"
+      "nyitott",
+      "nyitva"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -1349,8 +1372,8 @@
     "id": 138,
     "target": "thank",
     "known": [
-      "köszönni",
-      "hálásan"
+      "megköszönni",
+      "köszönni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1369,7 +1392,7 @@
     "target": "following",
     "known": [
       "következő",
-      "utána"
+      "alábbi"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -1406,8 +1429,7 @@
     "id": 144,
     "target": "face",
     "known": [
-      "arc",
-      "fej"
+      "arc"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1417,7 +1439,8 @@
     "target": "kind",
     "known": [
       "fajta",
-      "kedves"
+      "féle",
+      "típus"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1437,7 +1460,8 @@
     "target": "story",
     "known": [
       "történet",
-      "sztori"
+      "sztori",
+      "mese"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1446,8 +1470,10 @@
     "id": 148,
     "target": "course",
     "known": [
-      "természetesen",
-      "kurzus"
+      "tanfolyam",
+      "kurzus",
+      "pálya",
+      "fogás"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1465,8 +1491,7 @@
     "id": 150,
     "target": "hope",
     "known": [
-      "remény",
-      "reménni"
+      "remény"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1503,8 +1528,7 @@
     "id": 154,
     "target": "early",
     "known": [
-      "korán",
-      "szülőt"
+      "korán"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -1523,8 +1547,9 @@
     "id": 156,
     "target": "post",
     "known": [
+      "bejegyzés",
       "poszt",
-      "bejegyzés"
+      "posta"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1534,7 +1559,9 @@
     "target": "thanks",
     "known": [
       "köszönöm",
-      "kösz"
+      "kösz",
+      "köszi",
+      "köszönet"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1570,7 +1597,9 @@
     "id": 161,
     "target": "social",
     "known": [
-      "társadalmi"
+      "társadalmi",
+      "közösségi",
+      "szociális"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -1580,6 +1609,7 @@
     "target": "talk",
     "known": [
       "beszélni",
+      "beszélgetni",
       "csevegni"
     ],
     "level": "a1",
@@ -1608,7 +1638,7 @@
     "target": "mind",
     "known": [
       "elme",
-      "aggódni"
+      "ész"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1626,8 +1656,8 @@
     "id": 167,
     "target": "become",
     "known": [
-      "lenni",
-      "válni"
+      "válni",
+      "lenni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1636,8 +1666,7 @@
     "id": 168,
     "target": "body",
     "known": [
-      "test",
-      "szervezet"
+      "test"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1655,8 +1684,9 @@
     "id": 170,
     "target": "guy",
     "known": [
-      "fiú",
-      "ember"
+      "fickó",
+      "srác",
+      "pasi"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1761,9 +1791,7 @@
     "target": "along",
     "known": [
       "mentén",
-      "mellett",
-      "jól",
-      "felett"
+      "végig"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -1781,9 +1809,10 @@
     "id": 183,
     "target": "matter",
     "known": [
+      "ügy",
       "dolog",
-      "úgy",
-      "számítani"
+      "kérdés",
+      "anyag"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1792,8 +1821,8 @@
     "id": 184,
     "target": "pretty",
     "known": [
-      "szép",
-      "csinos"
+      "csinos",
+      "szép"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -1823,7 +1852,8 @@
     "known": [
       "kedves",
       "szép",
-      "jó"
+      "jó",
+      "rendes"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -1863,9 +1893,9 @@
     "id": 191,
     "target": "past",
     "known": [
-      "múlt",
-      "előbb",
-      "mellett"
+      "mellett",
+      "el",
+      "túl"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -1874,8 +1904,8 @@
     "id": 192,
     "target": "due",
     "known": [
-      "járulékos",
-      "esedékes"
+      "esedékes",
+      "várható"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -1893,9 +1923,10 @@
     "id": 194,
     "target": "move",
     "known": [
+      "mozdulat",
+      "lépés",
       "mozgás",
-      "mozgatni",
-      "költözni"
+      "költözés"
     ],
     "level": "a1",
     "pos": "noun"
@@ -1953,7 +1984,9 @@
     "known": [
       "elmenni",
       "elhagyni",
-      "kimenni"
+      "elindulni",
+      "távozni",
+      "hagyni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -1962,7 +1995,6 @@
     "id": 201,
     "target": "saw",
     "known": [
-      "látta",
       "fűrész"
     ],
     "level": "a1",
@@ -2001,7 +2033,6 @@
     "id": 205,
     "target": "light",
     "known": [
-      "fény",
       "könnyű",
       "világos"
     ],
@@ -2022,7 +2053,7 @@
     "target": "short",
     "known": [
       "rövid",
-      "során"
+      "alacsony"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2032,7 +2063,7 @@
     "target": "stay",
     "known": [
       "maradni",
-      "bennmaradni"
+      "megszállni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2042,7 +2073,8 @@
     "target": "age",
     "known": [
       "kor",
-      "év"
+      "életkor",
+      "korszak"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2081,8 +2113,9 @@
     "id": 213,
     "target": "soon",
     "known": [
+      "hamarosan",
       "hamar",
-      "később"
+      "nemsokára"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -2113,8 +2146,9 @@
     "target": "form",
     "known": [
       "forma",
-      "képez",
-      "kitölteni"
+      "űrlap",
+      "alak",
+      "nyomtatvány"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2151,9 +2185,10 @@
     "id": 220,
     "target": "fun",
     "known": [
-      "szórakozás",
-      "móka",
-      "mámor"
+      "szórakoztató",
+      "mulatságos",
+      "vicces",
+      "jó"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2162,8 +2197,7 @@
     "id": 221,
     "target": "living",
     "known": [
-      "élő",
-      "élet"
+      "élő"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2190,7 +2224,9 @@
     "id": 224,
     "target": "behind",
     "known": [
-      "mögött"
+      "mögött",
+      "mögé",
+      "hátul"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -2199,8 +2235,7 @@
     "id": 225,
     "target": "building",
     "known": [
-      "épület",
-      "ház"
+      "épület"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2218,9 +2253,7 @@
     "id": 227,
     "target": "plan",
     "known": [
-      "terv",
-      "szándék",
-      "tervez"
+      "terv"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2229,8 +2262,8 @@
     "id": 228,
     "target": "front",
     "known": [
-      "elő",
-      "előtt"
+      "elülső",
+      "első"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2337,7 +2370,8 @@
     "id": 239,
     "target": "father",
     "known": [
-      "apa"
+      "apa",
+      "édesapa"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2346,8 +2380,7 @@
     "id": 240,
     "target": "march",
     "known": [
-      "március",
-      "menetelni"
+      "március"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2385,8 +2418,10 @@
     "id": 244,
     "target": "action",
     "known": [
-      "cselekmény",
-      "akció"
+      "cselekvés",
+      "akció",
+      "tett",
+      "cselekmény"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2404,8 +2439,10 @@
     "id": 246,
     "target": "outside",
     "known": [
+      "kint",
       "kívül",
-      "külön"
+      "odakint",
+      "ki"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -2414,6 +2451,7 @@
     "id": 247,
     "target": "self",
     "known": [
+      "önmaga",
       "maga",
       "én"
     ],
@@ -2435,7 +2473,8 @@
     "target": "cut",
     "known": [
       "vágni",
-      "metszeni"
+      "elvágni",
+      "megvágni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2454,8 +2493,7 @@
     "id": 251,
     "target": "moment",
     "known": [
-      "pillanat",
-      "moment"
+      "pillanat"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2464,7 +2502,8 @@
     "id": 252,
     "target": "mother",
     "known": [
-      "anya"
+      "anya",
+      "édesanya"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2474,7 +2513,8 @@
     "target": "fight",
     "known": [
       "harc",
-      "küzdelem"
+      "küzdelem",
+      "verekedés"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2483,8 +2523,11 @@
     "id": 254,
     "target": "fine",
     "known": [
-      "szép",
-      "finom"
+      "rendben",
+      "jól",
+      "jó",
+      "finom",
+      "szép"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2551,7 +2594,10 @@
     "target": "miss",
     "known": [
       "hiányozni",
-      "elkerülni"
+      "hiányolni",
+      "elszalasztani",
+      "lekésni",
+      "elmulasztani"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2560,7 +2606,9 @@
     "id": 262,
     "target": "site",
     "known": [
+      "helyszín",
       "hely",
+      "webhely",
       "oldal"
     ],
     "level": "a1",
@@ -2696,7 +2744,8 @@
     "target": "test",
     "known": [
       "teszt",
-      "vizsga"
+      "vizsga",
+      "próba"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2705,8 +2754,10 @@
     "id": 277,
     "target": "break",
     "known": [
-      "szünet",
-      "töréspont"
+      "törni",
+      "eltörni",
+      "összetörni",
+      "megszegni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2744,7 +2795,7 @@
     "target": "present",
     "known": [
       "ajándék",
-      "jelenlegi"
+      "jelen"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2763,7 +2814,8 @@
     "target": "sorry",
     "known": [
       "sajnálom",
-      "bocsánat"
+      "bocsánat",
+      "elnézést"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2773,7 +2825,7 @@
     "target": "wish",
     "known": [
       "kívánni",
-      "óhaj"
+      "óhajtani"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2800,8 +2852,10 @@
     "id": 287,
     "target": "design",
     "known": [
+      "tervezés",
       "terv",
-      "kialakítás"
+      "kialakítás",
+      "dizájn"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2819,8 +2873,10 @@
     "id": 289,
     "target": "guess",
     "known": [
+      "találgatni",
+      "kitalálni",
       "sejteni",
-      "találgatni"
+      "tippelni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2848,7 +2904,7 @@
     "target": "learn",
     "known": [
       "tanulni",
-      "megtanul"
+      "megtanulni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2915,8 +2971,7 @@
     "id": 299,
     "target": "role",
     "known": [
-      "szerep",
-      "szerepkör"
+      "szerep"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2926,7 +2981,8 @@
     "target": "cool",
     "known": [
       "hűvös",
-      "hűvös"
+      "menő",
+      "klassz"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -2945,8 +3001,10 @@
     "id": 302,
     "target": "meeting",
     "known": [
-      "találkozás",
-      "értekezlet"
+      "találkozó",
+      "megbeszélés",
+      "értekezlet",
+      "találkozás"
     ],
     "level": "a1",
     "pos": "noun"
@@ -2983,8 +3041,11 @@
     "id": 306,
     "target": "save",
     "known": [
+      "megmenteni",
       "menteni",
-      "megmenteni"
+      "elmenteni",
+      "megtakarítani",
+      "spórolni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -2993,7 +3054,8 @@
     "id": 307,
     "target": "stand",
     "known": [
-      "állni"
+      "állni",
+      "felállni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3011,8 +3073,8 @@
     "id": 309,
     "target": "drive",
     "known": [
-      "autózni",
-      "vezetni"
+      "vezetni",
+      "autózni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3031,8 +3093,7 @@
     "id": 311,
     "target": "fast",
     "known": [
-      "gyors",
-      "flink"
+      "gyors"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -3090,7 +3151,7 @@
     "id": 317,
     "target": "step",
     "known": [
-      "lépés"
+      "lépni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3099,6 +3160,9 @@
     "id": 318,
     "target": "key",
     "known": [
+      "kulcsfontosságú",
+      "fő",
+      "alapvető",
       "kulcs"
     ],
     "level": "a1",
@@ -3109,6 +3173,7 @@
     "target": "mom",
     "known": [
       "anya",
+      "anyu",
       "mama"
     ],
     "level": "a1",
@@ -3128,7 +3193,10 @@
     "id": 321,
     "target": "review",
     "known": [
+      "értékelés",
+      "áttekintés",
       "felülvizsgálat",
+      "ismertető",
       "ismétlés"
     ],
     "level": "a1",
@@ -3147,8 +3215,11 @@
     "id": 323,
     "target": "brother",
     "known": [
-      "testvér",
-      "fivér"
+      "fiútestvér",
+      "báty",
+      "öcs",
+      "fivér",
+      "testvér"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3157,6 +3228,8 @@
     "id": 324,
     "target": "character",
     "known": [
+      "szereplő",
+      "jellem",
       "karakter",
       "személyiség"
     ],
@@ -3262,7 +3335,7 @@
     "target": "article",
     "known": [
       "cikk",
-      "článek"
+      "névelő"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3271,8 +3344,7 @@
     "id": 336,
     "target": "enjoy",
     "known": [
-      "élvezni",
-      "szeretni"
+      "élvezni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3328,7 +3400,10 @@
     "id": 342,
     "target": "cover",
     "known": [
-      "lefedni",
+      "befedni",
+      "fedni",
+      "takarni",
+      "letakarni",
       "borítani"
     ],
     "level": "a1",
@@ -3366,8 +3441,10 @@
     "id": 346,
     "target": "pick",
     "known": [
+      "kiválasztani",
       "választani",
-      "felvenni"
+      "felvenni",
+      "szedni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3377,7 +3454,9 @@
     "target": "sign",
     "known": [
       "jel",
-      "felirat"
+      "tábla",
+      "felirat",
+      "jelzés"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3397,6 +3476,7 @@
     "target": "walk",
     "known": [
       "sétálni",
+      "gyalogolni",
       "járni"
     ],
     "level": "a1",
@@ -3416,7 +3496,8 @@
     "target": "daughter",
     "known": [
       "lány",
-      "leány"
+      "leány",
+      "lánya"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3491,6 +3572,7 @@
     "id": 359,
     "target": "practice",
     "known": [
+      "gyakorlás",
       "gyakorlat",
       "edzés"
     ],
@@ -3510,7 +3592,8 @@
     "id": 361,
     "target": "sir",
     "known": [
-      "úr"
+      "úr",
+      "uram"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3520,7 +3603,9 @@
     "target": "below",
     "known": [
       "alatt",
-      "alatta"
+      "alatta",
+      "lent",
+      "alul"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -3530,7 +3615,7 @@
     "target": "sleep",
     "known": [
       "aludni",
-      "alvás"
+      "alszik"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3549,7 +3634,8 @@
     "target": "ball",
     "known": [
       "labda",
-      "golyó"
+      "golyó",
+      "bál"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3559,7 +3645,7 @@
     "target": "box",
     "known": [
       "doboz",
-      "fiók"
+      "láda"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3578,7 +3664,9 @@
     "id": 368,
     "target": "card",
     "known": [
-      "kártya"
+      "kártya",
+      "lap",
+      "képeslap"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3616,7 +3704,6 @@
     "id": 372,
     "target": "straight",
     "known": [
-      "egyenes",
       "egyenesen"
     ],
     "level": "a1",
@@ -3825,8 +3912,9 @@
     "id": 394,
     "target": "focus",
     "known": [
-      "fókusz",
-      "összpontosítás"
+      "összpontosítani",
+      "koncentrálni",
+      "fókuszálni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3863,7 +3951,7 @@
     "target": "join",
     "known": [
       "csatlakozni",
-      "присоединиться"
+      "belépni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3872,8 +3960,7 @@
     "id": 399,
     "target": "message",
     "known": [
-      "üzenet",
-      "levél"
+      "üzenet"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3882,8 +3969,7 @@
     "id": 400,
     "target": "quickly",
     "known": [
-      "gyorsan",
-      "fixen"
+      "gyorsan"
     ],
     "level": "a1",
     "pos": "adverb"
@@ -3892,7 +3978,9 @@
     "id": 401,
     "target": "section",
     "known": [
+      "szakasz",
       "rész",
+      "részleg",
       "szekció"
     ],
     "level": "a1",
@@ -3913,7 +4001,10 @@
     "target": "drop",
     "known": [
       "ejteni",
-      "lecsuklani"
+      "leejteni",
+      "elejteni",
+      "leesni",
+      "csökkenni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3922,8 +4013,9 @@
     "id": 404,
     "target": "fair",
     "known": [
+      "igazságos",
       "méltányos",
-      "igazságos"
+      "tisztességes"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -3933,7 +4025,7 @@
     "target": "kid",
     "known": [
       "gyerek",
-      "fiú"
+      "kölyök"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3943,7 +4035,9 @@
     "target": "sale",
     "known": [
       "eladás",
-      "akció"
+      "akció",
+      "leárazás",
+      "kiárusítás"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3952,8 +4046,9 @@
     "id": 407,
     "target": "welcome",
     "known": [
-      "üdvözlés",
-      "szívélyesen"
+      "üdvözölni",
+      "köszönteni",
+      "fogadni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -3962,8 +4057,7 @@
     "id": 408,
     "target": "minute",
     "known": [
-      "perc",
-      "perceg"
+      "perc"
     ],
     "level": "a1",
     "pos": "noun"
@@ -3991,8 +4085,7 @@
     "id": 411,
     "target": "clean",
     "known": [
-      "tiszta",
-      "takarít"
+      "tiszta"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4040,7 +4133,7 @@
     "target": "coach",
     "known": [
       "edző",
-      "vonatási"
+      "távolsági busz"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4050,7 +4143,7 @@
     "target": "collection",
     "known": [
       "gyűjtemény",
-      "kollekcióval"
+      "kollekció"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4088,8 +4181,7 @@
     "id": 421,
     "target": "train",
     "known": [
-      "vonat",
-      "vasút"
+      "vonat"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4099,6 +4191,7 @@
     "target": "dad",
     "known": [
       "apa",
+      "apu",
       "apuci"
     ],
     "level": "a1",
@@ -4118,8 +4211,8 @@
     "id": 424,
     "target": "interested",
     "known": [
-      "érdekelt",
-      "érdekel"
+      "érdeklődő",
+      "érdekelt"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4128,8 +4221,10 @@
     "id": 425,
     "target": "judge",
     "known": [
-      "bíró",
-      "ítélkezni"
+      "ítélkezni",
+      "megítélni",
+      "elbírálni",
+      "ítélni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4138,8 +4233,7 @@
     "id": 426,
     "target": "lady",
     "known": [
-      "hölgy",
-      "nő"
+      "hölgy"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4149,7 +4243,7 @@
     "target": "leader",
     "known": [
       "vezető",
-      "fő"
+      "vezér"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4159,7 +4253,7 @@
     "target": "letter",
     "known": [
       "levél",
-      "письмо"
+      "betű"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4168,8 +4262,10 @@
     "id": 429,
     "target": "sister",
     "known": [
+      "lánytestvér",
       "nővér",
-      "sógor"
+      "húg",
+      "testvér"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4188,8 +4284,7 @@
     "id": 431,
     "target": "brain",
     "known": [
-      "agy",
-      "értelem"
+      "agy"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4199,6 +4294,7 @@
     "target": "floor",
     "known": [
       "padló",
+      "emelet",
       "szint"
     ],
     "level": "a1",
@@ -4208,8 +4304,10 @@
     "id": 433,
     "target": "hurt",
     "known": [
-      "fájdal",
-      "bántani"
+      "fájni",
+      "bántani",
+      "megsérteni",
+      "fáj"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4218,8 +4316,7 @@
     "id": 434,
     "target": "rule",
     "known": [
-      "szabály",
-      "végzés"
+      "szabály"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4228,8 +4325,7 @@
     "id": 435,
     "target": "successful",
     "known": [
-      "sikeres",
-      "eredményes"
+      "sikeres"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4238,8 +4334,7 @@
     "id": 436,
     "target": "dance",
     "known": [
-      "tánc",
-      "táncolni"
+      "tánc"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4248,8 +4343,7 @@
     "id": 437,
     "target": "ship",
     "known": [
-      "hajó",
-      "naszád"
+      "hajó"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4258,8 +4352,7 @@
     "id": 438,
     "target": "weekend",
     "known": [
-      "hétvége",
-      "szombat-vasárnap"
+      "hétvége"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4269,6 +4362,7 @@
     "target": "band",
     "known": [
       "zenekar",
+      "együttes",
       "banda"
     ],
     "level": "a1",
@@ -4288,8 +4382,9 @@
     "id": 441,
     "target": "fan",
     "known": [
+      "rajongó",
       "szurkoló",
-      "rajongó"
+      "ventilátor"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4356,8 +4451,7 @@
     "id": 448,
     "target": "dream",
     "known": [
-      "álom",
-      "álmodozni"
+      "álom"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4367,7 +4461,8 @@
     "target": "finish",
     "known": [
       "befejezni",
-      "végezni"
+      "végezni",
+      "elvégezni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4376,8 +4471,7 @@
     "id": 450,
     "target": "luck",
     "known": [
-      "szerencse",
-      "sors"
+      "szerencse"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4397,7 +4491,8 @@
     "target": "sweet",
     "known": [
       "édes",
-      "kedves"
+      "kedves",
+      "aranyos"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4426,7 +4521,9 @@
     "target": "closed",
     "known": [
       "zárt",
-      "csukott"
+      "zárva",
+      "csukott",
+      "csukva"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4445,8 +4542,7 @@
     "id": 457,
     "target": "fish",
     "known": [
-      "hal",
-      "főzés"
+      "hal"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4456,7 +4552,9 @@
     "target": "grow",
     "known": [
       "nőni",
-      "fejlődni"
+      "növekedni",
+      "fejlődni",
+      "termeszteni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4465,8 +4563,7 @@
     "id": 459,
     "target": "machine",
     "known": [
-      "gép",
-      "műszer"
+      "gép"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4515,6 +4612,7 @@
     "target": "spot",
     "known": [
       "folt",
+      "pont",
       "hely"
     ],
     "level": "a1",
@@ -4524,8 +4622,7 @@
     "id": 465,
     "target": "winter",
     "known": [
-      "tél",
-      "hideg"
+      "tél"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4534,8 +4631,9 @@
     "id": 466,
     "target": "block",
     "known": [
-      "blokk",
-      "tömb"
+      "háztömb",
+      "tömb",
+      "blokk"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4564,8 +4662,7 @@
     "id": 469,
     "target": "sick",
     "known": [
-      "beteg",
-      "rossz"
+      "beteg"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4614,8 +4711,9 @@
     "id": 474,
     "target": "pop",
     "known": [
+      "popzene",
       "pop",
-      "szóda"
+      "üdítő"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4661,8 +4759,7 @@
     "id": 479,
     "target": "evening",
     "known": [
-      "este",
-      "esti"
+      "este"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4672,6 +4769,7 @@
     "target": "interview",
     "known": [
       "interjú",
+      "állásinterjú",
       "meghallgatás"
     ],
     "level": "a1",
@@ -4691,7 +4789,7 @@
     "target": "fat",
     "known": [
       "kövér",
-      "zsírós"
+      "zsíros"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4748,8 +4846,8 @@
     "target": "wonderful",
     "known": [
       "csodálatos",
-      "wunderbar",
-      "remek"
+      "remek",
+      "csodás"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -4768,7 +4866,8 @@
     "target": "begin",
     "known": [
       "kezdeni",
-      "elkezd"
+      "elkezdeni",
+      "kezdődni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4778,6 +4877,7 @@
     "target": "bottom",
     "known": [
       "alj",
+      "alja",
       "fenék"
     ],
     "level": "a1",
@@ -4797,7 +4897,7 @@
     "target": "partner",
     "known": [
       "partner",
-      "társult"
+      "társ"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4824,8 +4924,7 @@
     "id": 496,
     "target": "worry",
     "known": [
-      "aggódni",
-      "fájdalom"
+      "aggódni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4880,6 +4979,7 @@
     "id": 502,
     "target": "hill",
     "known": [
+      "domb",
       "hegy"
     ],
     "level": "a1",
@@ -4889,7 +4989,9 @@
     "id": 503,
     "target": "push",
     "known": [
-      "tolni"
+      "tolni",
+      "lökni",
+      "nyomni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4908,6 +5010,7 @@
     "target": "seat",
     "known": [
       "ülés",
+      "ülőhely",
       "szék"
     ],
     "level": "a1",
@@ -4936,8 +5039,9 @@
     "id": 508,
     "target": "memory",
     "known": [
-      "emlékezet",
-      "emlék"
+      "emlék",
+      "memória",
+      "emlékezet"
     ],
     "level": "a1",
     "pos": "noun"
@@ -4946,8 +5050,10 @@
     "id": 509,
     "target": "ring",
     "known": [
-      "gyűrű",
-      "csengő"
+      "csörögni",
+      "csengeni",
+      "csengetni",
+      "felhívni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -4957,6 +5063,8 @@
     "target": "grade",
     "known": [
       "osztályzat",
+      "jegy",
+      "évfolyam",
       "fokozat"
     ],
     "level": "a1",
@@ -5087,7 +5195,7 @@
     "target": "copy",
     "known": [
       "másolni",
-      "másol"
+      "lemásolni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -5096,8 +5204,8 @@
     "id": 525,
     "target": "dear",
     "known": [
-      "drága",
-      "kedves"
+      "kedves",
+      "drága"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -5170,7 +5278,9 @@
     "target": "wake",
     "known": [
       "felébredni",
-      "fel"
+      "ébredni",
+      "felébreszteni",
+      "ébreszteni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -5179,8 +5289,8 @@
     "id": 534,
     "target": "busy",
     "known": [
-      "foglalt",
-      "elfoglalt"
+      "elfoglalt",
+      "foglalt"
     ],
     "level": "a1",
     "pos": "adjective"
@@ -5245,8 +5355,7 @@
     "id": 541,
     "target": "surprise",
     "known": [
-      "meglepetés",
-      "meglepni"
+      "meglepetés"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5369,8 +5478,7 @@
     "id": 554,
     "target": "flat",
     "known": [
-      "lakás",
-      "sík"
+      "lakás"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5379,6 +5487,8 @@
     "id": 555,
     "target": "hello",
     "known": [
+      "szia",
+      "helló",
       "halló",
       "sziasztok"
     ],
@@ -5427,7 +5537,8 @@
     "id": 560,
     "target": "prince",
     "known": [
-      "herceg"
+      "herceg",
+      "királyfi"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5465,8 +5576,8 @@
     "id": 564,
     "target": "boat",
     "known": [
-      "csónak",
-      "båt"
+      "hajó",
+      "csónak"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5475,8 +5586,7 @@
     "id": 565,
     "target": "rain",
     "known": [
-      "eső",
-      "esni"
+      "eső"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5551,7 +5661,7 @@
     "target": "survey",
     "known": [
       "felmérés",
-      "felmérendő"
+      "kérdőív"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5560,8 +5670,9 @@
     "id": 574,
     "target": "writer",
     "known": [
-      "szerző",
-      "írónő"
+      "író",
+      "írónő",
+      "szerző"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5579,8 +5690,9 @@
     "id": 576,
     "target": "exercise",
     "known": [
-      "gyakorlat",
-      "edzés"
+      "edzeni",
+      "gyakorolni",
+      "tornázni"
     ],
     "level": "a1",
     "pos": "verb"
@@ -5654,8 +5766,7 @@
     "id": 584,
     "target": "smoke",
     "known": [
-      "füst",
-      "dohányozni"
+      "füst"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5713,7 +5824,10 @@
     "target": "holiday",
     "known": [
       "nyaralás",
-      "vakáció"
+      "vakáció",
+      "szünidő",
+      "szabadság",
+      "ünnep"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5758,8 +5872,7 @@
     "id": 595,
     "target": "snow",
     "known": [
-      "hó",
-      "havazni"
+      "hó"
     ],
     "level": "a1",
     "pos": "noun"
@@ -5828,7 +5941,9 @@
     "target": "all",
     "known": [
       "minden",
-      "összes"
+      "összes",
+      "mind",
+      "teljesen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -5838,7 +5953,10 @@
     "target": "so",
     "known": [
       "így",
-      "tehát"
+      "tehát",
+      "ezért",
+      "annyira",
+      "olyan"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -5847,8 +5965,10 @@
     "id": 604,
     "target": "can",
     "known": [
-      "tud",
-      "lehet"
+      "konzervdoboz",
+      "konzerv",
+      "doboz",
+      "kanna"
     ],
     "level": "a2",
     "pos": "noun"
@@ -5887,8 +6007,8 @@
     "id": 608,
     "target": "back",
     "known": [
-      "vissza",
-      "mögött"
+      "hátsó",
+      "hátulsó"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -5897,8 +6017,9 @@
     "id": 609,
     "target": "most",
     "known": [
-      "legtöbb",
-      "többség"
+      "leginkább",
+      "legjobban",
+      "legtöbb"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -5917,8 +6038,10 @@
     "id": 611,
     "target": "need",
     "known": [
+      "szüksége van",
       "kell",
-      "szükséges"
+      "kelleni",
+      "igényelni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -5927,8 +6050,9 @@
     "id": 612,
     "target": "right",
     "known": [
-      "jobb",
-      "helyes"
+      "jog",
+      "jobb oldal",
+      "jobb"
     ],
     "level": "a2",
     "pos": "noun"
@@ -5937,8 +6061,9 @@
     "id": 613,
     "target": "being",
     "known": [
+      "lény",
       "lét",
-      "való"
+      "létezés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -5958,8 +6083,9 @@
     "id": 615,
     "target": "still",
     "known": [
+      "még mindig",
       "még",
-      "még mindig"
+      "mégis"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -5978,8 +6104,9 @@
     "id": 617,
     "target": "long",
     "known": [
-      "hosszú",
-      "hosszan"
+      "sokáig",
+      "hosszan",
+      "régóta"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6037,8 +6164,7 @@
     "id": 623,
     "target": "better",
     "known": [
-      "jobb",
-      "jobbabb"
+      "jobban"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6057,8 +6183,8 @@
     "id": 625,
     "target": "high",
     "known": [
-      "magas",
-      "magasan"
+      "magasan",
+      "magasra"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6067,8 +6193,9 @@
     "id": 626,
     "target": "next",
     "known": [
-      "következő",
-      "utolsó"
+      "legközelebb",
+      "ezután",
+      "következő"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6077,8 +6204,10 @@
     "id": 627,
     "target": "end",
     "known": [
-      "vég",
-      "végződni"
+      "véget érni",
+      "befejezni",
+      "végződni",
+      "befejeződni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6107,8 +6236,9 @@
     "id": 630,
     "target": "sure",
     "known": [
-      "biztos",
-      "biztosan"
+      "persze",
+      "biztosan",
+      "hogyne"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6118,7 +6248,7 @@
     "target": "ever",
     "known": [
       "valaha",
-      "soha"
+      "bármikor"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6127,8 +6257,7 @@
     "id": 632,
     "target": "free",
     "known": [
-      "szabad",
-      "ingyenes"
+      "ingyen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6137,7 +6266,6 @@
     "id": 633,
     "target": "second",
     "known": [
-      "második",
       "másodperc"
     ],
     "level": "a2",
@@ -6147,8 +6275,7 @@
     "id": 634,
     "target": "left",
     "known": [
-      "bal",
-      "maradt"
+      "balra"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6178,7 +6305,8 @@
     "target": "set",
     "known": [
       "készlet",
-      "beállítani"
+      "szett",
+      "halmaz"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6216,8 +6344,8 @@
     "id": 641,
     "target": "public",
     "known": [
-      "nyilvános",
-      "közösség"
+      "nyilvánosság",
+      "közönség"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6226,8 +6354,7 @@
     "id": 642,
     "target": "system",
     "known": [
-      "rendszer",
-      "szisztéma"
+      "rendszer"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6237,7 +6364,7 @@
     "target": "enough",
     "known": [
       "elég",
-      "megfelelő"
+      "eléggé"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6246,8 +6373,8 @@
     "id": 644,
     "target": "point",
     "known": [
-      "pont",
-      "tárgy"
+      "mutatni",
+      "rámutatni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6256,8 +6383,11 @@
     "id": 645,
     "target": "mean",
     "known": [
-      "jelent",
-      "érteni"
+      "gonosz",
+      "undok",
+      "aljas",
+      "fukar",
+      "zsugori"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6295,7 +6425,9 @@
     "id": 649,
     "target": "head",
     "known": [
-      "fej"
+      "vezetni",
+      "tartani",
+      "elindulni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6305,7 +6437,7 @@
     "target": "national",
     "known": [
       "nemzeti",
-      "államiközi"
+      "országos"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6345,7 +6477,7 @@
     "target": "less",
     "known": [
       "kevesebb",
-      "kevés"
+      "kevésbé"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6354,8 +6486,10 @@
     "id": 655,
     "target": "order",
     "known": [
-      "sorrend",
-      "parancs"
+      "rendelni",
+      "megrendelni",
+      "parancsolni",
+      "utasítani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6403,8 +6537,9 @@
     "id": 660,
     "target": "face",
     "known": [
-      "arc",
-      "képű"
+      "szembenézni",
+      "szembesülni",
+      "szemben állni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6413,8 +6548,7 @@
     "id": 661,
     "target": "kind",
     "known": [
-      "kedves",
-      "fajta"
+      "kedves"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6423,8 +6557,7 @@
     "id": 662,
     "target": "early",
     "known": [
-      "korai",
-      "korán"
+      "korai"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6443,8 +6576,10 @@
     "id": 664,
     "target": "post",
     "known": [
-      "poszt",
-      "bejegyzés"
+      "közzétenni",
+      "posztolni",
+      "feladni",
+      "kirakni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6453,8 +6588,9 @@
     "id": 665,
     "target": "court",
     "known": [
-      "udvar",
-      "bíróság"
+      "bíróság",
+      "pálya",
+      "udvar"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6463,8 +6599,7 @@
     "id": 666,
     "target": "fact",
     "known": [
-      "tény",
-      "valóság"
+      "tény"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6473,8 +6608,7 @@
     "id": 667,
     "target": "given",
     "known": [
-      "adott",
-      "megadott"
+      "adott"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6483,7 +6617,10 @@
     "id": 668,
     "target": "hand",
     "known": [
-      "kéz"
+      "átadni",
+      "odaadni",
+      "átnyújtani",
+      "adni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6492,8 +6629,7 @@
     "id": 669,
     "target": "level",
     "known": [
-      "szint",
-      "szinten"
+      "szint"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6502,8 +6638,9 @@
     "id": 670,
     "target": "mind",
     "known": [
-      "elme",
-      "gondolkodás"
+      "bánni",
+      "törődni",
+      "ügyelni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6513,7 +6650,8 @@
     "target": "single",
     "known": [
       "egyetlen",
-      "egyedüli"
+      "egyedülálló",
+      "egyágyas"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6523,6 +6661,7 @@
     "target": "control",
     "known": [
       "irányítás",
+      "ellenőrzés",
       "kontroll"
     ],
     "level": "a2",
@@ -6541,6 +6680,7 @@
     "id": 674,
     "target": "south",
     "known": [
+      "déli",
       "dél"
     ],
     "level": "a2",
@@ -6579,8 +6719,8 @@
     "id": 678,
     "target": "wrong",
     "known": [
-      "rossz",
-      "helytelen"
+      "rosszul",
+      "helytelenül"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6589,8 +6729,7 @@
     "id": 679,
     "target": "matter",
     "known": [
-      "dolog",
-      "ügyek"
+      "számítani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6599,8 +6738,9 @@
     "id": 680,
     "target": "pretty",
     "known": [
-      "szép",
-      "güssz"
+      "eléggé",
+      "elég",
+      "meglehetősen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6609,8 +6749,7 @@
     "id": 681,
     "target": "air",
     "known": [
-      "levegő",
-      "ilég"
+      "levegő"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6620,7 +6759,9 @@
     "target": "bit",
     "known": [
       "darab",
-      "pici"
+      "kis darab",
+      "falat",
+      "egy kicsi"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6639,8 +6780,7 @@
     "id": 684,
     "target": "probably",
     "known": [
-      "valószínűleg",
-      "talán"
+      "valószínűleg"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6668,7 +6808,6 @@
     "id": 687,
     "target": "possible",
     "known": [
-      "lehetséges",
       "lehetséges"
     ],
     "level": "a2",
@@ -6678,7 +6817,6 @@
     "id": 688,
     "target": "cause",
     "known": [
-      "ok",
       "okozni"
     ],
     "level": "a2",
@@ -6688,8 +6826,7 @@
     "id": 689,
     "target": "human",
     "known": [
-      "emberi",
-      "ember"
+      "emberi"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6699,7 +6836,9 @@
     "target": "move",
     "known": [
       "mozogni",
-      "lépni"
+      "mozdulni",
+      "költözni",
+      "mozgatni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -6708,6 +6847,7 @@
     "id": 691,
     "target": "north",
     "known": [
+      "északi",
       "észak"
     ],
     "level": "a2",
@@ -6718,7 +6858,8 @@
     "target": "low",
     "known": [
       "alacsony",
-      "alatt"
+      "mély",
+      "halk"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6727,8 +6868,7 @@
     "id": 693,
     "target": "police",
     "known": [
-      "rendőrség",
-      "rendőr"
+      "rendőrség"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6738,7 +6878,8 @@
     "target": "deal",
     "known": [
       "megállapodás",
-      "kezelni"
+      "üzlet",
+      "alku"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6748,7 +6889,7 @@
     "target": "rather",
     "known": [
       "inkább",
-      "sokkal"
+      "meglehetősen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6796,8 +6937,8 @@
     "id": 700,
     "target": "further",
     "known": [
-      "továbbá",
-      "messzebbre"
+      "további",
+      "távolabbi"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6807,6 +6948,7 @@
     "target": "act",
     "known": [
       "cselekedni",
+      "viselkedni",
       "játszani"
     ],
     "level": "a2",
@@ -6816,8 +6958,9 @@
     "id": 702,
     "target": "major",
     "known": [
+      "jelentős",
       "fő",
-      "nagy"
+      "nagyobb"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -6836,8 +6979,7 @@
     "id": 704,
     "target": "market",
     "known": [
-      "piac",
-      "piaci"
+      "piac"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6856,7 +6998,8 @@
     "target": "quite",
     "known": [
       "elég",
-      "meglehetősen"
+      "meglehetősen",
+      "egészen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -6865,6 +7008,7 @@
     "id": 707,
     "target": "west",
     "known": [
+      "nyugati",
       "nyugat"
     ],
     "level": "a2",
@@ -6894,8 +7038,9 @@
     "id": 710,
     "target": "front",
     "known": [
-      "elő",
-      "előtte"
+      "eleje",
+      "homlokzat",
+      "front"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6974,8 +7119,7 @@
     "id": 718,
     "target": "road",
     "known": [
-      "út",
-      "road"
+      "út"
     ],
     "level": "a2",
     "pos": "noun"
@@ -6985,7 +7129,8 @@
     "target": "force",
     "known": [
       "erő",
-      "força"
+      "erőszak",
+      "kényszer"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7004,8 +7149,7 @@
     "id": 721,
     "target": "running",
     "known": [
-      "futás",
-      "futó"
+      "futás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7016,7 +7160,8 @@
     "known": [
       "tér",
       "hely",
-      "űr"
+      "űr",
+      "világűr"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7025,9 +7170,9 @@
     "id": 723,
     "target": "land",
     "known": [
-      "föld",
-      "terület",
-      "leszállni"
+      "leszállni",
+      "landolni",
+      "földet érni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7037,7 +7182,7 @@
     "target": "shot",
     "known": [
       "lövés",
-      "kép"
+      "felvétel"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7047,8 +7192,7 @@
     "target": "account",
     "known": [
       "számla",
-      "fiók",
-      "beszámoló"
+      "fiók"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7088,9 +7232,9 @@
     "id": 729,
     "target": "record",
     "known": [
-      "rekord",
-      "feljegyzés",
-      "rögzítés"
+      "rögzíteni",
+      "felvenni",
+      "feljegyezni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7099,8 +7243,7 @@
     "id": 730,
     "target": "similar",
     "known": [
-      "hasonló",
-      "közös"
+      "hasonló"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7109,8 +7252,9 @@
     "id": 731,
     "target": "common",
     "known": [
+      "gyakori",
       "közös",
-      "gyakori"
+      "általános"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7130,8 +7274,7 @@
     "target": "lead",
     "known": [
       "vezetni",
-      "vezet",
-      "ólom"
+      "irányítani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7140,8 +7283,7 @@
     "id": 734,
     "target": "likely",
     "known": [
-      "valószínű",
-      "valószínűleg"
+      "valószínű"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7150,8 +7292,7 @@
     "id": 735,
     "target": "military",
     "known": [
-      "katonai",
-      "hadsereg"
+      "katonai"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7171,8 +7312,8 @@
     "target": "share",
     "known": [
       "megosztani",
-      "rész",
-      "részvény"
+      "osztozni",
+      "osztani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7202,8 +7343,9 @@
     "id": 740,
     "target": "inside",
     "known": [
+      "bent",
       "belül",
-      "belsejében"
+      "odabent"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -7222,9 +7364,10 @@
     "id": 742,
     "target": "private",
     "known": [
+      "privát",
+      "magánjellegű",
       "magán",
-      "személyes",
-      "privát"
+      "személyes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7234,8 +7377,9 @@
     "target": "return",
     "known": [
       "visszatérni",
-      "visszatérés",
-      "visszaadni"
+      "visszaadni",
+      "visszamenni",
+      "visszajönni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7246,7 +7390,7 @@
     "known": [
       "érzék",
       "értelem",
-      "gondolat"
+      "érzet"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7255,9 +7399,10 @@
     "id": 745,
     "target": "view",
     "known": [
+      "kilátás",
       "nézet",
       "vélemény",
-      "kilátás"
+      "látvány"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7267,8 +7412,7 @@
     "target": "break",
     "known": [
       "szünet",
-      "szünetet tartani",
-      "töredék"
+      "törés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7288,7 +7432,7 @@
     "target": "middle",
     "known": [
       "közép",
-      "középső"
+      "közepe"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7309,8 +7453,7 @@
     "target": "wish",
     "known": [
       "kívánni",
-      "óhajtani",
-      "szeretni"
+      "óhajtani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7320,8 +7463,7 @@
     "target": "finally",
     "known": [
       "végül",
-      "végre",
-      "végre csak"
+      "végre"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -7330,8 +7472,7 @@
     "id": 752,
     "target": "gold",
     "known": [
-      "arany",
-      "aranyszín"
+      "arany"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7340,6 +7481,7 @@
     "id": 753,
     "target": "interest",
     "known": [
+      "érdeklődés",
       "érdek",
       "kamat"
     ],
@@ -7361,6 +7503,7 @@
     "target": "alone",
     "known": [
       "egyedül",
+      "egyedüli",
       "magányos"
     ],
     "level": "a2",
@@ -7370,8 +7513,8 @@
     "id": 756,
     "target": "average",
     "known": [
-      "átlag",
-      "közepesen"
+      "átlagos",
+      "közepes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7380,9 +7523,8 @@
     "id": 757,
     "target": "bank",
     "known": [
-      "bank",
-      "part",
-      "partja"
+      "bankolni",
+      "bankba tenni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7401,8 +7543,8 @@
     "id": 759,
     "target": "east",
     "known": [
-      "kelet",
-      "keleti"
+      "keleti",
+      "kelet"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7421,8 +7563,7 @@
     "id": 761,
     "target": "original",
     "known": [
-      "eredeti",
-      "eredet"
+      "eredeti"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7431,8 +7572,8 @@
     "id": 762,
     "target": "park",
     "known": [
-      "park",
-      "parkolni"
+      "parkolni",
+      "leparkolni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7473,8 +7614,7 @@
     "target": "exactly",
     "known": [
       "pontosan",
-      "éppen",
-      "egészen"
+      "éppen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -7484,7 +7624,8 @@
     "target": "provide",
     "known": [
       "nyújtani",
-      "szolgáltatni",
+      "biztosítani",
+      "ellátni",
       "adni"
     ],
     "level": "a2",
@@ -7495,8 +7636,7 @@
     "target": "sound",
     "known": [
       "hang",
-      "szó",
-      "dang"
+      "zaj"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7505,8 +7645,7 @@
     "id": 769,
     "target": "source",
     "known": [
-      "forrás",
-      "forráshely"
+      "forrás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7515,8 +7654,7 @@
     "id": 770,
     "target": "value",
     "known": [
-      "érték",
-      "ár"
+      "érték"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7525,8 +7663,7 @@
     "id": 771,
     "target": "evidence",
     "known": [
-      "bizonyíték",
-      "tanúbizonyság"
+      "bizonyíték"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7535,7 +7672,6 @@
     "id": 772,
     "target": "follow",
     "known": [
-      "követni",
       "követni"
     ],
     "level": "a2",
@@ -7545,8 +7681,7 @@
     "id": 773,
     "target": "official",
     "known": [
-      "hivatalos",
-      "tiszt"
+      "hivatalos"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7567,8 +7702,10 @@
     "target": "rate",
     "known": [
       "arány",
+      "ráta",
       "mérték",
-      "sebesség"
+      "sebesség",
+      "árfolyam"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7577,9 +7714,9 @@
     "id": 776,
     "target": "round",
     "known": [
-      "kerek",
+      "körbe",
       "körben",
-      "kör"
+      "körül"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -7589,8 +7726,8 @@
     "target": "stand",
     "known": [
       "állni",
-      "áll",
-      "pozíció"
+      "felállni",
+      "elviselni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7622,8 +7759,9 @@
     "target": "fall",
     "known": [
       "esni",
-      "ősz",
-      "zuhanás"
+      "leesni",
+      "elesni",
+      "zuhanni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7651,7 +7789,8 @@
     "id": 783,
     "target": "step",
     "known": [
-      "lépés"
+      "lépés",
+      "lépcsőfok"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7660,8 +7799,8 @@
     "id": 784,
     "target": "trust",
     "known": [
-      "megbízni",
-      "bízni"
+      "bízni",
+      "megbízni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7670,8 +7809,7 @@
     "id": 785,
     "target": "forward",
     "known": [
-      "előre",
-      "előrefelé"
+      "előre"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -7680,6 +7818,7 @@
     "id": 786,
     "target": "range",
     "known": [
+      "választék",
       "tartomány",
       "skála"
     ],
@@ -7766,9 +7905,9 @@
     "id": 795,
     "target": "complete",
     "known": [
-      "befejezni",
+      "teljes",
       "kész",
-      "teljes"
+      "befejezett"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7795,8 +7934,7 @@
     "id": 798,
     "target": "attack",
     "known": [
-      "támadás",
-      "támadni"
+      "támadás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7806,8 +7944,9 @@
     "target": "release",
     "known": [
       "kiadás",
-      "kiadni",
-      "felszabadítani"
+      "megjelenés",
+      "kibocsátás",
+      "szabadon bocsátás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -7845,7 +7984,8 @@
     "id": 803,
     "target": "continue",
     "known": [
-      "folytatni"
+      "folytatni",
+      "folytatódni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7854,8 +7994,10 @@
     "id": 804,
     "target": "cover",
     "known": [
-      "fedés",
+      "befedni",
       "fedni",
+      "takarni",
+      "letakarni",
       "borítani"
     ],
     "level": "a2",
@@ -7865,9 +8007,11 @@
     "id": 805,
     "target": "increase",
     "known": [
-      "növekedés",
-      "emelkedés",
-      "nőni"
+      "növekedni",
+      "növelni",
+      "emelkedni",
+      "nőni",
+      "emelni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7876,7 +8020,10 @@
     "id": 806,
     "target": "lose",
     "known": [
-      "veszíteni"
+      "elveszíteni",
+      "veszíteni",
+      "elveszteni",
+      "veszteni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -7935,7 +8082,7 @@
     "target": "daily",
     "known": [
       "napi",
-      "naponta"
+      "mindennapi"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -7984,8 +8131,7 @@
     "id": 817,
     "target": "safe",
     "known": [
-      "biztonságos",
-      "biztos"
+      "biztonságos"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8004,8 +8150,7 @@
     "id": 819,
     "target": "writing",
     "known": [
-      "írás",
-      "írott"
+      "írás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8014,8 +8159,7 @@
     "id": 820,
     "target": "earth",
     "known": [
-      "föld",
-      "Föld"
+      "föld"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8034,7 +8178,7 @@
     "target": "base",
     "known": [
       "alap",
-      "alapozni"
+      "bázis"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8043,7 +8187,7 @@
     "id": 823,
     "target": "deep",
     "known": [
-      "mély"
+      "mélyen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -8053,8 +8197,9 @@
     "target": "mark",
     "known": [
       "jel",
+      "jegy",
       "folt",
-      "jelölni"
+      "nyom"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8072,8 +8217,7 @@
     "id": 826,
     "target": "offer",
     "known": [
-      "ajánlat",
-      "ajánlani"
+      "ajánlat"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8082,9 +8226,11 @@
     "id": 827,
     "target": "pass",
     "known": [
+      "átadni",
       "elhaladni",
-      "áthaladni",
-      "átadni"
+      "átmenni",
+      "múlni",
+      "elmúlni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8113,7 +8259,8 @@
     "target": "recent",
     "known": [
       "közelmúltbeli",
-      "újabb"
+      "legutóbbi",
+      "friss"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8132,6 +8279,7 @@
     "target": "married",
     "known": [
       "házas",
+      "nős",
       "férjezett"
     ],
     "level": "a2",
@@ -8191,8 +8339,10 @@
     "id": 838,
     "target": "recently",
     "known": [
+      "nemrég",
       "nemrégiben",
-      "közelmúltban"
+      "a közelmúltban",
+      "mostanában"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -8201,9 +8351,10 @@
     "id": 839,
     "target": "track",
     "known": [
-      "nyomvonal",
-      "sáv",
-      "követni"
+      "pálya",
+      "nyom",
+      "vágány",
+      "sáv"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8221,8 +8372,9 @@
     "id": 841,
     "target": "addition",
     "known": [
+      "kiegészítés",
       "összeadás",
-      "összeg"
+      "hozzáadás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8231,8 +8383,9 @@
     "id": 842,
     "target": "allow",
     "known": [
-      "engedélyezni",
-      "megengedni"
+      "megengedni",
+      "engedni",
+      "engedélyezni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8280,6 +8433,7 @@
     "target": "double",
     "known": [
       "dupla",
+      "kettős",
       "kétszeres"
     ],
     "level": "a2",
@@ -8289,8 +8443,9 @@
     "id": 848,
     "target": "expect",
     "known": [
+      "elvárni",
       "várni",
-      "elvárni"
+      "számítani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8376,8 +8531,9 @@
     "id": 857,
     "target": "cross",
     "known": [
-      "keresztezni",
-      "átkelni"
+      "átkelni",
+      "átmenni",
+      "keresztezni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8387,6 +8543,7 @@
     "target": "female",
     "known": [
       "női",
+      "nőstény",
       "nőnemű"
     ],
     "level": "a2",
@@ -8425,8 +8582,10 @@
     "id": 862,
     "target": "consider",
     "known": [
-      "meggondolni",
-      "figyelembe venni"
+      "megfontolni",
+      "fontolóra venni",
+      "figyelembe venni",
+      "tekinteni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8436,7 +8595,8 @@
     "target": "contact",
     "known": [
       "kapcsolatba lépni",
-      "felhívni"
+      "felvenni a kapcsolatot",
+      "felkeresni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8445,8 +8605,11 @@
     "id": 864,
     "target": "drop",
     "known": [
+      "leejteni",
+      "ejteni",
+      "elejteni",
       "leesni",
-      "leejteni"
+      "csökkenni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8455,8 +8618,10 @@
     "id": 865,
     "target": "tour",
     "known": [
+      "túra",
+      "körút",
       "körutazás",
-      "túra"
+      "turné"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8513,7 +8678,8 @@
     "id": 871,
     "target": "manager",
     "known": [
-      "vezetõ",
+      "vezető",
+      "menedzser",
       "igazgató"
     ],
     "level": "a2",
@@ -8524,6 +8690,7 @@
     "target": "scene",
     "known": [
       "jelenet",
+      "helyszín",
       "színhely"
     ],
     "level": "a2",
@@ -8573,8 +8740,10 @@
     "id": 877,
     "target": "train",
     "known": [
-      "vonat",
-      "kiképezni"
+      "edzeni",
+      "kiképezni",
+      "képezni",
+      "betanítani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8593,7 +8762,7 @@
     "target": "author",
     "known": [
       "szerző",
-      "szerzõ"
+      "író"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8612,8 +8781,7 @@
     "id": 881,
     "target": "developed",
     "known": [
-      "fejlett",
-      "fejlődött"
+      "fejlett"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8622,8 +8790,7 @@
     "id": 882,
     "target": "fear",
     "known": [
-      "félelem",
-      "fél"
+      "félelem"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8632,8 +8799,10 @@
     "id": 883,
     "target": "fit",
     "known": [
-      "passzol",
-      "illik"
+      "fitt",
+      "edzett",
+      "alkalmas",
+      "megfelelő"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8663,7 +8832,8 @@
     "target": "regular",
     "known": [
       "rendszeres",
-      "rendszeres"
+      "szabályos",
+      "szokásos"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8672,7 +8842,8 @@
     "id": 887,
     "target": "secretary",
     "known": [
-      "titkár"
+      "titkár",
+      "titkárnő"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8748,8 +8919,7 @@
     "id": 895,
     "target": "direction",
     "known": [
-      "irány",
-      "cím"
+      "irány"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8758,8 +8928,9 @@
     "id": 896,
     "target": "wonder",
     "known": [
+      "tűnődni",
       "csodálkozni",
-      "érdekel"
+      "kíváncsinak lenni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8768,8 +8939,7 @@
     "id": 897,
     "target": "cash",
     "known": [
-      "készpénz",
-      "gotika"
+      "készpénz"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8778,8 +8948,9 @@
     "id": 898,
     "target": "clearly",
     "known": [
+      "világosan",
       "nyilvánvalóan",
-      "világosan"
+      "egyértelműen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -8788,8 +8959,7 @@
     "id": 899,
     "target": "effort",
     "known": [
-      "erõfeszítés",
-      "munka"
+      "erőfeszítés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8798,8 +8968,7 @@
     "id": 900,
     "target": "lack",
     "known": [
-      "hiány",
-      "szűkség"
+      "hiány"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8818,8 +8987,7 @@
     "id": 902,
     "target": "secret",
     "known": [
-      "titok",
-      "titkos"
+      "titok"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8829,7 +8997,8 @@
     "target": "senior",
     "known": [
       "idősebb",
-      "felsőbb rangú"
+      "rangidős",
+      "magasabb rangú"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8838,8 +9007,10 @@
     "id": 904,
     "target": "anyway",
     "known": [
+      "mindenesetre",
       "úgyis",
-      "mindenesetre"
+      "egyébként",
+      "amúgy"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -8849,7 +9020,8 @@
     "target": "competition",
     "known": [
       "verseny",
-      "megmérkőzés"
+      "versengés",
+      "konkurencia"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8859,7 +9031,7 @@
     "target": "direct",
     "known": [
       "közvetlen",
-      "irányítani"
+      "egyenes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -8868,8 +9040,8 @@
     "id": 907,
     "target": "dream",
     "known": [
-      "álom",
-      "álmodni"
+      "álmodni",
+      "álmodozni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -8897,8 +9069,8 @@
     "id": 910,
     "target": "sweet",
     "known": [
-      "édes",
-      "kellemes"
+      "édesség",
+      "cukorka"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8907,8 +9079,7 @@
     "id": 911,
     "target": "doubt",
     "known": [
-      "kétség",
-      "kételkedni"
+      "kétség"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8917,8 +9088,10 @@
     "id": 912,
     "target": "notice",
     "known": [
+      "értesítés",
+      "hirdetmény",
       "észrevétel",
-      "észrevenni"
+      "felmondás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8937,8 +9110,7 @@
     "id": 914,
     "target": "captain",
     "known": [
-      "kapitány",
-      "vezető"
+      "kapitány"
     ],
     "level": "a2",
     "pos": "noun"
@@ -8947,7 +9119,8 @@
     "id": 915,
     "target": "crime",
     "known": [
-      "bűncselekményt",
+      "bűncselekmény",
+      "bűnözés",
       "bűn"
     ],
     "level": "a2",
@@ -8988,7 +9161,8 @@
     "target": "plant",
     "known": [
       "növény",
-      "üzem"
+      "üzem",
+      "gyár"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9016,8 +9190,7 @@
     "id": 922,
     "target": "challenge",
     "known": [
-      "kihívás",
-      "feladat"
+      "kihívás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9045,8 +9218,8 @@
     "id": 925,
     "target": "agency",
     "known": [
-      "iroda",
-      "ügynökség"
+      "ügynökség",
+      "iroda"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9076,7 +9249,7 @@
     "target": "meaning",
     "known": [
       "jelentés",
-      "értelme"
+      "értelem"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9144,8 +9317,7 @@
     "id": 935,
     "target": "murder",
     "known": [
-      "gyilkosság",
-      "emberölés"
+      "gyilkosság"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9154,8 +9326,7 @@
     "id": 936,
     "target": "queen",
     "known": [
-      "királynő",
-      "vezérnő"
+      "királynő"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9164,8 +9335,9 @@
     "id": 937,
     "target": "walking",
     "known": [
+      "gyaloglás",
       "séta",
-      "gyaloglás"
+      "járás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9174,8 +9346,7 @@
     "id": 938,
     "target": "accept",
     "known": [
-      "elfogadni",
-      "átvenni"
+      "elfogadni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9185,7 +9356,8 @@
     "target": "appear",
     "known": [
       "megjelenni",
-      "feltűnni"
+      "feltűnni",
+      "látszani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9205,7 +9377,8 @@
     "target": "exchange",
     "known": [
       "csere",
-      "cserélni"
+      "váltás",
+      "eszmecsere"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9225,7 +9398,9 @@
     "target": "powerful",
     "known": [
       "erős",
-      "hatékony"
+      "erőteljes",
+      "hatalmas",
+      "befolyásos"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9244,8 +9419,7 @@
     "id": 945,
     "target": "royal",
     "known": [
-      "királyi",
-      "udvar"
+      "királyi"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9255,7 +9429,8 @@
     "target": "screen",
     "known": [
       "képernyő",
-      "vetítőfal"
+      "vászon",
+      "vetítővászon"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9284,8 +9459,8 @@
     "id": 949,
     "target": "lie",
     "known": [
-      "hazugság",
-      "hazudni"
+      "hazudni",
+      "feküdni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9295,7 +9470,7 @@
     "target": "solution",
     "known": [
       "megoldás",
-      "feloldás"
+      "oldat"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9304,8 +9479,9 @@
     "id": 951,
     "target": "square",
     "known": [
-      "négyzet",
-      "tér"
+      "négyzet alakú",
+      "négyzetes",
+      "szögletes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9315,6 +9491,8 @@
     "target": "structure",
     "known": [
       "szerkezet",
+      "felépítés",
+      "struktúra",
       "építmény"
     ],
     "level": "a2",
@@ -9334,8 +9512,7 @@
     "id": 954,
     "target": "twice",
     "known": [
-      "kétszer",
-      "dupla"
+      "kétszer"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -9345,7 +9522,7 @@
     "target": "worry",
     "known": [
       "aggódni",
-      "félelem"
+      "nyugtalankodni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9354,8 +9531,7 @@
     "id": 956,
     "target": "brand",
     "known": [
-      "márka",
-      "brand"
+      "márka"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9364,8 +9540,7 @@
     "id": 957,
     "target": "cent",
     "known": [
-      "cent",
-      "század"
+      "cent"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9375,7 +9550,8 @@
     "target": "count",
     "known": [
       "számolni",
-      "számít"
+      "megszámolni",
+      "számítani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9384,8 +9560,7 @@
     "id": 959,
     "target": "fresh",
     "known": [
-      "friss",
-      "újfajta"
+      "friss"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9394,8 +9569,7 @@
     "id": 960,
     "target": "lake",
     "known": [
-      "tó",
-      "tavat"
+      "tó"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9436,9 +9610,9 @@
     "id": 964,
     "target": "separate",
     "known": [
-      "szétválasztani",
-      "elválasztani",
-      "különválasztani"
+      "külön",
+      "különálló",
+      "elkülönített"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9458,7 +9632,7 @@
     "target": "wedding",
     "known": [
       "esküvő",
-      "házasság"
+      "lakodalom"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9487,8 +9661,7 @@
     "id": 969,
     "target": "fashion",
     "known": [
-      "divat",
-      "mód"
+      "divat"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9518,8 +9691,7 @@
     "id": 972,
     "target": "metal",
     "known": [
-      "fém",
-      "fémes"
+      "fém"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9538,8 +9710,9 @@
     "id": 974,
     "target": "target",
     "known": [
+      "célpont",
       "cél",
-      "terv"
+      "céltábla"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9548,8 +9721,7 @@
     "id": 975,
     "target": "village",
     "known": [
-      "falu",
-      "község"
+      "falu"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9568,9 +9740,9 @@
     "id": 977,
     "target": "apply",
     "known": [
-      "alkalmazni",
       "jelentkezni",
-      "pályázni"
+      "pályázni",
+      "alkalmazni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9601,8 +9773,8 @@
     "target": "ring",
     "known": [
       "gyűrű",
-      "csengő",
-      "dzundzsung"
+      "karika",
+      "csengetés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9621,9 +9793,11 @@
     "id": 982,
     "target": "spread",
     "known": [
+      "terjeszteni",
+      "terjedni",
+      "elterjedni",
       "teríteni",
-      "szétteríteni",
-      "terjeszteni"
+      "kenni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9642,8 +9816,7 @@
     "id": 984,
     "target": "chairman",
     "known": [
-      "elnök",
-      "vezetője"
+      "elnök"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9664,7 +9837,6 @@
     "target": "strength",
     "known": [
       "erő",
-      "szilárdság",
       "erősség"
     ],
     "level": "a2",
@@ -9674,9 +9846,8 @@
     "id": 987,
     "target": "wild",
     "known": [
-      "vadon",
       "vad",
-      "természetközeli"
+      "vadon élő"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9695,8 +9866,9 @@
     "id": 989,
     "target": "camp",
     "known": [
-      "tábor",
-      "laktanya"
+      "táborozni",
+      "kempingezni",
+      "sátorozni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9717,7 +9889,7 @@
     "known": [
       "rendkívül",
       "nagyon",
-      "极度"
+      "szélsőségesen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -9727,8 +9899,8 @@
     "target": "handle",
     "known": [
       "kezelni",
-      "fogni",
-      "fülelni"
+      "bánni",
+      "megfogni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9738,7 +9910,9 @@
     "target": "improve",
     "known": [
       "javítani",
-      "fejleszteni"
+      "fejleszteni",
+      "javulni",
+      "fejlődni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9749,7 +9923,7 @@
     "known": [
       "valóban",
       "csakugyan",
-      "igenis"
+      "tényleg"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -9759,8 +9933,7 @@
     "target": "negative",
     "known": [
       "negatív",
-      "tagadó",
-      "kedvezőtlen"
+      "nemleges"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9780,8 +9953,8 @@
     "target": "trouble",
     "known": [
       "baj",
-      "zavar",
-      "nehézség"
+      "gond",
+      "probléma"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9790,9 +9963,7 @@
     "id": 998,
     "target": "advantage",
     "known": [
-      "előny",
-      "haszon",
-      "kedvezmény"
+      "előny"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9803,7 +9974,7 @@
     "known": [
       "dönteni",
       "elhatározni",
-      "meghatározni"
+      "eldönteni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9812,9 +9983,8 @@
     "id": 1000,
     "target": "function",
     "known": [
-      "funkció",
-      "működés",
-      "feladat"
+      "működni",
+      "funkcionálni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9834,8 +10004,7 @@
     "target": "influence",
     "known": [
       "hatás",
-      "befolyás",
-      "befolyásolni"
+      "befolyás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9855,9 +10024,9 @@
     "id": 1004,
     "target": "shut",
     "known": [
+      "becsukni",
       "bezárni",
-      "csukni",
-      "lecsapni"
+      "csukni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -9867,7 +10036,8 @@
     "target": "wood",
     "known": [
       "fa",
-      "faanyag"
+      "faanyag",
+      "erdő"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9877,8 +10047,7 @@
     "target": "background",
     "known": [
       "háttér",
-      "háttérül",
-      "előzménye"
+      "előélet"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9900,7 +10069,7 @@
     "known": [
       "házigazda",
       "vendéglátó",
-      "szervezője"
+      "műsorvezető"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9910,8 +10079,7 @@
     "target": "patient",
     "known": [
       "beteg",
-      "türelmes",
-      "türelmetlen"
+      "páciens"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9920,9 +10088,8 @@
     "id": 1010,
     "target": "possibly",
     "known": [
-      "valószínűleg",
-      "esetleg",
-      "lehetőleg"
+      "talán",
+      "esetleg"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -9951,8 +10118,7 @@
     "id": 1013,
     "target": "boss",
     "known": [
-      "főnök",
-      "felettese"
+      "főnök"
     ],
     "level": "a2",
     "pos": "noun"
@@ -9961,8 +10127,9 @@
     "id": 1014,
     "target": "dress",
     "known": [
-      "ruha",
-      "ruházat",
+      "öltözni",
+      "felöltözni",
+      "öltöztetni",
       "felöltöztetni"
     ],
     "level": "a2",
@@ -9972,9 +10139,9 @@
     "id": 1015,
     "target": "magic",
     "known": [
-      "varázslat",
+      "varázslatos",
       "mágikus",
-      "siheder"
+      "bűvös"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9983,9 +10150,8 @@
     "id": 1016,
     "target": "net",
     "known": [
-      "háló",
-      "hálózat",
-      "netto"
+      "nettó",
+      "tiszta"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -9994,9 +10160,8 @@
     "id": 1017,
     "target": "request",
     "known": [
-      "kérelem",
       "kérés",
-      "igény"
+      "kérelem"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10005,9 +10170,7 @@
     "id": 1018,
     "target": "beauty",
     "known": [
-      "szépség",
-      "szépség",
-      "leányzó"
+      "szépség"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10039,7 +10202,8 @@
     "target": "raise",
     "known": [
       "emelni",
-      "felemelni"
+      "felemelni",
+      "felnevelni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10048,8 +10212,10 @@
     "id": 1022,
     "target": "roll",
     "known": [
-      "gördíteni",
-      "gurítani"
+      "gurulni",
+      "gurítani",
+      "gördülni",
+      "gördíteni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10098,6 +10264,7 @@
     "target": "forever",
     "known": [
       "örökké",
+      "örökre",
       "mindörökké"
     ],
     "level": "a2",
@@ -10107,8 +10274,10 @@
     "id": 1028,
     "target": "mad",
     "known": [
-      "bolond",
-      "őrült"
+      "őrült",
+      "dühös",
+      "mérges",
+      "bolond"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10137,7 +10306,9 @@
     "target": "web",
     "known": [
       "háló",
-      "web"
+      "pókháló",
+      "web",
+      "internet"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10174,8 +10345,7 @@
     "id": 1035,
     "target": "description",
     "known": [
-      "leírás",
-      "körülírás"
+      "leírás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10195,7 +10365,7 @@
     "target": "guard",
     "known": [
       "őr",
-      "sorkatonai"
+      "őrség"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10215,7 +10385,8 @@
     "target": "shoot",
     "known": [
       "lőni",
-      "kilőni"
+      "lelőni",
+      "forgatni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10224,7 +10395,7 @@
     "id": 1040,
     "target": "assistant",
     "known": [
-      "asszisztens",
+      "helyettes",
       "segéd"
     ],
     "level": "a2",
@@ -10274,8 +10445,9 @@
     "id": 1045,
     "target": "proper",
     "known": [
+      "megfelelő",
       "helyes",
-      "megfelelő"
+      "rendes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10323,7 +10495,7 @@
     "target": "accident",
     "known": [
       "baleset",
-      "ütközés"
+      "véletlen"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10343,7 +10515,9 @@
     "target": "anywhere",
     "known": [
       "bárhol",
-      "akárhol"
+      "bárhová",
+      "akárhol",
+      "sehol"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -10352,8 +10526,10 @@
     "id": 1053,
     "target": "bear",
     "known": [
-      "medve",
-      "viselni"
+      "elviselni",
+      "kibírni",
+      "viselni",
+      "tűrni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10362,8 +10538,7 @@
     "id": 1054,
     "target": "cheap",
     "known": [
-      "olcsó",
-      "jó árú"
+      "olcsó"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10372,8 +10547,9 @@
     "id": 1055,
     "target": "discussion",
     "known": [
-      "vita",
-      "beszélgetés"
+      "megbeszélés",
+      "beszélgetés",
+      "vita"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10393,6 +10569,7 @@
     "target": "mix",
     "known": [
       "keverni",
+      "összekeverni",
       "kevergetni"
     ],
     "level": "a2",
@@ -10421,8 +10598,7 @@
     "id": 1060,
     "target": "promise",
     "known": [
-      "ígéret",
-      "megígérni"
+      "ígéret"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10450,8 +10626,7 @@
     "id": 1063,
     "target": "forest",
     "known": [
-      "erdő",
-      "rengeteg"
+      "erdő"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10471,7 +10646,8 @@
     "target": "suit",
     "known": [
       "öltöny",
-      "megfelelni"
+      "kosztüm",
+      "per"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10490,8 +10666,10 @@
     "id": 1067,
     "target": "native",
     "known": [
+      "anyanyelvi",
+      "őshonos",
       "bennszülött",
-      "őshonos"
+      "született"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10530,8 +10708,7 @@
     "id": 1071,
     "target": "download",
     "known": [
-      "letölteni",
-      "letöltés"
+      "letölteni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10540,8 +10717,10 @@
     "id": 1072,
     "target": "email",
     "known": [
-      "e-mail",
-      "email"
+      "e-mailt küldeni",
+      "e-mailezni",
+      "emailezni",
+      "e-mailt írni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10551,7 +10730,10 @@
     "target": "exercise",
     "known": [
       "gyakorlat",
-      "edzés"
+      "feladat",
+      "testmozgás",
+      "edzés",
+      "torna"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10570,8 +10752,7 @@
     "id": 1075,
     "target": "hero",
     "known": [
-      "hős",
-      "vitéz"
+      "hős"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10580,6 +10761,7 @@
     "id": 1076,
     "target": "illegal",
     "known": [
+      "illegális",
       "törvénytelen",
       "jogellenes"
     ],
@@ -10610,7 +10792,8 @@
     "target": "soft",
     "known": [
       "puha",
-      "lágyan"
+      "lágy",
+      "halk"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10669,7 +10852,9 @@
     "target": "schedule",
     "known": [
       "menetrend",
-      "ütemezés"
+      "időbeosztás",
+      "ütemterv",
+      "program"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10687,8 +10872,9 @@
     "id": 1087,
     "target": "smoke",
     "known": [
-      "füst",
-      "dohányzni"
+      "dohányozni",
+      "füstölni",
+      "cigarettázni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10707,8 +10893,8 @@
     "target": "concern",
     "known": [
       "aggodalom",
-      "gondoskodás",
-      "aggodalmazni"
+      "aggály",
+      "gond"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10717,8 +10903,7 @@
     "id": 1090,
     "target": "max",
     "known": [
-      "maximum",
-      "maxim"
+      "maximum"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10728,7 +10913,8 @@
     "target": "pack",
     "known": [
       "csomag",
-      "bepakolni"
+      "falka",
+      "pakli"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10738,8 +10924,9 @@
     "target": "perform",
     "known": [
       "előadni",
-      "végezni",
-      "játszani"
+      "fellépni",
+      "teljesíteni",
+      "végrehajtani"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10748,7 +10935,8 @@
     "id": 1093,
     "target": "snow",
     "known": [
-      "hó"
+      "havazni",
+      "esik a hó"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10768,7 +10956,8 @@
     "target": "strike",
     "known": [
       "sztrájk",
-      "ütni"
+      "ütés",
+      "csapás"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10824,9 +11013,10 @@
     "id": 1101,
     "target": "split",
     "known": [
-      "szétválni",
-      "osztani",
-      "feldarabolni"
+      "osztott",
+      "megosztott",
+      "kettéosztott",
+      "hasított"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10845,6 +11035,8 @@
     "target": "argument",
     "known": [
       "vita",
+      "érv",
+      "veszekedés",
       "vitatkozás"
     ],
     "level": "a2",
@@ -10855,8 +11047,7 @@
     "target": "debate",
     "known": [
       "vita",
-      "vitatni",
-      "diskurzus"
+      "eszmecsere"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10865,7 +11056,10 @@
     "id": 1105,
     "target": "escape",
     "known": [
+      "megszökni",
       "menekülni",
+      "elmenekülni",
+      "megmenekülni",
       "szökni"
     ],
     "level": "a2",
@@ -10875,8 +11069,7 @@
     "id": 1106,
     "target": "fault",
     "known": [
-      "hiba",
-      "felelősség"
+      "hiba"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10904,9 +11097,9 @@
     "id": 1109,
     "target": "besides",
     "known": [
-      "mellett",
       "ráadásul",
-      "kívül"
+      "azonkívül",
+      "emellett"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -10916,7 +11109,7 @@
     "target": "blame",
     "known": [
       "hibáztatni",
-      "felelősségre vonni"
+      "okolni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -10935,9 +11128,9 @@
     "id": 1112,
     "target": "display",
     "known": [
-      "kijelzés",
-      "megmutatni",
-      "kiállítás"
+      "kijelző",
+      "kiállítás",
+      "bemutató"
     ],
     "level": "a2",
     "pos": "noun"
@@ -10974,7 +11167,7 @@
     "target": "worried",
     "known": [
       "aggódó",
-      "szorongó"
+      "nyugtalan"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -10983,8 +11176,8 @@
     "id": 1117,
     "target": "cream",
     "known": [
-      "tejszín",
-      "krém"
+      "krémszínű",
+      "krémes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -11012,7 +11205,8 @@
     "target": "opposite",
     "known": [
       "ellentétes",
-      "másik oldal"
+      "ellenkező",
+      "szemközti"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -11021,8 +11215,7 @@
     "id": 1121,
     "target": "unfortunately",
     "known": [
-      "sajnos",
-      "szerencsétlenül"
+      "sajnos"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -11051,6 +11244,7 @@
     "target": "customer",
     "known": [
       "vásárló",
+      "vevő",
       "ügyfél"
     ],
     "level": "a2",
@@ -11060,9 +11254,10 @@
     "id": 1125,
     "target": "fail",
     "known": [
-      "bukni",
-      "meghiúsulni",
-      "elbukni"
+      "megbukni",
+      "elbukni",
+      "kudarcot vallani",
+      "nem sikerülni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11081,8 +11276,10 @@
     "id": 1127,
     "target": "id",
     "known": [
-      "azonosító",
-      "személyazonosságigazolvány"
+      "személyi igazolvány",
+      "igazolvány",
+      "személyi",
+      "azonosító"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11091,8 +11288,7 @@
     "id": 1128,
     "target": "perfectly",
     "known": [
-      "tökéletesen",
-      "szinte"
+      "tökéletesen"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -11121,7 +11317,9 @@
     "id": 1131,
     "target": "educational",
     "known": [
-      "oktatási"
+      "oktatási",
+      "oktató",
+      "tanulságos"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -11140,8 +11338,9 @@
     "id": 1133,
     "target": "mainly",
     "known": [
+      "főleg",
       "főként",
-      "általában"
+      "elsősorban"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -11168,9 +11367,7 @@
     "id": 1136,
     "target": "blow",
     "known": [
-      "fújni",
-      "ütés",
-      "lökés"
+      "fújni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11180,6 +11377,7 @@
     "target": "cry",
     "known": [
       "sírni",
+      "kiáltani",
       "kiabálni"
     ],
     "level": "a2",
@@ -11189,7 +11387,6 @@
     "id": 1138,
     "target": "danger",
     "known": [
-      "veszély",
       "veszély"
     ],
     "level": "a2",
@@ -11283,8 +11480,9 @@
     "id": 1148,
     "target": "load",
     "known": [
-      "terhelés",
-      "rakodmány"
+      "teher",
+      "rakomány",
+      "terhelés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11293,7 +11491,9 @@
     "id": 1149,
     "target": "rent",
     "known": [
-      "bérlni",
+      "bérelni",
+      "kibérelni",
+      "bérbe adni",
       "kiadni"
     ],
     "level": "a2",
@@ -11351,8 +11551,7 @@
     "id": 1155,
     "target": "detail",
     "known": [
-      "részlet",
-      "apróság"
+      "részlet"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11362,7 +11561,8 @@
     "target": "diet",
     "known": [
       "diéta",
-      "étkezés"
+      "étrend",
+      "fogyókúra"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11372,7 +11572,8 @@
     "target": "lane",
     "known": [
       "sáv",
-      "út"
+      "forgalmi sáv",
+      "ösvény"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11391,8 +11592,9 @@
     "id": 1159,
     "target": "unlike",
     "known": [
-      "ellentétben",
-      "nem úgy mint"
+      "eltérő",
+      "különböző",
+      "nem hasonló"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -11437,8 +11639,10 @@
     "id": 1164,
     "target": "grace",
     "known": [
-      "elegancia",
-      "kegyelem"
+      "kecsesség",
+      "kegyelem",
+      "báj",
+      "elegancia"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11503,6 +11707,7 @@
     "target": "manner",
     "known": [
       "mód",
+      "modor",
       "viselkedés"
     ],
     "level": "a2",
@@ -11530,8 +11735,12 @@
     "id": 1174,
     "target": "prepare",
     "known": [
-      "készíteni",
-      "felkészülni"
+      "előkészíteni",
+      "felkészülni",
+      "készülni",
+      "elkészíteni",
+      "felkészíteni",
+      "készíteni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11550,6 +11759,7 @@
     "target": "tip",
     "known": [
       "tipp",
+      "borravaló",
       "csúcs"
     ],
     "level": "a2",
@@ -11559,6 +11769,7 @@
     "id": 1177,
     "target": "advertising",
     "known": [
+      "reklámozás",
       "reklám",
       "hirdetés"
     ],
@@ -11578,8 +11789,11 @@
     "id": 1179,
     "target": "manage",
     "known": [
-      "intézni",
-      "kezelni"
+      "irányítani",
+      "kezelni",
+      "vezetni",
+      "boldogulni",
+      "sikerülni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11588,7 +11802,8 @@
     "id": 1180,
     "target": "print",
     "known": [
-      "nyomtatni"
+      "nyomtatni",
+      "kinyomtatni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11627,7 +11842,10 @@
     "target": "burn",
     "known": [
       "égni",
-      "elégni"
+      "égetni",
+      "megégni",
+      "megégetni",
+      "elégetni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11728,8 +11946,9 @@
     "id": 1195,
     "target": "principal",
     "known": [
-      "igazgató",
-      "fő"
+      "fő",
+      "legfontosabb",
+      "elsődleges"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -11766,7 +11985,7 @@
     "target": "fee",
     "known": [
       "díj",
-      "gebür"
+      "illeték"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11776,7 +11995,7 @@
     "target": "lock",
     "known": [
       "zár",
-      "lakatok"
+      "lakat"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11804,7 +12023,7 @@
     "target": "tie",
     "known": [
       "nyakkendő",
-      "kötni"
+      "döntetlen"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11844,7 +12063,10 @@
     "target": "operate",
     "known": [
       "működtetni",
-      "üzemeltetni"
+      "működni",
+      "üzemeltetni",
+      "műteni",
+      "megoperálni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -11853,8 +12075,7 @@
     "id": 1208,
     "target": "permission",
     "known": [
-      "engedély",
-      "megengedés"
+      "engedély"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11863,8 +12084,7 @@
     "id": 1209,
     "target": "reply",
     "known": [
-      "válasz",
-      "válaszolni"
+      "válasz"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11873,6 +12093,7 @@
     "id": 1210,
     "target": "tradition",
     "known": [
+      "hagyomány",
       "tradíció",
       "szokás"
     ],
@@ -11884,7 +12105,9 @@
     "target": "appointment",
     "known": [
       "időpont",
-      "megbeszélés"
+      "találkozó",
+      "megbeszélés",
+      "kinevezés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11894,7 +12117,7 @@
     "target": "bush",
     "known": [
       "bokor",
-      "cserjé"
+      "cserje"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11914,7 +12137,8 @@
     "target": "highway",
     "known": [
       "autópálya",
-      "országút"
+      "országút",
+      "főút"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11932,8 +12156,10 @@
     "id": 1216,
     "target": "junior",
     "known": [
-      "junior",
-      "fiatalabb"
+      "ifjabb",
+      "fiatalabb",
+      "beosztott",
+      "junior"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -11951,8 +12177,7 @@
     "id": 1218,
     "target": "pride",
     "known": [
-      "büszkeség",
-      "büszke"
+      "büszkeség"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11961,8 +12186,11 @@
     "id": 1219,
     "target": "speaker",
     "known": [
+      "előadó",
+      "szónok",
       "beszélő",
-      "hangosbemondó"
+      "hangszóró",
+      "hangfal"
     ],
     "level": "a2",
     "pos": "noun"
@@ -11971,6 +12199,8 @@
     "id": 1220,
     "target": "tone",
     "known": [
+      "hangnem",
+      "hangszín",
       "hang",
       "tónus"
     ],
@@ -11982,7 +12212,8 @@
     "target": "earn",
     "known": [
       "keresni",
-      "szerzeni"
+      "megkeresni",
+      "kiérdemelni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -12012,7 +12243,8 @@
     "target": "confused",
     "known": [
       "zavart",
-      "zavaros"
+      "összezavarodott",
+      "zavarodott"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12021,8 +12253,7 @@
     "id": 1225,
     "target": "gate",
     "known": [
-      "kapu",
-      "ajtó"
+      "kapu"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12031,8 +12262,9 @@
     "id": 1226,
     "target": "harm",
     "known": [
-      "sérülést okozni",
-      "ártani"
+      "ártani",
+      "bántani",
+      "kárt okozni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -12060,8 +12292,7 @@
     "id": 1229,
     "target": "adventure",
     "known": [
-      "kaland",
-      "abentúra"
+      "kaland"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12071,6 +12302,8 @@
     "target": "argue",
     "known": [
       "vitatkozni",
+      "veszekedni",
+      "érvelni",
       "vitázni"
     ],
     "level": "a2",
@@ -12081,7 +12314,9 @@
     "target": "awful",
     "known": [
       "szörnyű",
-      "óriási"
+      "borzalmas",
+      "rettenetes",
+      "borzasztó"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12121,7 +12356,7 @@
     "target": "loose",
     "known": [
       "laza",
-      "széles"
+      "bő"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12188,7 +12423,8 @@
     "id": 1242,
     "target": "castle",
     "known": [
-      "vár"
+      "vár",
+      "kastély"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12197,8 +12433,8 @@
     "id": 1243,
     "target": "compare",
     "known": [
-      "összevetni",
-      "összehasonlítani"
+      "összehasonlítani",
+      "összevetni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -12207,8 +12443,7 @@
     "id": 1244,
     "target": "cooking",
     "known": [
-      "főzés",
-      "konyha"
+      "főzés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12257,7 +12492,7 @@
     "id": 1249,
     "target": "refer",
     "known": [
-      "utalva beszélni",
+      "utalni",
       "hivatkozni"
     ],
     "level": "a2",
@@ -12287,7 +12522,8 @@
     "target": "badly",
     "known": [
       "rosszul",
-      "gyengén"
+      "súlyosan",
+      "nagyon"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -12315,8 +12551,9 @@
     "id": 1255,
     "target": "fiction",
     "known": [
-      "fikció",
-      "irodalom"
+      "szépirodalom",
+      "kitalálás",
+      "fikció"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12325,8 +12562,7 @@
     "id": 1256,
     "target": "happiness",
     "known": [
-      "boldogság",
-      "vidámság"
+      "boldogság"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12355,7 +12591,8 @@
     "target": "tape",
     "known": [
       "szalag",
-      "ragasztó"
+      "ragasztószalag",
+      "kazetta"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12384,8 +12621,10 @@
     "id": 1262,
     "target": "horror",
     "known": [
-      "horror",
-      "rémület"
+      "rémület",
+      "borzalom",
+      "iszonyat",
+      "horror"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12441,8 +12680,9 @@
     "id": 1268,
     "target": "comic",
     "known": [
+      "komikus",
       "vicces",
-      "komikus"
+      "humoros"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12517,7 +12757,8 @@
     "target": "remote",
     "known": [
       "távoli",
-      "távoli vezérlésű"
+      "félreeső",
+      "eldugott"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12555,7 +12796,8 @@
     "id": 1280,
     "target": "telephone",
     "known": [
-      "telefon"
+      "telefonálni",
+      "felhívni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -12565,7 +12807,7 @@
     "target": "annoying",
     "known": [
       "bosszantó",
-      "unalmas"
+      "idegesítő"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12575,6 +12817,7 @@
     "target": "delay",
     "known": [
       "késés",
+      "késedelem",
       "halasztás"
     ],
     "level": "a2",
@@ -12594,7 +12837,10 @@
     "target": "marry",
     "known": [
       "házasodni",
-      "megházasodni"
+      "megházasodni",
+      "összeházasodni",
+      "feleségül venni",
+      "férjhez menni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -12613,7 +12859,8 @@
     "id": 1286,
     "target": "smooth",
     "known": [
-      "sima"
+      "sima",
+      "zökkenőmentes"
     ],
     "level": "a2",
     "pos": "adjective"
@@ -12622,8 +12869,10 @@
     "id": 1287,
     "target": "string",
     "known": [
-      "húr",
-      "zsineg"
+      "zsinór",
+      "madzag",
+      "zsineg",
+      "húr"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12642,8 +12891,8 @@
     "id": 1289,
     "target": "abroad",
     "known": [
-      "külföldre",
-      "külföldön"
+      "külföldön",
+      "külföldre"
     ],
     "level": "a2",
     "pos": "adverb"
@@ -12652,8 +12901,7 @@
     "id": 1290,
     "target": "bench",
     "known": [
-      "pad",
-      "ülőpad"
+      "pad"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12672,6 +12920,7 @@
     "id": 1292,
     "target": "citizen",
     "known": [
+      "állampolgár",
       "polgár"
     ],
     "level": "a2",
@@ -12681,7 +12930,8 @@
     "id": 1293,
     "target": "cricket",
     "known": [
-      "krikett"
+      "krikett",
+      "tücsök"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12691,7 +12941,7 @@
     "target": "discover",
     "known": [
       "felfedezni",
-      "objevni"
+      "rájönni"
     ],
     "level": "a2",
     "pos": "verb"
@@ -12701,7 +12951,7 @@
     "target": "entrance",
     "known": [
       "bejárat",
-      "előcsarnok"
+      "belépés"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12738,8 +12988,10 @@
     "id": 1299,
     "target": "shell",
     "known": [
+      "kagyló",
       "héj",
-      "kagylóhéj"
+      "kagylóhéj",
+      "tojáshéj"
     ],
     "level": "a2",
     "pos": "noun"
@@ -12749,6 +13001,7 @@
     "target": "silly",
     "known": [
       "ostoba",
+      "buta",
       "bolond"
     ],
     "level": "a2",
@@ -12758,7 +13011,9 @@
     "id": 1301,
     "target": "more",
     "known": [
-      "több"
+      "több",
+      "többet",
+      "jobban"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -12767,8 +13022,9 @@
     "id": 1302,
     "target": "back",
     "known": [
-      "vissza",
-      "hátulso"
+      "támogatni",
+      "hátrálni",
+      "tolatni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -12787,8 +13043,10 @@
     "id": 1304,
     "target": "even",
     "known": [
-      "még",
-      "még akkor is"
+      "páros",
+      "egyenletes",
+      "egyenlő",
+      "sima"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12798,7 +13056,10 @@
     "target": "take",
     "known": [
       "venni",
-      "elvinni"
+      "vinni",
+      "elvinni",
+      "fogni",
+      "elvenni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -12817,8 +13078,8 @@
     "id": 1307,
     "target": "last",
     "known": [
-      "utolsó",
-      "tartani"
+      "utoljára",
+      "legutóbb"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -12827,8 +13088,10 @@
     "id": 1308,
     "target": "while",
     "known": [
-      "amíg",
-      "közben"
+      "kis idő",
+      "egy ideig",
+      "egy darabig",
+      "idő"
     ],
     "level": "b1",
     "pos": "noun"
@@ -12837,7 +13100,6 @@
     "id": 1309,
     "target": "own",
     "known": [
-      "saját",
       "birtokolni"
     ],
     "level": "b1",
@@ -12847,8 +13109,10 @@
     "id": 1310,
     "target": "place",
     "known": [
-      "hely",
-      "elhelyezni"
+      "helyezni",
+      "elhelyezni",
+      "tenni",
+      "rakni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -12857,7 +13121,8 @@
     "id": 1311,
     "target": "part-time",
     "known": [
-      "részmunkaidő"
+      "részmunkaidős",
+      "félállású"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12866,8 +13131,9 @@
     "id": 1312,
     "target": "please",
     "known": [
-      "kérem",
-      "kérlek"
+      "örömet szerezni",
+      "kedvében járni",
+      "tetszeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -12876,8 +13142,9 @@
     "id": 1313,
     "target": "second",
     "known": [
-      "második",
-      "másodperc"
+      "másodszor",
+      "másodjára",
+      "másodikként"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -12886,7 +13153,9 @@
     "id": 1314,
     "target": "name",
     "known": [
-      "név"
+      "elnevezni",
+      "nevezni",
+      "megnevezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -12895,7 +13164,8 @@
     "id": 1315,
     "target": "group",
     "known": [
-      "csoport"
+      "csoportosítani",
+      "csoportosulni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -12904,7 +13174,9 @@
     "id": 1316,
     "target": "public",
     "known": [
-      "nyilvános"
+      "nyilvános",
+      "közösségi",
+      "állami"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12913,8 +13185,9 @@
     "id": 1317,
     "target": "top",
     "known": [
-      "teteje",
-      "fent"
+      "legfelső",
+      "felső",
+      "legjobb"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12923,7 +13196,8 @@
     "id": 1318,
     "target": "care",
     "known": [
-      "gondoskodás",
+      "törődni",
+      "gondoskodni",
       "gondozni"
     ],
     "level": "b1",
@@ -12933,8 +13207,8 @@
     "id": 1319,
     "target": "live",
     "known": [
-      "lakni",
-      "élni"
+      "élő",
+      "eleven"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12953,7 +13227,9 @@
     "target": "service",
     "known": [
       "szolgáltatás",
-      "szservice"
+      "kiszolgálás",
+      "szolgálat",
+      "szerviz"
     ],
     "level": "b1",
     "pos": "noun"
@@ -12963,6 +13239,8 @@
     "target": "season",
     "known": [
       "évszak",
+      "évad",
+      "idény",
       "szezon"
     ],
     "level": "b1",
@@ -12972,8 +13250,8 @@
     "id": 1323,
     "target": "full-time",
     "known": [
-      "teljes munkaidő",
-      "teljes idejű"
+      "teljes munkaidős",
+      "főállású"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12982,8 +13260,7 @@
     "id": 1324,
     "target": "general",
     "known": [
-      "általános",
-      "közös"
+      "általános"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -12992,8 +13269,7 @@
     "id": 1325,
     "target": "whole",
     "known": [
-      "egész",
-      "teljes"
+      "egész"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13002,8 +13278,8 @@
     "id": 1326,
     "target": "working",
     "known": [
-      "munkavégzés",
-      "munka"
+      "dolgozó",
+      "működő"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13012,8 +13288,8 @@
     "id": 1327,
     "target": "hope",
     "known": [
-      "remény",
-      "reménni"
+      "remélni",
+      "reménykedni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13022,7 +13298,8 @@
     "id": 1328,
     "target": "book",
     "known": [
-      "könyv"
+      "foglalni",
+      "lefoglalni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13032,7 +13309,8 @@
     "target": "talk",
     "known": [
       "beszélni",
-      "beszéd"
+      "beszélgetni",
+      "csevegni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13041,8 +13319,7 @@
     "id": 1330,
     "target": "half",
     "known": [
-      "fél",
-      "félrész"
+      "félig"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -13051,8 +13328,9 @@
     "id": 1331,
     "target": "level",
     "known": [
-      "szint",
-      "fokozat"
+      "vízszintes",
+      "sík",
+      "egyenletes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13061,8 +13339,9 @@
     "id": 1332,
     "target": "single",
     "known": [
-      "egyedüli",
-      "egy"
+      "kislemez",
+      "egyedülálló",
+      "szingli"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13072,7 +13351,9 @@
     "target": "control",
     "known": [
       "irányítani",
-      "kontroll"
+      "szabályozni",
+      "ellenőrizni",
+      "uralni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13081,8 +13362,9 @@
     "id": 1334,
     "target": "room",
     "known": [
-      "szoba",
-      "helyiség"
+      "együtt lakni",
+      "szobatársnak lenni",
+      "lakni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13091,8 +13373,10 @@
     "id": 1335,
     "target": "hit",
     "known": [
+      "sláger",
       "találat",
-      "ütni"
+      "ütés",
+      "siker"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13102,6 +13386,8 @@
     "target": "past",
     "known": [
       "múlt",
+      "elmúlt",
+      "múltbeli",
       "korábbi"
     ],
     "level": "b1",
@@ -13111,7 +13397,6 @@
     "id": 1337,
     "target": "human",
     "known": [
-      "emberi",
       "ember"
     ],
     "level": "b1",
@@ -13121,8 +13406,7 @@
     "id": 1338,
     "target": "series",
     "known": [
-      "sorozat",
-      "sora"
+      "sorozat"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13132,7 +13416,10 @@
     "target": "leave",
     "known": [
       "elhagyni",
-      "elmenni"
+      "elmenni",
+      "elindulni",
+      "távozni",
+      "hagyni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13141,8 +13428,9 @@
     "id": 1340,
     "target": "future",
     "known": [
-      "jövő",
-      "jövendő"
+      "jövőbeli",
+      "jövendő",
+      "jövő"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13151,8 +13439,10 @@
     "id": 1341,
     "target": "light",
     "known": [
-      "fény",
-      "világos"
+      "meggyújtani",
+      "gyújtani",
+      "megvilágítani",
+      "világítani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13171,8 +13461,9 @@
     "id": 1343,
     "target": "deal",
     "known": [
-      "üzlet",
-      "foglalkozni"
+      "foglalkozni",
+      "üzletelni",
+      "elintézni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13181,8 +13472,9 @@
     "id": 1344,
     "target": "report",
     "known": [
-      "jelentés",
-      "beszámoló"
+      "jelenteni",
+      "beszámolni",
+      "bejelenteni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13201,8 +13493,11 @@
     "id": 1346,
     "target": "form",
     "known": [
-      "forma",
-      "képez"
+      "alakítani",
+      "formálni",
+      "kialakítani",
+      "alkotni",
+      "képezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13211,8 +13506,9 @@
     "id": 1347,
     "target": "further",
     "known": [
-      "további",
-      "messzebb"
+      "tovább",
+      "messzebb",
+      "távolabb"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -13221,8 +13517,9 @@
     "id": 1348,
     "target": "act",
     "known": [
-      "cselekvés",
-      "cselekedni"
+      "cselekedni",
+      "viselkedni",
+      "játszani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13231,8 +13528,10 @@
     "id": 1349,
     "target": "market",
     "known": [
-      "piac",
-      "piaci"
+      "piacra dobni",
+      "forgalomba hozni",
+      "értékesíteni",
+      "reklámozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13241,8 +13540,8 @@
     "id": 1350,
     "target": "near",
     "known": [
-      "közel",
-      "közeli"
+      "közeli",
+      "közel"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13251,8 +13550,8 @@
     "id": 1351,
     "target": "plan",
     "known": [
-      "terv",
-      "tervezni"
+      "tervezni",
+      "megtervezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13301,8 +13600,9 @@
     "id": 1356,
     "target": "experience",
     "known": [
-      "tapasztalat",
-      "élmény"
+      "tapasztalni",
+      "megtapasztalni",
+      "átélni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13311,8 +13611,9 @@
     "id": 1357,
     "target": "type",
     "known": [
-      "típus",
-      "fajta"
+      "gépelni",
+      "begépelni",
+      "beírni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13321,8 +13622,10 @@
     "id": 1358,
     "target": "march",
     "known": [
-      "március",
-      "menet"
+      "menetelés",
+      "menet",
+      "felvonulás",
+      "induló"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13341,8 +13644,10 @@
     "id": 1360,
     "target": "clear",
     "known": [
-      "világos",
-      "tiszta"
+      "megtisztítani",
+      "kitisztítani",
+      "eltakarítani",
+      "tisztázni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13351,8 +13656,8 @@
     "id": 1361,
     "target": "board",
     "known": [
-      "tábla",
-      "igazgatóság"
+      "felszállni",
+      "beszállni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13362,7 +13667,7 @@
     "target": "cut",
     "known": [
       "vágás",
-      "vágni"
+      "csökkentés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13372,7 +13677,7 @@
     "target": "main",
     "known": [
       "fő",
-      "főbb"
+      "legfontosabb"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13382,7 +13687,9 @@
     "target": "department",
     "known": [
       "osztály",
-      "departement"
+      "részleg",
+      "tanszék",
+      "minisztérium"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13391,8 +13698,9 @@
     "id": 1365,
     "target": "fight",
     "known": [
-      "harc",
-      "harcol"
+      "harcolni",
+      "küzdeni",
+      "verekedni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13401,8 +13709,9 @@
     "id": 1366,
     "target": "fine",
     "known": [
-      "jó",
-      "szép"
+      "bírság",
+      "büntetés",
+      "pénzbírság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13412,6 +13721,7 @@
     "target": "rest",
     "known": [
       "pihenés",
+      "többi",
       "maradék"
     ],
     "level": "b1",
@@ -13422,6 +13732,9 @@
     "target": "term",
     "known": [
       "kifejezés",
+      "szakkifejezés",
+      "időszak",
+      "félév",
       "feltétel"
     ],
     "level": "b1",
@@ -13431,8 +13744,8 @@
     "id": 1369,
     "target": "date",
     "known": [
-      "dátum",
-      "randevú"
+      "randizni",
+      "járni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13442,7 +13755,9 @@
     "target": "land",
     "known": [
       "föld",
-      "leszállni"
+      "szárazföld",
+      "terület",
+      "telek"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13451,8 +13766,8 @@
     "id": 1371,
     "target": "sex",
     "known": [
-      "nem",
-      "nemiség"
+      "szex",
+      "nem"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13461,8 +13776,9 @@
     "id": 1372,
     "target": "account",
     "known": [
-      "számla",
-      "fiók"
+      "elszámolni",
+      "számot adni",
+      "magyarázatot adni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13471,8 +13787,11 @@
     "id": 1373,
     "target": "record",
     "known": [
+      "rekord",
       "feljegyzés",
-      "rekord"
+      "nyilvántartás",
+      "lemez",
+      "hanglemez"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13481,8 +13800,8 @@
     "id": 1374,
     "target": "total",
     "known": [
-      "összesen",
-      "teljes"
+      "teljes",
+      "összes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13491,8 +13810,8 @@
     "id": 1375,
     "target": "above",
     "known": [
-      "felett",
-      "fölött"
+      "fenti",
+      "fent említett"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13501,8 +13820,9 @@
     "id": 1376,
     "target": "film",
     "known": [
-      "film",
-      "mozi"
+      "filmezni",
+      "forgatni",
+      "lefilmezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13511,8 +13831,8 @@
     "id": 1377,
     "target": "lead",
     "known": [
-      "vezetés",
-      "vezetni"
+      "vezető",
+      "fő"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13521,8 +13841,7 @@
     "id": 1378,
     "target": "security",
     "known": [
-      "biztonság",
-      "védelem"
+      "biztonság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13531,8 +13850,7 @@
     "id": 1379,
     "target": "county",
     "known": [
-      "megye",
-      "járás"
+      "megye"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13542,7 +13860,7 @@
     "target": "industry",
     "known": [
       "ipar",
-      "üzem"
+      "iparág"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13551,7 +13869,9 @@
     "id": 1381,
     "target": "star",
     "known": [
-      "csillag"
+      "főszerepet játszani",
+      "főszerepelni",
+      "szerepelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13561,7 +13881,8 @@
     "target": "up-to-date",
     "known": [
       "naprakész",
-      "jelenlegi"
+      "korszerű",
+      "friss"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13570,8 +13891,10 @@
     "id": 1383,
     "target": "view",
     "known": [
-      "nézet",
-      "vélemény"
+      "megtekinteni",
+      "megnézni",
+      "tekinteni",
+      "nézni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13580,8 +13903,10 @@
     "id": 1384,
     "target": "present",
     "known": [
-      "ajándék",
-      "jelenleg"
+      "jelenlegi",
+      "jelenlévő",
+      "jelen lévő",
+      "mostani"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13590,7 +13915,9 @@
     "id": 1385,
     "target": "result",
     "known": [
-      "eredmény"
+      "eredményezni",
+      "következni",
+      "származni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13599,8 +13926,8 @@
     "id": 1386,
     "target": "design",
     "known": [
-      "terv",
-      "tervezés"
+      "tervezni",
+      "megtervezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13609,8 +13936,9 @@
     "id": 1387,
     "target": "guess",
     "known": [
-      "sejtés",
-      "találgatás"
+      "találgatás",
+      "tipp",
+      "sejtés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13619,8 +13947,7 @@
     "id": 1388,
     "target": "interest",
     "known": [
-      "érdeklődés",
-      "kamat"
+      "érdekelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13629,8 +13956,10 @@
     "id": 1389,
     "target": "policy",
     "known": [
+      "irányelv",
+      "irányelvek",
       "politika",
-      "irányelvek"
+      "szabályzat"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13640,7 +13969,7 @@
     "target": "press",
     "known": [
       "nyomni",
-      "sajtó"
+      "megnyomni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13649,8 +13978,9 @@
     "id": 1391,
     "target": "bill",
     "known": [
-      "számlap",
-      "számla"
+      "számlázni",
+      "kiszámlázni",
+      "számlát küldeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13668,8 +13998,8 @@
     "id": 1393,
     "target": "round",
     "known": [
-      "kör",
-      "kerek"
+      "kerek",
+      "kör alakú"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13678,8 +14008,7 @@
     "id": 1394,
     "target": "tax",
     "known": [
-      "adó",
-      "öszsze"
+      "adó"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13689,7 +14018,9 @@
     "target": "fall",
     "known": [
       "esni",
-      "ősz"
+      "leesni",
+      "elesni",
+      "zuhanni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13707,8 +14038,10 @@
     "id": 1397,
     "target": "management",
     "known": [
-      "menedzsment",
-      "kezelés"
+      "vezetés",
+      "irányítás",
+      "vezetőség",
+      "menedzsment"
     ],
     "level": "b1",
     "pos": "noun"
@@ -13717,8 +14050,10 @@
     "id": 1398,
     "target": "match",
     "known": [
-      "meccs",
-      "mérkőzés"
+      "összeilleni",
+      "illeni",
+      "megegyezni",
+      "párosítani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13727,7 +14062,9 @@
     "id": 1399,
     "target": "model",
     "known": [
-      "modell",
+      "mintaszerű",
+      "példás",
+      "példamutató",
       "minta"
     ],
     "level": "b1",
@@ -13738,7 +14075,7 @@
     "target": "central",
     "known": [
       "központi",
-      "központi"
+      "középső"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13757,7 +14094,8 @@
     "target": "various",
     "known": [
       "különféle",
-      "vegyes"
+      "különböző",
+      "változatos"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13766,8 +14104,9 @@
     "id": 1403,
     "target": "chief",
     "known": [
-      "főnök",
-      "fő"
+      "fő",
+      "legfőbb",
+      "vezető"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13796,8 +14135,8 @@
     "id": 1406,
     "target": "quality",
     "known": [
-      "minőség",
-      "tulajdonság"
+      "minőségi",
+      "jó minőségű"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13806,8 +14145,7 @@
     "id": 1407,
     "target": "vote",
     "known": [
-      "szavazni",
-      "szavazás"
+      "szavazni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13816,8 +14154,11 @@
     "id": 1408,
     "target": "complete",
     "known": [
-      "teljes",
-      "befejezni"
+      "befejezni",
+      "kitölteni",
+      "teljesíteni",
+      "kiegészíteni",
+      "elvégezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13826,8 +14167,7 @@
     "id": 1409,
     "target": "economic",
     "known": [
-      "gazdasági",
-      "közgazdasági"
+      "gazdasági"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13836,8 +14176,9 @@
     "id": 1410,
     "target": "involved",
     "known": [
+      "érintett",
       "bevont",
-      "érintett"
+      "belekeveredett"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13875,8 +14216,11 @@
     "id": 1414,
     "target": "release",
     "known": [
-      "kiadás",
-      "felszabadítás"
+      "kiadni",
+      "elengedni",
+      "szabadon engedni",
+      "kibocsátani",
+      "megjelentetni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13885,8 +14229,9 @@
     "id": 1415,
     "target": "written",
     "known": [
+      "írott",
       "írásbeli",
-      "írott"
+      "írásos"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13906,7 +14251,7 @@
     "target": "currently",
     "known": [
       "jelenleg",
-      "mostanában"
+      "pillanatnyilag"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -13926,7 +14271,7 @@
     "target": "financial",
     "known": [
       "pénzügyi",
-      "finanszírozási"
+      "anyagi"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13946,7 +14291,8 @@
     "target": "legal",
     "known": [
       "jogi",
-      "törvényi"
+      "törvényes",
+      "legális"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -13955,8 +14301,11 @@
     "id": 1422,
     "target": "pick",
     "known": [
+      "kiválasztani",
       "választani",
-      "leszedni"
+      "leszedni",
+      "szedni",
+      "felvenni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13975,8 +14324,8 @@
     "id": 1424,
     "target": "sign",
     "known": [
-      "jel",
-      "felirat"
+      "aláírni",
+      "jelezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -13986,7 +14335,8 @@
     "target": "union",
     "known": [
       "szakszervezet",
-      "unidos"
+      "unió",
+      "szövetség"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14006,7 +14356,8 @@
     "target": "loss",
     "known": [
       "veszteség",
-      "bukás"
+      "elvesztés",
+      "vereség"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14016,7 +14367,7 @@
     "target": "army",
     "known": [
       "hadsereg",
-      "армия"
+      "sereg"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14045,8 +14396,7 @@
     "id": 1431,
     "target": "base",
     "known": [
-      "alap",
-      "bázis"
+      "alapozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14066,7 +14416,7 @@
     "target": "sleep",
     "known": [
       "alvás",
-      "aludni"
+      "álom"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14095,8 +14445,7 @@
     "id": 1436,
     "target": "pain",
     "known": [
-      "fájdalom",
-      "sérülés"
+      "fájdalom"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14115,8 +14464,10 @@
     "id": 1438,
     "target": "standard",
     "known": [
+      "színvonal",
+      "norma",
       "szabvány",
-      "norma"
+      "mérce"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14126,7 +14477,9 @@
     "target": "charge",
     "known": [
       "díj",
-      "terhelés"
+      "vád",
+      "töltés",
+      "költség"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14155,6 +14508,8 @@
     "id": 1442,
     "target": "beat",
     "known": [
+      "legyőzni",
+      "megverni",
       "verni",
       "ütni"
     ],
@@ -14186,7 +14541,7 @@
     "target": "completely",
     "known": [
       "teljesen",
-      "egészben"
+      "egészen"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -14195,8 +14550,7 @@
     "id": 1446,
     "target": "content",
     "known": [
-      "tartalom",
-      "tartás"
+      "tartalom"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14205,8 +14559,10 @@
     "id": 1447,
     "target": "individual",
     "known": [
-      "egyén",
-      "személy"
+      "egyéni",
+      "egyes",
+      "egyedi",
+      "személyes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14216,7 +14572,7 @@
     "target": "leading",
     "known": [
       "vezető",
-      "élvonal"
+      "élvonalbeli"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14246,7 +14602,7 @@
     "target": "sort",
     "known": [
       "fajta",
-      "rendezni"
+      "féle"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14255,8 +14611,9 @@
     "id": 1452,
     "target": "speed",
     "known": [
-      "sebesség",
-      "gyorsaság"
+      "száguldani",
+      "gyorsítani",
+      "sietni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14265,8 +14622,8 @@
     "id": 1453,
     "target": "fair",
     "known": [
-      "tisztességes",
-      "méltányos"
+      "vásár",
+      "kiállítás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14275,8 +14632,10 @@
     "id": 1454,
     "target": "kid",
     "known": [
-      "gyerek",
-      "fiú"
+      "ugratni",
+      "viccelni",
+      "viccelődni",
+      "tréfálni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14286,7 +14645,9 @@
     "target": "link",
     "known": [
       "kapcsolat",
-      "lánc"
+      "link",
+      "hivatkozás",
+      "láncszem"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14315,8 +14676,10 @@
     "id": 1458,
     "target": "tour",
     "known": [
-      "körutazás",
-      "túra"
+      "beutazni",
+      "bejárni",
+      "turnézni",
+      "körbeutazni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14325,8 +14688,8 @@
     "id": 1459,
     "target": "welcome",
     "known": [
-      "üdvözlés",
-      "szívélyesen fogadni"
+      "szívesen látott",
+      "kellemes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14336,7 +14699,8 @@
     "target": "absolutely",
     "known": [
       "teljesen",
-      "határozottan"
+      "abszolút",
+      "feltétlenül"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -14345,8 +14709,10 @@
     "id": 1461,
     "target": "extra",
     "known": [
-      "extra",
-      "plusz"
+      "ráadás",
+      "többlet",
+      "statiszta",
+      "extra"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14366,7 +14732,8 @@
     "target": "construction",
     "known": [
       "építkezés",
-      "szerkesztés"
+      "építés",
+      "szerkezet"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14385,8 +14752,9 @@
     "id": 1465,
     "target": "justice",
     "known": [
-      "igazságszolgáltatás",
-      "jogszolgáltatás"
+      "igazságosság",
+      "igazság",
+      "igazságszolgáltatás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14395,8 +14763,9 @@
     "id": 1466,
     "target": "movement",
     "known": [
+      "mozgás",
       "mozgalom",
-      "mozgás"
+      "mozdulat"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14405,8 +14774,7 @@
     "id": 1467,
     "target": "safety",
     "known": [
-      "biztonság",
-      "védelem"
+      "biztonság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14435,8 +14803,9 @@
     "id": 1470,
     "target": "search",
     "known": [
-      "keresés",
-      "kutatás"
+      "keresni",
+      "kutatni",
+      "átkutatni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14446,7 +14815,8 @@
     "target": "claim",
     "known": [
       "állítás",
-      "igény"
+      "igény",
+      "követelés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14455,8 +14825,10 @@
     "id": 1472,
     "target": "fit",
     "known": [
+      "illeni",
       "illeszkedni",
-      "alkalmas"
+      "passzolni",
+      "beleférni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14475,8 +14847,7 @@
     "id": 1474,
     "target": "judge",
     "known": [
-      "bíró",
-      "ítélkezni"
+      "bíró"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14486,6 +14857,7 @@
     "target": "annual",
     "known": [
       "éves",
+      "évi",
       "évenkénti"
     ],
     "level": "b1",
@@ -14495,8 +14867,10 @@
     "id": 1476,
     "target": "bar",
     "known": [
-      "bár",
-      "kocsma"
+      "elzárni",
+      "eltorlaszolni",
+      "kizárni",
+      "megtiltani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14515,8 +14889,9 @@
     "id": 1478,
     "target": "hurt",
     "known": [
-      "fájdalmat okozni",
-      "bántani"
+      "sérült",
+      "megsérült",
+      "megbántott"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14525,8 +14900,7 @@
     "id": 1479,
     "target": "insurance",
     "known": [
-      "biztosítás",
-      "megbizonyosodás"
+      "biztosítás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14546,6 +14920,8 @@
     "target": "opening",
     "known": [
       "nyitás",
+      "nyílás",
+      "megnyitó",
       "megnyitás"
     ],
     "level": "b1",
@@ -14586,6 +14962,8 @@
     "target": "administration",
     "known": [
       "közigazgatás",
+      "adminisztráció",
+      "ügyintézés",
       "igazgatás"
     ],
     "level": "b1",
@@ -14605,8 +14983,7 @@
     "id": 1487,
     "target": "cancer",
     "known": [
-      "rák",
-      "daganat"
+      "rák"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14635,8 +15012,10 @@
     "id": 1490,
     "target": "ship",
     "known": [
-      "hajó",
-      "lezuhanni"
+      "szállítani",
+      "elszállítani",
+      "hajón szállítani",
+      "küldeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14645,8 +15024,9 @@
     "id": 1491,
     "target": "wonder",
     "known": [
+      "tűnődni",
       "csodálkozni",
-      "cudar"
+      "kíváncsinak lenni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14655,8 +15035,10 @@
     "id": 1492,
     "target": "awesome",
     "known": [
+      "fantasztikus",
       "klassz",
-      "nagyszerű"
+      "nagyszerű",
+      "szuper"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14675,8 +15057,9 @@
     "id": 1494,
     "target": "operation",
     "known": [
-      "működtetés",
-      "müködés"
+      "művelet",
+      "működés",
+      "műtét"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14686,6 +15069,7 @@
     "target": "protect",
     "known": [
       "megvédeni",
+      "védeni",
       "óvni"
     ],
     "level": "b1",
@@ -14695,7 +15079,6 @@
     "id": 1496,
     "target": "secret",
     "known": [
-      "titok",
       "titkos"
     ],
     "level": "b1",
@@ -14705,8 +15088,10 @@
     "id": 1497,
     "target": "address",
     "known": [
-      "cím",
-      "beszéd"
+      "megszólítani",
+      "címezni",
+      "megcímezni",
+      "foglalkozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14716,7 +15101,7 @@
     "target": "analysis",
     "known": [
       "elemzés",
-      "vizsgálat"
+      "analízis"
     ],
     "level": "b1",
     "pos": "noun"
@@ -14725,8 +15110,9 @@
     "id": 1499,
     "target": "direct",
     "known": [
-      "közvetlen",
-      "irányítani"
+      "irányítani",
+      "rendezni",
+      "vezetni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14735,7 +15121,6 @@
     "id": 1500,
     "target": "marriage",
     "known": [
-      "házasság",
       "házasság"
     ],
     "level": "b1",
@@ -14775,6 +15160,7 @@
     "target": "damage",
     "known": [
       "kár",
+      "károsodás",
       "sérülés"
     ],
     "level": "b1",
@@ -14803,7 +15189,8 @@
     "id": 1507,
     "target": "fish",
     "known": [
-      "hal"
+      "horgászni",
+      "halászni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14812,8 +15199,9 @@
     "id": 1508,
     "target": "gay",
     "known": [
-      "vidám",
-      "fröhlich"
+      "meleg",
+      "homoszexuális",
+      "vidám"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14823,7 +15211,7 @@
     "target": "notice",
     "known": [
       "észrevenni",
-      "megjegyezni"
+      "megfigyelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14872,8 +15260,8 @@
     "id": 1514,
     "target": "plant",
     "known": [
-      "növény",
-      "ültetni"
+      "ültetni",
+      "elültetni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14901,8 +15289,9 @@
     "id": 1517,
     "target": "award",
     "known": [
-      "díj",
-      "elismerés"
+      "odaítélni",
+      "díjazni",
+      "kitüntetni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14911,8 +15300,10 @@
     "id": 1518,
     "target": "block",
     "known": [
-      "blokk",
-      "tömb"
+      "elzárni",
+      "blokkolni",
+      "akadályozni",
+      "eltorlaszolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -14950,8 +15341,7 @@
     "id": 1522,
     "target": "holy",
     "known": [
-      "szent",
-      "ünnepelt"
+      "szent"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -14960,7 +15350,8 @@
     "id": 1523,
     "target": "killing",
     "known": [
-      "gyilkoslás",
+      "ölés",
+      "gyilkosság",
       "megölés"
     ],
     "level": "b1",
@@ -14989,8 +15380,8 @@
     "id": 1526,
     "target": "shop",
     "known": [
-      "bolt",
-      "üzlet"
+      "vásárolni",
+      "bevásárolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15008,7 +15399,8 @@
     "id": 1528,
     "target": "cell",
     "known": [
-      "sejt"
+      "sejt",
+      "cella"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15026,7 +15418,8 @@
     "id": 1530,
     "target": "foot",
     "known": [
-      "láb"
+      "láb",
+      "lábfej"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15035,8 +15428,7 @@
     "id": 1531,
     "target": "mass",
     "known": [
-      "tömeg",
-      "masa"
+      "tömeges"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15074,8 +15466,10 @@
     "id": 1535,
     "target": "application",
     "known": [
-      "alkalmazás",
-      "pályázat"
+      "jelentkezés",
+      "pályázat",
+      "kérelem",
+      "alkalmazás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15094,8 +15488,10 @@
     "id": 1537,
     "target": "heat",
     "known": [
-      "hő",
-      "meleg"
+      "melegíteni",
+      "fűteni",
+      "felmelegíteni",
+      "hevíteni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15104,8 +15500,10 @@
     "id": 1538,
     "target": "interview",
     "known": [
-      "interjú",
-      "beszélgetés"
+      "interjút készíteni",
+      "interjúvolni",
+      "meginterjúvolni",
+      "kikérdezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15114,8 +15512,9 @@
     "id": 1539,
     "target": "murder",
     "known": [
-      "gyilkosság",
-      "megölés"
+      "meggyilkolni",
+      "megölni",
+      "gyilkolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15124,8 +15523,9 @@
     "id": 1540,
     "target": "attempt",
     "known": [
-      "kísérlet",
-      "próbálkozás"
+      "megkísérelni",
+      "megpróbálni",
+      "próbálkozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15134,8 +15534,7 @@
     "id": 1541,
     "target": "channel",
     "known": [
-      "csatorna",
-      "csatornázat"
+      "csatorna"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15153,8 +15552,10 @@
     "id": 1543,
     "target": "exchange",
     "known": [
-      "csere",
-      "kicserélni"
+      "cserélni",
+      "kicserélni",
+      "beváltani",
+      "váltani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15163,8 +15564,10 @@
     "id": 1544,
     "target": "finding",
     "known": [
-      "találat",
-      "lelet"
+      "megállapítás",
+      "eredmény",
+      "lelet",
+      "felfedezés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15183,8 +15586,8 @@
     "id": 1546,
     "target": "religious",
     "known": [
-      "vallási",
-      "egyházi"
+      "vallásos",
+      "vallási"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15193,7 +15596,7 @@
     "id": 1547,
     "target": "slow",
     "known": [
-      "lassú"
+      "lassan"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -15202,6 +15605,7 @@
     "id": 1548,
     "target": "demand",
     "known": [
+      "kereslet",
       "igény",
       "követelés"
     ],
@@ -15213,7 +15617,7 @@
     "target": "engine",
     "known": [
       "motor",
-      "hajtómű"
+      "mozdony"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15222,9 +15626,7 @@
     "id": 1550,
     "target": "lie",
     "known": [
-      "hazugság",
-      "fekszedt",
-      "feküdni"
+      "hazugság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15262,6 +15664,7 @@
     "id": 1554,
     "target": "mental",
     "known": [
+      "mentális",
       "szellemi",
       "lelki"
     ],
@@ -15272,8 +15675,9 @@
     "id": 1555,
     "target": "score",
     "known": [
-      "pont",
-      "eredmény"
+      "pontszám",
+      "eredmény",
+      "pont"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15322,8 +15726,8 @@
     "id": 1560,
     "target": "fund",
     "known": [
-      "alap",
-      "finanszírozás"
+      "pénzalap",
+      "alap"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15352,6 +15756,7 @@
     "id": 1563,
     "target": "authority",
     "known": [
+      "hatóság",
       "hatalom",
       "tekintély"
     ],
@@ -15362,8 +15767,7 @@
     "id": 1564,
     "target": "basis",
     "known": [
-      "alap",
-      "alapja"
+      "alap"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15372,7 +15776,9 @@
     "id": 1565,
     "target": "foundation",
     "known": [
+      "alapítvány",
       "alap",
+      "alapozás",
       "alapzat"
     ],
     "level": "b1",
@@ -15393,6 +15799,8 @@
     "target": "rise",
     "known": [
       "emelkedni",
+      "felkelni",
+      "növekedni",
       "nőni"
     ],
     "level": "b1",
@@ -15411,8 +15819,10 @@
     "id": 1569,
     "target": "supply",
     "known": [
-      "szállítás",
-      "ellátás"
+      "ellátás",
+      "készlet",
+      "kínálat",
+      "utánpótlás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15422,7 +15832,7 @@
     "target": "waste",
     "known": [
       "hulladék",
-      "pazarlás"
+      "felesleges"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15440,6 +15850,9 @@
     "id": 1572,
     "target": "engineering",
     "known": [
+      "mérnöki tudomány",
+      "műszaki tudomány",
+      "gépészet",
       "mérnökség"
     ],
     "level": "b1",
@@ -15449,8 +15862,8 @@
     "id": 1573,
     "target": "institute",
     "known": [
-      "intézmény",
-      "intézet"
+      "intézet",
+      "intézmény"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15460,6 +15873,7 @@
     "target": "obviously",
     "known": [
       "nyilvánvalóan",
+      "természetesen",
       "értelemszerűen"
     ],
     "level": "b1",
@@ -15488,8 +15902,7 @@
     "id": 1577,
     "target": "bet",
     "known": [
-      "fogadni",
-      "fogadás"
+      "fogadni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15499,7 +15912,8 @@
     "target": "firm",
     "known": [
       "szilárd",
-      "cég"
+      "kemény",
+      "határozott"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15509,7 +15923,8 @@
     "target": "handle",
     "known": [
       "kezelni",
-      "fogni"
+      "bánni",
+      "megfogni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15528,8 +15943,9 @@
     "id": 1581,
     "target": "trouble",
     "known": [
-      "probléma",
-      "baj"
+      "zavarni",
+      "nyugtalanítani",
+      "aggasztani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15547,6 +15963,7 @@
     "id": 1583,
     "target": "fifth",
     "known": [
+      "ötöd",
       "ötödik"
     ],
     "level": "b1",
@@ -15557,7 +15974,9 @@
     "target": "function",
     "known": [
       "funkció",
-      "működés"
+      "feladat",
+      "működés",
+      "függvény"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15566,8 +15985,9 @@
     "id": 1585,
     "target": "progress",
     "known": [
-      "előrehaladás",
-      "fejlődés"
+      "haladás",
+      "fejlődés",
+      "előrehaladás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15585,8 +16005,10 @@
     "id": 1587,
     "target": "require",
     "known": [
-      "követelni",
-      "megkövetelni"
+      "megkövetelni",
+      "igényelni",
+      "megkívánni",
+      "követelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15595,8 +16017,11 @@
     "id": 1588,
     "target": "shut",
     "known": [
-      "bezárni",
-      "csukni"
+      "csukott",
+      "becsukott",
+      "zárt",
+      "csukva",
+      "zárva"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15625,8 +16050,9 @@
     "id": 1591,
     "target": "journal",
     "known": [
-      "újság",
-      "napló"
+      "napló",
+      "folyóirat",
+      "újság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15655,8 +16081,7 @@
     "id": 1594,
     "target": "patient",
     "known": [
-      "türelmes",
-      "beteg"
+      "türelmes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15666,6 +16091,7 @@
     "target": "prove",
     "known": [
       "bizonyítani",
+      "bebizonyítani",
       "igazolni"
     ],
     "level": "b1",
@@ -15695,6 +16121,7 @@
     "target": "balance",
     "known": [
       "egyensúly",
+      "egyenleg",
       "mérleg"
     ],
     "level": "b1",
@@ -15705,7 +16132,7 @@
     "target": "fellow",
     "known": [
       "fickó",
-      "társas"
+      "társ"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15714,8 +16141,7 @@
     "id": 1600,
     "target": "net",
     "known": [
-      "háló",
-      "nett"
+      "háló"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15724,8 +16150,9 @@
     "id": 1601,
     "target": "request",
     "known": [
-      "kérés",
-      "igény"
+      "kérni",
+      "kérelmezni",
+      "igényelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15734,8 +16161,10 @@
     "id": 1602,
     "target": "stick",
     "known": [
-      "bot",
-      "ragaszkodni"
+      "ragasztani",
+      "ragadni",
+      "beragadni",
+      "szúrni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15744,8 +16173,7 @@
     "id": 1603,
     "target": "vehicle",
     "known": [
-      "jármű",
-      "eszköz"
+      "jármű"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15764,8 +16192,10 @@
     "id": 1605,
     "target": "wake",
     "known": [
+      "felébredni",
       "ébredni",
-      "felébredni"
+      "felébreszteni",
+      "ébreszteni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15774,8 +16204,7 @@
     "id": 1606,
     "target": "criminal",
     "known": [
-      "bűnöző",
-      "bandita"
+      "bűnöző"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15803,8 +16232,10 @@
     "id": 1609,
     "target": "guide",
     "known": [
+      "idegenvezető",
       "útmutató",
-      "vezető"
+      "vezető",
+      "kalauz"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15842,8 +16273,7 @@
     "id": 1613,
     "target": "surprise",
     "known": [
-      "meglepetés",
-      "csodálkozás"
+      "meglepni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15852,8 +16282,10 @@
     "id": 1614,
     "target": "treat",
     "known": [
+      "bánni",
       "kezelni",
-      "bánni"
+      "gyógyítani",
+      "megvendégelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15862,6 +16294,7 @@
     "id": 1615,
     "target": "unique",
     "known": [
+      "egyedülálló",
       "egyedi",
       "különleges"
     ],
@@ -15882,8 +16315,9 @@
     "id": 1617,
     "target": "edge",
     "known": [
+      "szél",
       "él",
-      "szél"
+      "perem"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15892,8 +16326,7 @@
     "id": 1618,
     "target": "injury",
     "known": [
-      "sérülés",
-      "megsérülés"
+      "sérülés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15903,7 +16336,7 @@
     "target": "iron",
     "known": [
       "vas",
-      "nyomni"
+      "vasaló"
     ],
     "level": "b1",
     "pos": "noun"
@@ -15913,7 +16346,8 @@
     "target": "prepared",
     "known": [
       "felkészült",
-      "készenlétben"
+      "elkészített",
+      "kész"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15931,8 +16365,9 @@
     "id": 1622,
     "target": "arm",
     "known": [
-      "kar",
-      "fegyver"
+      "felfegyverezni",
+      "fegyverkezni",
+      "fegyverezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -15978,8 +16413,9 @@
     "id": 1627,
     "target": "nuclear",
     "known": [
-      "atomi",
-      "nukleáris"
+      "nukleáris",
+      "atom",
+      "atomi"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -15998,8 +16434,7 @@
     "id": 1629,
     "target": "presence",
     "known": [
-      "jelenlét",
-      "jelenléti"
+      "jelenlét"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16037,8 +16472,10 @@
     "id": 1633,
     "target": "taste",
     "known": [
+      "megkóstolni",
+      "kóstolni",
       "ízlelni",
-      "ízlés"
+      "ízleni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16057,7 +16494,8 @@
     "target": "assistant",
     "known": [
       "asszisztens",
-      "segéd"
+      "segéd",
+      "segítő"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16077,7 +16515,8 @@
     "target": "failure",
     "known": [
       "kudarc",
-      "bukás"
+      "bukás",
+      "sikertelenség"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16087,7 +16526,7 @@
     "target": "flat",
     "known": [
       "lapos",
-      "lakás"
+      "sík"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16106,8 +16545,8 @@
     "id": 1640,
     "target": "initial",
     "known": [
-      "kezdeti",
-      "kezdő"
+      "kezdőbetű",
+      "iniciálé"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16116,9 +16555,9 @@
     "id": 1641,
     "target": "mail",
     "known": [
-      "levél",
-      "posta",
-      "e-mail"
+      "postázni",
+      "feladni",
+      "elküldeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16158,9 +16597,10 @@
     "id": 1645,
     "target": "shape",
     "known": [
-      "forma",
-      "alak",
-      "formázni"
+      "formálni",
+      "alakítani",
+      "formázni",
+      "megformálni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16170,7 +16610,7 @@
     "target": "teaching",
     "known": [
       "tanítás",
-      "tanítás"
+      "oktatás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16179,9 +16619,10 @@
     "id": 1647,
     "target": "transfer",
     "known": [
-      "átadás",
-      "átvitel",
-      "átvinni"
+      "átvinni",
+      "áthelyezni",
+      "átutalni",
+      "átszállni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16201,7 +16642,8 @@
     "target": "alternative",
     "known": [
       "alternatív",
-      "lehetőség"
+      "másik",
+      "választható"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16211,7 +16653,8 @@
     "target": "capacity",
     "known": [
       "kapacitás",
-      "terhelhetőség"
+      "befogadóképesség",
+      "teljesítmény"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16230,7 +16673,10 @@
     "id": 1652,
     "target": "duty",
     "known": [
+      "kötelesség",
       "kötelezettség",
+      "szolgálat",
+      "ügyelet",
       "vám"
     ],
     "level": "b1",
@@ -16259,7 +16705,7 @@
     "target": "joint",
     "known": [
       "közös",
-      "ízület"
+      "együttes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16268,7 +16714,7 @@
     "id": 1656,
     "target": "promise",
     "known": [
-      "ígéret",
+      "megígérni",
       "ígérni"
     ],
     "level": "b1",
@@ -16279,7 +16725,8 @@
     "target": "remove",
     "known": [
       "eltávolítani",
-      "kivonni"
+      "levenni",
+      "elvenni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16297,8 +16744,9 @@
     "id": 1659,
     "target": "turning",
     "known": [
-      "fordulat",
-      "fordulási"
+      "kanyar",
+      "fordulás",
+      "elágazás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16307,8 +16755,7 @@
     "id": 1660,
     "target": "vice",
     "known": [
-      "alelnök",
-      "hibás szokás"
+      "helyettes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16317,7 +16764,8 @@
     "id": 1661,
     "target": "warm",
     "known": [
-      "meleg",
+      "melegíteni",
+      "felmelegíteni",
       "melegedni"
     ],
     "level": "b1",
@@ -16338,7 +16786,8 @@
     "target": "command",
     "known": [
       "parancs",
-      "parancsnok"
+      "utasítás",
+      "parancsnokság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16347,8 +16796,9 @@
     "id": 1664,
     "target": "dating",
     "known": [
+      "randizás",
       "társkeresés",
-      "randevú"
+      "randevúzás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16385,8 +16835,7 @@
     "id": 1668,
     "target": "ocean",
     "known": [
-      "óceán",
-      "океан"
+      "óceán"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16396,7 +16845,7 @@
     "target": "proof",
     "known": [
       "bizonyíték",
-      "nyom"
+      "igazolás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16454,8 +16903,8 @@
     "id": 1675,
     "target": "update",
     "known": [
-      "frissítés",
-      "frissíteni"
+      "frissíteni",
+      "aktualizálni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16465,7 +16914,7 @@
     "target": "express",
     "known": [
       "kifejezni",
-      "megfogalmazni"
+      "kifejteni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16475,7 +16924,8 @@
     "target": "flow",
     "known": [
       "áramlás",
-      "folyni"
+      "folyás",
+      "folyam"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16484,8 +16934,9 @@
     "id": 1678,
     "target": "joke",
     "known": [
-      "vicc",
-      "tréfa"
+      "viccelni",
+      "viccelődni",
+      "tréfálni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16495,8 +16946,7 @@
     "target": "transport",
     "known": [
       "szállítás",
-      "közlekedés",
-      "szállítani"
+      "közlekedés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16505,8 +16955,9 @@
     "id": 1680,
     "target": "appeal",
     "known": [
-      "vonzalom",
-      "fellebbezés"
+      "fellebbezés",
+      "vonzerő",
+      "felhívás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16526,9 +16977,9 @@
     "id": 1682,
     "target": "entry",
     "known": [
-      "bejegyzés",
       "belépés",
-      "beentry"
+      "bejegyzés",
+      "bejárat"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16538,7 +16989,8 @@
     "target": "era",
     "known": [
       "korszak",
-      "era"
+      "kor",
+      "éra"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16547,7 +16999,8 @@
     "id": 1684,
     "target": "feed",
     "known": [
-      "eteti",
+      "etetni",
+      "megetetni",
       "táplálni"
     ],
     "level": "b1",
@@ -16567,8 +17020,9 @@
     "id": 1686,
     "target": "platform",
     "known": [
+      "peron",
       "platform",
-      "peron"
+      "emelvény"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16587,7 +17041,8 @@
     "target": "emotional",
     "known": [
       "érzelmi",
-      "emocióinális"
+      "érzelmes",
+      "emocionális"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16615,8 +17070,11 @@
     "id": 1691,
     "target": "strike",
     "known": [
-      "sztrájk",
-      "csapni"
+      "sztrájkolni",
+      "ütni",
+      "megütni",
+      "csapni",
+      "lecsapni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16625,7 +17083,8 @@
     "id": 1692,
     "target": "studio",
     "known": [
-      "stúdió"
+      "stúdió",
+      "műterem"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16634,8 +17093,10 @@
     "id": 1693,
     "target": "advance",
     "known": [
-      "előrelépés",
-      "előre"
+      "előrehaladni",
+      "haladni",
+      "előrelépni",
+      "fejlődni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16644,8 +17105,9 @@
     "id": 1694,
     "target": "confidence",
     "known": [
-      "bizalom",
-      "önbizalom"
+      "önbizalom",
+      "magabiztosság",
+      "bizalom"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16654,7 +17116,8 @@
     "id": 1695,
     "target": "equal",
     "known": [
-      "egyenlő"
+      "egyenlő",
+      "egyforma"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16664,7 +17127,8 @@
     "target": "fake",
     "known": [
       "hamis",
-      "álca"
+      "ál",
+      "mű"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16673,8 +17137,7 @@
     "id": 1697,
     "target": "finance",
     "known": [
-      "finanszírozni",
-      "pénzügyi"
+      "finanszírozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16704,7 +17167,8 @@
     "target": "measure",
     "known": [
       "mérni",
-      "méret"
+      "megmérni",
+      "lemérni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16723,8 +17187,12 @@
     "id": 1702,
     "target": "split",
     "known": [
+      "szétosztani",
+      "felosztani",
+      "elosztani",
+      "osztani",
       "hasítani",
-      "szétválasztani"
+      "szétválni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16733,8 +17201,10 @@
     "id": 1703,
     "target": "approximately",
     "known": [
-      "kb.",
-      "körülbelül"
+      "körülbelül",
+      "megközelítőleg",
+      "nagyjából",
+      "kb."
     ],
     "level": "b1",
     "pos": "adverb"
@@ -16753,6 +17223,8 @@
     "id": 1705,
     "target": "distribution",
     "known": [
+      "elosztás",
+      "eloszlás",
       "terjesztés",
       "forgalmazás"
     ],
@@ -16763,7 +17235,10 @@
     "id": 1706,
     "target": "escape",
     "known": [
+      "megszökni",
       "menekülni",
+      "elmenekülni",
+      "megmenekülni",
       "szökni"
     ],
     "level": "b1",
@@ -16773,8 +17248,11 @@
     "id": 1707,
     "target": "lay",
     "known": [
+      "fektetni",
+      "lefektetni",
       "letenni",
-      "fektetni"
+      "lerakni",
+      "teríteni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16794,7 +17272,7 @@
     "target": "secure",
     "known": [
       "biztonságos",
-      "rögzíteni"
+      "biztos"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16803,7 +17281,7 @@
     "id": 1710,
     "target": "smile",
     "known": [
-      "mosolygni"
+      "mosolyogni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -16832,7 +17310,10 @@
     "id": 1713,
     "target": "display",
     "known": [
-      "kijelzeni",
+      "megjeleníteni",
+      "kiállítani",
+      "bemutatni",
+      "megmutatni",
       "mutatni"
     ],
     "level": "b1",
@@ -16872,8 +17353,10 @@
     "id": 1717,
     "target": "vision",
     "known": [
+      "látás",
       "látomás",
-      "jövőkép"
+      "jövőkép",
+      "elképzelés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16882,8 +17365,9 @@
     "id": 1718,
     "target": "whenever",
     "known": [
-      "amikor",
-      "valahányszor"
+      "valahányszor",
+      "amikor csak",
+      "bármikor"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -16893,7 +17377,7 @@
     "target": "champion",
     "known": [
       "bajnok",
-      "nyertes"
+      "győztes"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16922,8 +17406,7 @@
     "id": 1722,
     "target": "literature",
     "known": [
-      "irodalom",
-      "szépirodalmi"
+      "irodalom"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16932,8 +17415,7 @@
     "id": 1723,
     "target": "mayor",
     "known": [
-      "polgármester",
-      "főpolgármester"
+      "polgármester"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16942,8 +17424,10 @@
     "id": 1724,
     "target": "minor",
     "known": [
+      "jelentéktelen",
       "kisebb",
-      "alárendelt"
+      "csekély",
+      "kiskorú"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -16952,8 +17436,9 @@
     "id": 1725,
     "target": "opposite",
     "known": [
-      "ellentétes",
-      "szemben"
+      "szemben",
+      "szemközt",
+      "átellenben"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -16962,8 +17447,10 @@
     "id": 1726,
     "target": "selection",
     "known": [
+      "választék",
+      "kiválasztás",
       "választás",
-      "kiválasztás"
+      "válogatás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16972,8 +17459,8 @@
     "id": 1727,
     "target": "signal",
     "known": [
-      "jel",
-      "szignál"
+      "jelzés",
+      "jel"
     ],
     "level": "b1",
     "pos": "noun"
@@ -16983,7 +17470,8 @@
     "target": "stream",
     "known": [
       "patak",
-      "folyó"
+      "áramlat",
+      "folyam"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17031,8 +17519,10 @@
     "id": 1733,
     "target": "wave",
     "known": [
-      "hullám",
-      "lengetni"
+      "integetni",
+      "inteni",
+      "lengetni",
+      "hullámzani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17041,8 +17531,7 @@
     "id": 1734,
     "target": "alcohol",
     "known": [
-      "alkohol",
-      "szeszes ital"
+      "alkohol"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17052,7 +17541,7 @@
     "target": "capable",
     "known": [
       "képes",
-      "alkalmas"
+      "tehetséges"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17062,7 +17551,8 @@
     "target": "combination",
     "known": [
       "kombináció",
-      "összetétel"
+      "összetétel",
+      "keverék"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17101,6 +17591,9 @@
     "id": 1740,
     "target": "essential",
     "known": [
+      "elengedhetetlen",
+      "nélkülözhetetlen",
+      "alapvető",
       "lényeges",
       "szükséges"
     ],
@@ -17112,7 +17605,7 @@
     "target": "guilty",
     "known": [
       "bűnös",
-      "schuldig"
+      "vétkes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17121,8 +17614,7 @@
     "id": 1742,
     "target": "medium",
     "known": [
-      "közepes",
-      "középsõ"
+      "közepes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17132,7 +17624,7 @@
     "target": "recommend",
     "known": [
       "ajánlani",
-      "feljavallani"
+      "javasolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17169,8 +17661,8 @@
     "id": 1747,
     "target": "cycle",
     "known": [
-      "kerékpározni",
-      "ciklus"
+      "biciklizni",
+      "kerékpározni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17179,8 +17671,10 @@
     "id": 1748,
     "target": "extreme",
     "known": [
-      "szélsõséges",
-      "véglet"
+      "szélsőséges",
+      "rendkívüli",
+      "extrém",
+      "végletes"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17189,8 +17683,10 @@
     "id": 1749,
     "target": "goods",
     "known": [
+      "áru",
       "áruk",
-      "termékek"
+      "termékek",
+      "javak"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17199,8 +17695,10 @@
     "id": 1750,
     "target": "hang",
     "known": [
-      "függni",
-      "lógni"
+      "lógni",
+      "akasztani",
+      "felakasztani",
+      "függeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17218,8 +17716,8 @@
     "id": 1752,
     "target": "reserve",
     "known": [
-      "tartalékok",
-      "foglalás"
+      "tartalék",
+      "rezervátum"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17228,8 +17726,10 @@
     "id": 1753,
     "target": "scared",
     "known": [
+      "ijedt",
       "megijedt",
-      "félelmetes"
+      "rémült",
+      "megrémült"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17239,7 +17739,8 @@
     "target": "switch",
     "known": [
       "kapcsoló",
-      "váltani"
+      "váltás",
+      "csere"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17268,7 +17769,7 @@
     "target": "aside",
     "known": [
       "félre",
-      "betenni"
+      "oldalra"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -17287,6 +17788,7 @@
     "id": 1759,
     "target": "bond",
     "known": [
+      "kötelék",
       "kötvény",
       "kapcsolat"
     ],
@@ -17335,7 +17837,8 @@
     "id": 1764,
     "target": "reasonable",
     "known": [
-      "ésszerû",
+      "ésszerű",
+      "elfogadható",
       "méltányos"
     ],
     "level": "b1",
@@ -17346,7 +17849,8 @@
     "target": "register",
     "known": [
       "regisztrálni",
-      "bejelentkezni"
+      "bejelentkezni",
+      "beiratkozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17375,8 +17879,7 @@
     "id": 1768,
     "target": "warning",
     "known": [
-      "figyelmeztetés",
-      "intelem"
+      "figyelmeztetés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17385,8 +17888,9 @@
     "id": 1769,
     "target": "branch",
     "known": [
-      "ág",
-      "fiók"
+      "elágazni",
+      "szétágazni",
+      "ágazni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17396,7 +17900,7 @@
     "target": "definition",
     "known": [
       "meghatározás",
-      "értelmezés"
+      "definíció"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17415,8 +17919,10 @@
     "id": 1772,
     "target": "kiss",
     "known": [
+      "megcsókolni",
       "csókolni",
-      "puszilkodás"
+      "puszilni",
+      "megpuszilni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17425,7 +17931,7 @@
     "id": 1773,
     "target": "possibility",
     "known": [
-      "lehetõség",
+      "lehetőség",
       "esély"
     ],
     "level": "b1",
@@ -17464,8 +17970,9 @@
     "id": 1777,
     "target": "afford",
     "known": [
-      "megengedhetni",
-      "engedni"
+      "megengedni magának",
+      "megengedhetni magának",
+      "megengedheti magának"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17475,7 +17982,7 @@
     "target": "assume",
     "known": [
       "feltételezni",
-      "föltételezni"
+      "feltenni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17485,7 +17992,9 @@
     "target": "bunch",
     "known": [
       "csokor",
-      "nyaláb"
+      "csomó",
+      "fürt",
+      "köteg"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17514,8 +18023,9 @@
     "id": 1782,
     "target": "chemical",
     "known": [
-      "kémiai",
-      "vegyi"
+      "vegyszer",
+      "vegyi anyag",
+      "kemikália"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17524,8 +18034,8 @@
     "id": 1783,
     "target": "competitive",
     "known": [
-      "verseny jellegû",
-      "konkurens"
+      "versenyképes",
+      "versengő"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17535,7 +18045,9 @@
     "target": "mess",
     "known": [
       "rendetlenség",
-      "zavar"
+      "zűrzavar",
+      "felfordulás",
+      "káosz"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17575,7 +18087,7 @@
     "target": "personally",
     "known": [
       "személyesen",
-      "egyénileg"
+      "személy szerint"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -17584,8 +18096,8 @@
     "id": 1789,
     "target": "representative",
     "known": [
-      "képviselõ",
-      "delegált"
+      "képviselő",
+      "küldött"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17594,8 +18106,11 @@
     "id": 1790,
     "target": "shift",
     "known": [
-      "váltás",
-      "műszak"
+      "elmozdítani",
+      "áthelyezni",
+      "eltolni",
+      "váltani",
+      "elmozdulni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17625,7 +18140,8 @@
     "target": "tend",
     "known": [
       "hajlamosnak lenni",
-      "gondoskodni"
+      "hajlani",
+      "gondozni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17662,8 +18178,9 @@
     "id": 1797,
     "target": "counter",
     "known": [
-      "pult",
-      "tálca"
+      "ellensúlyozni",
+      "visszavágni",
+      "kivédeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17673,7 +18190,8 @@
     "target": "depression",
     "known": [
       "depresszió",
-      "lehangoltság"
+      "levertség",
+      "gazdasági válság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17683,6 +18201,8 @@
     "target": "employment",
     "known": [
       "foglalkoztatás",
+      "munkaviszony",
+      "alkalmazás",
       "munka"
     ],
     "level": "b1",
@@ -17702,8 +18222,10 @@
     "id": 1801,
     "target": "excuse",
     "known": [
-      "elnézést kérni",
-      "mentség"
+      "megbocsátani",
+      "elnézni",
+      "felmenteni",
+      "mentegetni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17713,7 +18235,7 @@
     "target": "frequently",
     "known": [
       "gyakran",
-      "rendszeresen"
+      "sűrűn"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -17722,8 +18244,7 @@
     "id": 1803,
     "target": "hopefully",
     "known": [
-      "remélhetőleg",
-      "ha minden jól megy"
+      "remélhetőleg"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -17733,7 +18254,7 @@
     "target": "object",
     "known": [
       "tárgy",
-      "tiltakozni"
+      "cél"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17752,7 +18273,8 @@
     "id": 1806,
     "target": "pregnant",
     "known": [
-      "terhes"
+      "terhes",
+      "várandós"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17762,7 +18284,9 @@
     "target": "promote",
     "known": [
       "előléptetni",
-      "reklámozni"
+      "népszerűsíteni",
+      "reklámozni",
+      "támogatni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17782,7 +18306,8 @@
     "target": "suppose",
     "known": [
       "feltételezni",
-      "tételezni"
+      "feltenni",
+      "gondolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17791,8 +18316,9 @@
     "id": 1810,
     "target": "tournament",
     "known": [
-      "verseny",
-      "bajnokság"
+      "torna",
+      "bajnokság",
+      "verseny"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17821,7 +18347,8 @@
     "target": "attend",
     "known": [
       "részt venni",
-      "járulékonyni"
+      "járni",
+      "látogatni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17830,7 +18357,10 @@
     "id": 1814,
     "target": "circle",
     "known": [
-      "kör"
+      "körözni",
+      "bekarikázni",
+      "körbejárni",
+      "keringeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17840,6 +18370,9 @@
     "target": "crash",
     "known": [
       "összeütközni",
+      "ütközni",
+      "karambolozni",
+      "lezuhanni",
       "összeomlani"
     ],
     "level": "b1",
@@ -17849,8 +18382,10 @@
     "id": 1816,
     "target": "deliver",
     "known": [
+      "kézbesíteni",
+      "kiszállítani",
       "szállítani",
-      "kiszállítani"
+      "leszállítani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17878,7 +18413,7 @@
     "target": "existence",
     "known": [
       "létezés",
-      "megléte"
+      "lét"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17917,8 +18452,7 @@
     "id": 1823,
     "target": "retail",
     "known": [
-      "kiskereskedelem",
-      "kereskedelem"
+      "kiskereskedelem"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17927,8 +18461,7 @@
     "id": 1824,
     "target": "shame",
     "known": [
-      "szégyen",
-      "szégyenkezés"
+      "szégyen"
     ],
     "level": "b1",
     "pos": "noun"
@@ -17948,7 +18481,8 @@
     "target": "absolute",
     "known": [
       "abszolút",
-      "teljesen"
+      "teljes",
+      "feltétlen"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -17977,7 +18511,7 @@
     "target": "print",
     "known": [
       "nyomtatni",
-      "nyomat"
+      "kinyomtatni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -17996,7 +18530,10 @@
     "target": "burn",
     "known": [
       "égni",
-      "megégni"
+      "égetni",
+      "megégni",
+      "megégetni",
+      "elégetni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18005,8 +18542,9 @@
     "id": 1832,
     "target": "closely",
     "known": [
-      "szoros",
-      "alaposan"
+      "szorosan",
+      "alaposan",
+      "közelről"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -18025,8 +18563,7 @@
     "id": 1834,
     "target": "height",
     "known": [
-      "magasság",
-      "testtartás"
+      "magasság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18064,7 +18601,6 @@
     "id": 1838,
     "target": "officially",
     "known": [
-      "hivatalosan",
       "hivatalosan"
     ],
     "level": "b1",
@@ -18084,8 +18620,7 @@
     "id": 1840,
     "target": "blind",
     "known": [
-      "vak",
-      "vakok"
+      "vak"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -18114,8 +18649,10 @@
     "id": 1843,
     "target": "conduct",
     "known": [
+      "vezényelni",
       "vezetni",
-      "viselkedés"
+      "lebonyolítani",
+      "végezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18124,8 +18661,8 @@
     "id": 1844,
     "target": "fantasy",
     "known": [
-      "fantázia",
-      "képzelet"
+      "képzelet",
+      "fantázia"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18155,6 +18692,8 @@
     "target": "introduction",
     "known": [
       "bevezetés",
+      "bemutatás",
+      "bemutatkozás",
       "bevezető"
     ],
     "level": "b1",
@@ -18174,8 +18713,9 @@
     "id": 1849,
     "target": "witness",
     "known": [
-      "tanú",
-      "szemtanú"
+      "tanúja lenni",
+      "szemtanúja lenni",
+      "tanúskodni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18204,8 +18744,8 @@
     "id": 1852,
     "target": "defeat",
     "known": [
-      "vereség",
-      "legyőzni"
+      "legyőzni",
+      "megverni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18223,8 +18763,9 @@
     "id": 1854,
     "target": "lock",
     "known": [
-      "zár",
-      "zárul"
+      "bezárni",
+      "zárni",
+      "lezárni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18233,8 +18774,7 @@
     "id": 1855,
     "target": "plastic",
     "known": [
-      "műanyag",
-      "plasztik"
+      "műanyag"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18244,7 +18784,7 @@
     "target": "recording",
     "known": [
       "felvétel",
-      "записи"
+      "hangfelvétel"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18253,8 +18793,7 @@
     "id": 1857,
     "target": "suspect",
     "known": [
-      "gyanúsított",
-      "sulykolni"
+      "gyanúsított"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18274,7 +18813,8 @@
     "target": "tie",
     "known": [
       "kötni",
-      "nyakkendő"
+      "megkötni",
+      "kötözni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18283,7 +18823,8 @@
     "id": 1860,
     "target": "trend",
     "known": [
-      "trend",
+      "irányzat",
+      "tendencia",
       "trend"
     ],
     "level": "b1",
@@ -18304,7 +18845,8 @@
     "target": "approval",
     "known": [
       "jóváhagyás",
-      "engedély"
+      "beleegyezés",
+      "helyeslés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18324,7 +18866,7 @@
     "target": "contain",
     "known": [
       "tartalmazni",
-      "foglalni"
+      "magában foglalni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18334,6 +18876,7 @@
     "target": "document",
     "known": [
       "dokumentum",
+      "irat",
       "okmány"
     ],
     "level": "b1",
@@ -18374,7 +18917,7 @@
     "target": "monthly",
     "known": [
       "havi",
-      "havonként"
+      "havonkénti"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -18383,8 +18926,9 @@
     "id": 1870,
     "target": "outstanding",
     "known": [
+      "kiemelkedő",
       "kimagasló",
-      "Outstanding"
+      "kiváló"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -18393,8 +18937,8 @@
     "id": 1871,
     "target": "reply",
     "known": [
-      "válasz",
-      "válaszolni"
+      "válaszolni",
+      "felelni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18404,7 +18948,8 @@
     "target": "visual",
     "known": [
       "vizuális",
-      "látható"
+      "látási",
+      "képi"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -18414,7 +18959,8 @@
     "target": "barely",
     "known": [
       "alig",
-      "majdnem sem"
+      "éppen hogy",
+      "éppen csak"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -18433,8 +18979,7 @@
     "id": 1875,
     "target": "hunt",
     "known": [
-      "vadászni",
-      "vadászat"
+      "vadászni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18464,7 +19009,7 @@
     "target": "monster",
     "known": [
       "szörny",
-      "szörnyszörny"
+      "szörnyeteg"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18493,8 +19038,10 @@
     "id": 1881,
     "target": "settlement",
     "known": [
-      "településszerzódés",
-      "letelepedés"
+      "település",
+      "megállapodás",
+      "egyezség",
+      "rendezés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18503,8 +19050,10 @@
     "id": 1882,
     "target": "smell",
     "known": [
-      "szaglani",
-      "illat"
+      "megszagolni",
+      "szagolni",
+      "szagot érezni",
+      "bűzleni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18523,8 +19072,7 @@
     "id": 1884,
     "target": "finger",
     "known": [
-      "ujj",
-      "finger"
+      "ujj"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18534,7 +19082,8 @@
     "target": "ignore",
     "known": [
       "figyelmen kívül hagyni",
-      "ignorálni"
+      "semmibe venni",
+      "mellőzni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18554,7 +19103,7 @@
     "target": "naturally",
     "known": [
       "természetesen",
-      "természetesen"
+      "magától értetődően"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -18583,7 +19132,7 @@
     "id": 1890,
     "target": "relative",
     "known": [
-      "rokon",
+      "viszonylagos",
       "relatív"
     ],
     "level": "b1",
@@ -18603,8 +19152,8 @@
     "id": 1892,
     "target": "rush",
     "known": [
-      "sietve menni",
-      "rohanás"
+      "rohanni",
+      "sietni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18663,8 +19212,9 @@
     "id": 1898,
     "target": "gap",
     "known": [
+      "rés",
       "hézag",
-      "rés"
+      "szakadék"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18673,8 +19223,7 @@
     "id": 1899,
     "target": "household",
     "known": [
-      "háztartás",
-      "család"
+      "háztartás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18683,8 +19232,7 @@
     "id": 1900,
     "target": "immigration",
     "known": [
-      "bevándorlás",
-      "migráció"
+      "bevándorlás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18703,8 +19251,7 @@
     "id": 1902,
     "target": "membership",
     "known": [
-      "tagság",
-      "medlemség"
+      "tagság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18714,7 +19261,8 @@
     "target": "mount",
     "known": [
       "felszerelni",
-      "felcsatolni"
+      "felmászni",
+      "felszállni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18723,8 +19271,10 @@
     "id": 1904,
     "target": "occur",
     "known": [
+      "előfordulni",
       "megtörténni",
-      "előfordul"
+      "történni",
+      "bekövetkezni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -18744,7 +19294,9 @@
     "target": "proposal",
     "known": [
       "javaslat",
-      "proposal"
+      "ajánlat",
+      "indítvány",
+      "lánykérés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18753,8 +19305,7 @@
     "id": 1907,
     "target": "reputation",
     "known": [
-      "hírnév",
-      "reputáció"
+      "hírnév"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18833,8 +19384,7 @@
     "id": 1915,
     "target": "hip",
     "known": [
-      "csípő",
-      "medence"
+      "csípő"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18843,8 +19393,9 @@
     "id": 1916,
     "target": "moral",
     "known": [
-      "erkölcsi",
-      "morális"
+      "tanulság",
+      "erkölcs",
+      "morál"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18893,8 +19444,7 @@
     "id": 1921,
     "target": "railway",
     "known": [
-      "vasút",
-      "vonatpálya"
+      "vasút"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18923,8 +19473,10 @@
     "id": 1924,
     "target": "superior",
     "known": [
-      "felettes",
-      "felsőbb"
+      "felsőbbrendű",
+      "magasabb rangú",
+      "kiváló",
+      "jobb"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -18972,8 +19524,7 @@
     "id": 1929,
     "target": "discovery",
     "known": [
-      "felfedezés",
-      "descoberta"
+      "felfedezés"
     ],
     "level": "b1",
     "pos": "noun"
@@ -18982,8 +19533,9 @@
     "id": 1930,
     "target": "flash",
     "known": [
-      "felvillanás",
-      "villám"
+      "hivalkodó",
+      "csicsás",
+      "feltűnő"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -19003,7 +19555,8 @@
     "target": "formula",
     "known": [
       "képlet",
-      "formula"
+      "formula",
+      "recept"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19032,8 +19585,9 @@
     "id": 1935,
     "target": "select",
     "known": [
-      "kiválasztani",
-      "választani"
+      "válogatott",
+      "kiválasztott",
+      "exkluzív"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -19042,6 +19596,7 @@
     "id": 1936,
     "target": "silent",
     "known": [
+      "néma",
       "csendes",
       "hallgatag"
     ],
@@ -19053,7 +19608,7 @@
     "target": "suffer",
     "known": [
       "szenvedni",
-      "háborgani"
+      "elszenvedni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19062,8 +19617,9 @@
     "id": 1938,
     "target": "trail",
     "known": [
-      "nyom",
-      "útvonal"
+      "ösvény",
+      "csapás",
+      "nyom"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19082,8 +19638,7 @@
     "id": 1940,
     "target": "awareness",
     "known": [
-      "tudatosság",
-      "figyelemfelkeltés"
+      "tudatosság"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19093,7 +19648,8 @@
     "target": "chase",
     "known": [
       "üldözni",
-      "követni"
+      "kergetni",
+      "hajszolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19103,7 +19659,8 @@
     "target": "guarantee",
     "known": [
       "garancia",
-      "biztosítás"
+      "jótállás",
+      "biztosíték"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19142,6 +19699,7 @@
     "target": "producer",
     "known": [
       "producer",
+      "gyártó",
       "termelő"
     ],
     "level": "b1",
@@ -19170,8 +19728,8 @@
     "id": 1949,
     "target": "shadow",
     "known": [
-      "árnyék",
-      "árnyalat"
+      "árnyékolni",
+      "követni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19180,8 +19738,10 @@
     "id": 1950,
     "target": "tape",
     "known": [
-      "szalag",
-      "ragasztószalag"
+      "szalagra venni",
+      "felvenni",
+      "rögzíteni",
+      "ragasztani"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19210,8 +19770,9 @@
     "id": 1953,
     "target": "plain",
     "known": [
-      "sík",
-      "egyszerű"
+      "egyszerű",
+      "sima",
+      "nyilvánvaló"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -19220,8 +19781,7 @@
     "id": 1954,
     "target": "strategic",
     "known": [
-      "stratégiai",
-      "taktikai"
+      "stratégiai"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -19231,6 +19791,7 @@
     "target": "wire",
     "known": [
       "drót",
+      "huzal",
       "vezeték"
     ],
     "level": "b1",
@@ -19271,6 +19832,8 @@
     "target": "capture",
     "known": [
       "elfogni",
+      "foglyul ejteni",
+      "elfoglalni",
       "megragadni"
     ],
     "level": "b1",
@@ -19329,8 +19892,8 @@
     "id": 1965,
     "target": "newly",
     "known": [
-      "nemrégiben",
-      "újonnan"
+      "újonnan",
+      "frissen"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -19339,8 +19902,10 @@
     "id": 1966,
     "target": "ordinary",
     "known": [
-      "közönséges",
-      "szokványos"
+      "hétköznapi",
+      "átlagos",
+      "szokványos",
+      "közönséges"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -19349,7 +19914,6 @@
     "id": 1967,
     "target": "participate",
     "known": [
-      "részt venni",
       "részt venni"
     ],
     "level": "b1",
@@ -19369,8 +19933,10 @@
     "id": 1969,
     "target": "soil",
     "known": [
-      "föld",
-      "talaj"
+      "beszennyezni",
+      "bepiszkítani",
+      "bemocskolni",
+      "összekoszolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19428,8 +19994,7 @@
     "id": 1975,
     "target": "illness",
     "known": [
-      "betegség",
-      "nyavalyája"
+      "betegség"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19438,8 +20003,9 @@
     "id": 1976,
     "target": "lately",
     "known": [
-      "közelmúltban",
-      "nemrégiben"
+      "mostanában",
+      "az utóbbi időben",
+      "nemrég"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -19448,8 +20014,7 @@
     "id": 1977,
     "target": "minority",
     "known": [
-      "kisebbség",
-      "minoritás"
+      "kisebbség"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19479,6 +20044,7 @@
     "target": "conclusion",
     "known": [
       "következtetés",
+      "végkövetkeztetés",
       "befejezés"
     ],
     "level": "b1",
@@ -19489,7 +20055,8 @@
     "target": "confirm",
     "known": [
       "megerősíteni",
-      "erősíteni"
+      "igazolni",
+      "visszaigazolni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19498,6 +20065,8 @@
     "id": 1982,
     "target": "decline",
     "known": [
+      "csökkenni",
+      "hanyatlani",
       "elutasítani",
       "visszautasítani"
     ],
@@ -19528,8 +20097,7 @@
     "id": 1985,
     "target": "layer",
     "known": [
-      "réteg",
-      "összetevő"
+      "réteg"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19539,7 +20107,8 @@
     "target": "nowhere",
     "known": [
       "sehol",
-      "semmi helyen"
+      "sehova",
+      "sehová"
     ],
     "level": "b1",
     "pos": "adverb"
@@ -19548,8 +20117,9 @@
     "id": 1987,
     "target": "nurse",
     "known": [
-      "ápolónő",
-      "nővér"
+      "ápolni",
+      "gondozni",
+      "szoptatni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19558,6 +20128,8 @@
     "id": 1988,
     "target": "obtain",
     "known": [
+      "megszerezni",
+      "beszerezni",
       "szerezni",
       "megkapni"
     ],
@@ -19569,6 +20141,7 @@
     "target": "organic",
     "known": [
       "bio",
+      "szerves",
       "organikus"
     ],
     "level": "b1",
@@ -19579,7 +20152,7 @@
     "target": "poetry",
     "known": [
       "költészet",
-      "vers"
+      "versek"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19589,7 +20162,8 @@
     "target": "pot",
     "known": [
       "fazék",
-      "edény"
+      "edény",
+      "lábas"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19618,8 +20192,9 @@
     "id": 1994,
     "target": "spiritual",
     "known": [
-      "szellemi",
-      "lelki"
+      "lelki",
+      "spirituális",
+      "szellemi"
     ],
     "level": "b1",
     "pos": "adjective"
@@ -19629,7 +20204,8 @@
     "target": "associate",
     "known": [
       "társítani",
-      "kapcsolódni"
+      "összekapcsolni",
+      "társulni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19639,7 +20215,8 @@
     "target": "bother",
     "known": [
       "zavarni",
-      "fáradságot okozni"
+      "nyugtalanítani",
+      "fáradni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19648,8 +20225,8 @@
     "id": 1997,
     "target": "broadcast",
     "known": [
-      "sugárzni",
-      "adás"
+      "sugározni",
+      "közvetíteni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19659,7 +20236,7 @@
     "target": "compete",
     "known": [
       "versenyezni",
-      "vetélkedni"
+      "versengeni"
     ],
     "level": "b1",
     "pos": "verb"
@@ -19669,7 +20246,7 @@
     "target": "disaster",
     "known": [
       "katasztrófa",
-      "baleset"
+      "csapás"
     ],
     "level": "b1",
     "pos": "noun"
@@ -19678,6 +20255,7 @@
     "id": 2000,
     "target": "equally",
     "known": [
+      "egyformán",
       "egyenlően",
       "ugyanúgy"
     ],
