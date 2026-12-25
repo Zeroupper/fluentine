@@ -49,7 +49,7 @@ Future<void> _schedule(DateTime? lastActivity) async {
   final plugin = FlutterLocalNotificationsPlugin();
   await plugin.initialize(
     settings: const InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('ic_bubble'),
     ),
   );
   await plugin
