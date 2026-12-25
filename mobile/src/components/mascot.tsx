@@ -150,7 +150,8 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
   const shoulder = pose === "clapping" ? 28 : 36;
   const sideways = pose === "falling" || pose === "flat";
   return (
-    <View style={{ width: size, height: size }}>
+    // Its turning layers reach far outside it and would catch taps meant for others.
+    <View pointerEvents="none" style={{ width: size, height: size }}>
       {!sideways && (
         <Layer
           origin={[100, ground]}
