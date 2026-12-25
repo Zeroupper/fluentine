@@ -4,7 +4,8 @@ import { checkQuestions, choices, type Choices } from "./check-questions";
 import { AiError, chat, list, object, text } from "./chat";
 import { names, teacher } from "./names";
 
-export type Question = Choices;
+/** With why each option is right or wrong. */
+export type Question = Choices & { why: string[] };
 
 /** A text with questions about it, to read or to listen to. */
 export type ReadingExercise = {
@@ -18,7 +19,7 @@ const words: Record<Level, string> = { a1: "60-90", a2: "100-140", b1: "150-200"
 
 export async function readingExercise(topic: string, level: Level): Promise<ReadingExercise> {
   const { target, known } = names();
-  const exercise = await chat<ReadingExercise>({
+  const exercise = await chat<Omit<ReadingExercise, "questions"> & { questions: Choices[] }>({
     name: "reading",
     system: `${teacher()} Write a reading exercise. You MUST write everything in ${target} except where noted.
 - "title": a short ${target} title.

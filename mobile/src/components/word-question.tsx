@@ -21,13 +21,15 @@ type Props = {
   prompt: Prompt;
   /** Empty when the learner does not know the word. */
   onSubmit: (answer: string) => void;
+  /** Whether speaking is no option, as spelling counts too. */
+  isTyped?: boolean;
   /** Takes the place of the input once answered. */
   feedback?: ReactNode;
 };
 
 /** Asks for one word, typed or spoken. A right word is submitted the moment it
  * is heard; a wrong one waits for the learner. Needs a new key per word. */
-export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
+export function WordQuestion({ prompt, onSubmit, isTyped = false, feedback }: Props) {
   const [text, setText] = useState("");
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const mic = useRef<Dictation>(null);
@@ -88,6 +90,7 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
         <>
           <Input
             ref={input}
+            autoFocus={isTyped}
             value={text}
             onChangeText={setText}
             onFocus={() => mic.current?.cancel()}
@@ -107,15 +110,17 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
               <Button label={tr("I don't know")} kind="outlined" onPress={() => submit("")} />
             )}
           </Bottom>
-          <DictationButton
-            ref={mic}
-            locale={prompt.answerLanguage.locale}
-            expected={prompt.accepted}
-            isAuto={() => micMode && !input.current?.isFocused()}
-            onAutoChange={(auto) => (micMode = auto)}
-            onHeard={hear}
-            onUnavailable={() => input.current?.focus()}
-          />
+          {!isTyped && (
+            <DictationButton
+              ref={mic}
+              locale={prompt.answerLanguage.locale}
+              expected={prompt.accepted}
+              isAuto={() => micMode && !input.current?.isFocused()}
+              onAutoChange={(auto) => (micMode = auto)}
+              onHeard={hear}
+              onUnavailable={() => input.current?.focus()}
+            />
+          )}
         </>
       )}
     </>

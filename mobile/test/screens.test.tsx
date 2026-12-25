@@ -18,7 +18,7 @@ import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
 import { logAnswer, restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
-import { allChecks } from "../src/state/checks";
+import { allChecks, saveLevelCheck, saveWeekly } from "../src/state/checks";
 import { goals, saveGoals } from "../src/state/goals";
 import { currentWeek, writeReview } from "../src/state/week";
 import { finishLesson, writeLesson } from "../src/state/today";
@@ -60,6 +60,26 @@ jest.mock("../src/ai/talk", () => ({
         why: "A coffee is one cup.",
       },
     ],
+  })),
+}));
+jest.mock("../src/ai/reading", () => ({
+  readingExercise: jest.fn(async (topic: string) => ({
+    title: topic,
+    text: `A text about ${topic}.`,
+    questions: [
+      { question: "What is it?", options: ["A text", "A dog"], correct_index: 0, why: ["Yes.", "No."] },
+    ],
+    glossary: [],
+  })),
+}));
+jest.mock("../src/ai/writing", () => ({
+  writingPrompt: jest.fn(async () => "What did you do yesterday?"),
+  evaluateWriting: jest.fn(async () => ({
+    score: 90,
+    is_correct: true,
+    corrected: "I went home.",
+    errors: [],
+    explanation: "Well written.",
   })),
 }));
 jest.mock("../src/ai/exam", () => ({ writeExam: jest.fn(), markExam: jest.fn() }));
@@ -438,6 +458,39 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(onDone.mock.lastCall![0]).toHaveLength(1);
   });
 
+  test("a sentence is written down after three plays at most", async () => {
+    jest.mocked(speak).mockClear();
+    const tasks = ["I have a black cat.", "Where is it?"].map(
+      (sentence): Task => ({ kind: "writeDown", topic: `say:${sentence}`, item: "", sentence }),
+    );
+    const onDone = jest.fn();
+    await renderRouter({
+      _layout: () => <Stack />,
+      index: () => <TaskRunner skill="listening" tasks={tasks} isTest onDone={onDone} />,
+    });
+    const press = (label: string) =>
+      act(async () => fireEvent.press(screen.getAllByText(label).at(-1)!));
+    const write = (text: string) =>
+      act(async () =>
+        fireEvent.changeText(screen.getByPlaceholderText(tr("Write the whole sentence")), text),
+      );
+    for (const left of [3, 2, 1]) {
+      await press(tr("Play ({0} left)", left));
+      await act(() => jest.advanceTimersByTimeAsync(1500));
+    }
+    await press(tr("No plays left"));
+    expect(speak).toHaveBeenCalledTimes(3);
+    await write("i have a blak cat");
+    await press(tr("Check"));
+    expect(screen.getByText(tr("Almost! Look closely"))).toBeTruthy();
+    await press(tr("Next"));
+    await write("There it");
+    await press(tr("Check"));
+    expect(screen.getByText(tr("Not quite"))).toBeTruthy();
+    await press(tr("Next"));
+    expect(onDone.mock.lastCall![0]).toEqual([tasks[0]]);
+  });
+
   test("a wrong answer has its own sound", async () => {
     await open("/");
     const [card] = sessionCards({ answerIn: "toKnown", levels: ["a1"] });
@@ -468,8 +521,19 @@ describe("someone new", () => {
   const failAll = async () => {
     while (screen.queryByText(tr("I don't know"))) {
       await press("I don't know");
-      await press("Next");
+      await press(screen.queryByText(tr("Got it")) ? "Got it" : "Next");
     }
+  };
+  /** The text to read is not understood, the one they write is good. */
+  const readAndWrite = async () => {
+    expect(screen.getByText(/^A text about/)).toBeTruthy();
+    await failAll();
+    expect(screen.getByText("What did you do yesterday?".split(" ")[0] + " ")).toBeTruthy();
+    const input = screen.getByPlaceholderText(tr("Write your answer in {0}", tr("English")));
+    await act(async () => fireEvent.changeText(input, "I went home."));
+    await press("Check my writing");
+    expect(allChecks().at(-1)?.scores).toEqual({ writing: 90 }); // Before going on.
+    await press("Next");
   };
   /** The learner says `said` each time the microphone goes on. */
   const talking = (said: string) => {
@@ -509,13 +573,15 @@ describe("someone new", () => {
     const { answers } = useApp.getState();
     await failAll();
     // A miss is not asked again, and nothing harder follows.
-    expect(useApp.getState().answers.length - answers.length).toBe(8);
+    expect(useApp.getState().answers.length - answers.length).toBe(20);
+    act(() => router.back()); // The streak is on top.
+    await readAndWrite();
     expect(useApp.getState().level).toBe("a1");
-    expect(allChecks()).toHaveLength(1);
-    expect(allChecks()[0].scores).toEqual({ words: 0, grammar: 0, listening: 0 });
-    act(() => {
-      if (screen.queryByText("A good week.") === null) router.back(); // The streak is on top.
-    });
+    expect(allChecks().map((c) => c.scores)).toEqual([
+      { words: 0, grammar: 0, listening: 0 },
+      { reading: 0 },
+      { writing: 90 },
+    ]);
     expect(screen.getByText("A good week.")).toBeTruthy();
     expect(currentWeek()).toMatchObject({ seen: true, review: { summary: "A good week." } });
     act(() => router.back());
@@ -528,6 +594,7 @@ describe("someone new", () => {
     await press("Start");
     await failAll();
     act(() => router.back()); // The streak is on top.
+    await readAndWrite();
     expect(screen.getByText("You are in a café.")).toBeTruthy();
     await press("Start talking");
     await wait(100);
@@ -543,6 +610,8 @@ describe("someone new", () => {
     expect(useApp.getState().level).toBe("a2");
     expect(allChecks().map((c) => c.scores)).toEqual([
       { words: 0, grammar: 0, listening: 0 },
+      { reading: 0 },
+      { writing: 90 },
       { speaking: 60 },
     ]);
     expect(useApp.getState().answers.at(-1)).toMatchObject({ topic: "talk", right: false });
@@ -647,6 +716,17 @@ describe("someone new", () => {
     useApp.getState().db.runSync("DELETE FROM settings");
     await review;
     expect(currentWeek().review).toBeUndefined();
+  });
+
+  test("a level check done again soon replaces the last one", () => {
+    const day = 24 * 60 * 60_000;
+    const check = (at: number, grammar: number) => ({ at, level: "a1" as const, scores: { grammar } });
+    saveLevelCheck([check(0, 10)]);
+    saveLevelCheck([check(20 * day, 0)]);
+    saveWeekly(check(20 * day, 50));
+    saveLevelCheck([check(21 * day, 60)]);
+    saveLevelCheck([{ at: 21 * day, level: "a1", scores: { writing: 70 } }]);
+    expect(allChecks().map((c) => c.scores)).toEqual([{ grammar: 10 }, { grammar: 50 }, { grammar: 60 }, { writing: 70 }]);
   });
 
   test("can say they are a beginner", async () => {

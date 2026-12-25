@@ -4,10 +4,11 @@ import { examResult, type ExamAttempt } from "./exam";
 import { levels, type Level } from "./level";
 import { sectionSkills, skillOf } from "./record";
 import { levelAfter, levelBefore } from "./speaking";
+import { writtenShare } from "./spoken";
 import { firstTryScore } from "./weak-spots";
 
 /** How well each skill went, in percent, when it was tested at one level. */
-export type Check = { at: number; level: Level; scores: Partial<Record<Skill, number>> };
+export type Check = { at: number; level: Level; scores: Partial<Record<Skill, number>>; isWeekly?: true };
 
 /** What a day of the week can be about. */
 export const planSkills = [
@@ -30,14 +31,41 @@ const twoWeeks = 14 * 24 * 60 * 60_000;
 
 const mean = (numbers: number[]) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 
-/** The share right first time, by skill. */
+/** A sentence written down by ear counts for the words that were heard. */
+const credit = ({ skill, given, correct, right }: Answer) =>
+  skill === "listening" ? writtenShare(given, correct) : Number(right);
+
+/** How well each skill went in the questions of one level. */
 export const scoresOf = (answers: Answer[]): Check["scores"] =>
   Object.fromEntries(
-    [...firstTryScore(answers, 0, Infinity).bySkill].map(([skill, { right, total }]) => [
+    [...new Set(answers.map((a) => a.skill))].map((skill) => [
       skill,
-      Math.round((right / total) * 100),
+      Math.round(mean(answers.filter((a) => a.skill === skill).map(credit)) * 100),
     ]),
   );
+
+export const average = ({ scores }: Pick<Check, "scores">) => mean(Object.values(scores));
+
+/** Below this, the level itself is what a skill has to work on. */
+const halfPercent = 50;
+
+/** One test of several levels, the lowest first. Each skill is scored at the
+ * level where it got hard for that skill, so they can end up at different ones,
+ * and one that was far too hard does not wipe out what was right before. */
+export function skillChecks(rounds: Check[]): Check[] {
+  const reached = planSkills.flatMap((skill) => {
+    const tested = rounds.filter(({ scores }) => scores[skill] !== undefined);
+    if (tested.length === 0) return [];
+    let i = 0;
+    while (tested[i + 1]?.scores[skill] && tested[i].scores[skill]! >= halfPercent) i++;
+    return [{ skill, round: tested[i] }];
+  });
+  return rounds.flatMap((round) => {
+    const here = reached.filter((r) => r.round === round);
+    const scores = Object.fromEntries(here.map(({ skill }) => [skill, round.scores[skill]]));
+    return here.length > 0 ? [{ ...round, scores }] : [];
+  });
+}
 
 /** Every marked exam also says how good each skill is. */
 export const examCheck = (attempt: ExamAttempt, at: number): Check => ({
@@ -115,25 +143,25 @@ export function checksRecord(checks: Check[], now: number): string {
   ].join("\n");
 }
 
-/** The level to learn at: where the questions got hard, or the one before if they
- * were far too hard. A conversation counts as much as they do. */
-export function placedLevel({ level, scores }: Check, spoken?: Level): Level {
-  const isTooHard = mean(Object.values(scores)) < tooHardPercent;
-  const tested = isTooHard ? (levelBefore(level) ?? level) : level;
-  if (!spoken) return tested;
-  return levels[Math.round((levels.indexOf(tested) + levels.indexOf(spoken)) / 2)];
+/** The level that suits someone who scores this. */
+export function fittingLevel({ level, percent }: Score): Level {
+  if (percent >= tooEasyPercent) return levelAfter(level) ?? level;
+  if (percent < tooHardPercent) return levelBefore(level) ?? level;
+  return level;
 }
 
+/** The level to learn at: what each part of the test showed counts the same. */
+export const placedLevel = (shown: Level[]): Level =>
+  levels[Math.round(mean(shown.map((level) => levels.indexOf(level))))];
+
 /** The level to change to after the latest test, if any. The first check has
- * already set the level, and so has one with a conversation, which is kept as two
- * of the same time. */
+ * already set the level, and so has one of several parts, which are kept with the
+ * same time. */
 export function betterLevel(checks: Check[], level: Level): Level | undefined {
   const latest = checks.at(-1);
   const percents = Object.values(latest?.scores ?? {});
   if (checks.length < 2 || checks.at(-2)?.at === latest?.at) return undefined;
   if (latest?.level !== level || percents.length === 0) return undefined;
-  const average = mean(percents);
-  if (average >= tooEasyPercent) return levelAfter(level);
-  if (average < tooHardPercent) return levelBefore(level);
-  return undefined;
+  const better = fittingLevel({ level, percent: mean(percents) });
+  return better === level ? undefined : better;
 }

@@ -30,6 +30,7 @@ export default function SitExam() {
   const [choice, setChoice] = useState(startedExam.get);
   const [exam, setExam] = useState<Exam>();
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [plays, setPlays] = useState<Record<string, number>>({});
   const [attempt, setAttempt] = useState<ExamAttempt | undefined>(() =>
     pastExams().find((e) => e.taken_at === taken),
   );
@@ -56,6 +57,7 @@ export default function SitExam() {
   function again({ level, isWeekly }: Exam) {
     setChoice({ level, isWeekly });
     setAnswers({});
+    setPlays({});
     setAttempt(undefined);
     write({ level, isWeekly });
   }
@@ -112,6 +114,8 @@ export default function SitExam() {
           exam={exam}
           answers={answers}
           onAnswer={(id, answer) => setAnswers({ ...answers, [id]: answer })}
+          plays={plays}
+          onPlay={(passage) => setPlays({ ...plays, [passage]: (plays[passage] ?? 0) + 1 })}
           error={request.error}
           onSubmit={() => submit(exam)}
         />

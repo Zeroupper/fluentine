@@ -1,4 +1,4 @@
-import { sections, type Exam, type ExamPart, type Mark } from "../core/exam";
+import { sections, type Exam, type ExamPart, type ExamQuestion, type Mark } from "../core/exam";
 import type { Level } from "../core/level";
 import { tr } from "../languages/tr";
 import { checkQuestions } from "./check-questions";
@@ -94,5 +94,18 @@ export async function markExam(exam: Exam, answers: Record<string, string>) {
       overall_feedback: text,
     }),
   });
-  return { marks, feedback: overall_feedback };
+  const markOf = new Map(marks.map((m) => [m.id, m]));
+  const questions = exam.parts.flatMap((p) => p.questions);
+  return {
+    marks: questions.flatMap((q) => finalMark(q, answers[q.id], markOf.get(q.id)) ?? []),
+    feedback: overall_feedback,
+  };
+}
+
+/** What was chosen is right or wrong, whatever the AI makes of it. */
+function finalMark({ id, options, correct_index }: ExamQuestion, answer: string, mark?: Mark) {
+  if (options.length === 0) return mark;
+  const expected = options[correct_index];
+  const right = answer === expected;
+  return { id, expected, score: right ? 100 : 0, explanation: (!right && mark?.explanation) || "" };
 }

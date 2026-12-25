@@ -16,6 +16,8 @@ type Logged = {
 
 export type ChoiceTask = Logged & {
   kind: "choice";
+  /** The text it is about. */
+  passage?: string;
   /** Says what to do, where the question doesn't. */
   instruction?: string;
   question: string;
@@ -32,11 +34,14 @@ export type WordTask = Logged & { kind: "word"; prompt: Prompt };
 /** Put together from its words, from `meaning` or, without one, by ear. */
 export type BuildTask = Logged & { kind: "build"; sentence: string; meaning: string };
 
+/** Written down by ear. */
+export type WriteDownTask = Logged & { kind: "writeDown"; sentence: string };
+
 /** Read out loud. */
 export type SayTask = Logged & { kind: "say"; sentence: string };
 
 /** One question of a practice round. */
-export type Task = ChoiceTask | WordTask | BuildTask | SayTask;
+export type Task = ChoiceTask | WordTask | BuildTask | WriteDownTask | SayTask;
 
 /** The words of a sentence without their punctuation. */
 export const sentenceTiles = (sentence: string): string[] =>

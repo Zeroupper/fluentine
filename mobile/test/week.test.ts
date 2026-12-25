@@ -2,13 +2,17 @@ import type { Level } from "../src/core/level";
 import type { Answer, Skill } from "../src/core/answers";
 import {
   betterLevel,
+  fittingLevel,
   placedLevel,
+  scoresOf,
+  skillChecks,
   checksRecord,
   improvement,
   points,
   weakestFirst,
   type Check,
 } from "../src/core/check";
+import { writtenMistakes } from "../src/core/spoken";
 import { weekday, weekStart } from "../src/core/days";
 import { daysOf, nextWeek, plannedFor, refocus, type Week } from "../src/core/week";
 
@@ -97,14 +101,43 @@ test("another level is offered after a test that was too easy or too hard", () =
   expect(betterLevel(checks(20), "a1")).toBeUndefined();
 });
 
-test("the level is where the questions got hard, not one that was far too hard", () => {
-  const check = (level: Level, percent: number) => ({ at: 0, level, scores: { words: percent } });
-  expect(placedLevel(check("a2", 0))).toBe("a1");
-  expect(placedLevel(check("a2", 60))).toBe("a2");
-  expect(placedLevel(check("b1", 90))).toBe("b1");
-  expect(placedLevel(check("a1", 0))).toBe("a1");
-  expect(placedLevel({ at: 0, level: "a1", scores: {} })).toBe("a1");
-  // Halfway between the questions and the conversation.
-  expect(placedLevel(check("b1", 90), "a1")).toBe("a2");
-  expect(placedLevel(check("a1", 60), "a2")).toBe("a2");
+test("the level is the one that fits, over all parts of the test", () => {
+  expect(fittingLevel({ level: "a2", percent: 0 })).toBe("a1");
+  expect(fittingLevel({ level: "a2", percent: 60 })).toBe("a2");
+  expect(fittingLevel({ level: "a2", percent: 90 })).toBe("b1");
+  expect(fittingLevel({ level: "b1", percent: 90 })).toBe("b1");
+  expect(fittingLevel({ level: "a1", percent: 0 })).toBe("a1");
+  expect(placedLevel(["a1"])).toBe("a1");
+  expect(placedLevel(["b1", "a1"])).toBe("a2");
+  expect(placedLevel(["a2", "a2", "a1", "a2"])).toBe("a2");
+});
+
+test("each skill is scored where it got hard, not wiped out by a harder level", () => {
+  const rounds = [
+    { at: 1, level: "a1" as const, scores: { words: 90, grammar: 88, listening: 40 } },
+    { at: 2, level: "a2" as const, scores: { words: 60, grammar: 0, listening: 70 } },
+    { at: 3, level: "b1" as const, scores: { words: 20, grammar: 50, listening: 10 } },
+  ];
+  expect(skillChecks(rounds)).toEqual([
+    { at: 1, level: "a1", scores: { grammar: 88, listening: 40 } },
+    { at: 3, level: "b1", scores: { words: 20 } },
+  ]);
+});
+
+test("words too many in a sentence written down are mistakes", () => {
+  expect(writtenMistakes("I do not have a cat", "I have a cat.")).toBe(2);
+  expect(writtenMistakes("i haven’t a dog", "I haven't a cat.")).toBe(1);
+});
+
+test("a sentence written down counts for the words that were heard", () => {
+  const answer = { topic: "say:x", item: "", question: "?", note: "", right: false, firstTry: true, at: 0 };
+  expect(
+    scoresOf([
+      { ...answer, skill: "listening", given: "i have a", correct: "I have a cat." },
+      { ...answer, skill: "listening", given: "why not", correct: "Where is it?" },
+      { ...answer, skill: "grammar", given: "a", correct: "an" },
+      { ...answer, skill: "grammar", given: "an", correct: "an", right: true },
+      { ...answer, skill: "grammar", given: "an", correct: "an", right: true },
+    ]),
+  ).toEqual({ listening: 38, grammar: 67 });
 });

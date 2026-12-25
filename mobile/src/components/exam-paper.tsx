@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { sections, type Exam, type ExamPart, type ExamQuestion } from "../core/exam";
-import { speak, stopSpeaking } from "../device/speech";
+import { stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { Button } from "../ui/button";
 import { Card, Divider, Fill, Row } from "../ui/card";
 import { ErrorBox } from "../ui/feedback";
-import { Icon } from "../ui/icon";
 import { Radio } from "../ui/radio";
 import { Bottom, Screen } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { sectionLabel } from "./exam-result";
 import { MicButton } from "./mic-button";
+import { maxPlays, Recording } from "./recording";
 import { useSpeech } from "./use-speech";
 import { Words } from "./words";
 
@@ -23,12 +23,15 @@ type Props = {
   exam: Exam;
   answers: Answers;
   onAnswer: (id: string, answer: string) => void;
+  /** How often each recording was played, by its text. */
+  plays: Record<string, number>;
+  onPlay: (passage: string) => void;
   error?: string;
   onSubmit: () => void;
 };
 
 /** Sitting the exam, one section per page. */
-export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
+export function ExamPaper({ exam, answers, onAnswer, plays, onPlay, error, onSubmit }: Props) {
   const theme = useTheme();
   const pages = sections.filter((s) => exam.parts.some((p) => p.section === s));
   // An error means it was just submitted, from the last page.
@@ -91,7 +94,12 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
       {parts.map((part, i) => (
         <View key={i} style={{ gap: 14 }}>
           {i > 0 && <Divider />}
-          <PartIntro part={part} number={parts.length > 1 ? i + 1 : undefined} />
+          <PartIntro
+            part={part}
+            number={parts.length > 1 ? i + 1 : undefined}
+            plays={plays[part.passage] ?? 0}
+            onPlay={() => onPlay(part.passage)}
+          />
           {part.questions.map((q) => (
             <Question
               key={q.id}
@@ -109,7 +117,9 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
   );
 }
 
-function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
+type IntroProps = { part: ExamPart; number?: number; plays: number; onPlay: () => void };
+
+function PartIntro({ part, number, plays, onPlay }: IntroProps) {
   const listening = part.section === "listening";
   return (
     <View style={{ gap: 8 }}>
@@ -122,12 +132,9 @@ function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
       {part.passage !== "" &&
         (listening ? (
           // What is said is never shown.
-          <Card>
-            <Row>
-              <Icon name="headphones" />
-              <Words style={{ flex: 1 }}>{tr("Listen as many times as you like.")}</Words>
-              <Button hue="blue" label={tr("Play")} onPress={() => speak(part.passage)} />
-            </Row>
+          <Card style={{ gap: 12 }}>
+            <Words>{tr("You can listen {0} times.", maxPlays)}</Words>
+            <Recording text={part.passage} plays={plays} onPlay={onPlay} />
           </Card>
         ) : (
           <Card style={{ gap: 8 }}>

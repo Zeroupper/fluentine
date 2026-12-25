@@ -1,29 +1,32 @@
 import { useEffect, useRef, useState } from "react";
-import { View } from "react-native";
-import type { Skill } from "../core/answers";
+import { Keyboard, View } from "react-native";
+import { topics, type Skill } from "../core/answers";
 import { checkAnswer, type Grade } from "../core/check-answer";
+import { spellNumbers } from "../core/numbers";
 import { shuffle } from "../core/shuffle";
-import { matchedWords, saidRight } from "../core/spoken";
+import { matchedWords, saidRight, writtenMistakes } from "../core/spoken";
 import {
   sentenceTiles,
   type BuildTask,
   type ChoiceTask,
   type SayTask,
   type Task,
+  type WriteDownTask,
 } from "../core/task";
 import { praise, speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
 import { saveFirstTry } from "../state/cards";
 import { Button } from "../ui/button";
-import { Fill, Row } from "../ui/card";
+import { Card, Fill, Row } from "../ui/card";
 import { FeedbackCard } from "../ui/feedback";
 import { ProgressBar } from "../ui/progress";
 import { Bottom, Screen } from "../ui/screen";
-import { Text } from "../ui/text";
+import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { ChoiceQuestion } from "./choice-question";
 import { MicButton } from "./mic-button";
+import { Recording } from "./recording";
 import { Correction, SentenceBuilder } from "./sentence-builder";
 import { useSpeech } from "./use-speech";
 import { WordFeedback, WordQuestion } from "./word-question";
@@ -68,7 +71,7 @@ export function TaskRunner(props: Props) {
     setResult({ grade, ...given });
     if (isRight) {
       if (!isRepeat) setRight([...right, task]);
-      if (task.kind === "build") speak(task.sentence);
+      if (task.kind === "build" || task.kind === "writeDown") speak(task.sentence);
       else praise();
     } else if (!isRepeat && !isTest) {
       setQueue([...queue, task]);
@@ -107,12 +110,15 @@ export function TaskRunner(props: Props) {
         <Choice key={index} task={task} {...shared} />
       ) : task.kind === "build" ? (
         <Build key={index} task={task} {...shared} />
+      ) : task.kind === "writeDown" ? (
+        <WriteDown key={index} task={task} {...shared} />
       ) : task.kind === "say" ? (
         <Say key={index} task={task} {...shared} />
       ) : (
         <WordQuestion
           key={index}
           prompt={task.prompt}
+          isTyped={isTest}
           onSubmit={(given) => {
             const { accepted, answerLanguage, question, answer: correct } = task.prompt;
             const { knows } = useApp.getState().book;
@@ -145,7 +151,7 @@ type TaskProps<T> = {
 
 function Choice({ task, result, isTest, onAnswer, onNext }: TaskProps<ChoiceTask>) {
   const [chosen, setChosen] = useState<number>();
-  const { question, options, correctIndex, explanation } = task;
+  const { question, options, correctIndex, explanation, passage } = task;
   const choose = (i: number) => {
     setChosen(i);
     onAnswer({
@@ -158,6 +164,11 @@ function Choice({ task, result, isTest, onAnswer, onNext }: TaskProps<ChoiceTask
   };
   return (
     <>
+      {passage && (
+        <Card>
+          <Text variant="large">{passage}</Text>
+        </Card>
+      )}
       {task.instruction && <Words variant="large">{task.instruction}</Words>}
       <ChoiceQuestion
         question={question}
@@ -165,6 +176,7 @@ function Choice({ task, result, isTest, onAnswer, onNext }: TaskProps<ChoiceTask
         correctIndex={correctIndex}
         chosen={chosen}
         onChoose={choose}
+        isSecret={isTest || task.topic.startsWith(topics.word)}
       />
       {isTest && !result && <Pass onPress={() => choose(unknown)} />}
       {result && (
@@ -257,6 +269,57 @@ function Build({ task, result, isTest, onAnswer, onNext }: TaskProps<BuildTask>)
   );
 }
 
+function WriteDown({ task: { sentence }, result, onAnswer, onNext }: TaskProps<WriteDownTask>) {
+  const [plays, setPlays] = useState(0);
+  const [text, setText] = useState("");
+  const target = useApp((s) => s.course.target);
+
+  function check() {
+    Keyboard.dismiss();
+    const given = spellNumbers(text.trim(), target, sentence);
+    const mistakes = writtenMistakes(given, sentence);
+    const isSlip = mistakes === 1 && sentenceTiles(sentence).length >= 5;
+    onAnswer({
+      grade: mistakes === 0 ? "correct" : isSlip ? "almost" : "wrong",
+      question: tr("Write down what you hear"),
+      given,
+      correct: sentence,
+    });
+  }
+
+  return (
+    <>
+      <Words variant="large">{tr("Write down what you hear")}</Words>
+      {!result && <Recording text={sentence} plays={plays} onPlay={() => setPlays(plays + 1)} />}
+      <Input
+        multiline
+        value={text}
+        editable={!result}
+        onChangeText={setText}
+        placeholder={tr("Write the whole sentence")}
+        // The keyboard would write it for them.
+        autoCorrect={false}
+        autoComplete="off"
+        spellCheck={false}
+        style={{ minHeight: 90, textAlignVertical: "top" }}
+      />
+      {result ? (
+        <Verdict result={result} onNext={onNext}>
+          <Correction sentence={sentence} built={sentenceTiles(result.given)} />
+        </Verdict>
+      ) : (
+        <Bottom>
+          {text.trim() ? (
+            <Button label={tr("Check")} onPress={check} />
+          ) : (
+            <Button kind="outlined" label={tr("I don't know")} onPress={check} />
+          )}
+        </Bottom>
+      )}
+    </>
+  );
+}
+
 /** Recognition mishears, so the first miss is free. */
 const triesToSay = 2;
 
@@ -322,11 +385,15 @@ function Verdict({
   onNext: () => void;
   children: React.ReactNode;
 }) {
-  const right = result.grade === "correct";
+  const title = {
+    correct: tr("Correct!"),
+    almost: tr("Almost! Look closely"),
+    wrong: tr("Not quite"),
+  }[result.grade];
   return (
     <FeedbackCard
-      verdict={right ? "correct" : "wrong"}
-      title={right ? tr("Correct!") : tr("Not quite")}
+      verdict={result.grade}
+      title={title}
       button={tr("Next")}
       onNext={onNext}
     >

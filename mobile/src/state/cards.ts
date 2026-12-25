@@ -4,7 +4,7 @@ import { levels, type Level } from "../core/level";
 import { topics } from "../core/answers";
 import { promptFor } from "../core/prompt";
 import { shuffle } from "../core/shuffle";
-import type { ChoiceTask } from "../core/task";
+import type { ChoiceTask, WordTask } from "../core/task";
 import { buildSession, cardKey, type Card } from "../core/session";
 import { applyReview, directionOf, newState, quality, type Direction } from "../core/srs";
 import { reviewStates, saveReview } from "../data/reviews";
@@ -56,6 +56,13 @@ export function promptOf({ wordId, direction }: Card) {
   const { book, course } = useApp.getState();
   return promptFor(book.byId(wordId)!, direction, { course, book });
 }
+
+export const wordTask = (card: Card): WordTask => ({
+  kind: "word",
+  topic: topics.word + cardKey(card),
+  item: "",
+  prompt: promptOf(card),
+});
 
 /** Its meaning to pick out of three. */
 export function wordChoice(card: Card): ChoiceTask {

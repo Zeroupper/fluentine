@@ -49,3 +49,8 @@ test("a task says why each option is right or wrong", async () => {
     expect.objectContaining({ explanation: "why 0", why: ["why 0", "why 1", "why 2"] }),
   ]);
 });
+
+test("a question whose answer is not among the options is left out", async () => {
+  judge([false, false, false]);
+  expect(await checkQuestions([{ ...question, correct_index: 7 }])).toEqual([]);
+});

@@ -5,7 +5,7 @@ import { shuffle } from "../core/shuffle";
 import { grammarTasks, type Task } from "../core/task";
 import { courseSetting, setCourseSetting } from "../data/settings";
 import { useApp } from "./app";
-import { wordChoice } from "./cards";
+import { wordChoice, wordTask } from "./cards";
 import { pastExams } from "./exams";
 
 const saved = (): Check[] =>
@@ -15,15 +15,27 @@ const saved = (): Check[] =>
 export const allChecks = (): Check[] =>
   [...saved(), ...pastExams().map((e) => examCheck(e, e.at))].sort((a, b) => a.at - b.at);
 
-export const saveCheck = (check: Check) =>
-  setCourseSetting(useApp.getState().db, "checks", JSON.stringify([...saved(), check]));
+const week = 7 * 24 * 60 * 60_000;
+
+const store = (checks: Check[]) =>
+  setCourseSetting(useApp.getState().db, "checks", JSON.stringify(checks));
+
+export const saveWeekly = (check: Check) => store([...saved(), { ...check, isWeekly: true }]);
+
+/** The parts of one level check. Done again this soon, it corrects the last one
+ * instead of being compared with it. */
+export function saveLevelCheck(parts: Check[]) {
+  const [{ at }] = parts;
+  const kept = saved().filter((c) => c.isWeekly || c.at === at || at - c.at > week);
+  store([...kept, ...parts]);
+}
 
 /** The tutor knows how good the learner is, so it can plan for them. */
 export const isSetUp = () => allChecks().length > 0;
 
-const counts = { words: 3, grammar: 3, listening: 2, speaking: 2 };
+const counts = { recognised: 4, recalled: 4, grammar: 8, listening: 4, speaking: 2 };
 
-/** A short test of one level, from the course itself: it needs no key. */
+/** A test of one level, from the course itself: it needs no key. */
 export function checkTasks(level: Level, canSpeak: boolean): Task[] {
   const { book, grammar, course } = useApp.getState();
   const some = <T>(all: T[], count: number) => shuffle(all).slice(0, count);
@@ -31,8 +43,9 @@ export function checkTasks(level: Level, canSpeak: boolean): Task[] {
 
   const words = some(
     book.words.filter((w) => w.level === level),
-    counts.words,
-  ).map((w) => wordChoice({ wordId: w.id, direction: "toKnown" }));
+    counts.recognised + counts.recalled,
+  );
+  // From as many lessons as there are questions.
   const rules = some(
     grammar.filter((l) => l.level === level),
     counts.grammar,
@@ -43,11 +56,18 @@ export function checkTasks(level: Level, canSpeak: boolean): Task[] {
   ).map((s) => ({ topic: topics.sentence + s.text, item: "", sentence: s.text }));
 
   return [
-    ...words.map(as("words")),
+    ...words
+      .slice(0, counts.recognised)
+      .map((w) => wordChoice({ wordId: w.id, direction: "toKnown" }))
+      .map(as("words")),
+    ...words
+      .slice(counts.recognised)
+      .map((w) => wordTask({ wordId: w.id, direction: "toTarget" }))
+      .map(as("words")),
     ...rules.map(as("grammar")),
     ...sentences
       .slice(0, counts.listening)
-      .map((s): Task => ({ ...s, kind: "build", meaning: "", skill: "listening" })),
+      .map((s): Task => ({ ...s, kind: "writeDown", skill: "listening" })),
     ...(canSpeak
       ? sentences
           .slice(counts.listening)

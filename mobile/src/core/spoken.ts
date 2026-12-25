@@ -2,6 +2,7 @@
 const spokenWords = (text: string): string[] =>
   text
     .toLowerCase()
+    .replace(/’/g, "'")
     .replace(/[^\p{L}0-9'\s]/gu, "")
     .split(/\s+/)
     .filter(Boolean);
@@ -41,6 +42,17 @@ export function matchedWords(heard: string, target: string): boolean[] {
   }
   return matched;
 }
+
+/** How many words of a sentence written down by ear are wrong, missing or too
+ * many. */
+export function writtenMistakes(written: string, target: string): number {
+  const matched = matchedWords(written, target);
+  return Math.max(matched.length, spokenWords(written).length) - matched.filter(Boolean).length;
+}
+
+/** The share of it that is right, 0-1. */
+export const writtenShare = (written: string, target: string) =>
+  Math.max(0, 1 - writtenMistakes(written, target) / spokenWords(target).length);
 
 /** Recognition often mangles a word, so a longer sentence may miss one. */
 export function saidRight(heard: string, target: string): boolean {
