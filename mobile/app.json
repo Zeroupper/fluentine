@@ -30,9 +30,9 @@
         "android.permission.WRITE_EXTERNAL_STORAGE"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#4F46E5",
-        "foregroundImage": "./assets/bubble.png",
-        "monochromeImage": "./assets/bubble.png"
+        "backgroundColor": "#ffc52e",
+        "foregroundImage": "./assets/panda.png",
+        "monochromeImage": "./assets/panda-mono.png"
       },
       "permissions": [
         "android.permission.MODIFY_AUDIO_SETTINGS",
@@ -71,15 +71,15 @@
         "expo-notifications",
         {
           "icon": "./assets/notification.png",
-          "color": "#4F46E5",
+          "color": "#ffc52e",
           "enableRemoteNotifications": false
         }
       ],
       [
         "expo-splash-screen",
         {
-          "image": "./assets/bubble.png",
-          "backgroundColor": "#4F46E5",
+          "image": "./assets/panda.png",
+          "backgroundColor": "#ffc52e",
           "imageWidth": 200
         }
       ]
