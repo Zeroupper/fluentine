@@ -1,13 +1,15 @@
-import { fireEvent, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { renderRouter } from "expo-router/testing-library";
 import { act } from "react";
 import { readFileSync } from "node:fs";
 import { courses } from "../src/courses";
 import { markExam, writeExam } from "../src/ai/exam";
+import { SentenceBuilder } from "../src/components/sentence-builder";
 import { promptFor } from "../src/core/prompt";
 import { reviewStates } from "../src/data/reviews";
 import { saveExam } from "../src/data/settings";
+import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
 import { restoreProgress, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
@@ -106,6 +108,14 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     await hold(tr("Say it out loud:").split(" ")[0] + " ");
     expect(translation()).toBeTruthy();
     await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
+  });
+
+  test("a word is said when it is added to the sentence", async () => {
+    const onChange = jest.fn();
+    await render(<SentenceBuilder tiles={["good", "day"]} picked={[]} onChange={onChange} />);
+    await act(async () => fireEvent(screen.getByText("day"), "accessibilityAction"));
+    expect(speak).toHaveBeenLastCalledWith("day");
+    expect(onChange).toHaveBeenCalledWith([1]);
   });
 
   test("an exam can be started, handed in and left", async () => {

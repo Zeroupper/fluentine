@@ -195,8 +195,8 @@ function TurnView({ turn, progress, firstTry, onWrong, onNext }: TurnProps) {
     const built = picked.map((i) => tiles[i]).join(" ");
     const isRight = built.toLowerCase() === answer.toLowerCase();
     setRight(isRight);
-    if (isRight) speak(answer);
-    else onWrong();
+    speak(answer);
+    if (!isRight) onWrong();
     logAnswer({
       skill: "rolePlay",
       topic: topics.sentence + answer,

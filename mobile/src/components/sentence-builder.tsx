@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, PanResponder, View, type ViewInstance } from "react-native";
+import { speak } from "../device/speech";
 import { Text } from "../ui/text";
 import { raised, useTheme } from "../ui/theme";
 import { showWord } from "./words";
@@ -13,7 +14,7 @@ type Props = {
 };
 
 /** Word tiles to make a sentence from. Tap one to add or remove it, drag it
- * where it belongs, or hold it to translate it. */
+ * where it belongs, or hold it to translate it. An added one is said. */
 export function SentenceBuilder({ tiles, picked, onChange }: Props) {
   const theme = useTheme();
   const sentence = useRef<ViewInstance>(null);
@@ -28,6 +29,7 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
     };
     const rest = without(tile);
     if (!isUnder(sentence.current)) return onChange?.(rest);
+    if (!picked.includes(tile)) speak(tiles[tile]);
     const onto = picked.findIndex((p) => p !== tile && isUnder(placed.current.get(p)));
     // Taking the index of the tile it lands on puts it after that one when
     // moving forward, and before it otherwise.
@@ -79,7 +81,11 @@ export function SentenceBuilder({ tiles, picked, onChange }: Props) {
             <Tile
               text={text}
               locked={!onChange}
-              onTap={() => onChange?.([...picked, tile])}
+              onTap={() => {
+                if (!onChange) return;
+                speak(text);
+                onChange([...picked, tile]);
+              }}
               onDrop={(x, y) => drop(tile, x, y)}
             />
           </View>
