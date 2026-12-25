@@ -6,7 +6,7 @@ const sources = {
 };
 const players: Partial<Record<keyof typeof sources, AudioPlayer>> = {};
 
-/** A bright sparkle for a right answer, a low sound for a wrong one. */
+/** `correct` is confirmation_001 of Interface Sounds by Kenney (CC0). */
 export function playVerdict(right: boolean) {
   const sound = right ? "correct" : "wrong";
   const player = (players[sound] ??= createAudioPlayer(sources[sound]));
