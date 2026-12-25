@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Animated, PanResponder, View, type ViewInstance } from "react-native";
 import { differences, sentenceTiles } from "../core/task";
 import { speak } from "../device/speech";
+import { Row } from "../ui/card";
+import { SpeakButton } from "../ui/icon";
 import { Text } from "../ui/text";
 import { raised, useTheme } from "../ui/theme";
 import { showWord, Words } from "./words";
@@ -191,32 +193,36 @@ function Tile({ text, mark, locked, onTap, onDrop }: TileProps) {
   );
 }
 
-/** The right sentence, with the words that were missing or elsewhere in red. */
+/** The right sentence, with the words that were missing or elsewhere in red, and a
+ * button that says it. */
 export function Correction({ sentence, built }: { sentence: string; built: string[] }) {
   const { hues } = useTheme();
   // A mark that stands alone, as in "Bonjour !", stays with its word.
   const words = sentence.split(/\s+(?![.,!?;:"]+(?:\s|$))/);
   const { missed } = differences(built, sentenceTiles(sentence));
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-      {words.map((word, i) => (
-        <Words
-          key={i}
-          variant="heading"
-          onLongPress={() => showWord({ tokens: words.map((w) => `${w} `), index: i })}
-          color={missed.has(i) ? "#ffffff" : undefined}
-          style={
-            missed.has(i) && {
-              backgroundColor: hues.coral,
-              borderRadius: 8,
-              overflow: "hidden",
-              paddingHorizontal: 6,
+    <Row gap={4}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, flexShrink: 1 }}>
+        {words.map((word, i) => (
+          <Words
+            key={i}
+            variant="heading"
+            onLongPress={() => showWord({ tokens: words.map((w) => `${w} `), index: i })}
+            color={missed.has(i) ? "#ffffff" : undefined}
+            style={
+              missed.has(i) && {
+                backgroundColor: hues.coral,
+                borderRadius: 8,
+                overflow: "hidden",
+                paddingHorizontal: 6,
+              }
             }
-          }
-        >
-          {word}
-        </Words>
-      ))}
-    </View>
+          >
+            {word}
+          </Words>
+        ))}
+      </View>
+      <SpeakButton text={sentence} />
+    </Row>
   );
 }
