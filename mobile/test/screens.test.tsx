@@ -163,6 +163,14 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.queryByText(meaning)).toBeNull();
   });
 
+  test("words on Home can be held", async () => {
+    await open("/");
+    const first = tr("About {0} min").split(/(?<=\s)/)[0];
+    await act(async () => fireEvent(screen.getAllByText(first)[0], "longPress"));
+    expect(screen.getByText(tr("Open in Google Translate"))).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getAllByLabelText(tr("Back")).at(-1)!));
+  });
+
   test("only the instructions of a task can be held", async () => {
     const translation = () => screen.queryByText(tr("Open in Google Translate"));
     const hold = (text: string) =>

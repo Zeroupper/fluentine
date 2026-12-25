@@ -9,6 +9,7 @@ import { useApp } from "../state/app";
 import { Row } from "../ui/card";
 import { fonts, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
+import { Words } from "./words";
 
 const height = 170;
 const margin = 10;
@@ -54,8 +55,7 @@ export function HistoryChart() {
       <View accessible accessibilityLiveRegion="polite" style={{ gap: 2 }}>
         <Text variant="small">{name(day.day)}</Text>
         <Legend color={yellow}>
-          {tr("{0} words learned", day.words)}
-          {day.newWords > 0 && ` (+${day.newWords})`}
+          {tr("{0} words learned", day.words) + (day.newWords > 0 ? ` (+${day.newWords})` : "")}
         </Legend>
         <Legend color={red}>{tr("Mistakes left: {0}", day.mistakes)}</Legend>
       </View>
@@ -143,13 +143,13 @@ export function HistoryChart() {
   );
 }
 
-function Legend({ color, children }: { color: string; children: React.ReactNode }) {
+function Legend({ color, children }: { color: string; children: string }) {
   return (
     <Row gap={8}>
       <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: color }} />
-      <Text weight={800} style={{ flex: 1 }}>
+      <Words weight={800} style={{ flex: 1 }}>
         {children}
-      </Text>
+      </Words>
     </Row>
   );
 }

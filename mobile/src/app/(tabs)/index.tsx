@@ -4,6 +4,7 @@ import { AppState, View } from "react-native";
 import { AddKey } from "../../components/add-key";
 import { Buddy } from "../../components/buddy";
 import { ProgressCard } from "../../components/progress-card";
+import { Words } from "../../components/words";
 import { topics } from "../../core/answers";
 import { dayOf } from "../../core/days";
 import { tr } from "../../languages/tr";
@@ -75,17 +76,19 @@ export default function Home() {
       />
       <ProgressCard />
       <Card style={{ gap: 12 }}>
-        <Text variant="headline">{done ? tr("Today is done!") : tr("Today’s lesson")}</Text>
+        <Words variant="headline">{done ? tr("Today is done!") : tr("Today’s lesson")}</Words>
         {steps.map((step, i) => (
           <Step key={step} number={i + 1} text={step} />
         ))}
-        <Text variant="small">{tr("About {0} min", Math.ceil((size * secondsPerTask) / 60))}</Text>
+        <Words variant="small">
+          {tr("About {0} min", Math.ceil((size * secondsPerTask) / 60))}
+        </Words>
         {last && (
-          <Text variant="small">
+          <Words variant="small">
             {last.title
               ? tr("Last lesson, {0}: {1} of {2} right", last.title, last.right, last.total)
               : tr("Last lesson: {0} of {1} right", last.right, last.total)}
-          </Text>
+          </Words>
         )}
       </Card>
       {!hasKey && <AddKey about={tr("Your lessons are then written from your own mistakes")} />}
@@ -118,7 +121,7 @@ function Step({ number, text }: { number: number; text: string }) {
         </Text>
       </View>
       <Fill>
-        <Text weight={800}>{text}</Text>
+        <Words weight={800}>{text}</Words>
       </Fill>
     </Row>
   );

@@ -7,9 +7,9 @@ import { daysAway, moodOf, scarfWords, type Mood } from "../core/mascot";
 import type { Stats } from "../core/stats";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
-import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { Mascot } from "./mascot";
+import { Words } from "./words";
 
 function words(mood: Mood, { activeDays, streak }: Stats, now: number): string {
   const away = daysAway(activeDays, now);
@@ -83,9 +83,9 @@ export function Buddy({ news }: { news?: string }) {
           }}
         />
         <View style={{ flexShrink: 1, backgroundColor: card, borderRadius: 22, padding: 14 }}>
-          <Text weight={800}>
+          <Words weight={800}>
             {pets > 0 ? tr("Hihi, that tickles!") : news || words(mood, stats, now)}
-          </Text>
+          </Words>
         </View>
       </View>
     </View>

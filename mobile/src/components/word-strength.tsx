@@ -6,6 +6,7 @@ import { useApp } from "../state/app";
 import { Fill, Row } from "../ui/card";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
+import { Words } from "./words";
 
 const size = 132;
 const stroke = 20;
@@ -44,7 +45,7 @@ export function WordStrength() {
             )}
           </Svg>
           <Text variant="heading">{total}</Text>
-          <Text variant="small">{tr("words")}</Text>
+          <Words variant="small">{tr("words")}</Words>
         </View>
         <View style={{ flex: 1, gap: 8 }}>
           {order.map((s, i) => (
@@ -53,9 +54,9 @@ export function WordStrength() {
                 style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: colors[s] }}
               />
               <Fill>
-                <Text variant="small" weight={800}>
+                <Words variant="small" weight={800}>
                   {labels[s]}
-                </Text>
+                </Words>
               </Fill>
               <Text weight={900}>{counts[i]}</Text>
             </Row>
