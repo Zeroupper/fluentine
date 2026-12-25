@@ -305,6 +305,18 @@ const danish = {
   // Settings
   'I want to learn': 'Jeg vil lære',
   'Each language keeps its own progress.': 'Hvert sprog har sine egne fremskridt.',
+  'Your progress': 'Dine fremskridt',
+  'Save it to a file to move it to another phone.':
+      'Gem dem i en fil for at flytte dem til en anden telefon.',
+  'Save progress': 'Gem fremskridt',
+  'Restore progress': 'Gendan fremskridt',
+  'Progress saved.': 'Fremskridtene er gemt.',
+  'Replace your progress?': 'Vil du erstatte dine fremskridt?',
+  'The progress in {0} on this phone is replaced by the file.':
+      'Dine fremskridt i {0} på denne telefon bliver erstattet af filen.',
+  'Replace': 'Erstat',
+  'That did not work. Your progress has not changed.':
+      'Det virkede ikke. Dine fremskridt er ikke ændret.',
   'OpenRouter API key': 'OpenRouter-nøgle',
   'AI model': 'AI-model',
   'e.g. {0}': 'f.eks. {0}',

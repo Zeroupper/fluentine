@@ -2,20 +2,20 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "learn_app (debug)",
+      "name": "fluentine (debug)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart"
     },
     {
-      "name": "learn_app (profile)",
+      "name": "fluentine (profile)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "profile",
       "program": "lib/main.dart"
     },
     {
-      "name": "learn_app (release)",
+      "name": "fluentine (release)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "release",

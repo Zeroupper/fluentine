@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:learn_app/models/role_play.dart';
-import 'package:learn_app/models/vocab_word.dart';
-import 'package:learn_app/services/ai_service.dart';
+import 'package:fluentine/models/role_play.dart';
+import 'package:fluentine/models/vocab_word.dart';
+import 'package:fluentine/services/ai_service.dart';
 
 void main() {
   String evalBody(Map<String, dynamic> content) => jsonEncode({

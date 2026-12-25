@@ -1,9 +1,11 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/dashboard_controller.dart';
 import '../course.dart';
 import '../data/api_key_store.dart';
+import '../data/app_database.dart';
 import '../data/settings_repository.dart';
 import '../l10n/tr.dart';
 import '../services/ai_service.dart';
@@ -105,6 +107,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           const Divider(height: 32),
+          const _ProgressSetting(),
+          const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.local_fire_department,
                 color: Colors.deepOrange),
@@ -134,6 +138,85 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
+}
+
+/// Saves the progress of the current course to a file, or takes it back.
+class _ProgressSetting extends StatelessWidget {
+  const _ProgressSetting();
+
+  Future<void> _save(BuildContext context) => _report(context, () async {
+        final course = Course.current;
+        final day = DateTime.now().toIso8601String().substring(0, 10);
+        final path = await FilePicker.saveFile(
+          fileName: 'fluentine-${course.name}-$day.db',
+          bytes: await AppDatabase.backup(course),
+        );
+        return path == null ? null : tr('Progress saved.');
+      });
+
+  Future<void> _restore(BuildContext context) => _report(context, () async {
+        final file = await FilePicker.pickFile();
+        if (file == null || !context.mounted) return null;
+        final sure = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tr('Replace your progress?')),
+            content: Text(tr('The progress in {0} on this phone is replaced by the file.',
+                [tr(Course.current.target.label)])),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: Text(tr('Cancel'))),
+              FilledButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  child: Text(tr('Replace'))),
+            ],
+          ),
+        );
+        if (sure != true) return null;
+        await AppDatabase.restore(Course.current, await file.readAsBytes());
+        await startApp();
+        return null;
+      });
+
+  /// Shows what [action] returns, or that it failed.
+  Future<void> _report(
+      BuildContext context, Future<String?> Function() action) async {
+    final messenger = ScaffoldMessenger.of(context);
+    String? message;
+    try {
+      message = await action();
+    } catch (e) {
+      debugPrint('Progress file: $e');
+      message = tr('That did not work. Your progress has not changed.');
+    }
+    if (message != null && messenger.mounted) {
+      messenger.showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(tr('Your progress'),
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(tr('Save it to a file to move it to another phone.')),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilledButton(
+                  onPressed: () => _save(context),
+                  child: Text(tr('Save progress'))),
+              OutlinedButton(
+                  onPressed: () => _restore(context),
+                  child: Text(tr('Restore progress'))),
+            ],
+          ),
+        ],
+      );
 }
 
 /// Saves, tests and deletes the OpenRouter key. The saved key is never shown.

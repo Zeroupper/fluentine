@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/widgets/lightning_route.dart';
+import 'package:fluentine/widgets/lightning_route.dart';
 
 void main() {
   Future<void> strike(WidgetTester t) async {

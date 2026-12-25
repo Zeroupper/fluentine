@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/controllers/dashboard_controller.dart';
-import 'package:learn_app/data/vocab_repository.dart';
-import 'package:learn_app/models/review_state.dart';
-import 'package:learn_app/models/vocab_word.dart';
+import 'package:fluentine/controllers/dashboard_controller.dart';
+import 'package:fluentine/data/vocab_repository.dart';
+import 'package:fluentine/models/review_state.dart';
+import 'package:fluentine/models/vocab_word.dart';
 
 void main() {
   VocabWord word(int id, CefrLevel level) => VocabWord(

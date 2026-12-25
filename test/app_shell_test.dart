@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/controllers/dashboard_controller.dart';
-import 'package:learn_app/data/app_database.dart';
-import 'package:learn_app/data/settings_repository.dart';
-import 'package:learn_app/data/srs_repository.dart';
-import 'package:learn_app/data/vocab_repository.dart';
-import 'package:learn_app/models/review_state.dart';
-import 'package:learn_app/models/vocab_word.dart';
-import 'package:learn_app/widgets/app_shell.dart';
+import 'package:fluentine/controllers/dashboard_controller.dart';
+import 'package:fluentine/data/app_database.dart';
+import 'package:fluentine/data/settings_repository.dart';
+import 'package:fluentine/data/srs_repository.dart';
+import 'package:fluentine/data/vocab_repository.dart';
+import 'package:fluentine/models/review_state.dart';
+import 'package:fluentine/models/vocab_word.dart';
+import 'package:fluentine/widgets/app_shell.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

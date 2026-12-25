@@ -49,7 +49,7 @@ Future<void> startApp() async {
 
   runApp(
     MultiProvider(
-      key: ValueKey(course), // nothing on screen survives a switch
+      key: UniqueKey(), // nothing on screen survives a switch or a restore
       providers: [
         Provider<VocabRepository>.value(value: vocab),
         Provider<SrsRepository>.value(value: srs),

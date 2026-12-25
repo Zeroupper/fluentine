@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/widgets/dictation_button.dart';
+import 'package:fluentine/widgets/dictation_button.dart';
 
 void main() {
   const channel = MethodChannel('plugin.csdcorp.com/speech_to_text');

@@ -1,4 +1,4 @@
-# Hungarian→English Learning App (learn_app) — Implementation Plan
+# Hungarian→English Learning App (Fluentine) — Implementation Plan
 
 ## Context
 

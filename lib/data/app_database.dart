@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
@@ -7,15 +10,53 @@ import '../course.dart';
 /// Every course has its own.
 /// Only mutable state lives here; vocabulary is a bundled JSON asset.
 class AppDatabase {
-  static Future<Database> open(Course course) async {
-    final dir = await getDatabasesPath();
-    return openDatabase(
-      p.join(dir, course.database),
+  static Future<Database> open(Course course) async =>
+      _openAt(await _path(course));
+
+  static Future<String> _path(Course course) async =>
+      p.join(await getDatabasesPath(), course.database);
+
+  static Future<Database> _openAt(String path) => openDatabase(
+      path,
       version: 3,
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: createSchema,
       onUpgrade: upgrade,
     );
+
+  /// All progress in [course], as a file for [restore].
+  static Future<Uint8List> backup(Course course) async {
+    final copy = '${await _path(course)}.backup';
+    await deleteDatabase(copy);
+    await (await open(course)).execute('VACUUM INTO ?', [copy]);
+    final bytes = await File(copy).readAsBytes();
+    await deleteDatabase(copy);
+    return bytes;
+  }
+
+  /// Replaces all progress in [course] with a [backup], also one from an older
+  /// version. Throws, leaving the progress as it was, if the file is not one.
+  static Future<void> restore(Course course, Uint8List backup) async {
+    final path = await _path(course);
+    final incoming = '$path.incoming';
+    await deleteDatabase(incoming);
+    await File(incoming).writeAsBytes(backup, flush: true);
+    try {
+      final db = await openDatabase(incoming, readOnly: true);
+      try {
+        for (final table in ['review_state', 'review_log', 'settings']) {
+          await db.query(table, limit: 1);
+        }
+      } finally {
+        await db.close();
+      }
+      await (await _openAt(incoming)).close(); // brings it up to date
+    } catch (_) {
+      await deleteDatabase(incoming);
+      rethrow;
+    }
+    await deleteDatabase(path); // also closes it
+    await File(incoming).rename(path);
   }
 
   static Future<void> createSchema(Database db, int version) async {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/data/app_database.dart';
-import 'package:learn_app/data/settings_repository.dart';
-import 'package:learn_app/theme.dart';
+import 'package:fluentine/data/app_database.dart';
+import 'package:fluentine/data/settings_repository.dart';
+import 'package:fluentine/theme.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {

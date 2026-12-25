@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/celebration_music.dart';
+import 'package:fluentine/celebration_music.dart';
 
 void main() {
   test('every track points somewhere in assets/audio and starts mid-song', () {

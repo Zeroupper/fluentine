@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/widgets/thunderstorm.dart';
+import 'package:fluentine/widgets/thunderstorm.dart';
 
 void main() {
   testWidgets('strikes across a full cycle and disposes its ticker', (t) async {

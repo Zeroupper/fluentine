@@ -1,4 +1,4 @@
-package com.havlik.learn_app
+package app.fluentine
 
 import io.flutter.embedding.android.FlutterActivity
 

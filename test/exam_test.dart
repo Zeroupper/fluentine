@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/models/exam.dart';
-import 'package:learn_app/services/exam_prompts.dart';
-import 'package:learn_app/services/syllabus.dart';
+import 'package:fluentine/models/exam.dart';
+import 'package:fluentine/services/exam_prompts.dart';
+import 'package:fluentine/services/syllabus.dart';
 
 void main() {
   ExamQuestion mc(String id) => ExamQuestion(

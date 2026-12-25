@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/screens/speaking_screen.dart';
+import 'package:fluentine/screens/speaking_screen.dart';
 
 void main() {
   const target = "The apartment is smaller than we expected, yet it's in a "

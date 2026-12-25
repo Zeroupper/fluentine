@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/models/review_state.dart';
-import 'package:learn_app/models/vocab_word.dart';
-import 'package:learn_app/services/session_builder.dart';
+import 'package:fluentine/models/review_state.dart';
+import 'package:fluentine/models/vocab_word.dart';
+import 'package:fluentine/services/session_builder.dart';
 
 void main() {
   VocabWord word(int id) => VocabWord(

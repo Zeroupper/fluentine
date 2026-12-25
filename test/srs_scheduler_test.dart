@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/models/review_state.dart';
-import 'package:learn_app/services/srs_scheduler.dart';
+import 'package:fluentine/models/review_state.dart';
+import 'package:fluentine/services/srs_scheduler.dart';
 
 void main() {
   final now = DateTime(2026, 1, 1, 12);

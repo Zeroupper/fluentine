@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/course.dart';
-import 'package:learn_app/controllers/study_controller.dart';
-import 'package:learn_app/data/vocab_repository.dart';
-import 'package:learn_app/models/review_state.dart';
-import 'package:learn_app/models/vocab_word.dart';
-import 'package:learn_app/services/answer_checker.dart';
+import 'package:fluentine/course.dart';
+import 'package:fluentine/controllers/study_controller.dart';
+import 'package:fluentine/data/vocab_repository.dart';
+import 'package:fluentine/models/review_state.dart';
+import 'package:fluentine/models/vocab_word.dart';
+import 'package:fluentine/services/answer_checker.dart';
 
 void main() {
   VocabWord w(int id, String en, List<String> hu) => VocabWord(

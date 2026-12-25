@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:learn_app/level_choice.dart';
-import 'package:learn_app/data/settings_repository.dart';
-import 'package:learn_app/data/answer_log.dart';
-import 'package:learn_app/controllers/dashboard_controller.dart';
-import 'package:learn_app/data/srs_repository.dart';
-import 'package:learn_app/data/vocab_repository.dart';
-import 'package:learn_app/models/vocab_word.dart';
-import 'package:learn_app/screens/role_play_screen.dart';
-import 'package:learn_app/services/ai_service.dart';
-import 'package:learn_app/services/tts_service.dart';
+import 'package:fluentine/level_choice.dart';
+import 'package:fluentine/data/settings_repository.dart';
+import 'package:fluentine/data/answer_log.dart';
+import 'package:fluentine/controllers/dashboard_controller.dart';
+import 'package:fluentine/data/srs_repository.dart';
+import 'package:fluentine/data/vocab_repository.dart';
+import 'package:fluentine/models/vocab_word.dart';
+import 'package:fluentine/screens/role_play_screen.dart';
+import 'package:fluentine/services/ai_service.dart';
+import 'package:fluentine/services/tts_service.dart';
 import 'package:provider/provider.dart';
 
 class _Srs extends Fake implements SrsRepository {

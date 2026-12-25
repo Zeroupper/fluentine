@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learn_app/course.dart';
-import 'package:learn_app/services/answer_checker.dart';
+import 'package:fluentine/course.dart';
+import 'package:fluentine/services/answer_checker.dart';
 
 void main() {
   Grade huCheck(String input, List<String> accepted) =>

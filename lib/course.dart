@@ -22,7 +22,7 @@ enum Course {
     known: Language.hungarian,
     target: Language.english,
     folder: 'en',
-    database: 'learn_app.db',
+    database: 'english.db',
   ),
   danish(
     title: 'Danish, from English',
@@ -30,7 +30,7 @@ enum Course {
     known: Language.english,
     target: Language.danish,
     folder: 'da',
-    database: 'learn_app_da.db',
+    database: 'danish.db',
   );
 
   const Course({
