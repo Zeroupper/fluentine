@@ -18,8 +18,8 @@ abstract class ReadingQuestion with _$ReadingQuestion {
 @freezed
 abstract class GlossaryEntry with _$GlossaryEntry {
   const factory GlossaryEntry({
-    @Default('') String en,
-    @Default('') String hu,
+    @Default('') String target,
+    @Default('') String known,
   }) = _GlossaryEntry;
 
   factory GlossaryEntry.fromJson(Map<String, dynamic> json) =>
@@ -66,10 +66,10 @@ abstract class ReadingExercise with _$ReadingExercise {
         'items': {
           'type': 'object',
           'additionalProperties': false,
-          'required': ['en', 'hu'],
+          'required': ['target', 'known'],
           'properties': {
-            'en': {'type': 'string'},
-            'hu': {'type': 'string'},
+            'target': {'type': 'string'},
+            'known': {'type': 'string'},
           },
         },
       },

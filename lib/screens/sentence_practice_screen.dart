@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../course.dart';
+import '../data/answer_log.dart';
+import '../finish_exercise.dart';
+import '../l10n/tr.dart';
+import '../level_choice.dart';
+import '../models/answer.dart';
 import '../models/evaluation_result.dart';
 import '../services/ai_service.dart';
 import '../services/tts_service.dart';
-import '../widgets/feedback_style.dart';
+import '../widgets/answer_card.dart';
+import '../widgets/error_box.dart';
+import '../widgets/progress_ring.dart';
+import '../widgets/topic_and_level.dart';
 
-const _topics = ['Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Weather', 'City'];
-const _levels = ['a1', 'a2', 'b1'];
+const _topics = [
+  'Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Weather', 'City', //
+];
 
 class SentencePracticeScreen extends StatefulWidget {
   const SentencePracticeScreen({super.key});
@@ -19,12 +29,14 @@ class SentencePracticeScreen extends StatefulWidget {
 class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
   final _input = TextEditingController();
   String _topic = _topics.first;
-  String _level = 'a1';
   bool _loading = false;
-  bool _promptLoading = false;
-  String? _prompt;
+  String? _prompt; // null while choosing what to write about
   String? _error;
   SentenceEvaluation? _result;
+  List<Answer> _mistakes = const [];
+  bool _tried = false; // this task was checked before
+
+  String get _level => context.read<LevelChoice>().value.name;
 
   @override
   void dispose() {
@@ -32,51 +44,14 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
     super.dispose();
   }
 
-  void _pickTopic(String t) => setState(() {
-        _topic = t;
-        _prompt = null; // stale for the new topic
-        _result = null;
-      });
-
-  void _pickLevel(String l) => setState(() {
-        _level = l;
-        _prompt = null;
-        _result = null;
-      });
-
-  Future<void> _newPrompt() async {
-    setState(() {
-      _promptLoading = true;
-      _error = null;
-      _result = null;
-    });
-    try {
-      final p = await context
-          .read<AiService>()
-          .generateWritingPrompt(topic: _topic, level: _level);
-      if (mounted) setState(() => _prompt = p);
-    } on AiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
-    } finally {
-      if (mounted) setState(() => _promptLoading = false);
-    }
-  }
-
-  Future<void> _evaluate() async {
-    if (_input.text.trim().isEmpty) return;
+  Future<void> _ask(Future<void> Function(AiService ai) call) async {
     setState(() {
       _loading = true;
       _error = null;
       _result = null;
     });
     try {
-      final r = await context.read<AiService>().evaluateSentence(
-            topic: _topic,
-            level: _level,
-            sentence: _input.text.trim(),
-            question: _prompt,
-          );
-      if (mounted) setState(() => _result = r);
+      await call(context.read<AiService>());
     } on AiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -84,241 +59,154 @@ class _SentencePracticeScreenState extends State<SentencePracticeScreen> {
     }
   }
 
+  Future<void> _newPrompt() => _ask((ai) async {
+        final p = await ai.generateWritingPrompt(topic: _topic, level: _level);
+        if (!mounted) return;
+        _input.clear();
+        _tried = false;
+        setState(() => _prompt = p);
+      });
+
+  Future<void> _evaluate() async {
+    final sentence = _input.text.trim();
+    if (sentence.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    await _ask((ai) async {
+      final r = await ai.evaluateSentence(
+          topic: _topic, level: _level, sentence: sentence, question: _prompt);
+      if (mounted) _show(r, sentence);
+    });
+  }
+
+  void _show(SentenceEvaluation r, String sentence) {
+    Answer answer(String given, String correct, String note,
+            {bool right = false, bool first = true}) =>
+        Answer(
+          skill: Skill.writing,
+          topic: Skill.writing.name,
+          question: _prompt!,
+          given: given,
+          correct: correct,
+          note: note,
+          right: right,
+          firstTry: first && !_tried,
+        );
+    final mistakes = [
+      // One text is one try, however many mistakes are in it.
+      for (final (i, e) in r.errors.indexed)
+        answer(e.original, e.corrected, e.explanation, first: i == 0),
+      if (r.errors.isEmpty && !r.isCorrect)
+        answer(sentence, r.corrected, r.explanation),
+    ];
+    final log = context.read<AnswerLog>();
+    for (final a in mistakes.isEmpty
+        ? [answer(sentence, r.corrected, '', right: true)]
+        : mistakes) {
+      log.add(a);
+    }
+    setState(() {
+      _result = r;
+      _mistakes = mistakes;
+    });
+    if (!_tried) finishExercise(context);
+    _tried = true;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sentence practice')),
+      appBar: AppBar(title: Text(tr('Writing'))),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: [
-          const Text('Topic'),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final t in _topics)
-                ChoiceChip(
-                  label: Text(t),
-                  selected: _topic == t,
-                  onSelected: (_) => _pickTopic(t),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          const Text('Level'),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final l in _levels)
-                ChoiceChip(
-                  label: Text(l.toUpperCase()),
-                  selected: _level == l,
-                  onSelected: (_) => _pickLevel(l),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _promptCard(context),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _input,
-            maxLines: 5,
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(),
-              labelText: _prompt == null ? 'Write in English' : 'Your answer (in English)',
-              hintText: 'Write your answer in English…',
-              alignLabelWithHint: true,
+          if (_prompt case final prompt?)
+            ..._task(prompt)
+          else ...[
+            TopicAndLevel(
+              topics: _topics,
+              topic: _topic,
+              onTopic: (t) => setState(() => _topic = t),
             ),
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: _loading ? null : _evaluate,
-            icon: _loading
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.check),
-            label: Text(_loading ? 'Checking…' : 'Check my writing'),
-          ),
-          if (_error != null) ...[
+            BusyButton(
+              busy: _loading,
+              label: 'Get a task',
+              busyLabel: 'Writing your task…',
+              onPressed: _newPrompt,
+            ),
+          ],
+          if (_error case final error?) ...[
             const SizedBox(height: 16),
-            _ErrorBox(_error!),
+            ErrorBox(error),
           ],
-          if (_result != null) ...[
-            const SizedBox(height: 16),
-            _ResultView(_result!),
-          ],
+          if (_result case final result?) ..._feedback(result),
         ],
       ),
     );
   }
 
-  Widget _promptCard(BuildContext context) {
-    if (_prompt == null) {
-      return OutlinedButton.icon(
-        onPressed: _promptLoading ? null : _newPrompt,
-        icon: _promptLoading
-            ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2))
-            : const Icon(Icons.quiz),
-        label: Text(_promptLoading ? 'Loading task…' : 'Get a task'),
-      );
-    }
-    final tts = context.read<TtsService>();
-    return Card(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.quiz, size: 18),
-                const SizedBox(width: 6),
-                Text('Task',
-                    style: Theme.of(context).textTheme.labelLarge),
-                const Spacer(),
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.volume_up, size: 20),
-                  onPressed: () => tts.speak(_prompt!),
-                ),
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  tooltip: 'New task',
-                  icon: _promptLoading
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(Icons.refresh, size: 20),
-                  onPressed: _promptLoading ? null : _newPrompt,
-                ),
-              ],
-            ),
-            Text(_prompt!, style: const TextStyle(fontWeight: FontWeight.w600)),
-          ],
+  List<Widget> _task(String prompt) => [
+        Card(
+          child: ListTile(
+            title: Text(prompt, style: Theme.of(context).textTheme.titleLarge),
+            trailing: const Icon(Icons.volume_up),
+            onTap: () => context.read<TtsService>().speak(prompt),
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class _ResultView extends StatelessWidget {
-  final SentenceEvaluation r;
-  const _ResultView(this.r);
-
-  Color _scoreColor() {
-    if (r.score >= 80) return Colors.green;
-    if (r.score >= 50) return Colors.amber.shade800;
-    return Colors.red;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final tts = context.read<TtsService>();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: _scoreColor(),
-              radius: 24,
-              child: Text('${r.score}',
-                  style: const TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold)),
-            ),
-            const SizedBox(width: 12),
-            Text(r.isCorrect ? 'Correct!' : 'Needs work',
-                style: Theme.of(context).textTheme.titleMedium),
-          ],
+        const SizedBox(height: 12),
+        TextField(
+          controller: _input,
+          minLines: 3,
+          maxLines: 8,
+          style: const TextStyle(fontSize: 20),
+          decoration:
+              InputDecoration(
+              hintText: tr('Write your answer in {0}',
+                  [tr(Course.current.target.label)])),
         ),
-        const SizedBox(height: 16),
-        Text('Corrected sentence',
-            style: Theme.of(context).textTheme.labelLarge),
-        Row(
-          children: [
-            Expanded(
-                child: Text(r.corrected,
-                    style: const TextStyle(fontWeight: FontWeight.w600))),
-            IconButton(
-              icon: const Icon(Icons.volume_up),
-              onPressed: () => tts.speak(r.corrected),
-            ),
-          ],
+        const SizedBox(height: 12),
+        BusyButton(
+          busy: _loading,
+          label: tr('Check my writing'),
+          busyLabel: tr('Checking…'),
+          onPressed: _evaluate,
         ),
-        if (r.errors.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text('Mistakes', style: Theme.of(context).textTheme.labelLarge),
-          for (final e in r.errors)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      Expanded(
-                        child: Text(e.original,
-                            style: TextStyle(
-                                decoration: TextDecoration.lineThrough,
-                                color: feedbackColors(context, FeedbackKind.wrong)
-                                    .fg)),
-                      ),
-                      const Icon(Icons.arrow_forward, size: 16),
-                      Expanded(
-                        child: Text('  ${e.corrected}',
-                            style: TextStyle(
-                                color: feedbackColors(
-                                        context, FeedbackKind.correct)
-                                    .fg,
-                                fontWeight: FontWeight.w600)),
-                      ),
-                    ]),
-                    if (e.explanationHu.isNotEmpty) ...[
-                      const SizedBox(height: 4),
-                      Text(e.explanationHu,
-                          style: Theme.of(context).textTheme.bodySmall),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-        ],
-        if (r.explanationHu.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(r.explanationHu),
-        ],
-      ],
-    );
-  }
-}
+      ];
 
-class _ErrorBox extends StatelessWidget {
-  final String message;
-  const _ErrorBox(this.message);
-
-  @override
-  Widget build(BuildContext context) {
-    final c = feedbackColors(context, FeedbackKind.wrong);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: c.bg,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(children: [
-        Icon(Icons.error_outline, color: c.fg),
-        const SizedBox(width: 8),
-        Expanded(child: Text(message, style: TextStyle(color: c.fg))),
+  List<Widget> _feedback(SentenceEvaluation r) {
+    final text = Theme.of(context).textTheme;
+    return [
+      const SizedBox(height: 24),
+      Row(children: [
+        ProgressRing(r.score / 100),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Text(r.isCorrect ? tr('Correct!') : tr('Needs work'),
+              style: text.headlineSmall),
+        ),
       ]),
-    );
+      const SizedBox(height: 16),
+      Card(
+        child: ListTile(
+          title: Text(r.corrected, style: text.titleMedium),
+          subtitle: Text(tr('Corrected')),
+          trailing: const Icon(Icons.volume_up),
+          onTap: () => context.read<TtsService>().speak(r.corrected),
+        ),
+      ),
+      for (final a in _mistakes) AnswerCard(a, note: a.note),
+      if (r.explanation.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Text(r.explanation, style: text.bodyLarge),
+      ],
+      const SizedBox(height: 16),
+      OutlinedButton(
+        onPressed: () => setState(() {
+          _prompt = null;
+          _result = null;
+          _input.clear();
+        }),
+        child: Text(tr('New task')),
+      ),
+    ];
   }
 }

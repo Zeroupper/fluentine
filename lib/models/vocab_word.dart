@@ -19,17 +19,17 @@ enum CefrLevel {
 abstract class VocabWord with _$VocabWord {
   const factory VocabWord({
     required int id,
-    required String en,
+    /// In the language being learnt, with its article or infinitive marker:
+    /// "en hund", "at spise".
+    required String target,
 
-    /// Extra accepted English answers (HU->EN).
-    @Default(<String>[]) List<String> enAccepted,
+    /// Other forms it takes in a sentence: "hunden", "spiste".
+    @Default(<String>[]) List<String> forms,
 
-    /// Accepted Hungarian answers (EN->HU).
-    required List<String> hu,
+    /// What it means; the first is the one asked.
+    required List<String> known,
     required CefrLevel level,
     @Default('') String pos,
-    String? exampleEn,
-    String? exampleHu,
   }) = _VocabWord;
 
   factory VocabWord.fromJson(Map<String, dynamic> json) =>

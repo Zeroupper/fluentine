@@ -3,8 +3,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'review_state.freezed.dart';
 
 enum Direction {
-  enToHu('en_hu'),
-  huToEn('hu_en');
+  // Stored codes, from when English for Hungarians was the only course.
+  toKnown('en_hu'),
+  toTarget('hu_en');
 
   final String code;
   const Direction(this.code);

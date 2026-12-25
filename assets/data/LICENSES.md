@@ -18,10 +18,19 @@ Attribution is also shown in the app's About screen.
 Because CEFR-J, wordfreq and Wiktionary are all CC BY-SA 4.0, the derived
 `vocabulary.json` is distributed under **CC BY-SA 4.0**.
 
-## Grammar lessons
+### Danish
 
-Authored for this project from the standard A1–B1 English grammar syllabus;
-explanations in Hungarian, examples in English. Original content.
+- **Word list, levels and translations**: written for this project
+  (`tool/da/words_*.txt`).
+- **Genders and word forms**: Danish entries of the English **Wiktionary**,
+  extracted by kaikki.org. **CC BY-SA 4.0**, © Wikimedia Foundation and
+  contributors.
+- **Order**: `wordfreq`, as above.
+
+## Grammar lessons and speaking sentences
+
+Authored for this project from the standard A1–B1 syllabus. English is explained
+in Hungarian, Danish in English. Original content.
 
 ## Music and animations
 
@@ -39,3 +48,5 @@ of their owners.
 
     pip install mobi beautifulsoup4 wordfreq
     python tool/build_vocab.py --mobi "path/to/Hungarian-English Wiktionary dictionary.mobi"
+
+Danish: see `tool/da/`.

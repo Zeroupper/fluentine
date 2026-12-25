@@ -290,7 +290,7 @@ as int,
 /// @nodoc
 mixin _$GlossaryEntry {
 
- String get en; String get hu;
+ String get target; String get known;
 /// Create a copy of GlossaryEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -303,16 +303,16 @@ $GlossaryEntryCopyWith<GlossaryEntry> get copyWith => _$GlossaryEntryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GlossaryEntry&&(identical(other.en, en) || other.en == en)&&(identical(other.hu, hu) || other.hu == hu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GlossaryEntry&&(identical(other.target, target) || other.target == target)&&(identical(other.known, known) || other.known == known));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,en,hu);
+int get hashCode => Object.hash(runtimeType,target,known);
 
 @override
 String toString() {
-  return 'GlossaryEntry(en: $en, hu: $hu)';
+  return 'GlossaryEntry(target: $target, known: $known)';
 }
 
 
@@ -323,7 +323,7 @@ abstract mixin class $GlossaryEntryCopyWith<$Res>  {
   factory $GlossaryEntryCopyWith(GlossaryEntry value, $Res Function(GlossaryEntry) _then) = _$GlossaryEntryCopyWithImpl;
 @useResult
 $Res call({
- String en, String hu
+ String target, String known
 });
 
 
@@ -340,10 +340,10 @@ class _$GlossaryEntryCopyWithImpl<$Res>
 
 /// Create a copy of GlossaryEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? en = null,Object? hu = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? target = null,Object? known = null,}) {
   return _then(_self.copyWith(
-en: null == en ? _self.en : en // ignore: cast_nullable_to_non_nullable
-as String,hu: null == hu ? _self.hu : hu // ignore: cast_nullable_to_non_nullable
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as String,known: null == known ? _self.known : known // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -429,10 +429,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String en,  String hu)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String target,  String known)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GlossaryEntry() when $default != null:
-return $default(_that.en,_that.hu);case _:
+return $default(_that.target,_that.known);case _:
   return orElse();
 
 }
@@ -450,10 +450,10 @@ return $default(_that.en,_that.hu);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String en,  String hu)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String target,  String known)  $default,) {final _that = this;
 switch (_that) {
 case _GlossaryEntry():
-return $default(_that.en,_that.hu);case _:
+return $default(_that.target,_that.known);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -470,10 +470,10 @@ return $default(_that.en,_that.hu);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String en,  String hu)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String target,  String known)?  $default,) {final _that = this;
 switch (_that) {
 case _GlossaryEntry() when $default != null:
-return $default(_that.en,_that.hu);case _:
+return $default(_that.target,_that.known);case _:
   return null;
 
 }
@@ -485,11 +485,11 @@ return $default(_that.en,_that.hu);case _:
 @JsonSerializable()
 
 class _GlossaryEntry implements GlossaryEntry {
-  const _GlossaryEntry({this.en = '', this.hu = ''});
+  const _GlossaryEntry({this.target = '', this.known = ''});
   factory _GlossaryEntry.fromJson(Map<String, dynamic> json) => _$GlossaryEntryFromJson(json);
 
-@override@JsonKey() final  String en;
-@override@JsonKey() final  String hu;
+@override@JsonKey() final  String target;
+@override@JsonKey() final  String known;
 
 /// Create a copy of GlossaryEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -504,16 +504,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GlossaryEntry&&(identical(other.en, en) || other.en == en)&&(identical(other.hu, hu) || other.hu == hu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GlossaryEntry&&(identical(other.target, target) || other.target == target)&&(identical(other.known, known) || other.known == known));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,en,hu);
+int get hashCode => Object.hash(runtimeType,target,known);
 
 @override
 String toString() {
-  return 'GlossaryEntry(en: $en, hu: $hu)';
+  return 'GlossaryEntry(target: $target, known: $known)';
 }
 
 
@@ -524,7 +524,7 @@ abstract mixin class _$GlossaryEntryCopyWith<$Res> implements $GlossaryEntryCopy
   factory _$GlossaryEntryCopyWith(_GlossaryEntry value, $Res Function(_GlossaryEntry) _then) = __$GlossaryEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String en, String hu
+ String target, String known
 });
 
 
@@ -541,10 +541,10 @@ class __$GlossaryEntryCopyWithImpl<$Res>
 
 /// Create a copy of GlossaryEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? en = null,Object? hu = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? target = null,Object? known = null,}) {
   return _then(_GlossaryEntry(
-en: null == en ? _self.en : en // ignore: cast_nullable_to_non_nullable
-as String,hu: null == hu ? _self.hu : hu // ignore: cast_nullable_to_non_nullable
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as String,known: null == known ? _self.known : known // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

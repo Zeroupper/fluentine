@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../course.dart';
+import '../data/answer_log.dart';
 import '../data/settings_repository.dart';
+import '../finish_exercise.dart';
+import '../l10n/tr.dart';
+import '../level_choice.dart';
+import '../models/answer.dart';
 import '../models/exam.dart';
 import '../services/ai_service.dart';
 import '../services/tts_service.dart';
@@ -20,7 +26,7 @@ class ExamScreen extends StatefulWidget {
 
 class _ExamScreenState extends State<ExamScreen> {
   _Phase _phase = _Phase.setup;
-  String _level = 'a1';
+  late String _level = context.read<LevelChoice>().value.name;
   String? _error;
 
   Exam? _exam;
@@ -92,7 +98,7 @@ class _ExamScreenState extends State<ExamScreen> {
       final exam = await context.read<AiService>().generateExam(level: _level);
       if (!mounted) return;
       if (exam.parts.isEmpty || exam.allQuestions.isEmpty) {
-        throw AiException('The exam came back empty. Try again.');
+        throw AiException(tr('The exam came back empty. Try again.'));
       }
       setState(() {
         _exam = exam;
@@ -135,18 +141,20 @@ class _ExamScreenState extends State<ExamScreen> {
         exam: exam,
         answers: Map.of(_answers),
         marks: graded.marks,
-        feedbackHu: graded.feedbackHu,
+        feedback: graded.feedback,
       );
       setState(() {
         _result = attempt.result;
         _phase = _Phase.result;
       });
+      _logAnswers(attempt);
       // Filing the paper is a bonus — a failed write must not disturb the
       // result already on screen.
       try {
         await _settings.saveExamAttempt(attempt);
         await _loadHistory();
       } catch (_) {}
+      if (mounted) await finishExercise(context);
     } on AiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -156,20 +164,40 @@ class _ExamScreenState extends State<ExamScreen> {
     }
   }
 
+  void _logAnswers(ExamAttempt attempt) {
+    final log = context.read<AnswerLog>();
+    final marks = {for (final m in attempt.marks) m.id: m};
+    for (final part in attempt.exam.parts) {
+      for (final q in part.questions) {
+        final mark = marks[q.id];
+        if (mark == null) continue;
+        log.add(Answer(
+          skill: Skill.exam,
+          topic: 'exam:${part.section.name}',
+          question: q.prompt,
+          given: attempt.answers[q.id] ?? '',
+          correct: mark.expected,
+          note: mark.explanation,
+          right: mark.isCorrect,
+        ));
+      }
+    }
+  }
+
   Future<bool> _confirmIncomplete(int count) async {
     final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Submit anyway?'),
-        content: Text('Unanswered questions: $count. Blank answers score 0.'),
+        title: Text(tr('Submit anyway?')),
+        content: Text(tr('Unanswered questions: {0}. Blank answers score 0.', [count])),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Back'),
+            child: Text(tr('Back')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Submit'),
+            child: Text(tr('Submit')),
           ),
         ],
       ),
@@ -182,21 +210,21 @@ class _ExamScreenState extends State<ExamScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(switch (_phase) {
-          _Phase.result => 'Result',
-          _Phase.filling || _Phase.grading => '${_level.toUpperCase()} exam',
-          _ => 'Level exam',
+          _Phase.result => tr('Result'),
+          _Phase.filling || _Phase.grading => tr('{0} exam', [_level.toUpperCase()]),
+          _ => tr('Level exam'),
         }),
       ),
       body: switch (_phase) {
         _Phase.setup => _setup(),
         _Phase.generating => _busy(
-          'Creating your exam…',
-          'The AI is writing the questions. This can take half a minute.',
+          tr('Creating your exam…'),
+          tr('The AI is writing the questions. This can take half a minute.'),
         ),
         _Phase.filling => _filling(),
         _Phase.grading => _busy(
-          'Marking your exam…',
-          'The AI is checking your answers and explaining the mistakes.',
+          tr('Marking your exam…'),
+          tr('The AI is checking your answers and explaining the mistakes.'),
         ),
         _Phase.result => _resultView(),
       },
@@ -223,16 +251,16 @@ class _ExamScreenState extends State<ExamScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Level exam', style: Theme.of(context).textTheme.headlineSmall),
+        Text(tr('Level exam'), style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 8),
-        const Text(
-          'Five parts, each on its own screen: 20 grammar, 20 vocabulary, two '
+        Text(
+          tr('Five parts, each on its own screen: 20 grammar, 20 vocabulary, two '
           'reading texts, two recordings and two writing tasks. You can move '
           'back and forth between screens and submit everything at the end. '
-          'The AI marks it and explains every mistake.',
+          'The AI marks it and explains every mistake.'),
         ),
         const SizedBox(height: 24),
-        Text('Level', style: Theme.of(context).textTheme.titleMedium),
+        Text(tr('Level'), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         SegmentedButton<String>(
           segments: [
@@ -252,18 +280,14 @@ class _ExamScreenState extends State<ExamScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'To pass',
+                  tr('To pass'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  '• At least '
-                  '${ExamResult.minimumPercent}% in every part',
-                ),
-                const Text(
-                  '• An average of at least '
-                  '${ExamResult.passAveragePercent}%',
-                ),
+                Text(tr('• At least {0}% in every part',
+                    [ExamResult.minimumPercent])),
+                Text(tr('• An average of at least {0}%',
+                    [ExamResult.passAveragePercent])),
               ],
             ),
           ),
@@ -279,16 +303,16 @@ class _ExamScreenState extends State<ExamScreen> {
         FilledButton.icon(
           onPressed: _start,
           icon: const Icon(Icons.play_arrow),
-          label: const Text('Start exam'),
+          label: Text(tr('Start exam')),
         ),
         if (_history.isNotEmpty) ...[
           const Divider(height: 40),
           Text(
-            'Past exams',
+            tr('Past exams'),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 4),
-          const Text('Open one to see the marked answers.'),
+          Text(tr('Open one to see the marked answers.')),
           for (final attempt in _history) _historyTile(attempt),
         ],
         const SizedBox(height: 32),
@@ -313,8 +337,8 @@ class _ExamScreenState extends State<ExamScreen> {
               color: passed.contains(level) ? Colors.green : scheme.outline,
             ),
             label: Text(
-              '${level.toUpperCase()} '
-              '${passed.contains(level) ? 'passed' : 'not passed yet'}',
+              tr(passed.contains(level) ? '{0} passed' : '{0} not passed yet',
+                  [level.toUpperCase()]),
             ),
           ),
       ],
@@ -333,7 +357,7 @@ class _ExamScreenState extends State<ExamScreen> {
       title: Text(
         '${attempt.exam.level.toUpperCase()} — ${result.averagePercent}%',
       ),
-      subtitle: Text(_dateHu(attempt.takenAt)),
+      subtitle: Text(_date(attempt.takenAt)),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => setState(() {
         _exam = attempt.exam;
@@ -347,7 +371,7 @@ class _ExamScreenState extends State<ExamScreen> {
   }
 
   /// ponytail: one date format, so no intl dependency.
-  static String _dateHu(DateTime d) {
+  static String _date(DateTime d) {
     String two(int n) => '$n'.padLeft(2, '0');
     return '${d.year}-${two(d.month)}-${two(d.day)} '
         '${two(d.hour)}:${two(d.minute)}';
@@ -431,7 +455,7 @@ class _ExamScreenState extends State<ExamScreen> {
           ),
           if (choices.isNotEmpty)
             Text(
-              '$answered/${choices.length} answered',
+              tr('{0}/{1} answered', [answered, choices.length]),
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
         ],
@@ -461,7 +485,7 @@ class _ExamScreenState extends State<ExamScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _goTo(step - 1),
                       icon: const Icon(Icons.arrow_back),
-                      label: const Text('Back'),
+                      label: Text(tr('Back')),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -471,13 +495,13 @@ class _ExamScreenState extends State<ExamScreen> {
                       ? FilledButton.icon(
                           onPressed: _submit,
                           icon: const Icon(Icons.check),
-                          label: const Text('Submit'),
+                          label: Text(tr('Submit')),
                         )
                       : FilledButton.icon(
                           onPressed: () => _goTo(step + 1),
                           icon: const Icon(Icons.arrow_forward),
                           iconAlignment: IconAlignment.end,
-                          label: const Text('Next'),
+                          label: Text(tr('Next')),
                         ),
                 ),
               ],
@@ -505,15 +529,15 @@ class _ExamScreenState extends State<ExamScreen> {
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 4),
           child: Text(
-            listening ? 'Recording ${index + 1}' : 'Text ${index + 1}',
+            tr(listening ? 'Recording {0}' : 'Text {0}', [index + 1]),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
-      if (part.instructionsHu.isNotEmpty)
+      if (part.instructions.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
-            part.instructionsHu,
+            part.instructions,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),
@@ -526,12 +550,12 @@ class _ExamScreenState extends State<ExamScreen> {
               children: [
                 const Icon(Icons.headphones),
                 const SizedBox(width: 12),
-                const Expanded(
-                  child: Text('Listen as many times as you like.'),
+                Expanded(
+                  child: Text(tr('Listen as many times as you like.')),
                 ),
                 FilledButton.tonal(
                   onPressed: () => _tts.speak(part.passage),
-                  child: const Text('Play'),
+                  child: Text(tr('Play')),
                 ),
               ],
             ),
@@ -578,9 +602,10 @@ class _ExamScreenState extends State<ExamScreen> {
                 ),
                 maxLines: 5,
                 minLines: 3,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   border: OutlineInputBorder(),
-                  hintText: 'Write your answer in English…',
+                  hintText: tr('Write your answer in {0}…',
+                    [tr(Course.current.target.label)]),
                 ),
               )
             else
@@ -593,7 +618,6 @@ class _ExamScreenState extends State<ExamScreen> {
                       RadioListTile<String>(
                         value: option,
                         contentPadding: EdgeInsets.zero,
-                        dense: true,
                         title: Text(option),
                       ),
                   ],
@@ -630,20 +654,21 @@ class _ExamScreenState extends State<ExamScreen> {
                 const SizedBox(height: 8),
                 Text(
                   result.passed
-                      ? 'You passed! ${result.level.toUpperCase()} level complete.'
-                      : 'Not passed yet — keep practising.',
+                      ? tr('You passed! {0} level complete.',
+                              [result.level.toUpperCase()])
+                      : tr('Not passed yet — keep practising.'),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),
-                Text('Average: ${result.averagePercent}%'),
+                Text(tr('Average: {0}%', [result.averagePercent])),
               ],
             ),
           ),
         ),
         // The examiner's note comes before the numbers: it says which part to
         // work on next, which is the point of sitting the exam.
-        if (result.overallFeedbackHu.isNotEmpty) ...[
+        if (result.overallFeedback.isNotEmpty) ...[
           const SizedBox(height: 16),
           Card(
             child: Padding(
@@ -656,13 +681,13 @@ class _ExamScreenState extends State<ExamScreen> {
                       const Icon(Icons.school_outlined, size: 20),
                       const SizedBox(width: 8),
                       Text(
-                        'Feedback',
+                        tr('Feedback'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text(result.overallFeedbackHu),
+                  Text(result.overallFeedback),
                 ],
               ),
             ),
@@ -687,15 +712,16 @@ class _ExamScreenState extends State<ExamScreen> {
           const SizedBox(height: 8),
           Text(
             result.failedSections.isEmpty
-                ? 'Your average is ${result.averagePercent}%, '
-                      'you need ${ExamResult.passAveragePercent}% to pass.'
-                : 'You scored below '
-                      '${ExamResult.minimumPercent}% in: '
-                      '${result.failedSections.map((s) => s.section.label).join(', ')}.',
+                ? tr('Your average is {0}%, you need {1}% to pass.',
+                    [result.averagePercent, ExamResult.passAveragePercent])
+                : tr('You scored below {0}% in: {1}.', [
+                    ExamResult.minimumPercent,
+                    result.failedSections.map((s) => s.section.label).join(', '),
+                  ]),
           ),
         ],
         const Divider(height: 32),
-        Text('Answers', style: Theme.of(context).textTheme.titleMedium),
+        Text(tr('Answers'), style: Theme.of(context).textTheme.titleMedium),
         for (final part in exam.parts)
           for (final q in part.questions)
             _markCard(q, marks[q.id], _answers[q.id] ?? ''),
@@ -712,7 +738,7 @@ class _ExamScreenState extends State<ExamScreen> {
             }
           }),
           icon: const Icon(Icons.refresh),
-          label: const Text('New exam'),
+          label: Text(tr('New exam')),
         ),
         const SizedBox(height: 32),
       ],
@@ -747,19 +773,19 @@ class _ExamScreenState extends State<ExamScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Your answer: ${given.isEmpty ? '(blank)' : given}',
+              tr('Your answer: {0}', [given.isEmpty ? tr('(blank)') : given]),
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
             if (!correct && (mark?.expected.isNotEmpty ?? false)) ...[
               const SizedBox(height: 4),
               Text(
-                'Correct answer: ${mark!.expected}',
+                tr('Correct answer: {0}', [mark!.expected]),
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ],
-            if (mark != null && mark.explanationHu.isNotEmpty) ...[
+            if (mark != null && mark.explanation.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(mark.explanationHu),
+              Text(mark.explanation),
             ],
           ],
         ),

@@ -34,7 +34,7 @@ _ExamPart _$ExamPartFromJson(Map<String, dynamic> json) => _ExamPart(
         unknownValue: ExamSection.grammar,
       ) ??
       ExamSection.grammar,
-  instructionsHu: json['instructions_hu'] as String? ?? '',
+  instructions: json['instructions'] as String? ?? '',
   passageTitle: json['passage_title'] as String? ?? '',
   passage: json['passage'] as String? ?? '',
   questions:
@@ -46,7 +46,7 @@ _ExamPart _$ExamPartFromJson(Map<String, dynamic> json) => _ExamPart(
 
 Map<String, dynamic> _$ExamPartToJson(_ExamPart instance) => <String, dynamic>{
   'section': _$ExamSectionEnumMap[instance.section]!,
-  'instructions_hu': instance.instructionsHu,
+  'instructions': instance.instructions,
   'passage_title': instance.passageTitle,
   'passage': instance.passage,
   'questions': instance.questions.map((e) => e.toJson()).toList(),
@@ -78,7 +78,7 @@ _QuestionMark _$QuestionMarkFromJson(Map<String, dynamic> json) =>
     _QuestionMark(
       id: json['id'] as String? ?? '',
       score: json['score'] == null ? 0 : _clampScore(json['score']),
-      explanationHu: json['explanation_hu'] as String? ?? '',
+      explanation: json['explanation'] as String? ?? '',
       expected: json['expected'] as String? ?? '',
     );
 
@@ -86,7 +86,7 @@ Map<String, dynamic> _$QuestionMarkToJson(_QuestionMark instance) =>
     <String, dynamic>{
       'id': instance.id,
       'score': instance.score,
-      'explanation_hu': instance.explanationHu,
+      'explanation': instance.explanation,
       'expected': instance.expected,
     };
 
@@ -103,7 +103,7 @@ _ExamAttempt _$ExamAttemptFromJson(Map<String, dynamic> json) => _ExamAttempt(
           ?.map((e) => QuestionMark.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <QuestionMark>[],
-  feedbackHu: json['feedback_hu'] as String? ?? '',
+  feedback: json['feedback'] as String? ?? '',
 );
 
 Map<String, dynamic> _$ExamAttemptToJson(_ExamAttempt instance) =>
@@ -112,5 +112,5 @@ Map<String, dynamic> _$ExamAttemptToJson(_ExamAttempt instance) =>
       'exam': instance.exam.toJson(),
       'answers': instance.answers,
       'marks': instance.marks.map((e) => e.toJson()).toList(),
-      'feedback_hu': instance.feedbackHu,
+      'feedback': instance.feedback,
     };

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/answer_log.dart';
 import '../data/grammar_repository.dart';
 import '../data/settings_repository.dart';
+import '../l10n/tr.dart';
+import '../models/answer.dart';
 import '../models/grammar_lesson.dart';
 import '../models/vocab_word.dart';
+import '../services/weak_spots.dart';
 import 'grammar_lesson_screen.dart';
 import '../widgets/app_shell.dart';
 
@@ -27,8 +31,13 @@ class _GrammarListScreenState extends State<GrammarListScreen> {
   @override
   Widget build(BuildContext context) {
     final settings = context.read<SettingsRepository>();
+    final weak = {
+      for (final s in findWeakSpots(
+          context.watch<AnswerLog>().answers, DateTime.now()))
+        s.topic,
+    };
     return AppShell(
-      title: 'Grammar',
+      title: tr('Grammar'),
       child: FutureBuilder<List<GrammarLessonMeta>>(
         future: _index,
         builder: (context, snap) {
@@ -39,7 +48,7 @@ class _GrammarListScreenState extends State<GrammarListScreen> {
           return ListView(
             children: [
               for (final level in CefrLevel.values)
-                ..._levelSection(context, settings, level,
+                ..._levelSection(context, settings, weak, level,
                     lessons.where((l) => l.level == level).toList()),
             ],
           );
@@ -49,7 +58,7 @@ class _GrammarListScreenState extends State<GrammarListScreen> {
   }
 
   List<Widget> _levelSection(BuildContext context, SettingsRepository settings,
-      CefrLevel level, List<GrammarLessonMeta> lessons) {
+      Set<String> weak, CefrLevel level, List<GrammarLessonMeta> lessons) {
     if (lessons.isEmpty) return const [];
     return [
       Padding(
@@ -57,19 +66,25 @@ class _GrammarListScreenState extends State<GrammarListScreen> {
         child: Text(level.label,
             style: Theme.of(context)
                 .textTheme
-                .titleSmall
+                .titleLarge
                 ?.copyWith(color: Theme.of(context).colorScheme.primary)),
       ),
       for (final l in lessons)
         FutureBuilder<bool>(
           future: settings.isGrammarDone(l.id),
           builder: (context, s) => ListTile(
-            leading: Icon(s.data == true
-                ? Icons.check_circle
-                : Icons.circle_outlined),
-            title: Text(l.titleHu),
-            subtitle: Text(l.subtitleHu),
-            trailing: const Icon(Icons.chevron_right),
+            leading: Icon(
+                s.data == true ? Icons.check_circle : Icons.circle_outlined,
+                size: 28),
+            title: Text(l.title,
+                style: Theme.of(context).textTheme.titleMedium),
+            subtitle: Text(l.subtitle),
+            trailing: weak.contains(grammarTopic(l.id))
+                ? Text(tr('Needs work'),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                        fontWeight: FontWeight.w700))
+                : null,
             onTap: () async {
               await Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => GrammarLessonScreen(meta: l)));

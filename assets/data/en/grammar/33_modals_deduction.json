@@ -1,0 +1,538 @@
+{
+  "id": "modals_deduction",
+  "title": "Következtető és kötelező módbeli igék",
+  "subtitle": "must be / might / can't be – biztos, talán, kizárt",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Következtetés: must / might / can't",
+      "body": "'must' = biztos (logikus következtetés), 'might/may/could' = talán, 'can't' = kizárt. Utánuk alapalak.",
+      "examples": [
+        {
+          "target": "He must be tired.",
+          "known": "Biztosan fáradt."
+        },
+        {
+          "target": "She can't be at home.",
+          "known": "Nem lehet otthon."
+        }
+      ]
+    },
+    {
+      "heading": "Kötelezettség: must vs have to, mustn't",
+      "body": "'must' belső/erős kötelezettség, 'have to' külső szabály. 'mustn't' = tilos; 'don't have to' = nem kötelező (más jelentés!).",
+      "examples": [
+        {
+          "target": "You mustn't park here.",
+          "known": "Itt tilos parkolni."
+        },
+        {
+          "target": "You don't have to come.",
+          "known": "Nem kötelező jönnöd."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "The lights are off; they ___ be out.",
+      "options": [
+        "must",
+        "can't",
+        "should"
+      ],
+      "correct_index": 0,
+      "explanation": "Logikus következtetés: 'must be'."
+    },
+    {
+      "prompt": "She ___ be at work; it's Sunday.",
+      "options": [
+        "must",
+        "can't",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Kizárt lehetőség: 'can't be'."
+    },
+    {
+      "prompt": "You ___ park here; it's forbidden.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "might not"
+      ],
+      "correct_index": 0,
+      "explanation": "Tiltás: 'mustn't'."
+    },
+    {
+      "prompt": "He ___ know the answer; he studied all night.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Logikus következtetés: biztos, hogy tudja az választ."
+    },
+    {
+      "prompt": "She ___ be sleeping; I heard noise from her room.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Kizárt, hogy alszik, mert zajt hallottunk."
+    },
+    {
+      "prompt": "They ___ arrive late; there's traffic on the highway.",
+      "options": [
+        "might",
+        "must",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetséges, de nem biztos; talán későn érkeznek."
+    },
+    {
+      "prompt": "You ___ wash your hands before eating; it's a rule.",
+      "options": [
+        "have to",
+        "must",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Külső szabály, ezért 'have to'."
+    },
+    {
+      "prompt": "I ___ finish this report today; my boss demanded it.",
+      "options": [
+        "must",
+        "may",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Erős, külső kötelezettség."
+    },
+    {
+      "prompt": "That ___ be Sarah; she's in London this week.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetetlen, hogy Sarah legyen, mert Londonban van."
+    },
+    {
+      "prompt": "Children ___ wear a helmet when cycling; it's the law.",
+      "options": [
+        "must",
+        "may",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Törvényi kötelezettség, külső szabály."
+    },
+    {
+      "prompt": "He ___ be tired; he only slept two hours.",
+      "options": [
+        "must",
+        "can't",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Logikus következtetés: biztosan fáradt."
+    },
+    {
+      "prompt": "You ___ attend the meeting; it's optional.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "must"
+      ],
+      "correct_index": 0,
+      "explanation": "Nem kötelező, ezért 'don't have to'."
+    },
+    {
+      "prompt": "This coffee ___ be cold; I made it an hour ago.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Logikus: biztos, hogy hideg."
+    },
+    {
+      "prompt": "Students ___ submit homework by Friday.",
+      "options": [
+        "must",
+        "might",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Erős kötelezettség a tanár részéről."
+    },
+    {
+      "prompt": "She ___ have left already; her car is gone.",
+      "options": [
+        "must",
+        "can't",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Biztos következtetés: elhagyta az autó hiánya miatt."
+    },
+    {
+      "prompt": "You ___ smoke in the office; it's forbidden.",
+      "options": [
+        "mustn't",
+        "must",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tilos, ezért 'mustn't'."
+    },
+    {
+      "prompt": "That noise ___ be a burglar; it's probably just wind.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Kizárt, hogy betörő; valószínűleg szél."
+    },
+    {
+      "prompt": "I ___ go to the doctor tomorrow; it's important for my health.",
+      "options": [
+        "must",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Erős belső kötelezettség."
+    },
+    {
+      "prompt": "They ___ understand English; they lived there for years.",
+      "options": [
+        "must",
+        "can't",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Logikus: biztosan értenek angolt."
+    },
+    {
+      "prompt": "You ___ eat all your food; you can leave some if full.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "must"
+      ],
+      "correct_index": 0,
+      "explanation": "Nem kötelező, ezért 'don't have to'."
+    },
+    {
+      "prompt": "He ___ be at home; no one answered the door.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Kizárt, hogy otthon van."
+    },
+    {
+      "prompt": "Employees ___ clock in when arriving at work.",
+      "options": [
+        "have to",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Munkahely szabálya, külső kötelezettség."
+    },
+    {
+      "prompt": "That ___ be the manager; he doesn't look familiar.",
+      "options": [
+        "might",
+        "must",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetséges, de nem biztos."
+    },
+    {
+      "prompt": "We ___ wear formal clothes to the conference; it's dress code.",
+      "options": [
+        "must",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Kötelező előírás."
+    },
+    {
+      "prompt": "She ___ have forgotten about the appointment; she never forgets.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetetlen, hogy elfelejtett; soha nem felejt."
+    },
+    {
+      "prompt": "I ___ leave work early today; my boss allowed it.",
+      "options": [
+        "can",
+        "must",
+        "mustn't"
+      ],
+      "correct_index": 0,
+      "explanation": "Engedélyt kaptam, ezért lehet."
+    },
+    {
+      "prompt": "This answer ___ be correct; it matches the solution.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Biztos következtetés."
+    },
+    {
+      "prompt": "You ___ tell anyone about the surprise party.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "must"
+      ],
+      "correct_index": 0,
+      "explanation": "Tilos, ezért 'mustn't'."
+    },
+    {
+      "prompt": "He ___ be sick; he's sneezing constantly.",
+      "options": [
+        "might",
+        "must",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Valószínűleg beteg, de nem biztos."
+    },
+    {
+      "prompt": "Drivers ___ stop at red lights; it's mandatory.",
+      "options": [
+        "have to",
+        "might",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Közlekedési szabály, külső kötelezettség."
+    },
+    {
+      "prompt": "That ___ be true; I don't believe it.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Kizárt, hogy igaz."
+    },
+    {
+      "prompt": "I ___ stay late today; the project isn't urgent.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "must"
+      ],
+      "correct_index": 0,
+      "explanation": "Nem kötelező maradni."
+    },
+    {
+      "prompt": "She ___ be a doctor; she has a stethoscope.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Logikus következtetés."
+    },
+    {
+      "prompt": "You ___ lie to the police; it's illegal.",
+      "options": [
+        "mustn't",
+        "must",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tilos hazudni; 'mustn't'."
+    },
+    {
+      "prompt": "He ___ pass the exam; he studied very hard.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Valószínűleg átmegy, de nem biztos."
+    },
+    {
+      "prompt": "Athletes ___ follow the training plan their coach gives them.",
+      "options": [
+        "must",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Erős kötelezettség az edzőtől."
+    },
+    {
+      "prompt": "That painting ___ be an original; it looks like a copy.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetetlen, hogy eredeti."
+    },
+    {
+      "prompt": "We ___ pay taxes; it's the law in every country.",
+      "options": [
+        "have to",
+        "might",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Törvényi kötelezettség."
+    },
+    {
+      "prompt": "She ___ be angry with me; I forgot her birthday.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Valószínűleg haragszik, de nem biztos."
+    },
+    {
+      "prompt": "You ___ bring your passport to the airport.",
+      "options": [
+        "must",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Szükséges okmány, kötelező."
+    },
+    {
+      "prompt": "He ___ have seen the film; he was out of town.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetetlen, hogy látta; kívül volt a városon."
+    },
+    {
+      "prompt": "Patients ___ follow their doctor's instructions.",
+      "options": [
+        "must",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Erős kötelezettség az orvos végzése miatt."
+    },
+    {
+      "prompt": "That voice ___ be John's; it sounds different.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Nem lehet John hangja."
+    },
+    {
+      "prompt": "You ___ submit your application by Friday; after that it's too late.",
+      "options": [
+        "must",
+        "can",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Határidő miatt erős kötelezettség."
+    },
+    {
+      "prompt": "She ___ attend every class; some absence is allowed.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "must"
+      ],
+      "correct_index": 0,
+      "explanation": "Nem kötelező minden órára járni."
+    },
+    {
+      "prompt": "That ___ be the solution; it works perfectly.",
+      "options": [
+        "must",
+        "might",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Biztos logikus következtetés."
+    },
+    {
+      "prompt": "We ___ wait for him; he said he would be late.",
+      "options": [
+        "might",
+        "must",
+        "can't"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetséges, hogy késni fog."
+    },
+    {
+      "prompt": "Children ___ play in the street without supervision.",
+      "options": [
+        "mustn't",
+        "must",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tilos, biztonsági okokból."
+    },
+    {
+      "prompt": "He ___ be unemployed; he works at the bank.",
+      "options": [
+        "can't",
+        "must",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Lehetetlen; dolgozik a banknál."
+    },
+    {
+      "prompt": "You ___ eat peanuts if you're allergic; it's dangerous.",
+      "options": [
+        "must",
+        "mustn't",
+        "don't have to"
+      ],
+      "correct_index": 1,
+      "explanation": "'Mustn't' kifejezi, hogy valami tilos vagy veszélyes."
+    }
+  ]
+}

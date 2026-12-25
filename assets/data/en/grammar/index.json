@@ -1,0 +1,247 @@
+[
+  {
+    "id": "articles",
+    "file": "01_articles.json",
+    "title": "Névelők: a / an / the",
+    "subtitle": "Mikor melyiket használjuk?",
+    "level": "a1"
+  },
+  {
+    "id": "to_be",
+    "file": "02_to_be.json",
+    "title": "A „to be” ige (vagyok, vagy, van…)",
+    "subtitle": "am / is / are",
+    "level": "a1"
+  },
+  {
+    "id": "pronouns",
+    "file": "03_pronouns.json",
+    "title": "Személyes névmások: he / she / it",
+    "subtitle": "A magyar „ő” háromféle angolul",
+    "level": "a1"
+  },
+  {
+    "id": "there_is_are",
+    "file": "04_there_is_are.json",
+    "title": "There is / there are",
+    "subtitle": "Létezés kifejezése",
+    "level": "a1"
+  },
+  {
+    "id": "word_order",
+    "file": "05_word_order.json",
+    "title": "Szórend: alany–állítmány–tárgy",
+    "subtitle": "Az angol kötött szórendje",
+    "level": "a1"
+  },
+  {
+    "id": "present_simple_continuous",
+    "file": "06_present_simple_continuous.json",
+    "title": "Egyszerű vs. folyamatos jelen",
+    "subtitle": "I work vs. I am working",
+    "level": "a1"
+  },
+  {
+    "id": "questions",
+    "file": "07_questions.json",
+    "title": "Kérdések: do / does / did",
+    "subtitle": "Segédige a kérdésekhez",
+    "level": "a1"
+  },
+  {
+    "id": "demonstratives",
+    "file": "15_demonstratives.json",
+    "title": "Mutató névmások: this / that / these / those",
+    "subtitle": "Ez / az, ezek / azok",
+    "level": "a1"
+  },
+  {
+    "id": "possessives",
+    "file": "16_possessives.json",
+    "title": "Birtoklás: my / your és a birtokos 's",
+    "subtitle": "Kié? – birtokos névmások és a 's",
+    "level": "a1"
+  },
+  {
+    "id": "have_got",
+    "file": "17_have_got.json",
+    "title": "have got: birtoklás kifejezése",
+    "subtitle": "I've got – nekem van",
+    "level": "a1"
+  },
+  {
+    "id": "can_ability",
+    "file": "18_can_ability.json",
+    "title": "can: képesség és lehetőség",
+    "subtitle": "I can swim – tudok",
+    "level": "a1"
+  },
+  {
+    "id": "imperatives",
+    "file": "19_imperatives.json",
+    "title": "Felszólító mód: az imperatívusz",
+    "subtitle": "Open the door! – utasítások",
+    "level": "a1"
+  },
+  {
+    "id": "object_pronouns",
+    "file": "20_object_pronouns.json",
+    "title": "Tárgyesetű névmások: me / him / them",
+    "subtitle": "Engem, őt, őket",
+    "level": "a1"
+  },
+  {
+    "id": "adjectives",
+    "file": "21_adjectives.json",
+    "title": "Melléknevek: helyük és használatuk",
+    "subtitle": "a big red car – jelzők a mondatban",
+    "level": "a1"
+  },
+  {
+    "id": "prepositions",
+    "file": "08_prepositions.json",
+    "title": "Elöljárók: in / on / at",
+    "subtitle": "Hely és idő",
+    "level": "a2"
+  },
+  {
+    "id": "past_simple",
+    "file": "09_past_simple.json",
+    "title": "Egyszerű múlt idő",
+    "subtitle": "Past simple: -ed és rendhagyó igék",
+    "level": "a2"
+  },
+  {
+    "id": "present_perfect",
+    "file": "10_present_perfect.json",
+    "title": "Present perfect vs. past simple",
+    "subtitle": "have done vs. did",
+    "level": "a2"
+  },
+  {
+    "id": "countable_uncountable",
+    "file": "11_countable_uncountable.json",
+    "title": "Megszámlálható és nem: some / any / much / many",
+    "subtitle": "Mennyiségek",
+    "level": "a2"
+  },
+  {
+    "id": "comparatives",
+    "file": "12_comparatives.json",
+    "title": "Fokozás: comparative és superlative",
+    "subtitle": "bigger, the biggest",
+    "level": "a2"
+  },
+  {
+    "id": "past_continuous",
+    "file": "22_past_continuous.json",
+    "title": "Folyamatos múlt: past continuous",
+    "subtitle": "I was working – éppen csináltam",
+    "level": "a2"
+  },
+  {
+    "id": "have_to_should",
+    "file": "23_have_to_should.json",
+    "title": "Kötelezettség és tanács: have to / should",
+    "subtitle": "Kell / kellene",
+    "level": "a2"
+  },
+  {
+    "id": "adverbs",
+    "file": "24_adverbs.json",
+    "title": "Határozók: gyakoriság és mód",
+    "subtitle": "always, quickly – hogyan és milyen gyakran",
+    "level": "a2"
+  },
+  {
+    "id": "gerund_infinitive_intro",
+    "file": "25_gerund_infinitive_intro.json",
+    "title": "Ige + -ing vagy ige + to",
+    "subtitle": "like doing vs. want to do",
+    "level": "a2"
+  },
+  {
+    "id": "future",
+    "file": "13_future.json",
+    "title": "Jövő idő: will vs. going to",
+    "subtitle": "Melyiket mikor?",
+    "level": "b1"
+  },
+  {
+    "id": "modals_conditional",
+    "file": "14_modals_conditional.json",
+    "title": "Módbeli segédigék és az első feltételes",
+    "subtitle": "can / must / should + first conditional",
+    "level": "b1"
+  },
+  {
+    "id": "present_perfect_continuous",
+    "file": "26_present_perfect_continuous.json",
+    "title": "Present perfect continuous",
+    "subtitle": "I have been working – folyamat a jelenig",
+    "level": "b1"
+  },
+  {
+    "id": "past_perfect",
+    "file": "27_past_perfect.json",
+    "title": "Régmúlt: past perfect és elbeszélő idők",
+    "subtitle": "had done – a múlt előtti múlt",
+    "level": "b1"
+  },
+  {
+    "id": "used_to",
+    "file": "28_used_to.json",
+    "title": "used to: múltbeli szokások",
+    "subtitle": "I used to smoke – régen szoktam",
+    "level": "b1"
+  },
+  {
+    "id": "passive",
+    "file": "29_passive.json",
+    "title": "Szenvedő szerkezet: passive voice",
+    "subtitle": "The house was built – szenvedő mondat",
+    "level": "b1"
+  },
+  {
+    "id": "relative_clauses",
+    "file": "30_relative_clauses.json",
+    "title": "Vonatkozó mellékmondatok: who / which / that",
+    "subtitle": "The man who lives here – aki, ami, amely",
+    "level": "b1"
+  },
+  {
+    "id": "reported_speech",
+    "file": "31_reported_speech.json",
+    "title": "Függő beszéd: reported speech",
+    "subtitle": "She said she was tired – idézés",
+    "level": "b1"
+  },
+  {
+    "id": "conditionals_2",
+    "file": "32_conditionals_2.json",
+    "title": "Feltételes mondatok: zero és second conditional",
+    "subtitle": "If I had money, I would… – valótlan feltétel",
+    "level": "b1"
+  },
+  {
+    "id": "modals_deduction",
+    "file": "33_modals_deduction.json",
+    "title": "Következtető és kötelező módbeli igék",
+    "subtitle": "must be / might / can't be – biztos, talán, kizárt",
+    "level": "b1"
+  },
+  {
+    "id": "gerund_infinitive",
+    "file": "34_gerund_infinitive.json",
+    "title": "Gerund és infinitív: igevonzatok",
+    "subtitle": "stop doing vs stop to do – jelentésváltás",
+    "level": "b1"
+  },
+  {
+    "id": "question_tags",
+    "file": "35_question_tags.json",
+    "title": "Ugató kérdések: question tags",
+    "subtitle": "…isn't it? – ugye?",
+    "level": "b1"
+  }
+]

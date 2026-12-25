@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:learn_app/models/role_play.dart';
+import 'package:learn_app/models/vocab_word.dart';
 import 'package:learn_app/services/ai_service.dart';
 
 void main() {
@@ -31,7 +33,7 @@ void main() {
           'is_correct': true,
           'corrected': 'I have a dog.',
           'errors': [],
-          'explanation_hu': 'Helyes mondat.',
+          'explanation': 'Helyes mondat.',
         }),
         200,
       );
@@ -58,7 +60,7 @@ void main() {
                 'finish_reason': 'stop',
                 'message': {
                   'content':
-                      '```json\n{"score":50,"is_correct":false,"corrected":"x","errors":[],"explanation_hu":"y"}\n```'
+                      '```json\n{"score":50,"is_correct":false,"corrected":"x","errors":[],"explanation":"y"}\n```'
                 }
               }
             ]
@@ -142,7 +144,7 @@ void main() {
           'is_correct': true,
           'corrected': 'ok',
           'errors': [],
-          'explanation_hu': 'jó',
+          'explanation': 'jó',
         }),
         200,
       );
@@ -168,5 +170,70 @@ void main() {
       throwsA(isA<AiException>()
           .having((e) => e.message, 'msg', contains('too long'))),
     );
+  });
+
+  group('role-play', () {
+    VocabWord word(int id, String en, String hu) =>
+        VocabWord(id: id, target: en, known: [hu], level: CefrLevel.a1);
+    final go = word(1, 'go', 'menni');
+    final rent = word(2, 'rent', 'bérelni');
+
+    Map<String, dynamic> turn(String word, String answer) => {
+          'word': word,
+          'question': 'Well?',
+          'answer': answer,
+          'meaning': 'Igen.',
+          'wrong': ['rents', 'the', 'a', 'on', 'at', 'in'],
+        };
+
+    test('cuts answers into tiles and announces only words they use',
+        () async {
+      final play = await service(MockClient((_) async => http.Response(
+          evalBody({
+            'title': 'New flat',
+            'turns': [
+              turn('rent', 'Yes, I rented a flat.'),
+              turn('go', 'That is good.'), // "good" is not "go"
+              turn('', ''), // nothing to build
+            ],
+          }),
+          200))).rolePlay(level: 'a1', missed: [go, rent]);
+
+      expect(play.title, 'New flat');
+      expect(play.turns, hasLength(2));
+      expect(play.turns[0].answer, ['Yes', 'I', 'rented', 'a', 'flat']);
+      // Never a wrong tile that is in the answer, and no more than four.
+      expect(play.turns[0].wrong, ['rents', 'the', 'on', 'at']);
+      expect(play.turns[0].word, rent);
+      expect(play.turns[1].word, isNull);
+    });
+
+    test('a ready-made scene keeps its own title', () async {
+      late http.Request seen;
+      final play = await service(MockClient((req) async {
+        seen = req;
+        return http.Response(
+            evalBody({
+              'title': 'x',
+              'turns': [turn('', 'A table, please.')],
+            }),
+            200);
+      })).rolePlay(level: 'a2', scene: RolePlayScene.restaurant);
+
+      expect(play.title, 'Restaurant');
+      final prompt = (jsonDecode(seen.body) as Map)['messages'][0]['content'];
+      expect(prompt, allOf(contains('A2'), contains('waiter')));
+    });
+
+    test('a scene that uses none of the missed words is refused', () async {
+      final ai = service(MockClient((_) async => http.Response(
+          evalBody({
+            'title': 'x',
+            'turns': [turn('', 'A table, please.')],
+          }),
+          200)));
+      expect(() => ai.rolePlay(level: 'a1', missed: [go]),
+          throwsA(isA<AiException>()));
+    });
   });
 }

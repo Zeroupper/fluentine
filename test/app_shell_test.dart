@@ -19,9 +19,8 @@ void main() {
 
   const word = VocabWord(
     id: 1,
-    en: 'dog',
-    enAccepted: [],
-    hu: ['kutya'],
+    target: 'dog',
+    known: ['kutya'],
     level: CefrLevel.a1,
     pos: 'noun',
   );
@@ -43,7 +42,7 @@ void main() {
       final settings = SettingsRepository(db);
       if (withReview) {
         await srs.save(
-          ReviewState(wordId: 1, direction: Direction.enToHu),
+          ReviewState(wordId: 1, direction: Direction.toKnown),
           quality: 5,
         );
         await settings.markSessionDone(); // only finished sessions streak

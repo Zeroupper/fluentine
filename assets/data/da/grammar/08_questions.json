@@ -1,0 +1,226 @@
+{
+  "id": "questions",
+  "title": "Bor du her?",
+  "subtitle": "Asking questions",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Yes or no",
+      "body": "Put the verb first. There is no \"do\" or \"does\".",
+      "examples": [
+        {
+          "target": "Bor du her?",
+          "known": "Do you live here?"
+        },
+        {
+          "target": "Er hun hjemme?",
+          "known": "Is she at home?"
+        },
+        {
+          "target": "Har I tid?",
+          "known": "Do you have time?"
+        }
+      ]
+    },
+    {
+      "heading": "Question words",
+      "body": "The question word comes first and the verb second. hvad (what), hvem (who), hvor (where), hvornår (when), hvorfor (why), hvordan (how).",
+      "examples": [
+        {
+          "target": "Hvor bor du?",
+          "known": "Where do you live?"
+        },
+        {
+          "target": "Hvornår kommer toget?",
+          "known": "When does the train come?"
+        }
+      ]
+    },
+    {
+      "heading": "How much, how many",
+      "body": "\"Hvor\" plus a word is \"how\": hvor meget, hvor mange, hvor gammel.",
+      "examples": [
+        {
+          "target": "Hvor gammel er du?",
+          "known": "How old are you?"
+        },
+        {
+          "target": "Hvor meget koster det?",
+          "known": "How much does it cost?"
+        }
+      ]
+    },
+    {
+      "heading": "Jo instead of ja",
+      "body": "Answer a question that has \"ikke\" in it with \"jo\" when you mean yes.",
+      "examples": [
+        {
+          "target": "Kommer du ikke? – Jo!",
+          "known": "Aren't you coming? – Yes, I am!"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ dansk?",
+      "options": [
+        "Taler du",
+        "Gør du tale",
+        "Du taler"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb comes first, without \"do\"."
+    },
+    {
+      "prompt": "___ hjemme?",
+      "options": [
+        "Er hun",
+        "Hun er",
+        "Gør hun være"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb comes first."
+    },
+    {
+      "prompt": "___ bor du?",
+      "options": [
+        "Hvem",
+        "Hvad",
+        "Hvor"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Where\" is \"hvor\"."
+    },
+    {
+      "prompt": "___ hedder du?",
+      "options": [
+        "Hvem",
+        "Hvor",
+        "Hvad"
+      ],
+      "correct_index": 2,
+      "explanation": "In Danish you ask \"what\" are you called."
+    },
+    {
+      "prompt": "___ er det? – Det er min bror.",
+      "options": [
+        "Hvem",
+        "Hvor",
+        "Hvad"
+      ],
+      "correct_index": 0,
+      "explanation": "Ask for a person with \"hvem\"."
+    },
+    {
+      "prompt": "___ kommer bussen? – Klokken ni.",
+      "options": [
+        "Hvorfor",
+        "Hvornår",
+        "Hvor"
+      ],
+      "correct_index": 1,
+      "explanation": "Ask for a time with \"hvornår\"."
+    },
+    {
+      "prompt": "___ græder barnet? – Fordi det er træt.",
+      "options": [
+        "Hvornår",
+        "Hvordan",
+        "Hvorfor"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Why\" is \"hvorfor\"."
+    },
+    {
+      "prompt": "___ går det? – Det går godt.",
+      "options": [
+        "Hvem",
+        "Hvad",
+        "Hvordan"
+      ],
+      "correct_index": 2,
+      "explanation": "\"How is it going?\" is \"hvordan går det?\"."
+    },
+    {
+      "prompt": "Hvor ___?",
+      "options": [
+        "gør du arbejde",
+        "du arbejder",
+        "arbejder du"
+      ],
+      "correct_index": 2,
+      "explanation": "After the question word comes the verb."
+    },
+    {
+      "prompt": "___ koster bogen?",
+      "options": [
+        "Hvordan",
+        "Hvor meget",
+        "Hvor mange"
+      ],
+      "correct_index": 1,
+      "explanation": "A price is \"hvor meget\"."
+    },
+    {
+      "prompt": "___ børn har de?",
+      "options": [
+        "Hvor meget",
+        "Hvad",
+        "Hvor mange"
+      ],
+      "correct_index": 2,
+      "explanation": "Things you can count take \"hvor mange\"."
+    },
+    {
+      "prompt": "___ er du? – Jeg er 30.",
+      "options": [
+        "Hvordan gammel",
+        "Hvor gammel",
+        "Hvad gammel"
+      ],
+      "correct_index": 1,
+      "explanation": "\"How old\" is \"hvor gammel\"."
+    },
+    {
+      "prompt": "Kan du ikke lide kaffe? – ___, meget!",
+      "options": [
+        "Jo",
+        "Nej",
+        "Ja"
+      ],
+      "correct_index": 0,
+      "explanation": "Yes to a question with \"ikke\" is \"jo\"."
+    },
+    {
+      "prompt": "Er du træt? – ___, meget.",
+      "options": [
+        "Ja",
+        "Ikke",
+        "Jo"
+      ],
+      "correct_index": 0,
+      "explanation": "An ordinary yes is \"ja\"."
+    },
+    {
+      "prompt": "\"Do you have a car?\" is ___.",
+      "options": [
+        "Gør du have en bil?",
+        "Du har en bil gør?",
+        "Har du en bil?"
+      ],
+      "correct_index": 2,
+      "explanation": "The verb comes first, without \"do\"."
+    },
+    {
+      "prompt": "\"What are you doing?\" is ___.",
+      "options": [
+        "Hvad du laver?",
+        "Hvad laver du?",
+        "Hvad er du laver?"
+      ],
+      "correct_index": 1,
+      "explanation": "One verb, right after the question word."
+    }
+  ]
+}

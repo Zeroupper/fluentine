@@ -1,0 +1,296 @@
+## relative | Som, der, hvor | Who, which, where
+# Som and der
+"Som" is who, which and that, for people and things.
+- Manden, som bor her, er læge. = The man who lives here is a doctor.
+- Bogen, som jeg læser, er god. = The book that I am reading is good.
+"Der" can take its place only when nothing else is the subject.
+- Manden, der bor her, er læge. = The man who lives here is a doctor.
+# When you can leave it out
+As in English, when another subject follows.
+- Bogen, jeg læser, er god. = The book I am reading is good.
+# Whose, where
+"Hvis" is whose, "hvor" is where.
+- En kvinde, hvis mand er syg = A woman whose husband is ill
+- Byen, hvor jeg er født = The town where I was born
+# Small words go last
+- Stolen, som jeg sidder på = The chair that I am sitting on
+? Kvinden, ___ bor ved siden af, er sød. | der | hvem | hvad | She is the subject: der or som.
+? Filmen, ___ vi så i går, var kedelig. | som | der | hvem | "Vi" is the subject, so "der" is not possible.
+? Huset, ___ jeg bor, er gammelt. | hvor | der | som | "Where" is "hvor".
+? En mand, ___ søn er syg, ringede. | hvis | hvem | som | "Whose" is "hvis".
+? Bogen, jeg ___, er spændende. | læser | som læser | der læser | With "jeg" as subject, "som" can be left out.
+? Det er den ven, ___ jeg rejste med. | som | der | hvis | "Jeg" is the subject: som, or nothing.
+? Stolen, som jeg sidder ___, er hård. | på | i den | på den | The small word goes last, without "den".
+? Børn, ___ ikke sover nok, bliver trætte. | der | hvem | hvor | They are the subject: der or som.
+? Der er mange, ___ ikke ved det. | som | hvem | hvad | "Who" inside a sentence is "som" or "der".
+? Hotellet, ___ vi boede, lå ved stranden. | hvor | som | der | The place: hvor.
+? Hun er en kvinde, ___ mening er vigtig. | hvis | som | der | "Whose" is "hvis".
+? "The man I met" is ___. | Manden, jeg mødte | Manden, der jeg mødte | Manden, hvem jeg mødte | "Som" can be left out, "der" does not fit.
+? Den bus, ___ kører til Aarhus, er forsinket. | der | hvem | hvor | The bus is the subject: der or som.
+? Alt, ___ han siger, er sandt. | hvad | hvem | der | After "alt" you use "hvad" or "som".
+? Det er en by, som jeg ofte tænker ___. | på | om | på den | "Tænke på", with "på" last.
+? Den pige, ___ hund blev væk, græder. | hvis | hvem | som | "Whose" is "hvis".
+
+## passive | Bliver bygget, sælges | The passive
+# Blive plus the verb
+For something that happens to somebody or something.
+- Huset bliver bygget nu. = The house is being built now.
+- Han blev fyret. = He was sacked.
+- Bilen er blevet stjålet. = The car has been stolen.
+# The -s form
+Add -s to the plain verb. You meet it on signs, in rules and after the helper verbs.
+- Cykler sælges. = Bikes for sale.
+- Døren skal lukkes. = The door must be closed.
+- Rygning tillades ikke. = Smoking is not allowed.
+# By is af
+- Bogen er skrevet af en læge. = The book is written by a doctor.
+# Er or bliver?
+"Er" tells the state, "bliver" what is going on.
+- Butikken er lukket. = The shop is closed.
+- Butikken bliver lukket. = The shop is being closed.
+? Huset ___ bygget i 1950. | blev | var | havde | What happened: blev.
+? Bogen er skrevet ___ en ung forfatter. | af | ved | fra | "By" is "af".
+? Døren skal ___. | lukkes | lukker | lukkets | After "skal" use the -s form.
+? Bilen er ___ stjålet. | blevet | været | blive | "Has been stolen" is "er blevet stjålet".
+? Lejlighed ___. (sign: for rent) | udlejes | udlejer | udlejede | Signs use the -s form.
+? Han ___ fyret i går. | blev | bliver | er | What happened yesterday: blev.
+? Maden ___ lavet lige nu. | bliver | er | har | It is going on: bliver.
+? Butikken ___ lukket om søndagen. (state) | er | blev | har | A state: er.
+? Opgaven kan ___ på en time. | løses | løser | løste | After "kan" use the -s form.
+? Kagen blev ___ af min mor. | bagt | bagte | bages | After "blev" comes the form in -t: bagt.
+? Der ___ ikke ryges her. | må | er | har | "Must not be smoked" is "må ikke ryges".
+? "The letter was sent yesterday" is ___. | Brevet blev sendt i går | Brevet var sender i går | Brevet sendte i går | Blev + sendt.
+? Osten skal ___ i køleskabet. | opbevares | opbevarer | opbevaret | After "skal" use the -s form.
+? De er ___ inviteret til festen. | blevet | været blevet | blive | "Have been invited": er blevet inviteret.
+? Dansk ___ i Danmark. | tales | taler | tale | A general truth: the -s form.
+? Tyven blev ___ af politiet. | fanget | fange | fangede | After "blev" comes the form in -et.
+
+## conditional | Hvis jeg havde tid | If and would
+# Real
+With the present in both parts it can really happen.
+- Hvis det regner, bliver vi hjemme. = If it rains, we stay at home.
+# Imagined
+Use the past after "hvis" and "ville" in the other part.
+- Hvis jeg havde tid, ville jeg hjælpe dig. = If I had time, I would help you.
+- Hvis jeg var dig, ville jeg sige nej. = If I were you, I would say no.
+# Too late
+"Havde" plus the verb, and "ville have" in the other part.
+- Hvis du havde ringet, ville jeg have hjulpet dig. = If you had called, I would have helped you.
+# Without hvis
+The verb can come first instead.
+- Havde jeg tid, ville jeg komme. = Had I time, I would come.
+? Hvis jeg ___ rig, ville jeg rejse. | var | er | ville være | Imagined: the past after "hvis".
+? Hvis jeg havde tid, ___ jeg læse mere. | ville | vil | havde | Imagined: "ville" in the other part.
+? Hvis det regner, ___ vi inde. | bliver | blev | ville | It can really happen: the present.
+? Hvis du havde spurgt, ville jeg ___ ja. | have sagt | sagde | har sagt | Too late: ville have + sagt.
+? Hvis jeg ___ dig, ville jeg vente. | var | er | bliver | "If I were you" is "hvis jeg var dig".
+? Hvad ville du ___, hvis du vandt en million? | gøre | gør | gjorde | After "ville" comes the plain verb.
+? ___ jeg vidst det, ville jeg være kommet. | Havde | Hvis | Har | Without "hvis" the verb comes first: havde jeg.
+? Hvis hun ___ hårdere, ville hun bestå. | arbejdede | arbejder | ville arbejde | Imagined: the past after "hvis", never "ville".
+? Hvis vi ___ taget bussen, var vi kommet for sent. | havde | har | ville | Too late: havde taget.
+? Hvis du ___ nu, når du toget. | går | gik | ville gå | It can really happen: the present.
+? Jeg ville købe huset, hvis jeg ___ råd til det. | havde | har | ville have | Imagined: the past.
+? Hvis jeg ikke var syg, ___ på arbejde. | ville jeg tage | jeg ville tage | tager jeg | Verb right after the comma, and "ville".
+? "If I knew" is ___. | Hvis jeg vidste det | Hvis jeg ved det | Hvis jeg ville vide det | Imagined: the past of "vide".
+? Ville du hjælpe mig, hvis jeg ___? | bad dig | beder dig | ville bede dig | Imagined: the past of "bede" is "bad".
+? Hvis de var kommet, ville vi have ___ sammen. | spist | spiste | spise | After "ville have" comes "spist".
+? Det ville ___ dejligt. | være | er | var | After "ville" comes the plain verb.
+
+## past_perfect | Havde spist | Before the past
+# Havde or var
+What happened even earlier: "havde" plus the verb, or "var" with going and becoming.
+- Jeg havde spist, da han kom. = I had eaten when he came.
+- Toget var kørt. = The train had left.
+# Reported speech
+Tell what somebody said, and the verb moves one step back, as in English.
+- "Jeg er syg." – Hun sagde, at hun var syg. = She said that she was ill.
+- "Jeg har købt den." – Han sagde, at han havde købt den. = He said that he had bought it.
+# Reported questions
+Use "om" for whether. The word order is that of a plain sentence.
+- "Kommer du?" – Hun spurgte, om jeg kom. = She asked whether I was coming.
+- "Hvor bor du?" – Han spurgte, hvor jeg boede. = He asked where I lived.
+? Da vi kom, ___ filmen begyndt. | var | havde været | blev | "Begynde" is a change: var begyndt.
+? Jeg var træt, fordi jeg ___ sovet. | ikke havde | havde ikke | ikke var | Earlier: havde sovet, with "ikke" before the verb.
+? Toget ___ kørt, da vi nåede stationen. | var | havde | blev | It moved away: var kørt.
+? Hun sagde, at hun ___ træt. (was) | var | er | bliver | One step back: er becomes var.
+? Han spurgte, ___ jeg ville med. | om | hvis | at | "Whether" is "om", not "hvis".
+? Hun spurgte, hvor ___. | jeg boede | boede jeg | jeg bor ikke | Inside a sentence the person comes before the verb.
+? Han sagde, at han ___ bogen. (had read) | havde læst | har læst | var læst | One step back: har becomes havde.
+? Jeg ved ikke, ___ han kommer. | om | hvis | når om | "Whether" is "om".
+? Efter at vi ___ spist, gik vi en tur. | havde | var | har | Earlier than the walk: havde spist.
+? "I asked if she was ill" is ___. | Jeg spurgte, om hun var syg | Jeg spurgte, hvis hun var syg | Jeg spurgte, om var hun syg | "Om", then the person, then the verb.
+? Kan du sige mig, hvad klokken ___? | er | er den | den er | "What the time is": hvad klokken er.
+? De ___ rejst, da jeg ringede. | var | havde | blev | Leaving takes "var".
+? Hun fortalte, at hun ___ i Kina. (had been) | havde været | var været | har været | "Være" takes "havde".
+? Han ville vide, hvornår ___. | bussen kom | kom bussen | kommer bussen | Inside a sentence the person or thing comes before the verb.
+? Jeg havde aldrig ___ sne før. | set | så | ser | After "havde" comes "set".
+? Hun lovede, at hun ___ ringe. (would) | ville | vil | ville at | One step back: vil becomes ville.
+
+## infinitive | At or no at? | The plain verb
+# With at
+After most verbs and all small words the plain verb takes "at".
+- Jeg prøver at sove. = I am trying to sleep.
+- Han gik uden at sige farvel. = He left without saying goodbye.
+- Jeg glæder mig til at se dig. = I look forward to seeing you.
+# Without at
+After kan, skal, vil, må, bør, after se, høre and lade, and normally after tør and gider.
+- Jeg tør ikke springe. = I don't dare to jump.
+- Jeg hørte hende synge. = I heard her sing.
+- Lad mig hjælpe. = Let me help.
+# In order to
+"For at" tells why.
+- Jeg lærer dansk for at få et job. = I am learning Danish to get a job.
+# No -ing
+Where English says "swimming is fun", Danish uses "at".
+- At svømme er sundt. = Swimming is healthy.
+? Jeg prøver ___ lære dansk. | at | til | for | After "prøve" comes "at".
+? Du bør ___ til lægen. | gå | at gå | går | After "bør" there is no "at".
+? Han gik uden ___ farvel. | at sige | sige | sigende | After "uden" comes "at", not an -ing form.
+? Jeg er her ___ hjælpe dig. | for at | at | til | "In order to" is "for at".
+? Lad mig ___ det. | se | at se | ser | After "lade" there is no "at".
+? Jeg hørte dem ___. | grine | at grine | griner | After "høre" there is no "at".
+? ___ er sundt. (running) | At løbe | Løbende | Løber | "Running" as a thing is "at løbe".
+? Hun er god til ___. | at synge | synge | syngende | After "til" comes "at".
+? Jeg tør ikke ___ det. | sige | sagde | siger | After "tør" comes the plain verb, normally without "at".
+? Vi glæder os til ___ jer. | at møde | møde | mødende | "Look forward to meeting": til at møde.
+? Hun begyndte ___ græde. | at | for at | til | After "begynde" comes "at".
+? Det er svært ___ forstå. | at | for | til | After an adjective comes "at".
+? Han arbejder meget ___ tjene penge. | for at | at | til at | The purpose: for at.
+? Jeg gider ikke ___ i dag. | lave mad | lavede mad | laver mad | After "gider" comes the plain verb, normally without "at".
+? Tak, fordi du kom, i stedet for ___ blive hjemme. | at | til | og | After "i stedet for" comes "at".
+? Jeg så ham ___ over gaden. | løbe | at løbe | løb | After "se" there is no "at".
+
+## small_words | Jo, da, nok, vel, vist | The small words Danes love
+# What they do
+They do not change the facts, only the tone. They stand where "ikke" stands.
+# Jo
+"As we both know."
+- Du kender jo Peter. = You know Peter, of course.
+# Da
+"Surely, after all", often a mild protest.
+- Det er da ikke rigtigt! = But that isn't right!
+# Nok
+"Probably."
+- Han kommer nok senere. = He will probably come later.
+# Vel
+"I suppose." You hope the other one agrees.
+- Du er vel ikke syg? = You aren't ill, are you?
+# Vist
+"I think, but I am not sure."
+- Hun er vist på ferie. = She is on holiday, I think.
+# Ikke? and vel?
+At the end: "ikke" after a yes sentence, "vel" after a no sentence.
+- Du kommer, ikke? = You are coming, aren't you?
+- Du er ikke sur, vel? = You aren't angry, are you?
+? Han kommer ___ i morgen. (probably) | nok | jo | da | "Probably" is "nok".
+? Du ved ___, at jeg ikke spiser kød. (as you know) | jo | vist | nok | What both know: jo.
+? Hun er ___ flyttet, men jeg er ikke sikker. | vist | jo | da | You are not sure: vist.
+? Det kan du ___ ikke mene! (protest) | da | nok | vist | A mild protest: da.
+? Du er ikke vred, ___? | vel | ikke | jo | After a no sentence: vel.
+? Du kan lide kaffe, ___? | ikke | vel | da | After a yes sentence: ikke.
+? Du har ___ husket nøglen? (I hope) | vel | jo | ikke | Hoping for a yes: vel.
+? Vi er ___ gamle venner. (we both know) | jo | vel | vist | What both know: jo.
+? Det bliver ___ regnvejr, siger de. (I'm not sure) | vist | jo | da | You have only heard it: vist.
+? "He is probably asleep" is ___. | Han sover nok | Han nok sover | Nok sover han vel | "Nok" stands after the verb.
+? Kom ___ indenfor! (friendly) | da | jo | vist | "Do come in": kom da.
+? Jeg tror, at han ___ kommer. | nok | kommer nok | After "at" it stands before the verb, like "ikke".
+? I kommer ikke for sent, ___? | vel | ikke | nok | After a no sentence: vel.
+? De har ___ ikke tid. (I suppose) | vel | jo | gerne | "I suppose" is "vel".
+? Det er dejligt vejr, ___? | ikke | vel | jo | After a yes sentence: ikke.
+? Selvfølgelig kender jeg ham. Han er ___ min bror! | jo | nok | vist | A plain fact both know: jo.
+
+## connectors | Selvom, derfor, alligevel | Joining your thoughts
+# Two kinds
+"Fordi", "selvom", "mens", "hvis" start a side sentence, where "ikke" stands before the verb.
+- Vi gik en tur, selvom det regnede. = We went for a walk although it rained.
+# Derfor, alligevel, desuden
+They are part of the main sentence. Put them first, and the verb follows at once.
+- Det regnede. Derfor blev vi hjemme. = It rained. That is why we stayed at home.
+- Han var syg. Alligevel gik han på arbejde. = He was ill. Still he went to work.
+# In pairs
+både ... og (both ... and), enten ... eller (either ... or), hverken ... eller (neither ... nor), jo ... jo (the ... the).
+- Hun taler både dansk og tysk. = She speaks both Danish and German.
+- Jo mere jeg øver mig, jo bedre bliver jeg. = The more I practise, the better I get.
+? Det regnede. Derfor ___ hjemme. | blev vi | vi blev | bliver | After "derfor" the verb comes at once.
+? Vi gik ud, ___ det regnede. | selvom | derfor | alligevel | "Although" is "selvom".
+? Han var træt. ___ arbejdede han videre. | Alligevel | Selvom | Fordi | "Still, all the same" is "alligevel".
+? Hun taler både engelsk ___ fransk. | og | eller | samt | "Both ... and" is "både ... og".
+? Vi kan enten gå ___ tage bussen. | eller | og | end | "Either ... or" is "enten ... eller".
+? Jeg spiser hverken kød ___ fisk. | eller | og | ikke | "Neither ... nor" is "hverken ... eller".
+? Jo mere jeg læser, ___ mere forstår jeg. | jo | så | end | "The more ... the more" is "jo ... jo".
+? Hun lavede mad, ___ han dækkede bord. | mens | derfor | under | "While" is "mens".
+? Selvom han ___ rig, er han ulykkelig. | er | så er | være | A plain present in the side sentence.
+? Selvom jeg er træt, ___ ikke sove. | kan jeg | jeg kan | kan | After the side sentence the verb comes at once.
+? Lejligheden er lille. ___ er den dyr. (besides) | Desuden | Derfor | Selvom | "Besides" is "desuden".
+? Jeg tog en taxa, ___ jeg var forsinket. | fordi | derfor | alligevel | "Because" is "fordi".
+? Jeg var forsinket. ___ tog jeg en taxa. | Derfor | Fordi | Selvom | "That is why" is "derfor".
+? Vi venter, ___ regnen holder op. | indtil | til at | mens at | "Until" is "indtil".
+? Han elsker sommer. Jeg ___ elsker vinter. | derimod | desuden | derfor | "On the other hand" is "derimod".
+? Ring til mig, ___ du er hjemme. (as soon as) | så snart | så længe | selvom | "As soon as" is "så snart".
+
+## phrasal | Slå op, finde på | Verbs with a small word
+# The small word changes the meaning
+finde (find) – finde på (come up with) – finde ud af (find out). The small word is the stressed one.
+- Hun finder altid på noget. = She always comes up with something.
+- Jeg fandt ud af det i går. = I found out about it yesterday.
+# The thing goes in between
+A pronoun or a noun stands before the small word.
+- Tag jakken på! = Put your jacket on!
+- Han smed det ud. = He threw it out.
+# Useful ones
+give op (give up), holde op (stop), stå op (get up), dukke op (turn up), slå op (look up, break up), gå i stykker (break), tage af sted (set off).
+- Hold op! = Stop it!
+- Uret gik i stykker. = The watch broke.
+# Verbs that go with one small word
+tænke på (think of), vente på (wait for), lytte til (listen to), bede om (ask for), være bange for (be afraid of), være god til (be good at).
+- Jeg venter på bussen. = I am waiting for the bus.
+? Jeg venter ___ bussen. | på | for | til | "Wait for" is "vente på".
+? Hun lytter ___ musik. | til | på | for | "Listen to" is "lytte til".
+? Han bad ___ hjælp. | om | for | på | "Ask for" is "bede om".
+? Er du bange ___ hunde? | for | af | på | "Afraid of" is "bange for".
+? Hun er god ___ matematik. | til | på | i at | "Good at" is "god til".
+? Jeg tænker ___ dig. | på | af | til | "Think of" is "tænke på".
+? Giv ikke ___! | op | ud | af | "Give up" is "give op".
+? Jeg fandt ___ af det i går. | ud | på | op | "Find out" is "finde ud af".
+? Hvem fandt ___ den historie? | på | ud | op | "Make up" is "finde på".
+? Det er koldt. Tag ___! | jakken på | på jakken | af jakken | The noun goes before the small word.
+? Min telefon gik i ___. | stykker | stykke | stykket | "Break" is "gå i stykker".
+? Papiret er gammelt. Smid ___! | det ud | ud det | det op | The pronoun goes before the small word.
+? Hold ___ med at grine! | op | ud | på | "Stop doing" is "holde op med at".
+? Jeg slår ordet ___ i ordbogen. | op | ud | på | "Look up" is "slå op".
+? Vi tager af ___ klokken syv. | sted | stedet | vej | "Set off" is "tage af sted".
+? Hvornår står du ___ om morgenen? | op | ud | på | "Get up" is "stå op".
+? Hun er interesseret ___ kunst. | i | på | til | "Interested in" is "interesseret i".
+
+## emphasis | Det er ham, der ... | Putting weight on a word
+# It is him who ...
+Danes use "det er ..., der/som" far more than English does, to point at the important part.
+- Det er mig, der laver mad. = I am the one who cooks.
+- Det var i går, (at) det skete. = It was yesterday that it happened.
+# Moving a word to the front
+Anything can go first, even the object. The verb still comes second.
+- Fisk kan jeg ikke lide. = Fish I don't like.
+- Ham kender jeg ikke. = Him I don't know.
+# Det as a first word
+"Det" can stand for a whole thought.
+- Er hun syg? – Det tror jeg. = Is she ill? – I think so.
+- Kommer han? – Det håber jeg. = Is he coming? – I hope so.
+- Det ved jeg ikke. = I don't know.
+# Who did it? questions
+- Hvem er det, der ringer? = Who is it that is calling?
+? Det er min søster, ___ bor i Norge. | der | hvem | hvad | "Det er ..., der": she is the subject.
+? Fisk ___ ikke lide. | kan jeg | jeg kan | kan | The object is first, the verb still second.
+? Er han hjemme? – Det ___. | tror jeg | jeg tror | tror | "I think so" is "det tror jeg".
+? Kommer de? – Det ___. (I hope so) | håber jeg | jeg håber | håbe jeg | "Det" first, then the verb.
+? Ham ___ ikke. | kender jeg | jeg kender | kende jeg | The object is first, the verb still second.
+? Det er ___, der har taget den. (me) | mig | mit | min | After "det er" the usual form is "mig".
+? Den film ___ set. | har jeg | jeg har | jeg | The object is first, the verb still second.
+? Hvem er det, ___ banker på? | der | hvem | hvor | "Who is it that": der.
+? Det var i Paris, ___ mødtes. | vi | der vi | hvem vi | "Det var i Paris, (at) vi mødtes."
+? Er det rigtigt? – Det ___ ikke. (I don't know) | ved jeg | jeg ved | vide jeg | "Det ved jeg ikke."
+? Kaffe ___ hver morgen. | drikker hun | hun drikker | drikke hun | The object is first, the verb still second.
+? Det er dig, ___ jeg elsker. | som | der | hvem | "Jeg" is the subject, so "som", or nothing.
+? "Do you think so?" is ___. | Tror du det? | Tror du så? | Du tror så? | "So" is "det".
+? Er du træt? – Ja, det ___. (I am) | er jeg | jeg er | gør jeg | "Yes, I am" is "ja, det er jeg".
+? Taler du dansk? – Ja, det ___. (I do) | gør jeg | er jeg | taler | "Yes, I do" is "ja, det gør jeg".
+? I går ___ først klokken to. | kom han hjem | han kom hjem | hjem han kom | The time is first, the verb still second.

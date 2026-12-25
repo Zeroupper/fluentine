@@ -1,0 +1,212 @@
+{
+  "id": "object_pronouns",
+  "title": "Mig, dig, ham",
+  "subtitle": "Me, you, him",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "The forms",
+      "body": "jeg – mig, du – dig, han – ham, hun – hende, vi – os, I – jer, de – dem. \"Den\" and \"det\" do not change.",
+      "examples": [
+        {
+          "target": "Kan du se mig?",
+          "known": "Can you see me?"
+        },
+        {
+          "target": "Jeg kender hende.",
+          "known": "I know her."
+        },
+        {
+          "target": "Hun hjælper os.",
+          "known": "She is helping us."
+        }
+      ]
+    },
+    {
+      "heading": "After small words",
+      "body": "The same forms follow words like \"med\", \"til\" and \"for\".",
+      "examples": [
+        {
+          "target": "Kom med mig!",
+          "known": "Come with me!"
+        },
+        {
+          "target": "Det er til dig.",
+          "known": "It is for you."
+        }
+      ]
+    },
+    {
+      "heading": "How to say them",
+      "body": "\"Mig\" and \"dig\" sound like \"my\" and \"die\". \"De\" sounds like \"dee\".",
+      "examples": [
+        {
+          "target": "Han elsker dig.",
+          "known": "He loves you."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Kan du hjælpe ___? (me)",
+      "options": [
+        "min",
+        "jeg",
+        "mig"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Me\" is \"mig\"."
+    },
+    {
+      "prompt": "Jeg elsker ___. (you)",
+      "options": [
+        "dig",
+        "du",
+        "din"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Du\" becomes \"dig\" after the verb."
+    },
+    {
+      "prompt": "Kender du ___? (him)",
+      "options": [
+        "hans",
+        "ham",
+        "han"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Him\" is \"ham\"."
+    },
+    {
+      "prompt": "Jeg ringer til ___. (her)",
+      "options": [
+        "hun",
+        "hendes",
+        "hende"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Her\" as a person is \"hende\"; \"hendes\" is \"her\" with a thing."
+    },
+    {
+      "prompt": "Hun besøger ___. (us)",
+      "options": [
+        "vi",
+        "vores",
+        "os"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Us\" is \"os\"."
+    },
+    {
+      "prompt": "Jeg kan ikke se ___. (them)",
+      "options": [
+        "de",
+        "deres",
+        "dem"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Them\" is \"dem\"."
+    },
+    {
+      "prompt": "Er gaven til ___, børn? (you)",
+      "options": [
+        "dig",
+        "jer",
+        "I"
+      ],
+      "correct_index": 1,
+      "explanation": "Several people: \"I\" becomes \"jer\"."
+    },
+    {
+      "prompt": "Hvor er bilen? Jeg kan ikke se ___.",
+      "options": [
+        "den",
+        "det",
+        "ham"
+      ],
+      "correct_index": 0,
+      "explanation": "\"En bil\" is \"den\", as an object too."
+    },
+    {
+      "prompt": "Hvor er huset? Kan du se ___?",
+      "options": [
+        "dem",
+        "det",
+        "den"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et hus\" is \"det\", as an object too."
+    },
+    {
+      "prompt": "Kom med ___! (me)",
+      "options": [
+        "jeg",
+        "mig",
+        "min"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"med\" use \"mig\"."
+    },
+    {
+      "prompt": "Vi venter på ___. (him)",
+      "options": [
+        "han",
+        "hans",
+        "ham"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"på\" use \"ham\"."
+    },
+    {
+      "prompt": "___ kender mig. (she)",
+      "options": [
+        "Hendes",
+        "Hun",
+        "Hende"
+      ],
+      "correct_index": 1,
+      "explanation": "The one who does something is \"hun\"."
+    },
+    {
+      "prompt": "Kan ___ høre dig? (they)",
+      "options": [
+        "deres",
+        "dem",
+        "de"
+      ],
+      "correct_index": 2,
+      "explanation": "The one who does something is \"de\"."
+    },
+    {
+      "prompt": "Han taler med ___. (them)",
+      "options": [
+        "dem",
+        "de",
+        "deres"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"med\" use \"dem\"."
+    },
+    {
+      "prompt": "Hvem er de? Kender du ___?",
+      "options": [
+        "den",
+        "dem",
+        "de"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Them\" is \"dem\"."
+    },
+    {
+      "prompt": "Brevet er til ___. (us)",
+      "options": [
+        "vores",
+        "os",
+        "vi"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"til\" use \"os\"."
+    }
+  ]
+}

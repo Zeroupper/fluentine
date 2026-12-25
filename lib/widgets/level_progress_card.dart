@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../controllers/dashboard_controller.dart';
+import '../l10n/tr.dart';
 
 class LevelProgressCard extends StatelessWidget {
   final LevelStat stat;
@@ -20,19 +21,13 @@ class LevelProgressCard extends StatelessWidget {
                 Text(stat.level.label,
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
-                Text('${stat.learned} / ${stat.total} learned'),
+                Text(tr('{0} / {1} learned', [stat.learned, stat.total])),
               ],
             ),
             const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: stat.progress,
-                minHeight: 8,
-              ),
-            ),
+            LinearProgressIndicator(value: stat.progress),
             const SizedBox(height: 4),
-            Text('${stat.mastered} mastered',
+            Text(tr('{0} mastered', [stat.mastered]),
                 style: Theme.of(context).textTheme.bodySmall),
           ],
         ),

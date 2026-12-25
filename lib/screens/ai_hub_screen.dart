@@ -1,91 +1,70 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../course.dart';
 import '../data/api_key_store.dart';
+import '../l10n/tr.dart';
+import '../models/answer.dart';
+import '../widgets/app_shell.dart';
 import 'exam_screen.dart';
 import 'listening_screen.dart';
 import 'reading_screen.dart';
+import 'role_play_screen.dart';
 import 'sentence_practice_screen.dart';
 import 'speaking_screen.dart';
-import '../widgets/app_shell.dart';
 
 class AiHubScreen extends StatelessWidget {
   const AiHubScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final hasKey = context.watch<ApiKeyStore>().hasKey;
     return AppShell(
-      title: 'AI practice',
+      title: tr('Practice'),
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Free, on-device — no API key needed.
-          _tile(
-            context,
-            icon: Icons.mic,
-            title: 'Speaking',
-            subtitle: 'Say the sentence and your phone checks your pronunciation.',
-            builder: (_) => const SpeakingScreen(),
-          ),
-          const Divider(height: 24),
-          if (!context.watch<ApiKeyStore>().hasKey)
-            const Padding(
+          // On-device, so it works without a key.
+          _tile(context, Skill.speaking, tr('Say a sentence out loud.'),
+              const SpeakingScreen()),
+          if (!hasKey)
+            Padding(
               padding: EdgeInsets.all(16),
-              child: Text(
-                'To use the other AI features, add your OpenRouter API key '
-                'in Settings.',
-                textAlign: TextAlign.center,
-              ),
+              child: Text(tr('To use the rest, add your OpenRouter API key in '
+                  'Settings.')),
             )
           else ...[
-            _tile(
-              context,
-              icon: Icons.edit_note,
-              title: 'Sentence practice',
-              subtitle: 'Write English sentences; the AI corrects and scores them.',
-              builder: (_) => const SentencePracticeScreen(),
-            ),
-            _tile(
-              context,
-              icon: Icons.menu_book,
-              title: 'Reading',
-              subtitle: 'Get a text at your level, with questions.',
-              builder: (_) => const ReadingScreen(),
-            ),
-            _tile(
-              context,
-              icon: Icons.headphones,
-              title: 'Listening',
-              subtitle: 'Listen to a text, then answer questions.',
-              builder: (_) => const ListeningScreen(),
-            ),
-            const Divider(height: 24),
-            _tile(
-              context,
-              icon: Icons.workspace_premium,
-              title: 'Level exam',
-              subtitle: 'Full five-part A1/A2/B1 exam, marked by AI.',
-              builder: (_) => const ExamScreen(),
-            ),
+            _tile(context, Skill.rolePlay,
+                tr('Talk in a real situation, word by word.'),
+                const RolePlayScreen()),
+            _tile(context, Skill.writing,
+                tr('Write in {0} and see what to fix.',
+                    [tr(Course.current.target.label)]),
+                const SentencePracticeScreen()),
+            _tile(context, Skill.reading, tr('Read a short text at your level.'),
+                const ReadingScreen()),
+            _tile(context, Skill.listening,
+                tr('Listen, then answer the questions.'), const ListeningScreen()),
+            _tile(context, Skill.exam, tr('The full exam for A1, A2 or B1.'),
+                const ExamScreen()),
           ],
         ],
       ),
     );
   }
 
-  Widget _tile(BuildContext context,
-      {required IconData icon,
-      required String title,
-      required String subtitle,
-      required WidgetBuilder builder}) {
+  Widget _tile(
+      BuildContext context, Skill skill, String subtitle, Widget screen) {
+    final text = Theme.of(context).textTheme;
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
-        leading: Icon(icon, size: 32),
-        title: Text(title),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () =>
-            Navigator.of(context).push(MaterialPageRoute(builder: builder)),
+        contentPadding: const EdgeInsets.all(16),
+        leading: CircleAvatar(radius: 26, child: Icon(skill.icon, size: 28)),
+        title: Text(skill.label, style: text.titleLarge),
+        subtitle: Text(subtitle, style: text.bodyMedium),
+        onTap: () => Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => screen)),
       ),
     );
   }

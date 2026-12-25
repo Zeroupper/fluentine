@@ -1,0 +1,434 @@
+## genders | En or et? | Every noun has a gender
+# Two words for "a"
+English has one "a". Danish has two: "en" and "et". Which one a noun takes is fixed, and you learn it together with the word: not "hus" but "et hus".
+- en bil = a car
+- et hus = a house
+- en kvinde = a woman
+- et barn = a child
+# Which is more likely?
+About three nouns out of four take "en". People and animals are mostly "en", but "et barn", "et menneske" and "et dyr" are not. When you have to guess, guess "en".
+- en lærer = a teacher
+- en hund = a dog
+- et menneske = a person
+# No "a" with jobs
+After "to be" and "to become", Danish drops the "a" in front of a job.
+- Hun er læge. = She is a doctor.
+- Han vil være kok. = He wants to be a cook.
+? Jeg har ___ bil. | en | et | "Bil" is an en-word: en bil.
+? De bor i ___ hus. | et | en | "Hus" is an et-word: et hus.
+? Hun har ___ barn. | et | en | "Barn" is an et-word, although it is a person.
+? Vi har ___ hund. | en | et | Most animals are en-words: en hund.
+? Jeg læser ___ bog. | en | et | "Bog" is an en-word: en bog.
+? Han spiser ___ æble. | et | en | "Æble" is an et-word: et æble.
+? Der står ___ bord i køkkenet. | et | en | "Bord" is an et-word: et bord.
+? Jeg sidder på ___ stol. | en | et | "Stol" is an en-word: en stol.
+? Må jeg få ___ glas vand? | et | en | "Glas" is an et-word: et glas.
+? Vil du have ___ kop kaffe? | en | et | "Kop" is an en-word: en kop.
+? Min søster er ___. | læge | en læge | et læge | Danish has no article in front of a job.
+? Han er ___. | lærer | en lærer | et lærer | Danish has no article in front of a job.
+? Hun skriver ___ brev. | et | en | "Brev" is an et-word: et brev.
+? Vi køber ___ billet. | en | et | "Billet" is an en-word: en billet.
+? Er det ___ kat? | en | et | "Kat" is an en-word: en kat.
+? Jeg har ___ spørgsmål. | et | en | "Spørgsmål" is an et-word: et spørgsmål.
+? Der er ___ vindue i rummet. | et | en | "Vindue" is an et-word: et vindue.
+? Hun er ___ sød pige. | en | et | "Pige" is an en-word: en pige.
+
+## definite | Hus, huset | "The" goes on the end
+# "The" is an ending
+Danish has no separate word for "the" in front of a plain noun. The article moves to the end: "en bil" becomes "bilen", "et hus" becomes "huset".
+- en bil – bilen = a car – the car
+- et hus – huset = a house – the house
+- en stol – stolen = a chair – the chair
+# Nouns that end in -e
+They only need the last letter: -n or -t.
+- en kvinde – kvinden = a woman – the woman
+- et æble – æblet = an apple – the apple
+# Double consonants
+After a short vowel the last consonant is doubled.
+- en kat – katten = a cat – the cat
+- en bus – bussen = a bus – the bus
+- et glas – glasset = a glass – the glass
+? "The car" is ___. | bilen | bilet | den bil | "En bil" takes -en: bilen.
+? "The house" is ___. | huset | husen | det hus | "Et hus" takes -et: huset.
+? "The table" is ___. | bordet | borden | det bord | "Et bord" takes -et: bordet.
+? "The book" is ___. | bogen | boget | den bog | "En bog" takes -en: bogen.
+? "The woman" is ___. | kvinden | kvindeen | kvindet | "Kvinde" already ends in -e, so add only -n.
+? "The apple" is ___. | æblet | æblen | æbleet | "Et æble" already ends in -e, so add only -t.
+? "The cat" is ___. | katten | katen | kattet | After a short vowel the consonant is doubled: katten.
+? "The bus" is ___. | bussen | busen | busset | After a short vowel the consonant is doubled: bussen.
+? Hvor er ___? (the key) | nøglen | nøglet | nøgleen | "En nøgle" ends in -e, so add only -n.
+? Luk ___! (the door) | døren | døret | den dør | "En dør" takes -en: døren.
+? Jeg kan ikke finde ___. (the letter) | brevet | breven | det brev | "Et brev" takes -et: brevet.
+? ___ er rødt. (the glass) | Glasset | Glassen | Glaset | "Et glas" takes -et and doubles the s: glasset.
+? ___ sover. (the child) | Barnet | Barnen | Det barn | "Et barn" takes -et: barnet.
+? ___ er sulten. (the dog) | Hunden | Hundet | Den hund | "En hund" takes -en: hunden.
+? Vi går i ___. (the park) | parken | parket | en parken | "En park" takes -en, and a word never has both articles.
+? Hun åbner ___. (the window) | vinduet | vinduen | det vindue | "Et vindue" ends in -e, so add only -t.
+? ___ er forsinket. (the train) | Toget | Togen | Det tog | "Et tog" takes -et: toget.
+
+## pronouns | Jeg, du, han ... | Persons, and the verb "to be"
+# The persons
+jeg (I), du (you, one person), han (he), hun (she), den/det (it), vi (we), I (you, several people), de (they). "I" with a capital letter means "you", not "I"!
+- Jeg er træt. = I am tired.
+- Er I sultne? = Are you (all) hungry?
+- De er hjemme. = They are at home.
+# "To be" never changes
+Am, are, is: in Danish it is always "er".
+- Jeg er, du er, han er, vi er = I am, you are, he is, we are
+# Two words for "it"
+Use "den" for an en-word and "det" for an et-word. For the weather, the time and things in general it is always "det".
+- Hvor er bilen? Den er her. = Where is the car? It is here.
+- Hvor er huset? Det er her. = Where is the house? It is here.
+- Det regner. = It is raining.
+? ___ er fra England. (I) | Jeg | I | Mig | "I" is "jeg". The Danish word "I" means "you" to several people.
+? Er ___ klar, børn? (you) | I | du | jer | Talking to several people, use "I" with a capital letter.
+? Hvad hedder ___? (you, one person) | du | I | dig | One person is "du".
+? Peter og Anne er her. ___ er glade. (they) | De | Vi | Dem | "They" is "de".
+? Min mor er læge. ___ arbejder meget. | Hun | Han | Hende | "She" is "hun"; "hende" is "her".
+? Min far er kok. ___ laver mad. | Han | Hun | Ham | "He" is "han"; "ham" is "him".
+? Vi ___ trætte. | er | ar | være | The present of "to be" is "er" for every person.
+? Hun ___ min søster. | er | har | være | "Is" is "er".
+? Hvor er bogen? ___ er på bordet. | Den | Det | Han | "En bog" is an en-word, so "it" is "den".
+? Hvor er brevet? ___ er i tasken. | Det | Den | De | "Et brev" is an et-word, so "it" is "det".
+? ___ regner i dag. | Det | Den | Der | For the weather it is always "det".
+? ___ er koldt. | Det | Den | De | For the weather it is always "det".
+? Lars og jeg er venner. ___ bor i Aarhus. | Vi | De | I | Lars and I together are "vi".
+? Hvor er bilen? ___ er væk. | Den | Det | De | "En bil" is an en-word, so "it" is "den".
+? Hvor er katten? ___ er i haven. | Den | Det | De | "En kat" is an en-word, so "it" is "den".
+? Er ___ dansk, Anna? | du | I | hun | You are talking to one person: "du".
+
+## present | Jeg spiser | One ending for everybody
+# Add -r
+Take the dictionary form ("at spise") and add -r. The ending is the same for every person: no "he eats" against "I eat".
+- at spise – jeg spiser = to eat – I eat
+- at bo – hun bor = to live – she lives
+- at komme – vi kommer = to come – we come
+# No "am eating"
+Danish has only one present. "Jeg spiser" is both "I eat" and "I am eating".
+- Hun læser en bog. = She is reading a book.
+- Hun læser hver dag. = She reads every day.
+# A few that are different
+at være – er, at have – har, at gøre – gør, at vide – ved.
+- Jeg ved det ikke. = I don't know.
+- Hvad gør du? = What are you doing?
+? Jeg ___ i København. | bor | bo | bore | Add -r to "bo": bor.
+? Hun ___ morgenmad. | spiser | spise | spis | Add -r to "spise": spiser.
+? De ___ dansk. | taler | tale | tales | The ending is -r for "they" as well.
+? Vi ___ en film. | ser | se | seer | Add -r to "se": ser.
+? "I am reading" is ___. | jeg læser | jeg er læser | jeg er læse | Danish has no "am reading": just "jeg læser".
+? "He is working" is ___. | han arbejder | han er arbejder | han arbejde | One present for both: han arbejder.
+? Jeg ___ det ikke. (know) | ved | vider | vide | "At vide" is irregular: jeg ved.
+? Hun ___ to børn. | har | haver | have | "At have" is irregular: har.
+? Hvad ___ du? (do) | gør | gører | gøre | "At gøre" is irregular: gør.
+? Toget ___ klokken otte. | kommer | komme | kom | Add -r: kommer.
+? Hvad ___ hun? | siger | sige | sigers | Add -r: siger.
+? Børnene ___ i haven. | leger | lege | leges | Add -r, for several people as well.
+? Vi ___ kaffe om morgenen. | drikker | drikke | drik | Add -r: drikker.
+? Jeg ___ i skole. | går | gå | gåer | Add -r to "gå": går.
+? Min bror ___ bil. | kører | køre | kør | Add -r: kører.
+? "They live in Denmark" is ___. | De bor i Danmark | De er bor i Danmark | De bo i Danmark | One word, with -r: bor.
+? Hun ___ altid hjemme klokken fem. | er | være | bliver er | "At være" is irregular: er.
+
+## object_pronouns | Mig, dig, ham | Me, you, him
+# The forms
+jeg – mig, du – dig, han – ham, hun – hende, vi – os, I – jer, de – dem. "Den" and "det" do not change.
+- Kan du se mig? = Can you see me?
+- Jeg kender hende. = I know her.
+- Hun hjælper os. = She is helping us.
+# After small words
+The same forms follow words like "med", "til" and "for".
+- Kom med mig! = Come with me!
+- Det er til dig. = It is for you.
+# How to say them
+"Mig" and "dig" sound like "my" and "die". "De" sounds like "dee".
+- Han elsker dig. = He loves you.
+? Kan du hjælpe ___? (me) | mig | jeg | min | "Me" is "mig".
+? Jeg elsker ___. (you) | dig | du | din | "Du" becomes "dig" after the verb.
+? Kender du ___? (him) | ham | han | hans | "Him" is "ham".
+? Jeg ringer til ___. (her) | hende | hun | hendes | "Her" as a person is "hende"; "hendes" is "her" with a thing.
+? Hun besøger ___. (us) | os | vi | vores | "Us" is "os".
+? Jeg kan ikke se ___. (them) | dem | de | deres | "Them" is "dem".
+? Er gaven til ___, børn? (you) | jer | I | dig | Several people: "I" becomes "jer".
+? Hvor er bilen? Jeg kan ikke se ___. | den | det | ham | "En bil" is "den", as an object too.
+? Hvor er huset? Kan du se ___? | det | den | dem | "Et hus" is "det", as an object too.
+? Kom med ___! (me) | mig | jeg | min | After "med" use "mig".
+? Vi venter på ___. (him) | ham | han | hans | After "på" use "ham".
+? ___ kender mig. (she) | Hun | Hende | Hendes | The one who does something is "hun".
+? Kan ___ høre dig? (they) | de | dem | deres | The one who does something is "de".
+? Han taler med ___. (them) | dem | de | deres | After "med" use "dem".
+? Hvem er de? Kender du ___? | dem | de | den | "Them" is "dem".
+? Brevet er til ___. (us) | os | vi | vores | After "til" use "os".
+
+## negation | Ikke | Saying no
+# After the verb
+"Ikke" means "not" and stands after the verb. There is no "don't" or "doesn't".
+- Jeg ryger ikke. = I don't smoke.
+- Hun er ikke hjemme. = She is not at home.
+- Vi har ikke tid. = We don't have time.
+# With two verbs
+"Ikke" stands after the first one.
+- Jeg kan ikke komme. = I can't come.
+- Han vil ikke spise. = He doesn't want to eat.
+# With "me", "you", "it"
+A short pronoun goes before "ikke".
+- Jeg kender ham ikke. = I don't know him.
+- Jeg ved det ikke. = I don't know.
+# Ingen and ikke noget
+"No" with a noun is "ingen" or "ikke nogen / ikke noget".
+- Jeg har ingen penge. = I have no money.
+- Der er ikke noget mælk. = There isn't any milk.
+? "I don't smoke" is ___. | Jeg ryger ikke | Jeg ikke ryger | Jeg gør ikke ryge | "Ikke" stands after the verb, and there is no "do".
+? "She is not here" is ___. | Hun er ikke her | Hun ikke er her | Hun her er ikke | "Ikke" stands right after the verb.
+? "I can't come" is ___. | Jeg kan ikke komme | Jeg kan komme ikke | Jeg ikke kan komme | "Ikke" stands after the first verb.
+? "I don't know him" is ___. | Jeg kender ham ikke | Jeg kender ikke ham | Jeg ikke kender ham | A short pronoun goes before "ikke".
+? "I don't know" is ___. | Jeg ved det ikke | Jeg ikke ved det | Jeg gør ikke vide | "Det" is needed, and it goes before "ikke".
+? Vi har ___ tid. | ikke | nej | ingenting | "Not" is "ikke"; "nej" is only the answer "no".
+? Jeg har ___ penge. | ingen | nej | intet | "No money" is "ingen penge".
+? Han ___ kød. | spiser ikke | ikke spiser | gør ikke spise | Verb first, then "ikke".
+? Vil du have kaffe? – ___, tak. | Nej | Ikke | Ingen | The answer "no" is "nej".
+? De ___ dansk. | taler ikke | ikke taler | gør ikke tale | Verb first, then "ikke".
+? Jeg vil ___. | ikke sove | sove ikke | nej sove | "Ikke" stands between the two verbs.
+? Hun ser ___. | mig ikke | ikke mig | ikke jeg | "Mig" is short, so it goes before "ikke".
+? Butikken er ___ åben i dag. | ikke | ingen | nej | "Not open" is "ikke åben".
+? Der er ___ hjemme. | ingen | nej | ikke | "Nobody" is "ingen".
+? Vi ___ bil. | har ikke | ikke har | gør ikke have | Verb first, then "ikke".
+? Hun arbejder ___ om søndagen. | ikke | nej | ingen | After the verb: arbejder ikke.
+
+## word_order | I dag spiser jeg | The verb comes second
+# The verb is always number two
+In a normal sentence the verb is the second part. That is easy when you start with the person.
+- Jeg spiser fisk i dag. = I am eating fish today.
+# Starting with something else
+When you put the time or the place first, the verb stays second, so the person moves behind it. English does not do this.
+- I dag spiser jeg fisk. = Today I am eating fish.
+- Nu går vi. = Now we are going.
+- I Danmark regner det ofte. = In Denmark it often rains.
+# A part can be long
+"Second" means the second part, not the second word.
+- Klokken otte om morgenen drikker hun kaffe. = At eight in the morning she drinks coffee.
+? I dag ___ fisk. | spiser vi | vi spiser | vi spise | The verb is second, so "vi" goes behind it.
+? Nu ___ hjem. | går jeg | jeg går | gå jeg | After "nu" the verb comes first, then "jeg".
+? I morgen ___ til London. | rejser hun | hun rejser | hun rejse | The verb stays second: rejser hun.
+? Vi ___ på arbejde i dag. | er | i dag er | ikke | The sentence starts with the person, then the verb.
+? Om sommeren ___ i havet. | svømmer de | de svømmer | de svømme | After the time comes the verb.
+? "Now I understand" is ___. | Nu forstår jeg | Nu jeg forstår | Jeg nu forstår | The verb must be second.
+? "Today it is raining" is ___. | I dag regner det | I dag det regner | I dag er det regner | The verb must be second.
+? Her ___. | bor jeg | jeg bor | jeg bo | After "her" comes the verb.
+? Om morgenen ___ te. | drikker han | han drikker | drikke han | After the time comes the verb.
+? Klokken syv ___ op. | står hun | hun står | stå hun | After the time comes the verb.
+? I Danmark ___ mange på cykel. | kører | de kører | køre | The verb is second, then "mange".
+? Bagefter ___ hjem. | går han | han går | gå han | After "bagefter" (afterwards) comes the verb.
+? På lørdag ___ fest. | holder vi | vi holder | holde vi | After the day comes the verb.
+? "In the evening we watch TV" is ___. | Om aftenen ser vi fjernsyn | Om aftenen vi ser fjernsyn | Vi om aftenen ser fjernsyn | The verb must be second.
+? Så ___ vi mad. | laver | vi laver | lave | After "så" (then) comes the verb.
+? Hver dag ___ til skole. | cykler hun | hun cykler | cykle hun | After the time comes the verb.
+
+## questions | Bor du her? | Asking questions
+# Yes or no
+Put the verb first. There is no "do" or "does".
+- Bor du her? = Do you live here?
+- Er hun hjemme? = Is she at home?
+- Har I tid? = Do you have time?
+# Question words
+The question word comes first and the verb second. hvad (what), hvem (who), hvor (where), hvornår (when), hvorfor (why), hvordan (how).
+- Hvor bor du? = Where do you live?
+- Hvornår kommer toget? = When does the train come?
+# How much, how many
+"Hvor" plus a word is "how": hvor meget, hvor mange, hvor gammel.
+- Hvor gammel er du? = How old are you?
+- Hvor meget koster det? = How much does it cost?
+# Jo instead of ja
+Answer a question that has "ikke" in it with "jo" when you mean yes.
+- Kommer du ikke? – Jo! = Aren't you coming? – Yes, I am!
+? ___ dansk? | Taler du | Du taler | Gør du tale | The verb comes first, without "do".
+? ___ hjemme? | Er hun | Hun er | Gør hun være | The verb comes first.
+? ___ bor du? | Hvor | Hvem | Hvad | "Where" is "hvor".
+? ___ hedder du? | Hvad | Hvem | Hvor | In Danish you ask "what" are you called.
+? ___ er det? – Det er min bror. | Hvem | Hvad | Hvor | Ask for a person with "hvem".
+? ___ kommer bussen? – Klokken ni. | Hvornår | Hvor | Hvorfor | Ask for a time with "hvornår".
+? ___ græder barnet? – Fordi det er træt. | Hvorfor | Hvordan | Hvornår | "Why" is "hvorfor".
+? ___ går det? – Det går godt. | Hvordan | Hvad | Hvem | "How is it going?" is "hvordan går det?".
+? Hvor ___? | arbejder du | du arbejder | gør du arbejde | After the question word comes the verb.
+? ___ koster bogen? | Hvor meget | Hvor mange | Hvordan | A price is "hvor meget".
+? ___ børn har de? | Hvor mange | Hvor meget | Hvad | Things you can count take "hvor mange".
+? ___ er du? – Jeg er 30. | Hvor gammel | Hvordan gammel | Hvad gammel | "How old" is "hvor gammel".
+? Kan du ikke lide kaffe? – ___, meget! | Jo | Ja | Nej | Yes to a question with "ikke" is "jo".
+? Er du træt? – ___, meget. | Ja | Jo | Ikke | An ordinary yes is "ja".
+? "Do you have a car?" is ___. | Har du en bil? | Gør du have en bil? | Du har en bil gør? | The verb comes first, without "do".
+? "What are you doing?" is ___. | Hvad laver du? | Hvad er du laver? | Hvad du laver? | One verb, right after the question word.
+
+## plurals | Biler, huse, børn | More than one
+# Three ways
+Most nouns add -er (or -r after an e). Many short ones add -e. Some do not change at all.
+- en avis – aviser = a newspaper – newspapers
+- en kvinde – kvinder = a woman – women
+- et hus – huse = a house – houses
+- et år – to år = a year – two years
+# "The" in the plural
+Add -ne: bilerne, husene. Words that do not change take -ene.
+- biler – bilerne = cars – the cars
+- huse – husene = houses – the houses
+- år – årene = years – the years
+# Irregular ones
+Some change their vowel, much like foot – feet.
+- en mand – mænd = a man – men
+- et barn – børn = a child – children
+- en bog – bøger = a book – books
+- en hånd – hænder = a hand – hands
+? Jeg har to ___. (car) | biler | bile | bils | "En bil" adds -er: biler.
+? Byen har mange ___. (house) | huse | huser | huses | "Et hus" adds -e: huse.
+? Hun har tre ___. (child) | børn | barner | barn | "Et barn" is irregular: børn.
+? Der er fem ___ i rummet. (man) | mænd | mander | mande | "En mand" is irregular: mænd.
+? Han er ti ___ gammel. (year) | år | årer | åre | "Et år" does not change.
+? Jeg læser mange ___. (book) | bøger | boger | bøge | "En bog" is irregular: bøger.
+? To ___ taler sammen. (woman) | kvinder | kvinde | kvindeer | After -e only -r is added.
+? "The cars" is ___. | bilerne | bileren | de biler | "The" in the plural is -ne: bilerne.
+? "The houses" is ___. | husene | huserne | husener | Huse + ne: husene.
+? "The children" is ___. | børnene | børnerne | barnene | "Børn" takes -ene: børnene.
+? Vi køber fire ___. (apple) | æbler | æble | æbleer | After -e only -r is added.
+? De har to ___. (dog) | hunde | hunder | hunds | "En hund" adds -e: hunde.
+? Vask dine ___! (hand) | hænder | hånder | hånde | "En hånd" is irregular: hænder.
+? ___ leger i parken. (the girls) | Pigerne | Piger | De piger | Piger + ne: pigerne.
+? Jeg vil gerne have to ___. (ticket) | billetter | billeter | billette | The t is doubled: billetter.
+? Jeg spiser to ___. (egg) | æg | ægger | æge | "Et æg" does not change.
+? Mine ___ gør ondt. (foot) | fødder | foder | føder | "En fod" is irregular: fødder.
+
+## possessives | Min, mit, mine | My, your, his
+# My and your change
+"Min" and "din" follow the noun: min/din with an en-word, mit/dit with an et-word, mine/dine with several things.
+- min bil = my car
+- mit hus = my house
+- mine børn = my children
+# The others never change
+hans (his), hendes (her), vores (our), jeres (your, several people), deres (their).
+- hans bil, hans hus = his car, his house
+- vores børn = our children
+# Names
+Add -s to the name, without the English apostrophe. Only a name that already ends in -s gets one: Lars' bil.
+- Peters bil = Peter's car
+- min mors hus = my mother's house
+# No ending on the noun
+After these words the noun stands without "the".
+- min bil = my car (never "min bilen")
+? Det er ___ bil. (my) | min | mit | mine | "En bil" takes "min".
+? Det er ___ hus. (my) | mit | min | mine | "Et hus" takes "mit".
+? Hvor er ___ nøgler? (my) | mine | min | mit | Several things take "mine".
+? Er det ___ taske? (your) | din | dit | dine | "En taske" takes "din".
+? Hvad er ___ navn? (your) | dit | din | dine | "Et navn" takes "dit".
+? Hvor bor ___ forældre? (your) | dine | din | dit | Several people take "dine".
+? ___ kone er læge. (his) | Hans | Ham | Han | "His" is "hans".
+? ___ bror hedder Ole. (her) | Hendes | Hende | Hun | "Her" with a noun is "hendes".
+? ___ hus er stort. (our) | Vores | Os | Vi | "Our" is "vores".
+? ___ børn er søde. (their) | Deres | Dem | De | "Their" is "deres".
+? Er det ___ hund? (your, several people) | jeres | jer | I | Several people's is "jeres".
+? "Anna's bike" is ___. | Annas cykel | Anna's cykel | cykel Anna | Add -s without an apostrophe.
+? Det er min ___. | bog | bogen | en bog | After "min" the noun has no "the".
+? ___ værelse er koldt. (my) | Mit | Min | Mine | "Et værelse" takes "mit".
+? Jeg elsker ___ kat. (my) | min | mit | mine | "En kat" takes "min".
+? Må jeg låne ___ blyant? (your) | din | dit | dine | "En blyant" takes "din".
+? Vi besøger ___ venner. (our) | vores | os | vi | "Our" never changes: vores.
+
+## adjectives | Stor, stort, store | Words that describe
+# Three forms
+With an en-word the adjective is plain. With an et-word it adds -t. In the plural it adds -e.
+- en stor bil = a big car
+- et stort hus = a big house
+- store biler = big cars
+# After "er" as well
+English never does this, Danish always does.
+- Bilen er stor. = The car is big.
+- Huset er stort. = The house is big.
+- Bilerne er store. = The cars are big.
+# Some take no -t
+Adjectives that end in -sk, like "dansk", stay as they are. Those that already end in -t, like "sort", get no second one.
+- et dansk brev = a Danish letter
+- et sort bord = a black table
+# Lille and små
+"Small" is "lille" for one and "små" for several.
+- et lille hus, to små huse = a small house, two small houses
+? De har en ___ bil. (big) | stor | stort | store | An en-word takes the plain form.
+? De har et ___ hus. (big) | stort | stor | store | An et-word takes -t.
+? De har to ___ hunde. (big) | store | stor | stort | Several things take -e.
+? Huset er ___. (old) | gammelt | gammel | gamle | "Et hus" takes -t, after "er" as well.
+? Bilen er ___. (new) | ny | nyt | nye | "En bil" takes the plain form.
+? Blomsterne er ___. (red) | røde | rød | rødt | Several things take -e.
+? Jeg vil have et ___ æble. (green) | grønt | grøn | grønne | "Et æble" takes -t.
+? Vandet er ___. (cold) | koldt | kold | kolde | "Vand" is an et-word: koldt.
+? Kaffen er ___. (warm) | varm | varmt | varme | "Kaffe" is an en-word: varm.
+? Det er et ___ ord. (Danish) | dansk | danskt | danske | "Dansk" takes no -t.
+? Vi bor i et ___ hus. (small) | lille | lillet | små | "Lille" does not change for one thing.
+? De har tre ___ børn. (small) | små | lille | lilleer | For several, "small" is "små".
+? Vejret er ___ i dag. (good) | godt | god | gode | "Vejr" is an et-word: godt.
+? Børnene er ___. (tired) | trætte | træt | trættet | Several people take -e, and the t is doubled.
+? Hun har en ___ kjole. (blue) | blå | blåt | blåe | An en-word takes the plain form.
+? Det er et ___ bord. (black) | sort | sortt | sorte | "Sort" already ends in -t.
+? Bogen er ___. (good) | god | godt | gode | "En bog" takes the plain form.
+? Hun har ___ hår. (long) | langt | lang | lange | "Hår" is an et-word: langt.
+
+## modals | Kan, skal, vil, må | Can, must, want, may
+# Four useful verbs
+kan (can), skal (must, or going to), vil (want to), må (may, or must). They do not change with the person. The verb after them has no "at" and no -r.
+- Jeg kan svømme. = I can swim.
+- Du skal spise nu. = You have to eat now.
+- Hun vil sove. = She wants to sleep.
+- Må jeg komme ind? = May I come in?
+# "Vil gerne" is polite
+"Jeg vil have" sounds hard. Add "gerne" for "would like".
+- Jeg vil gerne have en kop kaffe. = I would like a cup of coffee.
+# Skal for plans
+"Skal" also tells what you are going to do. A verb of going can be left out.
+- Vi skal i biografen i aften. = We are going to the cinema tonight.
+# Må ikke
+"Må ikke" means "must not".
+- Du må ikke ryge her. = You must not smoke here.
+? Jeg kan ___. | svømme | svømmer | at svømme | After "kan" there is no "at" and no -r.
+? Du ___ spise dine grøntsager. (have to) | skal | kan | vil | "Have to" is "skal".
+? Hun ___ gerne have en kop te. | vil | skal | må | "Vil gerne have" is "would like".
+? ___ jeg komme ind? (may) | Må | Vil | Skal | Ask for permission with "må".
+? Han ___ tale fransk. (can) | kan | må | vil | "Can" is "kan".
+? Du ___ ikke ryge her. (must not) | må | kan | vil | A ban is "må ikke".
+? Vi skal ___ i morgen. | arbejde | arbejder | at arbejde | After "skal" there is no "at" and no -r.
+? Jeg vil gerne ___ en øl. | have | har | at have | After "vil" comes the plain verb.
+? Vi ___ til fest på lørdag. (plan) | skal | må | kan | A plan is "skal", and "go" can be left out.
+? Kan du ___ mig? | hjælpe | hjælper | at hjælpe | After "kan" there is no "at" and no -r.
+? "He wants to sleep" is ___. | Han vil sove | Han vil at sove | Han vil sover | After "vil" comes the plain verb.
+? "I have to go now" is ___. | Jeg skal gå nu | Jeg har at gå nu | Jeg skal går nu | "Have to" is "skal", not "har".
+? De ___ ikke komme i dag. (can't) | kan | må | er | "Can't" is "kan ikke".
+? Hvad ___ du have? (want) | vil | skal | må | "Want" is "vil".
+? Skal vi ___ hjem? | gå | går | at gå | After "skal" comes the plain verb.
+? Må jeg ___ din telefon? | låne | låner | at låne | After "må" comes the plain verb.
+
+## places | Der er, i, på | Where things are
+# Der er
+"There is" and "there are" are both "der er".
+- Der er en kat i haven. = There is a cat in the garden.
+- Der er mange mennesker. = There are many people.
+# I and på
+"I" is inside something, "på" is on top of it. But many places take "på", and you have to learn them.
+- i tasken, i huset, i byen = in the bag, in the house, in the town
+- på bordet, på gulvet = on the table, on the floor
+- på arbejde, på hospitalet, på biblioteket = at work, at the hospital, at the library
+- i skole, i biografen, i banken = at school, at the cinema, at the bank
+# Countries and islands
+Countries and towns take "i", smaller islands take "på".
+- i Danmark, i Aarhus = in Denmark, in Aarhus
+- på Bornholm, på Fyn = on Bornholm, on Funen
+# To a person's home
+"Hos" is "at someone's place".
+- Jeg er hos lægen. = I am at the doctor's.
+? ___ er en bus klokken ti. (there is) | Der | Det | Den | "There is" is "der er".
+? "There are two cats" is ___. | Der er to katte | De er to katte | Det er to katte | "There are" is "der er" as well.
+? Bogen ligger ___ bordet. | på | i | hos | On top of the table: på.
+? Mælken er ___ køleskabet. (in) | i | på | hos | Inside the fridge: i.
+? Vi bor ___ Danmark. | i | på | hos | Countries take "i".
+? De bor ___ Bornholm. | på | i | hos | Smaller islands take "på".
+? Hun er ___ arbejde. | på | ved | hos | "At work" is "på arbejde".
+? Børnene er ___ skole. | i | på | hos | "At school" is "i skole".
+? Jeg er ___ lægen. | hos | i | på | At a person's place: hos.
+? Han ligger ___ hospitalet. | på | i | hos | "In hospital" is "på hospitalet".
+? Vi skal ___ biografen. | i | på | hos | "To the cinema" is "i biografen".
+? Der ___ mange biler i byen. | er | ar | har | "There are" is "der er".
+? Katten sover ___ sofaen. | på | til | hos | On the sofa: på.
+? Hun arbejder ___ en bank. | i | på | hos | A bank takes "i".
+? Vi spiser ___ min mor i aften. | hos | i | på | At a person's place: hos.
+? Er ___ en bank her? (is there) | der | det | den | The question "is there" is "er der".

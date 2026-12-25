@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/study_controller.dart';
+import '../course.dart';
 import '../data/settings_repository.dart';
 import '../data/srs_repository.dart';
 import '../data/vocab_repository.dart';
+import '../l10n/tr.dart';
+import '../level_choice.dart';
 import '../models/review_state.dart';
 import '../models/vocab_word.dart';
 import '../services/session_builder.dart';
 import 'study_screen.dart';
 import '../widgets/app_shell.dart';
 
-enum _DirChoice { enToHu, huToEn, mixed }
+enum _DirChoice { toKnown, toTarget, mixed }
 
 class StudySetupScreen extends StatefulWidget {
   const StudySetupScreen({super.key});
@@ -21,13 +24,46 @@ class StudySetupScreen extends StatefulWidget {
 }
 
 class _StudySetupScreenState extends State<StudySetupScreen> {
-  _DirChoice _dir = _DirChoice.enToHu;
-  final Set<CefrLevel> _levels = {CefrLevel.a1};
+  _DirChoice _dir = _DirChoice.toKnown;
+  late final Set<CefrLevel> _levels = {context.read<LevelChoice>().value};
+  late final SettingsRepository _settings = context.read();
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  /// Brings back the last choices.
+  Future<void> _load() async {
+    final dir = await _settings.get(SettingsRepository.keyCardDirection);
+    final levels = await _settings.get(SettingsRepository.keyCardLevels);
+    if (!mounted) return;
+    setState(() {
+      _dir = _DirChoice.values.asNameMap()[dir] ?? _dir;
+      final saved =
+          levels?.split(',').map((l) => CefrLevel.values.byName(l)).toSet();
+      if (saved != null) {
+        _levels
+          ..clear()
+          ..addAll(saved);
+      }
+      _loaded = true;
+    });
+  }
+
+  void _choose(VoidCallback change) {
+    setState(change);
+    _settings.set(SettingsRepository.keyCardDirection, _dir.name);
+    _settings.set(SettingsRepository.keyCardLevels,
+        _levels.map((l) => l.name).join(','));
+  }
 
   List<Direction> get _directions => switch (_dir) {
-        _DirChoice.enToHu => [Direction.enToHu],
-        _DirChoice.huToEn => [Direction.huToEn],
-        _DirChoice.mixed => [Direction.enToHu, Direction.huToEn],
+        _DirChoice.toKnown => [Direction.toKnown],
+        _DirChoice.toTarget => [Direction.toTarget],
+        _DirChoice.mixed => [Direction.toKnown, Direction.toTarget],
       };
 
   Future<List<SessionCard>> _buildQueue() async {
@@ -61,8 +97,8 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
     final queue = await _buildQueue();
     if (!mounted) return;
     if (queue.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('No cards to practise with these settings.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('No cards to practise with these settings.'))));
       return;
     }
     final vocab = context.read<VocabRepository>();
@@ -70,7 +106,8 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
     final controller = StudyController.withRepo(
       queue: queue,
       lookup: (id) => vocab.byId(id)!,
-      synonyms: vocab.englishSynonyms,
+      synonyms: vocab.targetSynonyms,
+      isWord: vocab.knows,
       srs: srs,
     );
     await Navigator.of(context).push(
@@ -81,58 +118,52 @@ class _StudySetupScreenState extends State<StudySetupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final title = Theme.of(context).textTheme.titleMedium;
     return AppShell(
-      title: 'Cards',
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('Direction', style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            SegmentedButton<_DirChoice>(
-              segments: const [
-                ButtonSegment(value: _DirChoice.enToHu, label: Text('EN→HU')),
-                ButtonSegment(value: _DirChoice.huToEn, label: Text('HU→EN')),
-                ButtonSegment(value: _DirChoice.mixed, label: Text('Mixed')),
-              ],
-              selected: {_dir},
-              onSelectionChanged: (s) => setState(() => _dir = s.first),
-            ),
-            const SizedBox(height: 24),
-            const Text('Level', style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
+      title: tr('Cards'),
+      child: !_loaded
+          ? const SizedBox.shrink()
+          : ListView(
+              padding: const EdgeInsets.all(20),
               children: [
-                for (final level in CefrLevel.values)
-                  FilterChip(
-                    label: Text(level.label),
-                    selected: _levels.contains(level),
-                    onSelected: (on) => setState(() {
-                      if (on) {
-                        _levels.add(level);
-                      } else if (_levels.length > 1) {
-                        _levels.remove(level);
-                      }
-                    }),
-                  ),
+                Text(tr('I answer in'), style: title),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final (dir, label) in [
+                      (_DirChoice.toKnown, tr(Course.current.known.label)),
+                      (_DirChoice.toTarget, tr(Course.current.target.label)),
+                      (_DirChoice.mixed, tr('Both')),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: _dir == dir,
+                        onSelected: (_) => _choose(() => _dir = dir),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                Text(tr('Level'), style: title),
+                const SizedBox(height: 8),
+                SegmentedButton<CefrLevel>(
+                  multiSelectionEnabled: true,
+                  segments: [
+                    for (final level in CefrLevel.values)
+                      ButtonSegment(value: level, label: Text(level.label)),
+                  ],
+                  selected: _levels,
+                  onSelectionChanged: (s) => _choose(() => _levels
+                    ..clear()
+                    ..addAll(s)),
+                ),
+                const SizedBox(height: 24),
+                _CountsRow(buildQueue: _buildQueue),
+                const SizedBox(height: 12),
+                FilledButton(onPressed: _start, child: Text(tr('Start'))),
               ],
             ),
-            const SizedBox(height: 24),
-            _CountsRow(buildQueue: _buildQueue),
-            const Spacer(),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _start,
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Start'),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -148,7 +179,7 @@ class _CountsRow extends StatelessWidget {
       future: buildQueue(),
       builder: (context, snap) {
         final n = snap.data?.length ?? 0;
-        return Text('Cards in this session: $n',
+        return Text(tr('Cards in this session: {0}', [n]),
             style: Theme.of(context).textTheme.bodyLarge);
       },
     );

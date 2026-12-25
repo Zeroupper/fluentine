@@ -14,7 +14,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VOCAB = Path("assets/data/vocabulary.json")
+VOCAB = Path("assets/data/en/vocabulary.json")
 OVERRIDES = Path("tool/overrides.json")
 ENV = Path(".env")
 URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -63,7 +63,7 @@ def api_key():
 
 
 def translate_batch(key, model, batch):
-    ask = [{"id": w["id"], "en": w["en"]} for w in batch]
+    ask = [{"id": w["id"], "en": w["target"]} for w in batch]
     payload = {
         "model": model,
         "max_tokens": 4096,
@@ -117,14 +117,14 @@ def main():
 
     missing = 0
     for w in words:
-        if w["en"] in overrides:
-            w["hu"] = overrides[w["en"]]           # hand-verified wins
+        if w["target"] in overrides:
+            w["known"] = overrides[w["target"]]           # hand-verified wins
         elif w["id"] in results:
-            w["hu"] = results[w["id"]]
+            w["known"] = results[w["id"]]
         else:
             missing += 1                            # keep old value
 
-    assert all(w["hu"] for w in words)
+    assert all(w["known"] for w in words)
     VOCAB.write_text(json.dumps(words, ensure_ascii=False, indent=2))
     print(f"Wrote {len(words)} words. Untranslated (kept old): {missing}")
 

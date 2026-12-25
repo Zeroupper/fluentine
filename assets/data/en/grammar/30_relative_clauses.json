@@ -1,0 +1,538 @@
+{
+  "id": "relative_clauses",
+  "title": "Vonatkozó mellékmondatok: who / which / that",
+  "subtitle": "The man who lives here – aki, ami, amely",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "who, which, that",
+      "body": "A vonatkozó névmás egy főnevet pontosít. 'who' emberre, 'which' dologra/állatra, 'that' mindkettőre.",
+      "examples": [
+        {
+          "target": "The man who lives here is kind.",
+          "known": "Az ember, aki itt lakik, kedves."
+        },
+        {
+          "target": "The book which I read was good.",
+          "known": "A könyv, amit olvastam, jó volt."
+        }
+      ]
+    },
+    {
+      "heading": "where, whose",
+      "body": "'where' helyre, 'whose' birtoklásra vonatkozik.",
+      "examples": [
+        {
+          "target": "This is the house where I was born.",
+          "known": "Ez a ház, ahol születtem."
+        },
+        {
+          "target": "The girl whose dog is lost.",
+          "known": "A lány, akinek a kutyája elveszett."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "The woman ___ called you is my aunt.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik: 'who'."
+    },
+    {
+      "prompt": "I like the car ___ you bought.",
+      "options": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "correct_index": 1,
+      "explanation": "Dologra vonatkozik: 'which'."
+    },
+    {
+      "prompt": "That's the town ___ I grew up.",
+      "options": [
+        "which",
+        "who",
+        "where"
+      ],
+      "correct_index": 2,
+      "explanation": "Helyre vonatkozik: 'where'."
+    },
+    {
+      "prompt": "The man ___ works in this office is very friendly.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, ezért 'who' a helyes."
+    },
+    {
+      "prompt": "The book ___ is on the table belongs to me.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' vagy 'which' lehet, itt 'that' a válasz."
+    },
+    {
+      "prompt": "The students ___ passed the exam were very happy.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "I found the keys ___ I lost yesterday.",
+      "options": [
+        "that",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' a helyes választás."
+    },
+    {
+      "prompt": "The restaurant ___ we had dinner last night was excellent.",
+      "options": [
+        "where",
+        "which",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik, 'where' a megfelelő vonatkozó névmás."
+    },
+    {
+      "prompt": "She is the girl ___ won the competition.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' használandó."
+    },
+    {
+      "prompt": "The laptop ___ is in the bag is new.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The park ___ we played as children is still beautiful.",
+      "options": [
+        "where",
+        "who",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik, 'where' a megfelelő."
+    },
+    {
+      "prompt": "My brother, ___ is an engineer, lives in Budapest.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The problem ___ you mentioned is very serious.",
+      "options": [
+        "that",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' vagy 'which' lehet, itt 'that' helyes."
+    },
+    {
+      "prompt": "The city ___ I was born is far from here.",
+      "options": [
+        "where",
+        "which",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik, 'where' a megfelelő vonatkozó névmás."
+    },
+    {
+      "prompt": "The teacher ___ gave us the homework is strict.",
+      "options": [
+        "who",
+        "that",
+        "which"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' használandó."
+    },
+    {
+      "prompt": "The document ___ you need is in the drawer.",
+      "options": [
+        "that",
+        "who",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The musician ___ performed at the concert was amazing.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' a megfelelő."
+    },
+    {
+      "prompt": "The museum ___ we visited yesterday had many paintings.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' lehet, de 'where' helyre mutat; 'that' helyes."
+    },
+    {
+      "prompt": "The hotel ___ is on the coast has a beautiful view.",
+      "options": [
+        "which",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'which' a helyes válasz."
+    },
+    {
+      "prompt": "The person ___ helped me was very kind.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The film ___ we watched last night was interesting.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The artist ___ created this masterpiece is famous worldwide.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' a megfelelő."
+    },
+    {
+      "prompt": "The island ___ we spent our vacation is tropical.",
+      "options": [
+        "where",
+        "which",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik, 'where' használandó."
+    },
+    {
+      "prompt": "The recipe ___ my mother uses is very old.",
+      "options": [
+        "that",
+        "who",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' a helyes választás."
+    },
+    {
+      "prompt": "The friend ___ called me yesterday is coming to visit.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The garden ___ is behind the house belongs to the neighbor.",
+      "options": [
+        "which",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'which' a helyes."
+    },
+    {
+      "prompt": "The school ___ I attended was very good.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vagy helyre vonatkozik; 'that' vagy 'where' lehet, itt 'that' helyes."
+    },
+    {
+      "prompt": "The scientists ___ discovered this cure should receive an award.",
+      "options": [
+        "who",
+        "that",
+        "which"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' a megfelelő."
+    },
+    {
+      "prompt": "The company ___ offers the best service is hiring.",
+      "options": [
+        "that",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' vagy 'which' lehet, itt 'that' helyes."
+    },
+    {
+      "prompt": "The mountain ___ we climbed was very steep.",
+      "options": [
+        "that",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The coaches ___ trained the team are experienced.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The computer ___ was damaged in the accident still works.",
+      "options": [
+        "that",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' vagy 'which' lehet, itt 'that' helyes."
+    },
+    {
+      "prompt": "The library ___ has thousands of books is open today.",
+      "options": [
+        "which",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'which' a helyes válasz."
+    },
+    {
+      "prompt": "The colleague ___ sits next to me is leaving tomorrow.",
+      "options": [
+        "who",
+        "that",
+        "which"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' a megfelelő."
+    },
+    {
+      "prompt": "The award ___ you won is very prestigious.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The village ___ we spent the summer was peaceful.",
+      "options": [
+        "where",
+        "which",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik, 'where' használandó."
+    },
+    {
+      "prompt": "The politician ___ made that speech is controversial.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The apartment ___ has the best view costs more.",
+      "options": [
+        "which",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'which' a helyes válasz."
+    },
+    {
+      "prompt": "The athletes ___ competed in the Olympics were champions.",
+      "options": [
+        "who",
+        "that",
+        "which"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' a megfelelő."
+    },
+    {
+      "prompt": "The medicine ___ the doctor prescribed helped immediately.",
+      "options": [
+        "that",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The office ___ we moved to is modern.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik; 'that' vagy 'where' lehet, itt 'that' helyes."
+    },
+    {
+      "prompt": "The volunteers ___ collected donations are very dedicated.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The article ___ appeared in the newspaper was shocking.",
+      "options": [
+        "that",
+        "which",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' vagy 'which' lehet, itt 'that' helyes."
+    },
+    {
+      "prompt": "The country ___ we are planning to visit has fascinating history.",
+      "options": [
+        "which",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'which' a helyes válasz."
+    },
+    {
+      "prompt": "The nurse ___ took care of him was very compassionate.",
+      "options": [
+        "who",
+        "that",
+        "which"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' a megfelelő."
+    },
+    {
+      "prompt": "The product ___ we launched last month is very popular.",
+      "options": [
+        "that",
+        "where",
+        "whose"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The beach ___ my family goes every summer is crowded.",
+      "options": [
+        "where",
+        "which",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Helyre vonatkozik, 'where' használandó."
+    },
+    {
+      "prompt": "The director ___ filmed that movie won an award.",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "correct_index": 0,
+      "explanation": "Emberre vonatkozik, 'who' szükséges."
+    },
+    {
+      "prompt": "The piece of artwork ___ hangs in the gallery is priceless.",
+      "options": [
+        "that",
+        "where",
+        "who"
+      ],
+      "correct_index": 0,
+      "explanation": "Tárgyra vonatkozik, 'that' helyes."
+    },
+    {
+      "prompt": "The colleague ___ desk is next to mine always arrives early.",
+      "options": [
+        "who",
+        "whose",
+        "which"
+      ],
+      "correct_index": 1,
+      "explanation": "'whose' használunk, mert a kollégának van egy asztala (birtoklás)."
+    }
+  ]
+}

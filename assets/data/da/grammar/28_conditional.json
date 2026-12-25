@@ -1,0 +1,214 @@
+{
+  "id": "conditional",
+  "title": "Hvis jeg havde tid",
+  "subtitle": "If and would",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Real",
+      "body": "With the present in both parts it can really happen.",
+      "examples": [
+        {
+          "target": "Hvis det regner, bliver vi hjemme.",
+          "known": "If it rains, we stay at home."
+        }
+      ]
+    },
+    {
+      "heading": "Imagined",
+      "body": "Use the past after \"hvis\" and \"ville\" in the other part.",
+      "examples": [
+        {
+          "target": "Hvis jeg havde tid, ville jeg hjælpe dig.",
+          "known": "If I had time, I would help you."
+        },
+        {
+          "target": "Hvis jeg var dig, ville jeg sige nej.",
+          "known": "If I were you, I would say no."
+        }
+      ]
+    },
+    {
+      "heading": "Too late",
+      "body": "\"Havde\" plus the verb, and \"ville have\" in the other part.",
+      "examples": [
+        {
+          "target": "Hvis du havde ringet, ville jeg have hjulpet dig.",
+          "known": "If you had called, I would have helped you."
+        }
+      ]
+    },
+    {
+      "heading": "Without hvis",
+      "body": "The verb can come first instead.",
+      "examples": [
+        {
+          "target": "Havde jeg tid, ville jeg komme.",
+          "known": "Had I time, I would come."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Hvis jeg ___ rig, ville jeg rejse.",
+      "options": [
+        "var",
+        "ville være",
+        "er"
+      ],
+      "correct_index": 0,
+      "explanation": "Imagined: the past after \"hvis\"."
+    },
+    {
+      "prompt": "Hvis jeg havde tid, ___ jeg læse mere.",
+      "options": [
+        "ville",
+        "vil",
+        "havde"
+      ],
+      "correct_index": 0,
+      "explanation": "Imagined: \"ville\" in the other part."
+    },
+    {
+      "prompt": "Hvis det regner, ___ vi inde.",
+      "options": [
+        "bliver",
+        "ville",
+        "blev"
+      ],
+      "correct_index": 0,
+      "explanation": "It can really happen: the present."
+    },
+    {
+      "prompt": "Hvis du havde spurgt, ville jeg ___ ja.",
+      "options": [
+        "have sagt",
+        "har sagt",
+        "sagde"
+      ],
+      "correct_index": 0,
+      "explanation": "Too late: ville have + sagt."
+    },
+    {
+      "prompt": "Hvis jeg ___ dig, ville jeg vente.",
+      "options": [
+        "var",
+        "bliver",
+        "er"
+      ],
+      "correct_index": 0,
+      "explanation": "\"If I were you\" is \"hvis jeg var dig\"."
+    },
+    {
+      "prompt": "Hvad ville du ___, hvis du vandt en million?",
+      "options": [
+        "gøre",
+        "gjorde",
+        "gør"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"ville\" comes the plain verb."
+    },
+    {
+      "prompt": "___ jeg vidst det, ville jeg være kommet.",
+      "options": [
+        "Hvis",
+        "Havde",
+        "Har"
+      ],
+      "correct_index": 1,
+      "explanation": "Without \"hvis\" the verb comes first: havde jeg."
+    },
+    {
+      "prompt": "Hvis hun ___ hårdere, ville hun bestå.",
+      "options": [
+        "ville arbejde",
+        "arbejdede",
+        "arbejder"
+      ],
+      "correct_index": 1,
+      "explanation": "Imagined: the past after \"hvis\", never \"ville\"."
+    },
+    {
+      "prompt": "Hvis vi ___ taget bussen, var vi kommet for sent.",
+      "options": [
+        "ville",
+        "havde",
+        "har"
+      ],
+      "correct_index": 1,
+      "explanation": "Too late: havde taget."
+    },
+    {
+      "prompt": "Hvis du ___ nu, når du toget.",
+      "options": [
+        "går",
+        "ville gå",
+        "gik"
+      ],
+      "correct_index": 0,
+      "explanation": "It can really happen: the present."
+    },
+    {
+      "prompt": "Jeg ville købe huset, hvis jeg ___ råd til det.",
+      "options": [
+        "ville have",
+        "havde",
+        "har"
+      ],
+      "correct_index": 1,
+      "explanation": "Imagined: the past."
+    },
+    {
+      "prompt": "Hvis jeg ikke var syg, ___ på arbejde.",
+      "options": [
+        "tager jeg",
+        "ville jeg tage",
+        "jeg ville tage"
+      ],
+      "correct_index": 1,
+      "explanation": "Verb right after the comma, and \"ville\"."
+    },
+    {
+      "prompt": "\"If I knew\" is ___.",
+      "options": [
+        "Hvis jeg ved det",
+        "Hvis jeg ville vide det",
+        "Hvis jeg vidste det"
+      ],
+      "correct_index": 2,
+      "explanation": "Imagined: the past of \"vide\"."
+    },
+    {
+      "prompt": "Ville du hjælpe mig, hvis jeg ___?",
+      "options": [
+        "bad dig",
+        "ville bede dig",
+        "beder dig"
+      ],
+      "correct_index": 0,
+      "explanation": "Imagined: the past of \"bede\" is \"bad\"."
+    },
+    {
+      "prompt": "Hvis de var kommet, ville vi have ___ sammen.",
+      "options": [
+        "spiste",
+        "spise",
+        "spist"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"ville have\" comes \"spist\"."
+    },
+    {
+      "prompt": "Det ville ___ dejligt.",
+      "options": [
+        "var",
+        "er",
+        "være"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"ville\" comes the plain verb."
+    }
+  ]
+}

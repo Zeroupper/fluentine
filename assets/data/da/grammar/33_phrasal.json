@@ -1,0 +1,232 @@
+{
+  "id": "phrasal",
+  "title": "Slå op, finde på",
+  "subtitle": "Verbs with a small word",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "The small word changes the meaning",
+      "body": "finde (find) – finde på (come up with) – finde ud af (find out). The small word is the stressed one.",
+      "examples": [
+        {
+          "target": "Hun finder altid på noget.",
+          "known": "She always comes up with something."
+        },
+        {
+          "target": "Jeg fandt ud af det i går.",
+          "known": "I found out about it yesterday."
+        }
+      ]
+    },
+    {
+      "heading": "The thing goes in between",
+      "body": "A pronoun or a noun stands before the small word.",
+      "examples": [
+        {
+          "target": "Tag jakken på!",
+          "known": "Put your jacket on!"
+        },
+        {
+          "target": "Han smed det ud.",
+          "known": "He threw it out."
+        }
+      ]
+    },
+    {
+      "heading": "Useful ones",
+      "body": "give op (give up), holde op (stop), stå op (get up), dukke op (turn up), slå op (look up, break up), gå i stykker (break), tage af sted (set off).",
+      "examples": [
+        {
+          "target": "Hold op!",
+          "known": "Stop it!"
+        },
+        {
+          "target": "Uret gik i stykker.",
+          "known": "The watch broke."
+        }
+      ]
+    },
+    {
+      "heading": "Verbs that go with one small word",
+      "body": "tænke på (think of), vente på (wait for), lytte til (listen to), bede om (ask for), være bange for (be afraid of), være god til (be good at).",
+      "examples": [
+        {
+          "target": "Jeg venter på bussen.",
+          "known": "I am waiting for the bus."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg venter ___ bussen.",
+      "options": [
+        "på",
+        "til",
+        "for"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Wait for\" is \"vente på\"."
+    },
+    {
+      "prompt": "Hun lytter ___ musik.",
+      "options": [
+        "til",
+        "på",
+        "for"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Listen to\" is \"lytte til\"."
+    },
+    {
+      "prompt": "Han bad ___ hjælp.",
+      "options": [
+        "for",
+        "om",
+        "på"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Ask for\" is \"bede om\"."
+    },
+    {
+      "prompt": "Er du bange ___ hunde?",
+      "options": [
+        "af",
+        "for",
+        "på"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Afraid of\" is \"bange for\"."
+    },
+    {
+      "prompt": "Hun er god ___ matematik.",
+      "options": [
+        "i at",
+        "på",
+        "til"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Good at\" is \"god til\"."
+    },
+    {
+      "prompt": "Jeg tænker ___ dig.",
+      "options": [
+        "til",
+        "af",
+        "på"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Think of\" is \"tænke på\"."
+    },
+    {
+      "prompt": "Giv ikke ___!",
+      "options": [
+        "ud",
+        "af",
+        "op"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Give up\" is \"give op\"."
+    },
+    {
+      "prompt": "Jeg fandt ___ af det i går.",
+      "options": [
+        "ud",
+        "på",
+        "op"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Find out\" is \"finde ud af\"."
+    },
+    {
+      "prompt": "Hvem fandt ___ den historie?",
+      "options": [
+        "op",
+        "på",
+        "ud"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Make up\" is \"finde på\"."
+    },
+    {
+      "prompt": "Det er koldt. Tag ___!",
+      "options": [
+        "af jakken",
+        "jakken på",
+        "på jakken"
+      ],
+      "correct_index": 1,
+      "explanation": "The noun goes before the small word."
+    },
+    {
+      "prompt": "Min telefon gik i ___.",
+      "options": [
+        "stykket",
+        "stykker",
+        "stykke"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Break\" is \"gå i stykker\"."
+    },
+    {
+      "prompt": "Papiret er gammelt. Smid ___!",
+      "options": [
+        "det ud",
+        "det op",
+        "ud det"
+      ],
+      "correct_index": 0,
+      "explanation": "The pronoun goes before the small word."
+    },
+    {
+      "prompt": "Hold ___ med at grine!",
+      "options": [
+        "op",
+        "ud",
+        "på"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Stop doing\" is \"holde op med at\"."
+    },
+    {
+      "prompt": "Jeg slår ordet ___ i ordbogen.",
+      "options": [
+        "på",
+        "ud",
+        "op"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Look up\" is \"slå op\"."
+    },
+    {
+      "prompt": "Vi tager af ___ klokken syv.",
+      "options": [
+        "stedet",
+        "vej",
+        "sted"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Set off\" is \"tage af sted\"."
+    },
+    {
+      "prompt": "Hvornår står du ___ om morgenen?",
+      "options": [
+        "på",
+        "op",
+        "ud"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Get up\" is \"stå op\"."
+    },
+    {
+      "prompt": "Hun er interesseret ___ kunst.",
+      "options": [
+        "til",
+        "på",
+        "i"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Interested in\" is \"interesseret i\"."
+    }
+  ]
+}

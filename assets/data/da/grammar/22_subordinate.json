@@ -1,0 +1,222 @@
+{
+  "id": "subordinate",
+  "title": "... at han ikke kommer",
+  "subtitle": "Word order after fordi, at, som",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Ikke moves",
+      "body": "In a main sentence \"ikke\" stands after the verb. After \"at\", \"fordi\", \"hvis\", \"når\", \"som\" it stands before the verb.",
+      "examples": [
+        {
+          "target": "Han kommer ikke.",
+          "known": "He isn't coming."
+        },
+        {
+          "target": "Jeg tror, at han ikke kommer.",
+          "known": "I think that he isn't coming."
+        },
+        {
+          "target": "Hun er sur, fordi han ikke ringer.",
+          "known": "She is angry because he doesn't call."
+        }
+      ]
+    },
+    {
+      "heading": "Other small words too",
+      "body": "Altid, aldrig, ofte, også and måske move in the same way.",
+      "examples": [
+        {
+          "target": "Han kommer altid for sent.",
+          "known": "He is always late."
+        },
+        {
+          "target": "Jeg ved, at han altid kommer for sent.",
+          "known": "I know that he is always late."
+        }
+      ]
+    },
+    {
+      "heading": "At can be left out",
+      "body": "Like \"that\" in English.",
+      "examples": [
+        {
+          "target": "Jeg tror, han er syg.",
+          "known": "I think he is ill."
+        }
+      ]
+    },
+    {
+      "heading": "But og, men, for, så do not change anything",
+      "body": "",
+      "examples": [
+        {
+          "target": "Jeg er træt, men jeg sover ikke.",
+          "known": "I am tired, but I am not sleeping."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg tror, at hun ___.",
+      "options": [
+        "kommer ikke",
+        "ikke komme",
+        "ikke kommer"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"at\" \"ikke\" stands before the verb."
+    },
+    {
+      "prompt": "Hun ___, for hun er syg.",
+      "options": [
+        "ikke kommer",
+        "ikke komme",
+        "kommer ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "In a main sentence \"ikke\" stands after the verb."
+    },
+    {
+      "prompt": "Jeg er sur, fordi du ___.",
+      "options": [
+        "ringede ikke",
+        "ikke ringe",
+        "ikke ringede"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"fordi\" \"ikke\" stands before the verb."
+    },
+    {
+      "prompt": "Hvis du ___ nu, kommer vi for sent.",
+      "options": [
+        "ikke går",
+        "ikke gå",
+        "går ikke"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"hvis\" \"ikke\" stands before the verb."
+    },
+    {
+      "prompt": "Jeg ved, at han ___ kaffe.",
+      "options": [
+        "aldrig drikke",
+        "drikker aldrig",
+        "aldrig drikker"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Aldrig\" moves in front of the verb."
+    },
+    {
+      "prompt": "Han ___ kaffe.",
+      "options": [
+        "aldrig drikke",
+        "aldrig drikker",
+        "drikker aldrig"
+      ],
+      "correct_index": 2,
+      "explanation": "In a main sentence it stands after the verb."
+    },
+    {
+      "prompt": "Det er en mand, som ___ dansk.",
+      "options": [
+        "taler ikke",
+        "ikke tale",
+        "ikke taler"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"som\" \"ikke\" stands before the verb."
+    },
+    {
+      "prompt": "Jeg er træt, men jeg ___.",
+      "options": [
+        "ikke sove",
+        "sover ikke",
+        "ikke sover"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Men\" changes nothing."
+    },
+    {
+      "prompt": "Hun siger, at hun ___ arbejder om lørdagen.",
+      "options": [
+        "altid",
+        "arbejder altid",
+        "om altid"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Altid\" stands before the verb."
+    },
+    {
+      "prompt": "Vi bliver hjemme, fordi vi ___.",
+      "options": [
+        "ikke penge har",
+        "ikke har penge",
+        "har ikke penge"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"fordi\" \"ikke\" stands before the verb."
+    },
+    {
+      "prompt": "\"I think that he can't swim\" is ___.",
+      "options": [
+        "Jeg tror ikke, at han ikke kan svømme",
+        "Jeg tror, at han ikke kan svømme",
+        "Jeg tror, at han kan ikke svømme"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Ikke\" stands before \"kan\"."
+    },
+    {
+      "prompt": "Når jeg ___ sove, læser jeg.",
+      "options": [
+        "kan ikke",
+        "ikke kunne",
+        "ikke kan"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"når\" \"ikke\" stands before the verb."
+    },
+    {
+      "prompt": "Jeg håber, at du ___.",
+      "options": [
+        "kommer også",
+        "også komme",
+        "også kommer"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Også\" stands before the verb."
+    },
+    {
+      "prompt": "Hun er glad, for hun ___ i morgen.",
+      "options": [
+        "arbejder ikke",
+        "ikke arbejde",
+        "ikke arbejder"
+      ],
+      "correct_index": 0,
+      "explanation": "\"For\" changes nothing."
+    },
+    {
+      "prompt": "Jeg tror, ___ syg. (he is)",
+      "options": [
+        "han er",
+        "er han",
+        "han være"
+      ],
+      "correct_index": 0,
+      "explanation": "\"At\" can be left out, the order stays."
+    },
+    {
+      "prompt": "Ved du, at de ___ gift?",
+      "options": [
+        "ikke er",
+        "ikke være",
+        "er ikke"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"at\" \"ikke\" stands before the verb."
+    }
+  ]
+}

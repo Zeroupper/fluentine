@@ -1,0 +1,220 @@
+{
+  "id": "time",
+  "title": "I, om, for ... siden",
+  "subtitle": "Talking about time",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "The future",
+      "body": "Danish mostly uses the present, or \"skal\" for a plan.",
+      "examples": [
+        {
+          "target": "Jeg kommer i morgen.",
+          "known": "I am coming tomorrow."
+        },
+        {
+          "target": "Vi skal rejse på fredag.",
+          "known": "We are going away on Friday."
+        }
+      ]
+    },
+    {
+      "heading": "How long, how soon, how long ago",
+      "body": "\"I\" is how long, \"om\" is how soon, \"for ... siden\" is how long ago.",
+      "examples": [
+        {
+          "target": "Jeg boede der i to år.",
+          "known": "I lived there for two years."
+        },
+        {
+          "target": "Toget går om ti minutter.",
+          "known": "The train leaves in ten minutes."
+        },
+        {
+          "target": "Jeg så ham for en uge siden.",
+          "known": "I saw him a week ago."
+        }
+      ]
+    },
+    {
+      "heading": "Days and parts of the day",
+      "body": "\"I mandags\" is last Monday, \"på mandag\" next Monday, \"om mandagen\" every Monday.",
+      "examples": [
+        {
+          "target": "Vi mødtes i mandags.",
+          "known": "We met last Monday."
+        },
+        {
+          "target": "Vi ses på mandag.",
+          "known": "See you on Monday."
+        },
+        {
+          "target": "Om morgenen drikker jeg te.",
+          "known": "In the morning I drink tea."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Bussen kommer ___ fem minutter.",
+      "options": [
+        "for",
+        "om",
+        "i"
+      ],
+      "correct_index": 1,
+      "explanation": "How soon: om."
+    },
+    {
+      "prompt": "Jeg har boet her ___ tre år.",
+      "options": [
+        "i",
+        "for",
+        "om"
+      ],
+      "correct_index": 0,
+      "explanation": "How long: i."
+    },
+    {
+      "prompt": "Hun ringede ___ en time ___.",
+      "options": [
+        "i, siden",
+        "for, siden",
+        "om, før"
+      ],
+      "correct_index": 1,
+      "explanation": "How long ago: for ... siden."
+    },
+    {
+      "prompt": "Vi ses ___ fredag!",
+      "options": [
+        "om",
+        "i",
+        "på"
+      ],
+      "correct_index": 2,
+      "explanation": "Next Friday: på fredag."
+    },
+    {
+      "prompt": "Jeg var i biografen ___. (last Friday)",
+      "options": [
+        "på fredag",
+        "i fredags",
+        "om fredagen"
+      ],
+      "correct_index": 1,
+      "explanation": "Last Friday: i fredags."
+    },
+    {
+      "prompt": "___ søndagen sover vi længe. (every Sunday)",
+      "options": [
+        "I",
+        "Om",
+        "På"
+      ],
+      "correct_index": 1,
+      "explanation": "Every Sunday: om søndagen."
+    },
+    {
+      "prompt": "\"I'm coming tomorrow\" is ___.",
+      "options": [
+        "Jeg vil komme på morgen",
+        "Jeg kommer i morgen",
+        "Jeg er kommer i morgen"
+      ],
+      "correct_index": 1,
+      "explanation": "The present is enough for the future."
+    },
+    {
+      "prompt": "Vi ___ giftes til sommer. (plan)",
+      "options": [
+        "er",
+        "har",
+        "skal"
+      ],
+      "correct_index": 2,
+      "explanation": "A plan is \"skal\"."
+    },
+    {
+      "prompt": "Han kommer tilbage ___ en uge.",
+      "options": [
+        "i",
+        "for",
+        "om"
+      ],
+      "correct_index": 2,
+      "explanation": "How soon: om en uge."
+    },
+    {
+      "prompt": "De var gift ___ tyve år.",
+      "options": [
+        "i",
+        "på",
+        "om"
+      ],
+      "correct_index": 0,
+      "explanation": "How long: i."
+    },
+    {
+      "prompt": "Jeg lærte at svømme for mange år ___.",
+      "options": [
+        "før",
+        "siden",
+        "siden af"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Ago\" is \"for ... siden\"."
+    },
+    {
+      "prompt": "___ vinteren er det mørkt.",
+      "options": [
+        "Om",
+        "På",
+        "For"
+      ],
+      "correct_index": 0,
+      "explanation": "In the seasons in general: om vinteren."
+    },
+    {
+      "prompt": "Jeg vågner altid tidligt ___.",
+      "options": [
+        "om morgenen",
+        "i morgen",
+        "på morgen"
+      ],
+      "correct_index": 0,
+      "explanation": "\"In the morning\" is \"om morgenen\"; \"i morgen\" is \"tomorrow\"."
+    },
+    {
+      "prompt": "Vi rejser ___. (tomorrow)",
+      "options": [
+        "i morgen",
+        "om morgenen",
+        "på morgen"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Tomorrow\" is \"i morgen\"."
+    },
+    {
+      "prompt": "Klokken er halv tre. That is ___.",
+      "options": [
+        "2:30",
+        "3:30",
+        "3:00"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Halv tre\" is half way to three!"
+    },
+    {
+      "prompt": "Klokken er kvart over ti. That is ___.",
+      "options": [
+        "10:45",
+        "10:15",
+        "9:45"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Kvart over\" is a quarter past."
+    }
+  ]
+}

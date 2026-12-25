@@ -7,9 +7,8 @@ import 'package:learn_app/models/vocab_word.dart';
 void main() {
   VocabWord word(int id, CefrLevel level) => VocabWord(
         id: id,
-        en: 'w$id',
-        enAccepted: const [],
-        hu: const ['x'],
+        target: 'w$id',
+        known: const ['x'],
         level: level,
         pos: 'noun',
       );
@@ -164,8 +163,8 @@ void main() {
     final s = DashboardController.compute(
       vocab: vocab,
       states: [
-        ReviewState(wordId: 1, direction: Direction.enToHu, dueAt: DateTime(2026, 1, 9)),
-        ReviewState(wordId: 2, direction: Direction.enToHu, dueAt: DateTime(2026, 1, 20)),
+        ReviewState(wordId: 1, direction: Direction.toKnown, dueAt: DateTime(2026, 1, 9)),
+        ReviewState(wordId: 2, direction: Direction.toKnown, dueAt: DateTime(2026, 1, 20)),
       ],
       reviewTimes: const [],
       correctCounts: const {},

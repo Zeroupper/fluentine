@@ -12,6 +12,10 @@ enum FeedbackKind { correct, almost, wrong, neutral }
     FeedbackKind.wrong => Colors.red,
     FeedbackKind.neutral => Colors.grey,
   };
+  // Dark amber is too pale to read on its light tint.
+  if (!dark && kind == FeedbackKind.almost) {
+    return (bg: base.shade50, fg: const Color(0xFF6B4500));
+  }
   return dark
       ? (bg: base.shade900.withValues(alpha: 0.40), fg: base.shade200)
       : (bg: base.shade50, fg: base.shade900);

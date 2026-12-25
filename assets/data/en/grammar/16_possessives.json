@@ -1,0 +1,538 @@
+{
+  "id": "possessives",
+  "title": "Birtoklás: my / your és a birtokos 's",
+  "subtitle": "Kié? – birtokos névmások és a 's",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Birtokos névmások: my, your, his, her, our, their",
+      "body": "A birtokos névmás a főnév ELŐTT áll és megmondja, kié a dolog. Nem változik többes számban: my book, my books.",
+      "examples": [
+        {
+          "target": "This is my bag.",
+          "known": "Ez az én táskám."
+        },
+        {
+          "target": "Their house is big.",
+          "known": "Az ő házuk nagy."
+        }
+      ]
+    },
+    {
+      "heading": "Birtokos 's (Saxon genitive)",
+      "body": "Élőlény/ember birtoklását 's-szel fejezzük ki: a birtokos + 's + a birtok. Többes -s végű szónál csak aposztróf: the boys' room.",
+      "examples": [
+        {
+          "target": "This is John's car.",
+          "known": "Ez János autója."
+        },
+        {
+          "target": "The dog's tail is long.",
+          "known": "A kutya farka hosszú."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "This is ___ book, not yours.",
+      "options": [
+        "my",
+        "me",
+        "mine's"
+      ],
+      "correct_index": 0,
+      "explanation": "Birtokos névmás főnév előtt: 'my'."
+    },
+    {
+      "prompt": "That is ___ car; it belongs to Peter.",
+      "options": [
+        "Peter",
+        "Peters",
+        "Peter's"
+      ],
+      "correct_index": 2,
+      "explanation": "Emberi birtokos: Peter + 's."
+    },
+    {
+      "prompt": "The children lost ___ toys.",
+      "options": [
+        "their",
+        "there",
+        "theirs"
+      ],
+      "correct_index": 0,
+      "explanation": "Birtokos névmás főnév előtt: 'their'."
+    },
+    {
+      "prompt": "This is ___ pencil.",
+      "options": [
+        "my",
+        "me",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'my' a főnév előtt áll."
+    },
+    {
+      "prompt": "Where is ___ bag?",
+      "options": [
+        "your",
+        "you",
+        "yours"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'your' áll a főnév előtt."
+    },
+    {
+      "prompt": "He lost ___ keys.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'his' a főnév előtt áll."
+    },
+    {
+      "prompt": "She likes ___ new dress.",
+      "options": [
+        "her",
+        "hers",
+        "she"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'her' a főnév előtt áll."
+    },
+    {
+      "prompt": "We found ___ dog in the park.",
+      "options": [
+        "our",
+        "ours",
+        "we"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'our' a főnév előtt áll."
+    },
+    {
+      "prompt": "They packed ___ suitcases.",
+      "options": [
+        "their",
+        "theirs",
+        "them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'their' a főnév előtt áll."
+    },
+    {
+      "prompt": "Is this ___ phone?",
+      "options": [
+        "your",
+        "yours",
+        "you"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'your' a főnév előtt áll."
+    },
+    {
+      "prompt": "___sister is a teacher.",
+      "options": [
+        "My",
+        "Me",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'My' a főnév előtt áll mondatkezdéskor."
+    },
+    {
+      "prompt": "John's father is ___ boss.",
+      "options": [
+        "my",
+        "mine",
+        "me"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'my' a főnév 'boss' előtt áll."
+    },
+    {
+      "prompt": "Can I borrow ___ pen?",
+      "options": [
+        "your",
+        "you",
+        "yours"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'your' a főnév előtt áll."
+    },
+    {
+      "prompt": "The cat licks ___ paws.",
+      "options": [
+        "its",
+        "it",
+        "it's"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'its' az állat birtoklására utal."
+    },
+    {
+      "prompt": "This is Peter's house. ___ house is very big.",
+      "options": [
+        "His",
+        "Him",
+        "He"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'His' a főnév előtt áll."
+    },
+    {
+      "prompt": "Emma's backpack is here. Where is ___?",
+      "options": [
+        "yours",
+        "your",
+        "you"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'yours' a birtokos névmás abszolút formája mondatvégi pozícióban."
+    },
+    {
+      "prompt": "That is ___ bicycle, not mine.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'his' a főnév előtt áll."
+    },
+    {
+      "prompt": "Sarah and Tom lost ___ tickets.",
+      "options": [
+        "their",
+        "theirs",
+        "them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'their' a főnév előtt áll."
+    },
+    {
+      "prompt": "The teacher collected ___ homework.",
+      "options": [
+        "our",
+        "ours",
+        "we"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'our' a főnév előtt áll."
+    },
+    {
+      "prompt": "Is this ___ laptop?",
+      "options": [
+        "her",
+        "hers",
+        "she"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'her' a főnév előtt áll."
+    },
+    {
+      "prompt": "Tom's car is blue. ___ car is red.",
+      "options": [
+        "My",
+        "Me",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'My' a főnév előtt áll."
+    },
+    {
+      "prompt": "The students forgot ___ books.",
+      "options": [
+        "their",
+        "theirs",
+        "them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'their' a főnév előtt áll."
+    },
+    {
+      "prompt": "Can you help me with ___ project?",
+      "options": [
+        "your",
+        "yours",
+        "you"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'your' a főnév előtt áll."
+    },
+    {
+      "prompt": "Maria's mother is a doctor. ___ mother works at the hospital.",
+      "options": [
+        "Her",
+        "Hers",
+        "She"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'Her' a főnév előtt áll."
+    },
+    {
+      "prompt": "The book belongs to Alex. It is ___ book.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'his' a főnév előtt áll."
+    },
+    {
+      "prompt": "Jane and I shared ___ lunch.",
+      "options": [
+        "our",
+        "ours",
+        "we"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'our' a főnév előtt áll."
+    },
+    {
+      "prompt": "The children's room is upstairs. ___ room is very clean.",
+      "options": [
+        "Their",
+        "Theirs",
+        "Them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'Their' a főnév előtt áll mondatkezdéskor."
+    },
+    {
+      "prompt": "That pencil is not mine. It is ___.",
+      "options": [
+        "yours",
+        "your",
+        "you"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'yours' az abszolút birtokos névmás mondatvégi pozícióban."
+    },
+    {
+      "prompt": "My brother's jacket is ___ jacket, not mine.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'his' a főnév előtt áll."
+    },
+    {
+      "prompt": "The girl's shoes are purple. ___ shoes are very nice.",
+      "options": [
+        "Her",
+        "Hers",
+        "She"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'Her' a főnév előtt áll."
+    },
+    {
+      "prompt": "We lost ___ keys in the car.",
+      "options": [
+        "our",
+        "ours",
+        "we"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'our' a főnév előtt áll."
+    },
+    {
+      "prompt": "They are very proud of ___ children.",
+      "options": [
+        "their",
+        "theirs",
+        "them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'their' a főnév előtt áll."
+    },
+    {
+      "prompt": "The dog wagged ___ tail.",
+      "options": [
+        "its",
+        "it",
+        "it's"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'its' az állat birtoklására utal."
+    },
+    {
+      "prompt": "This is Samuel's bicycle. ___ bicycle is very fast.",
+      "options": [
+        "His",
+        "Him",
+        "He"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'His' a főnév előtt áll."
+    },
+    {
+      "prompt": "I cannot find ___ wallet anywhere.",
+      "options": [
+        "my",
+        "me",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'my' a főnév előtt áll."
+    },
+    {
+      "prompt": "Rachel's phone is here. Where is ___?",
+      "options": [
+        "yours",
+        "your",
+        "you"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'yours' az abszolút birtokos névmás mondatvégi pozícióban."
+    },
+    {
+      "prompt": "He loves ___ new apartment.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'his' a főnév előtt áll."
+    },
+    {
+      "prompt": "The teacher praised ___ work.",
+      "options": [
+        "our",
+        "ours",
+        "we"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'our' a főnév előtt áll."
+    },
+    {
+      "prompt": "She called ___ friend yesterday.",
+      "options": [
+        "her",
+        "hers",
+        "she"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'her' a főnév előtt áll."
+    },
+    {
+      "prompt": "The boys's room is messy. ___ room needs cleaning.",
+      "options": [
+        "Their",
+        "Theirs",
+        "Them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'Their' a főnév előtt áll."
+    },
+    {
+      "prompt": "This is Anna and Paul's garden. ___ garden is beautiful.",
+      "options": [
+        "Their",
+        "Theirs",
+        "Them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'Their' a főnév előtt áll közös birtoklás esetén."
+    },
+    {
+      "prompt": "The book belongs to Mike. It is ___.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'his' az abszolút birtokos névmás mondatvégi pozícióban."
+    },
+    {
+      "prompt": "We forgot ___ umbrellas at school.",
+      "options": [
+        "our",
+        "ours",
+        "we"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'our' a főnév előtt áll."
+    },
+    {
+      "prompt": "They are looking for ___ cat.",
+      "options": [
+        "their",
+        "theirs",
+        "them"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'their' a főnév előtt áll."
+    },
+    {
+      "prompt": "The bird fixed ___ nest.",
+      "options": [
+        "its",
+        "it",
+        "it's"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'its' az állat birtoklására utal."
+    },
+    {
+      "prompt": "I gave ___ report to the manager.",
+      "options": [
+        "my",
+        "me",
+        "I"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'my' a főnév előtt áll."
+    },
+    {
+      "prompt": "Can she bring ___ sister to the party?",
+      "options": [
+        "her",
+        "hers",
+        "she"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'her' a főnév előtt áll."
+    },
+    {
+      "prompt": "The student forgot ___ assignment.",
+      "options": [
+        "his",
+        "him",
+        "he"
+      ],
+      "correct_index": 0,
+      "explanation": "A birtokos névmás 'his' a főnév előtt áll."
+    },
+    {
+      "prompt": "That is not my pen. It is ___.",
+      "options": [
+        "hers",
+        "her",
+        "she"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'hers' az abszolút birtokos névmás mondatvégi pozícióban."
+    },
+    {
+      "prompt": "The teacher loves ___ students very much.",
+      "options": [
+        "her",
+        "his",
+        "their"
+      ],
+      "correct_index": 2,
+      "explanation": "Többes szám 3. személyben a birtokos névmás 'their'."
+    }
+  ]
+}

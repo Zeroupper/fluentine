@@ -3,13 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../data/vocab_repository.dart';
+import '../l10n/tr.dart';
+import '../level_choice.dart';
+import '../models/answer.dart';
 import '../models/reading_exercise.dart';
 import '../services/ai_service.dart';
 import '../services/tts_service.dart';
-import '../widgets/mc_question_card.dart';
+import '../widgets/error_box.dart';
+import '../widgets/question_set.dart';
+import '../widgets/topic_and_level.dart';
 
-const _topics = ['Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Nature', 'Sports'];
-const _levels = ['a1', 'a2', 'b1'];
+const textTopics = [
+  'Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Nature', 'Sports', //
+];
 
 class ReadingScreen extends StatefulWidget {
   const ReadingScreen({super.key});
@@ -19,8 +25,8 @@ class ReadingScreen extends StatefulWidget {
 }
 
 class _ReadingScreenState extends State<ReadingScreen> {
-  String _topic = _topics.first;
-  String _level = 'a1';
+  late final TtsService _tts;
+  String _topic = textTopics.first;
   bool _loading = false;
   String? _error;
   ReadingExercise? _result;
@@ -28,7 +34,14 @@ class _ReadingScreenState extends State<ReadingScreen> {
   final List<TapGestureRecognizer> _recognizers = [];
 
   @override
+  void initState() {
+    super.initState();
+    _tts = context.read<TtsService>(); // cache; unsafe to read in dispose()
+  }
+
+  @override
   void dispose() {
+    _tts.stop();
     for (final r in _recognizers) {
       r.dispose();
     }
@@ -39,12 +52,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
     setState(() {
       _loading = true;
       _error = null;
-      _result = null;
     });
     try {
-      final r = await context
-          .read<AiService>()
-          .generateReading(topic: _topic, level: _level);
+      final r = await context.read<AiService>().generateReading(
+          topic: _topic, level: context.read<LevelChoice>().value.name);
       if (mounted) setState(() => _result = r);
     } on AiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -56,38 +67,33 @@ class _ReadingScreenState extends State<ReadingScreen> {
   void _lookup(String rawWord) {
     final word = rawWord.replaceAll(RegExp(r'[^A-Za-zÀ-ÿ]'), '').toLowerCase();
     if (word.isEmpty) return;
-    String? hu;
-    for (final g in _result!.glossary) {
-      if (g.en.toLowerCase() == word) {
-        hu = g.hu;
-        break;
-      }
-    }
-    hu ??= context.read<VocabRepository>().byEn(word)?.hu.join(', ');
-    final tts = context.read<TtsService>();
+    final meaning = _result!.glossary
+            .where((g) => g.target.toLowerCase() == word)
+            .firstOrNull
+            ?.known ??
+        context.read<VocabRepository>().byTarget(word)?.known.join(', ');
+    final text = Theme.of(context).textTheme;
     showModalBottomSheet<void>(
       context: context,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Text(word,
-                  style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.bold)),
-              IconButton(
-                icon: const Icon(Icons.volume_up),
-                onPressed: () => tts.speak(word),
-              ),
-            ]),
-            const SizedBox(height: 8),
-            Text(hu ?? 'No match found',
-                style: TextStyle(
-                    fontSize: 16,
-                    color: hu == null ? Colors.grey : null)),
-          ],
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(children: [
+                Flexible(child: Text(word, style: text.headlineSmall)),
+                IconButton(
+                  tooltip: tr('Listen'),
+                  icon: const Icon(Icons.volume_up),
+                  onPressed: () => _tts.speak(word),
+                ),
+              ]),
+              const SizedBox(height: 8),
+              Text(meaning ?? tr('No match found'), style: text.titleLarge),
+            ],
+          ),
         ),
       ),
     );
@@ -98,109 +104,74 @@ class _ReadingScreenState extends State<ReadingScreen> {
       r.dispose();
     }
     _recognizers.clear();
-    final spans = <InlineSpan>[];
-    for (final token in text.split(RegExp(r'(\s+)'))) {
-      if (token.trim().isEmpty) {
-        spans.add(TextSpan(text: token));
-        continue;
-      }
-      final rec = TapGestureRecognizer()..onTap = () => _lookup(token);
-      _recognizers.add(rec);
-      spans.add(TextSpan(
-        text: '$token ',
-        recognizer: rec,
-      ));
-    }
-    return spans;
+    return [
+      for (final token in text.split(RegExp(r'\s+')))
+        TextSpan(
+          text: '$token ',
+          recognizer: (_recognizers
+                ..add(TapGestureRecognizer()..onTap = () => _lookup(token)))
+              .last,
+        ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
+    final result = _result;
     return Scaffold(
-      appBar: AppBar(title: const Text('Reading')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('Topic'),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final t in _topics)
-                ChoiceChip(
-                  label: Text(t),
-                  selected: _topic == t,
-                  onSelected: (_) => setState(() => _topic = t),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const Text('Level'),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final l in _levels)
-                ChoiceChip(
-                  label: Text(l.toUpperCase()),
-                  selected: _level == l,
-                  onSelected: (_) => setState(() => _level = l),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: _loading ? null : _generate,
-            icon: _loading
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.auto_stories),
-            label: Text(_loading ? 'Generating…' : 'Get a text'),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 16),
-            Text(_error!, style: const TextStyle(color: Colors.red)),
-          ],
-          if (_result != null) _reading(_result!),
-        ],
+      appBar: AppBar(title: Text(tr('Reading'))),
+      // Not a ListView: that forgets the answers scrolled out of sight.
+      body: SingleChildScrollView(
+        key: ValueKey(result),
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: result == null ? _setup() : _reading(result),
+        ),
       ),
     );
   }
 
-  Widget _reading(ReadingExercise r) {
-    final tts = context.read<TtsService>();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-                child: Text(r.title,
-                    style: Theme.of(context).textTheme.titleLarge)),
-            IconButton(
-              icon: const Icon(Icons.volume_up),
-              tooltip: 'Read aloud',
-              onPressed: () => tts.speak(r.text),
-            ),
-          ],
+  List<Widget> _setup() => [
+        TopicAndLevel(
+          topics: textTopics,
+          topic: _topic,
+          onTopic: (t) => setState(() => _topic = t),
         ),
-        const SizedBox(height: 8),
-        Text('Tap a word to see its translation.',
-            style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 8),
-        Text.rich(
-          TextSpan(style: const TextStyle(fontSize: 17, height: 1.5),
-              children: _buildSpans(r.text)),
+        BusyButton(
+          busy: _loading,
+          label: 'Get a text',
+          busyLabel: 'Writing your text…',
+          onPressed: _generate,
         ),
-        if (r.questions.isNotEmpty) ...[
-          const Divider(height: 32),
-          Text('Questions', style: Theme.of(context).textTheme.titleLarge),
-          for (final q in r.questions) McQuestionCard(q),
+        if (_error case final error?) ...[
+          const SizedBox(height: 16),
+          ErrorBox(error),
         ],
-      ],
-    );
-  }
+      ];
+
+  List<Widget> _reading(ReadingExercise r) => [
+        Text(r.title, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        Text(tr('Tap a word to see its translation.')),
+        const SizedBox(height: 12),
+        FilledButton.tonalIcon(
+          onPressed: () => _tts.speak(r.text),
+          icon: const Icon(Icons.volume_up),
+          label: Text(tr('Read aloud')),
+        ),
+        const SizedBox(height: 16),
+        Text.rich(
+          TextSpan(
+            style: const TextStyle(fontSize: 20, height: 1.6),
+            children: _buildSpans(r.text),
+          ),
+        ),
+        QuestionSet(skill: Skill.reading, questions: r.questions),
+        const SizedBox(height: 24),
+        OutlinedButton(
+          onPressed: () => setState(() => _result = null),
+          child: Text(tr('New text')),
+        ),
+      ];
 }

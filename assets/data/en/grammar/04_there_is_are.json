@@ -1,0 +1,542 @@
+{
+  "id": "there_is_are",
+  "title": "There is / there are",
+  "subtitle": "Létezés kifejezése",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Mit jelent?",
+      "body": "A „there is / there are” szerkezettel azt fejezzük ki, hogy valami létezik vagy valahol van — magyarul „van / vannak”. Egyes számnál „there is”, többes számnál „there are”.",
+      "examples": [
+        {
+          "target": "There is a book on the table.",
+          "known": "Van egy könyv az asztalon."
+        },
+        {
+          "target": "There are three cats in the garden.",
+          "known": "Három macska van a kertben."
+        }
+      ]
+    },
+    {
+      "heading": "Tagadás és kérdés",
+      "body": "Tagadás: there isn't / there aren't. Kérdés: Is there…? / Are there…? A rövid válasz: Yes, there is. / No, there aren't.",
+      "examples": [
+        {
+          "target": "There isn't any milk.",
+          "known": "Nincs tej."
+        },
+        {
+          "target": "Are there any questions?",
+          "known": "Vannak kérdések?"
+        },
+        {
+          "target": "Is there a bank near here?",
+          "known": "Van a közelben bank?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ a cat on the table.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám, így 'there is' a helyes forma."
+    },
+    {
+      "prompt": "___ three books in the bag.",
+      "options": [
+        "There is",
+        "There are",
+        "Are there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám, így 'there are' a helyes forma."
+    },
+    {
+      "prompt": "___ a park near your house?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There is"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben egyes szám: 'Is there'."
+    },
+    {
+      "prompt": "___ any students in the classroom?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There are"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben többes szám: 'Are there'."
+    },
+    {
+      "prompt": "There ___ not a problem with this plan.",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "correct_index": 0,
+      "explanation": "Tagadásban egyes szám: 'is not' vagy 'isn't'."
+    },
+    {
+      "prompt": "There ___ not any apples left.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadásban többes szám: 'are not' vagy 'aren't'."
+    },
+    {
+      "prompt": "Yes, ___ is a coffee shop on this street.",
+      "options": [
+        "there",
+        "it",
+        "this"
+      ],
+      "correct_index": 0,
+      "explanation": "A válaszban 'there' szükséges."
+    },
+    {
+      "prompt": "No, ___ aren't any restaurants open now.",
+      "options": [
+        "it",
+        "there",
+        "this"
+      ],
+      "correct_index": 1,
+      "explanation": "A tagadó válaszban 'there' szükséges."
+    },
+    {
+      "prompt": "___ a bird flying in the sky.",
+      "options": [
+        "There is",
+        "There are",
+        "Are there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ some flowers in the garden.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "___ any milk in the fridge?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There is"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben egyes szám: 'Is there'."
+    },
+    {
+      "prompt": "___ any keys on the desk?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There are"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben többes szám: 'Are there'."
+    },
+    {
+      "prompt": "There isn't ___ sugar in the bowl.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadó mondatban 'any' használunk."
+    },
+    {
+      "prompt": "There aren't ___ people at the beach today.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadó mondatban többes számnál 'any'."
+    },
+    {
+      "prompt": "___ a solution to this problem.",
+      "options": [
+        "There is",
+        "There are",
+        "Are there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ two doors in this room.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "___ an elephant at the zoo?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There is"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben egyes szám: 'Is there'."
+    },
+    {
+      "prompt": "___ any cars in the parking lot?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There are"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben többes szám: 'Are there'."
+    },
+    {
+      "prompt": "There ___ a swimming pool in the hotel.",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'is'."
+    },
+    {
+      "prompt": "There ___ five chairs around the table.",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'are'."
+    },
+    {
+      "prompt": "___ a mistake in your homework.",
+      "options": [
+        "There is",
+        "There are",
+        "Are there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ mistakes in your homework.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "Is ___ a library in your town?",
+      "options": [
+        "it",
+        "there",
+        "this"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben 'there' szükséges."
+    },
+    {
+      "prompt": "Are ___ any tickets available for the concert?",
+      "options": [
+        "it",
+        "there",
+        "this"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben 'there' szükséges."
+    },
+    {
+      "prompt": "There isn't ___ time to finish now.",
+      "options": [
+        "a",
+        "any",
+        "some"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadás után 'any' használunk."
+    },
+    {
+      "prompt": "There aren't ___ clouds in the sky today.",
+      "options": [
+        "a",
+        "any",
+        "some"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadás után 'any' használunk."
+    },
+    {
+      "prompt": "___ a dog in the garden.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ some children playing in the park.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "___ a shop near here?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There is"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben egyes szám: 'Is there'."
+    },
+    {
+      "prompt": "___ any buses running on Sunday?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There are"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben többes szám: 'Are there'."
+    },
+    {
+      "prompt": "There is ___ apple on the counter.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an'."
+    },
+    {
+      "prompt": "There are ___ oranges in the basket.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "correct_index": 0,
+      "explanation": "Igenlő mondatban 'some' használunk."
+    },
+    {
+      "prompt": "___ a hotel in the city center.",
+      "options": [
+        "There is",
+        "There are",
+        "Are there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ four seasons in a year.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "Is ___ a bathroom on the second floor?",
+      "options": [
+        "it",
+        "there",
+        "this"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben 'there' szükséges."
+    },
+    {
+      "prompt": "Are ___ any students absent today?",
+      "options": [
+        "it",
+        "there",
+        "this"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben 'there' szükséges."
+    },
+    {
+      "prompt": "There isn't ___ reason to worry.",
+      "options": [
+        "a",
+        "any",
+        "some"
+      ],
+      "correct_index": 0,
+      "explanation": "Szinguláris forma után 'a' vagy 'any', de tagadásban 'any' vagy semmi."
+    },
+    {
+      "prompt": "There aren't ___ tables available in the restaurant.",
+      "options": [
+        "a",
+        "any",
+        "some"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadó mondatban 'any' használunk."
+    },
+    {
+      "prompt": "___ a window in the kitchen.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ stairs leading to the attic.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "___ a doctor available right now?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There is"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben egyes szám: 'Is there'."
+    },
+    {
+      "prompt": "___ any witnesses to the accident?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There are"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben többes szám: 'Are there'."
+    },
+    {
+      "prompt": "There is not ___ room for more people.",
+      "options": [
+        "a",
+        "any",
+        "some"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadásban 'any' vagy semmi."
+    },
+    {
+      "prompt": "There are not ___ cookies left in the jar.",
+      "options": [
+        "a",
+        "any",
+        "some"
+      ],
+      "correct_index": 1,
+      "explanation": "Tagadó mondatban 'any' használunk."
+    },
+    {
+      "prompt": "___ a bridge across the river.",
+      "options": [
+        "There is",
+        "There are",
+        "Are there"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám: 'there is'."
+    },
+    {
+      "prompt": "___ many islands in this ocean.",
+      "options": [
+        "There is",
+        "There are",
+        "Is there"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám: 'there are'."
+    },
+    {
+      "prompt": "___ a TV in the living room?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There is"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésben egyes szám: 'Is there'."
+    },
+    {
+      "prompt": "___ any meetings scheduled for tomorrow?",
+      "options": [
+        "Is there",
+        "Are there",
+        "There are"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben többes szám: 'Are there'."
+    },
+    {
+      "prompt": "Is ___ a supermarket in your neighborhood?",
+      "options": [
+        "there",
+        "is",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "Kérdésban a „there"
+    },
+    {
+      "prompt": "There ___ some chairs in the conference room.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám (some chairs) után 'are' használatos."
+    }
+  ]
+}

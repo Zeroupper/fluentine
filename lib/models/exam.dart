@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../l10n/tr.dart';
+
 part 'exam.freezed.dart';
 part 'exam.g.dart';
 
@@ -11,9 +13,10 @@ enum ExamSection {
   listening('Listening'),
   writing('Writing');
 
-  const ExamSection(this.label);
+  const ExamSection(this._label);
 
-  final String label;
+  final String _label;
+  String get label => tr(_label);
 }
 
 /// One exam question. [options] empty means a free-text answer, and then
@@ -43,7 +46,7 @@ abstract class ExamPart with _$ExamPart {
     @JsonKey(unknownEnumValue: ExamSection.grammar)
     @Default(ExamSection.grammar)
     ExamSection section,
-    @Default('') String instructionsHu,
+    @Default('') String instructions,
 
     /// Reading text, or the script read aloud for listening. Empty otherwise.
     @Default('') String passageTitle,
@@ -85,7 +88,7 @@ abstract class Exam with _$Exam {
           'additionalProperties': false,
           'required': [
             'section',
-            'instructions_hu',
+            'instructions',
             'passage_title',
             'passage',
             'questions',
@@ -101,7 +104,7 @@ abstract class Exam with _$Exam {
                 'writing',
               ],
             },
-            'instructions_hu': {'type': 'string'},
+            'instructions': {'type': 'string'},
             'passage_title': {'type': 'string'},
             'passage': {'type': 'string'},
             'questions': {
@@ -143,8 +146,8 @@ abstract class QuestionMark with _$QuestionMark {
     /// 0-100. Multiple choice lands on 0 or 100; writing is graded on the scale.
     @JsonKey(fromJson: _clampScore) @Default(0) int score,
 
-    /// Why it is wrong, in Hungarian. Empty when fully correct.
-    @Default('') String explanationHu,
+    /// Why it is wrong. Empty when fully correct.
+    @Default('') String explanation,
 
     /// The model answer, so the student can compare.
     @Default('') String expected,
@@ -158,23 +161,23 @@ abstract class QuestionMark with _$QuestionMark {
   static const schema = {
     'type': 'object',
     'additionalProperties': false,
-    'required': ['marks', 'overall_feedback_hu'],
+    'required': ['marks', 'overall_feedback'],
     'properties': {
       'marks': {
         'type': 'array',
         'items': {
           'type': 'object',
           'additionalProperties': false,
-          'required': ['id', 'score', 'explanation_hu', 'expected'],
+          'required': ['id', 'score', 'explanation', 'expected'],
           'properties': {
             'id': {'type': 'string'},
             'score': {'type': 'integer'},
-            'explanation_hu': {'type': 'string'},
+            'explanation': {'type': 'string'},
             'expected': {'type': 'string'},
           },
         },
       },
-      'overall_feedback_hu': {'type': 'string'},
+      'overall_feedback': {'type': 'string'},
     },
   };
 }
@@ -201,7 +204,7 @@ abstract class ExamResult with _$ExamResult {
     required String level,
     required List<SectionScore> sections,
     required List<QuestionMark> marks,
-    required String overallFeedbackHu,
+    required String overallFeedback,
   }) = _ExamResult;
 
   /// No single section may fall below this.
@@ -236,7 +239,7 @@ abstract class ExamResult with _$ExamResult {
   static ExamResult from({
     required Exam exam,
     required List<QuestionMark> marks,
-    required String overallFeedbackHu,
+    required String overallFeedback,
   }) {
     final byId = {for (final m in marks) m.id: m};
     final totals = <ExamSection, int>{};
@@ -266,7 +269,7 @@ abstract class ExamResult with _$ExamResult {
       level: exam.level,
       sections: sections,
       marks: marks,
-      overallFeedbackHu: overallFeedbackHu,
+      overallFeedback: overallFeedback,
     );
   }
 }
@@ -287,7 +290,7 @@ abstract class ExamAttempt with _$ExamAttempt {
     /// Question id -> the answer the student gave.
     @Default(<String, String>{}) Map<String, String> answers,
     @Default(<QuestionMark>[]) List<QuestionMark> marks,
-    @Default('') String feedbackHu,
+    @Default('') String feedback,
   }) = _ExamAttempt;
 
   factory ExamAttempt.fromJson(Map<String, dynamic> json) =>
@@ -296,6 +299,6 @@ abstract class ExamAttempt with _$ExamAttempt {
   ExamResult get result => ExamResult.from(
     exam: exam,
     marks: marks,
-    overallFeedbackHu: feedbackHu,
+    overallFeedback: feedback,
   );
 }

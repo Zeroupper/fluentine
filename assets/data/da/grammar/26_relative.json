@@ -1,0 +1,222 @@
+{
+  "id": "relative",
+  "title": "Som, der, hvor",
+  "subtitle": "Who, which, where",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Som and der",
+      "body": "\"Som\" is who, which and that, for people and things.\n\"Der\" can take its place only when nothing else is the subject.",
+      "examples": [
+        {
+          "target": "Manden, som bor her, er læge.",
+          "known": "The man who lives here is a doctor."
+        },
+        {
+          "target": "Bogen, som jeg læser, er god.",
+          "known": "The book that I am reading is good."
+        },
+        {
+          "target": "Manden, der bor her, er læge.",
+          "known": "The man who lives here is a doctor."
+        }
+      ]
+    },
+    {
+      "heading": "When you can leave it out",
+      "body": "As in English, when another subject follows.",
+      "examples": [
+        {
+          "target": "Bogen, jeg læser, er god.",
+          "known": "The book I am reading is good."
+        }
+      ]
+    },
+    {
+      "heading": "Whose, where",
+      "body": "\"Hvis\" is whose, \"hvor\" is where.",
+      "examples": [
+        {
+          "target": "En kvinde, hvis mand er syg",
+          "known": "A woman whose husband is ill"
+        },
+        {
+          "target": "Byen, hvor jeg er født",
+          "known": "The town where I was born"
+        }
+      ]
+    },
+    {
+      "heading": "Small words go last",
+      "body": "",
+      "examples": [
+        {
+          "target": "Stolen, som jeg sidder på",
+          "known": "The chair that I am sitting on"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Kvinden, ___ bor ved siden af, er sød.",
+      "options": [
+        "hvem",
+        "hvad",
+        "der"
+      ],
+      "correct_index": 2,
+      "explanation": "She is the subject: der or som."
+    },
+    {
+      "prompt": "Filmen, ___ vi så i går, var kedelig.",
+      "options": [
+        "som",
+        "hvem",
+        "der"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Vi\" is the subject, so \"der\" is not possible."
+    },
+    {
+      "prompt": "Huset, ___ jeg bor, er gammelt.",
+      "options": [
+        "der",
+        "hvor",
+        "som"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Where\" is \"hvor\"."
+    },
+    {
+      "prompt": "En mand, ___ søn er syg, ringede.",
+      "options": [
+        "hvis",
+        "hvem",
+        "som"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Whose\" is \"hvis\"."
+    },
+    {
+      "prompt": "Bogen, jeg ___, er spændende.",
+      "options": [
+        "læser",
+        "der læser",
+        "som læser"
+      ],
+      "correct_index": 0,
+      "explanation": "With \"jeg\" as subject, \"som\" can be left out."
+    },
+    {
+      "prompt": "Det er den ven, ___ jeg rejste med.",
+      "options": [
+        "der",
+        "som",
+        "hvis"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Jeg\" is the subject: som, or nothing."
+    },
+    {
+      "prompt": "Stolen, som jeg sidder ___, er hård.",
+      "options": [
+        "på",
+        "på den",
+        "i den"
+      ],
+      "correct_index": 0,
+      "explanation": "The small word goes last, without \"den\"."
+    },
+    {
+      "prompt": "Børn, ___ ikke sover nok, bliver trætte.",
+      "options": [
+        "hvem",
+        "hvor",
+        "der"
+      ],
+      "correct_index": 2,
+      "explanation": "They are the subject: der or som."
+    },
+    {
+      "prompt": "Der er mange, ___ ikke ved det.",
+      "options": [
+        "som",
+        "hvem",
+        "hvad"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Who\" inside a sentence is \"som\" or \"der\"."
+    },
+    {
+      "prompt": "Hotellet, ___ vi boede, lå ved stranden.",
+      "options": [
+        "som",
+        "hvor",
+        "der"
+      ],
+      "correct_index": 1,
+      "explanation": "The place: hvor."
+    },
+    {
+      "prompt": "Hun er en kvinde, ___ mening er vigtig.",
+      "options": [
+        "der",
+        "hvis",
+        "som"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Whose\" is \"hvis\"."
+    },
+    {
+      "prompt": "\"The man I met\" is ___.",
+      "options": [
+        "Manden, hvem jeg mødte",
+        "Manden, der jeg mødte",
+        "Manden, jeg mødte"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Som\" can be left out, \"der\" does not fit."
+    },
+    {
+      "prompt": "Den bus, ___ kører til Aarhus, er forsinket.",
+      "options": [
+        "hvem",
+        "hvor",
+        "der"
+      ],
+      "correct_index": 2,
+      "explanation": "The bus is the subject: der or som."
+    },
+    {
+      "prompt": "Alt, ___ han siger, er sandt.",
+      "options": [
+        "hvem",
+        "hvad",
+        "der"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"alt\" you use \"hvad\" or \"som\"."
+    },
+    {
+      "prompt": "Det er en by, som jeg ofte tænker ___.",
+      "options": [
+        "på",
+        "på den",
+        "om"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Tænke på\", with \"på\" last."
+    },
+    {
+      "prompt": "Den pige, ___ hund blev væk, græder.",
+      "options": [
+        "hvis",
+        "hvem",
+        "som"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Whose\" is \"hvis\"."
+    }
+  ]
+}

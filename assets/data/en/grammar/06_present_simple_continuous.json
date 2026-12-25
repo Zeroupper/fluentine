@@ -1,0 +1,552 @@
+{
+  "id": "present_simple_continuous",
+  "title": "Egyszerű vs. folyamatos jelen",
+  "subtitle": "I work vs. I am working",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Present simple: szokás, általános igazság",
+      "body": "Az egyszerű jelent szokásokra, ismétlődő cselekvésre és általános igazságokra használjuk. Fontos: he/she/it után az igéhez -s (vagy -es) kerül!",
+      "examples": [
+        {
+          "target": "I work in a bank.",
+          "known": "Bankban dolgozom."
+        },
+        {
+          "target": "She works every day.",
+          "known": "Ő minden nap dolgozik. (works, -s!)"
+        },
+        {
+          "target": "Water boils at 100°C.",
+          "known": "A víz 100 fokon forr."
+        }
+      ]
+    },
+    {
+      "heading": "Present continuous: éppen most",
+      "body": "A folyamatos jelen (am/is/are + ige+ing) azt fejezi ki, ami ÉPPEN MOST vagy mostanában zajlik.",
+      "examples": [
+        {
+          "target": "I am working now.",
+          "known": "Most éppen dolgozom."
+        },
+        {
+          "target": "She is reading a book.",
+          "known": "Éppen könyvet olvas."
+        }
+      ]
+    },
+    {
+      "heading": "Jelző szavak",
+      "body": "Egyszerű jelen: always, usually, every day, often. Folyamatos jelen: now, right now, at the moment, today.",
+      "examples": [
+        {
+          "target": "I usually walk to work, but today I am taking the bus.",
+          "known": "Általában gyalog megyek dolgozni, de ma busszal."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "He ___ coffee every morning.",
+      "options": [
+        "drinks",
+        "is drinking",
+        "drink"
+      ],
+      "correct_index": 0,
+      "explanation": "Szokásra utal az 'every morning', ezért egyszerű jelen kell, és 'he' után -s végzés."
+    },
+    {
+      "prompt": "They are ___ in the park right now.",
+      "options": [
+        "play",
+        "playing",
+        "plays"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' jelzi, hogy éppen most folyik a cselekvés, így folyamatos jelen."
+    },
+    {
+      "prompt": "She ___ to work by bus.",
+      "options": [
+        "goes",
+        "is going",
+        "go"
+      ],
+      "correct_index": 0,
+      "explanation": "Rendszeres szokás, ezért egyszerű jelen, és 'she' után -s kerül."
+    },
+    {
+      "prompt": "We ___ dinner at the moment.",
+      "options": [
+        "cook",
+        "are cooking",
+        "cooks"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'at the moment' jelzi az éppen zajló cselekvést, így folyamatos jelen."
+    },
+    {
+      "prompt": "I ___ TV every evening.",
+      "options": [
+        "watch",
+        "am watching",
+        "watches"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'every evening' rendszeres szokást fejez ki, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "You ___ to music now.",
+      "options": [
+        "listen",
+        "are listening",
+        "listens"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'now' jelzi az éppen zajló cselekvést, így folyamatos jelen szükséges."
+    },
+    {
+      "prompt": "The sun ___ in the east.",
+      "options": [
+        "rises",
+        "is rising",
+        "rise"
+      ],
+      "correct_index": 0,
+      "explanation": "Általános igazság, nem időhöz kötött, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "My sister ___ homework today.",
+      "options": [
+        "does",
+        "is doing",
+        "do"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'today' mutatja, hogy éppen zajlik a cselekvés, így folyamatos jelen."
+    },
+    {
+      "prompt": "Dogs ___ animals.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Általános igazság, többes szám, ezért 'are'."
+    },
+    {
+      "prompt": "We ___ usually on Sundays.",
+      "options": [
+        "relax",
+        "are relaxing",
+        "relaxes"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'usually' jelzi a szokást, ezért egyszerű jelen kell."
+    },
+    {
+      "prompt": "He ___ a book at the moment.",
+      "options": [
+        "reads",
+        "is reading",
+        "read"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'at the moment' jelzi az éppen zajló cselekvést, így folyamatos jelen."
+    },
+    {
+      "prompt": "I ___ three languages.",
+      "options": [
+        "speak",
+        "am speaking",
+        "speaks"
+      ],
+      "correct_index": 0,
+      "explanation": "Általános képesség, nem specifikus időhöz kötött, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "They ___ lunch right now.",
+      "options": [
+        "have",
+        "are having",
+        "has"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen szükséges."
+    },
+    {
+      "prompt": "The train ___ at 10 o'clock every day.",
+      "options": [
+        "arrives",
+        "is arriving",
+        "arrive"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'every day' rendszeres szokást fejez ki, ezért egyszerű jelen kell, 'arrives' alakkal."
+    },
+    {
+      "prompt": "She ___ always polite.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Személyleírás, szinguláris harmadik személyben 'is' használatos."
+    },
+    {
+      "prompt": "We ___ tennis now.",
+      "options": [
+        "play",
+        "are playing",
+        "plays"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'now' jelzi az éppen zajló cselekvést, így folyamatos jelen."
+    },
+    {
+      "prompt": "He ___ five times a week.",
+      "options": [
+        "exercises",
+        "is exercising",
+        "exercise"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'five times a week' rendszeres szokást fejez ki, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "I ___ my room today.",
+      "options": [
+        "clean",
+        "am cleaning",
+        "cleans"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'today' jelzi az éppen zajló cselekvést, így folyamatos jelen szükséges."
+    },
+    {
+      "prompt": "Cats ___ fish.",
+      "options": [
+        "like",
+        "are liking",
+        "likes"
+      ],
+      "correct_index": 0,
+      "explanation": "Általános igazság az állatok viselkedéséről, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "You ___ very quiet at the moment.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Személyhez 'you' után 'are' használatos, még akkor is, ha jellegzetes állapot."
+    },
+    {
+      "prompt": "She ___ to the gym twice a week.",
+      "options": [
+        "goes",
+        "is going",
+        "go"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'twice a week' rendszeres szokást fejez ki, ezért egyszerű jelen kell."
+    },
+    {
+      "prompt": "They ___ a movie right now.",
+      "options": [
+        "watch",
+        "are watching",
+        "watches"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "It ___ cold today.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Időjárás leírása, szinguláris semleges neműhöz 'is' használatos."
+    },
+    {
+      "prompt": "We ___ usually happy.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Személyi állapot, többes szám, ezért 'are'."
+    },
+    {
+      "prompt": "He ___ his car right now.",
+      "options": [
+        "wash",
+        "is washing",
+        "washes"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "Fish ___ in water.",
+      "options": [
+        "live",
+        "are living",
+        "lives"
+      ],
+      "correct_index": 0,
+      "explanation": "Általános igazság, habitális tény, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "I ___ always tired in the morning.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "Szingulár első személy, 'am' használatos; az 'always' szokást jelent."
+    },
+    {
+      "prompt": "She ___ her friends now.",
+      "options": [
+        "calls",
+        "is calling",
+        "call"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'now' jelzi az éppen zajló cselekvést, így folyamatos jelen."
+    },
+    {
+      "prompt": "They ___ often late for work.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám, rendszeres viselkedés, 'are' használatos."
+    },
+    {
+      "prompt": "We ___ breakfast at the moment.",
+      "options": [
+        "eat",
+        "are eating",
+        "eats"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'at the moment' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "He ___ to music every day.",
+      "options": [
+        "listens",
+        "is listening",
+        "listen"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'every day' rendszeres szokást fejez ki, ezért egyszerű jelen, 'listens' alakkal."
+    },
+    {
+      "prompt": "I ___ a letter right now.",
+      "options": [
+        "write",
+        "am writing",
+        "writes"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "She ___ usually early.",
+      "options": [
+        "wakes up",
+        "is waking up",
+        "wake up"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'usually' rendszeres szokást jelent, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "They ___ coffee now.",
+      "options": [
+        "drink",
+        "are drinking",
+        "drinks"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'now' az éppen zajló cselekvést jelzi, így folyamatos jelen szükséges."
+    },
+    {
+      "prompt": "He ___ every morning.",
+      "options": [
+        "runs",
+        "is running",
+        "run"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'every morning' szokást fejez ki, ezért egyszerű jelen kell."
+    },
+    {
+      "prompt": "I ___ my homework at the moment.",
+      "options": [
+        "do",
+        "am doing",
+        "does"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'at the moment' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "Birds ___ south in winter.",
+      "options": [
+        "fly",
+        "are flying",
+        "flies"
+      ],
+      "correct_index": 0,
+      "explanation": "Általános természeti viselkedés, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "You ___ always friendly.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Személyi jellemzés, 'you' után 'are' használatos."
+    },
+    {
+      "prompt": "She ___ the piano right now.",
+      "options": [
+        "plays",
+        "is playing",
+        "play"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "He ___ usually in the office.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Szingulár harmadik személy, 'is' használatos az 'usually' szokásjelöléssel."
+    },
+    {
+      "prompt": "We ___ now.",
+      "options": [
+        "leave",
+        "are leaving",
+        "leaves"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'now' az éppen zajló cselekvést jelzi, így folyamatos jelen szükséges."
+    },
+    {
+      "prompt": "I ___ usually on weekends.",
+      "options": [
+        "shop",
+        "am shopping",
+        "shops"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'usually' szokást fejez ki, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "She ___ very busy today.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Szingulár harmadik személy, 'is' használatos az állapot leírásához."
+    },
+    {
+      "prompt": "They ___ football at the moment.",
+      "options": [
+        "play",
+        "are playing",
+        "plays"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'at the moment' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "He ___ always late.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Szingulár harmadik személy szokásos állapot, 'is' használatos."
+    },
+    {
+      "prompt": "I ___ right now.",
+      "options": [
+        "eat",
+        "am eating",
+        "eats"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'right now' az éppen zajló cselekvést jelzi, így folyamatos jelen."
+    },
+    {
+      "prompt": "She ___ three times a week.",
+      "options": [
+        "swims",
+        "is swimming",
+        "swim"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'three times a week' rendszeres szokást fejez ki, ezért egyszerű jelen."
+    },
+    {
+      "prompt": "We ___ not usually angry.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám, személyi állapot, 'are' használatos."
+    },
+    {
+      "prompt": "He ___ his teeth now.",
+      "options": [
+        "brushes",
+        "is brushing",
+        "brush"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'now' az éppen zajló cselekvést jelzi, így folyamatos jelen szükséges."
+    },
+    {
+      "prompt": "My brother ___ chess every weekend.",
+      "options": [
+        "plays",
+        "is playing",
+        "play"
+      ],
+      "correct_index": 0,
+      "explanation": "'Every weekend' szokásra utal, ezért egyszerű jelennel és he után -s végződéssel kell használni."
+    }
+  ]
+}

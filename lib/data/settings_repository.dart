@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:sqflite/sqflite.dart';
 
@@ -7,8 +8,15 @@ import '../models/exam.dart';
 /// Key-value settings stored in SQLite (non-secret values only;
 /// the API key lives in flutter_secure_storage).
 class SettingsRepository {
+  /// Of the course: progress, and choices that depend on it.
   final Database db;
-  SettingsRepository(this.db);
+
+  /// Of the whole app, for the [_appWide] keys.
+  final Database _app;
+
+  SettingsRepository(this.db, {Database? app}) : _app = app ?? db;
+
+  static const keyCourse = 'course';
 
   static const keyModel = 'ai_model';
   static const keySessionSize = 'session_size';
@@ -17,16 +25,26 @@ class SettingsRepository {
   static const defaultModel = 'openai/gpt-6-luna';
   static const _oldDefaultModel = 'anthropic/claude-haiku-4.5';
   static const defaultSessionSize = 20;
-  static const defaultTextScale = 1.15;
+  static const defaultTextScale = 1.3;
+
+  static const _appWide = {
+    keyCourse,
+    keyModel,
+    keySessionSize,
+    keyTextScale,
+    keyTheme,
+  };
+
+  Database _dbFor(String key) => _appWide.contains(key) ? _app : db;
 
   Future<String?> get(String key) async {
-    final rows = await db.query('settings',
+    final rows = await _dbFor(key).query('settings',
         where: 'key = ?', whereArgs: [key], limit: 1);
     return rows.isEmpty ? null : rows.first['value'] as String?;
   }
 
   Future<void> set(String key, String value) async {
-    await db.insert('settings', {'key': key, 'value': value},
+    await _dbFor(key).insert('settings', {'key': key, 'value': value},
         conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
@@ -44,8 +62,24 @@ class SettingsRepository {
   /// Raw stored theme name; [AppTheme.byName] falls back when it is unknown.
   Future<String?> themeName() => get(keyTheme);
 
-  Future<double> textScale() async =>
-      double.tryParse(await get(keyTextScale) ?? '') ?? defaultTextScale;
+  /// Until one is chosen, at least as large as the phone's own [system] size.
+  Future<double> textScale({double system = 1}) async =>
+      double.tryParse(await get(keyTextScale) ?? '') ??
+      max(defaultTextScale, system);
+
+  static const keyLevel = 'level';
+  static const keyCardDirection = 'card_direction';
+  static const keyCardLevels = 'card_levels';
+
+  /// When the lesson about sentence mistakes was last finished, so the same
+  /// ones do not come up again.
+  static const _keySentencesFixed = 'sentences_fixed_at';
+
+  Future<DateTime?> sentencesFixedAt() async =>
+      DateTime.tryParse(await get(_keySentencesFixed) ?? '');
+
+  Future<void> setSentencesFixed() =>
+      set(_keySentencesFixed, DateTime.now().toIso8601String());
 
   static const keySpeakingIndex = 'speaking_index';
   static const keySpeakingBest = 'speaking_best';

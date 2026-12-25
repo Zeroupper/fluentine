@@ -1,0 +1,564 @@
+{
+  "id": "questions",
+  "title": "Kérdések: do / does / did",
+  "subtitle": "Segédige a kérdésekhez",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Miért kell segédige?",
+      "body": "A magyarban a kérdést hanglejtéssel jelezzük. Az angolban a legtöbb igénél KÖTELEZŐ segédige a kérdésben és a tagadásban: do / does (jelen), did (múlt). A főige ilyenkor alapalakban marad!",
+      "examples": [
+        {
+          "target": "Do you like coffee?",
+          "known": "Szereted a kávét?"
+        },
+        {
+          "target": "Does she speak English?",
+          "known": "Beszél angolul? (does + speak, nem speaks!)"
+        },
+        {
+          "target": "Did they arrive?",
+          "known": "Megérkeztek?"
+        }
+      ]
+    },
+    {
+      "heading": "do vs. does vs. did",
+      "body": "does → he/she/it (jelen). do → I/you/we/they (jelen). did → mindenki (múlt). A -s vagy a múlt jele a segédigén van, ezért a főige alapalakban marad.",
+      "examples": [
+        {
+          "target": "Where do you live?",
+          "known": "Hol laksz?"
+        },
+        {
+          "target": "What does he want?",
+          "known": "Mit akar?"
+        },
+        {
+          "target": "When did you leave?",
+          "known": "Mikor mentél el?"
+        }
+      ]
+    },
+    {
+      "heading": "Tagadás",
+      "body": "Ugyanez a segédige a tagadásban: don't / doesn't / didn't + alapige.",
+      "examples": [
+        {
+          "target": "I don't know.",
+          "known": "Nem tudom."
+        },
+        {
+          "target": "She doesn't eat meat.",
+          "known": "Nem eszik húst."
+        },
+        {
+          "target": "We didn't see it.",
+          "known": "Nem láttuk."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "___ you like coffee?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 0,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ she play tennis on Sundays?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'She' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they go to school every day?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he eat breakfast in the morning?",
+      "options": [
+        "Does",
+        "Did",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ you watch TV yesterday?",
+      "options": [
+        "Do",
+        "Did",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ I need to bring anything?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'I' első személyre 'Do' jelen időben."
+    },
+    {
+      "prompt": "___ they understand English?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 2,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ it rain last week?",
+      "options": [
+        "Do",
+        "Did",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'Last week' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ you know my sister?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ she remember your name?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'She' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ we have enough time?",
+      "options": [
+        "Did",
+        "Do",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'We' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he work here?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ you go to the gym?",
+      "options": [
+        "Does",
+        "Did",
+        "Do"
+      ],
+      "correct_index": 2,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ she call you yesterday?",
+      "options": [
+        "Do",
+        "Did",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ it work properly?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 0,
+      "explanation": "'It' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they finish their homework?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "A mondat múlt időt fejez ki, 'Did'."
+    },
+    {
+      "prompt": "___ you want tea or coffee?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 0,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he like pizza?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they know the answer?",
+      "options": [
+        "Does",
+        "Did",
+        "Do"
+      ],
+      "correct_index": 2,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ she sleep well last night?",
+      "options": [
+        "Do",
+        "Did",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'Last night' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ you have any siblings?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ it rain yesterday?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "'Yesterday' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ he speak French?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ you like this song?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ they come from Italy?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 2,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ she see you yesterday?",
+      "options": [
+        "Do",
+        "Did",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ you play basketball?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he enjoy cooking?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they arrive on time?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "A mondat múlt időt fejez ki, 'Did'."
+    },
+    {
+      "prompt": "___ she have a cat?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'She' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ you understand the instructions?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ it taste good?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'It' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they attend school?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 2,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he buy milk yesterday?",
+      "options": [
+        "Do",
+        "Did",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "'Yesterday' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ you need help?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ she wear glasses?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'She' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they read books?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 2,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ it make sense?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'It' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ you visit your grandparents?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he travel a lot?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ she arrive last week?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "'Last week' múlt időt jelez, múltban 'Did'."
+    },
+    {
+      "prompt": "___ they swim in the pool?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'They' többes szám, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ you dance well?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 0,
+      "explanation": "'You' személyjelentés, jelen időben 'Do'."
+    },
+    {
+      "prompt": "___ he paint pictures?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 0,
+      "explanation": "'He' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ it sound familiar?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'It' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ they explain it clearly?",
+      "options": [
+        "Did",
+        "Does",
+        "Do"
+      ],
+      "correct_index": 0,
+      "explanation": "A mondat múlt időt fejez ki, 'Did'."
+    },
+    {
+      "prompt": "___ you remember what happened?",
+      "options": [
+        "Does",
+        "Do",
+        "Did"
+      ],
+      "correct_index": 2,
+      "explanation": "A mondat múlt időt fejez ki, 'Did'."
+    },
+    {
+      "prompt": "___ she collect stamps?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 1,
+      "explanation": "'She' harmadik személyre 'Does' jelen időben."
+    },
+    {
+      "prompt": "___ your parents know about the party?",
+      "options": [
+        "Do",
+        "Does",
+        "Did"
+      ],
+      "correct_index": 0,
+      "explanation": "Többes szám 3. személyben (your parents) jelen időben 'Do' a segédige."
+    },
+    {
+      "prompt": "___ the children eat their lunch yet?",
+      "options": [
+        "Did",
+        "Do",
+        "Does"
+      ],
+      "correct_index": 1,
+      "explanation": "Többes szám 3. személyben (the children) jelen időben 'Do' a segédige."
+    }
+  ]
+}

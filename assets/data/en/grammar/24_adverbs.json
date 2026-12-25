@@ -1,0 +1,538 @@
+{
+  "id": "adverbs",
+  "title": "Határozók: gyakoriság és mód",
+  "subtitle": "always, quickly – hogyan és milyen gyakran",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Gyakorisági határozók helye",
+      "body": "always, usually, often, sometimes, never a főige ELŐTT, de a 'be' ige UTÁN állnak.",
+      "examples": [
+        {
+          "target": "She always drinks coffee.",
+          "known": "Mindig kávét iszik."
+        },
+        {
+          "target": "He is never late.",
+          "known": "Sosem késik."
+        }
+      ]
+    },
+    {
+      "heading": "Módhatározók: -ly végződés",
+      "body": "A módhatározó azt mondja meg, HOGYAN történik valami; sok melléknévből -ly-vel képezzük: quick → quickly. Rendhagyó: good → well.",
+      "examples": [
+        {
+          "target": "She sings beautifully.",
+          "known": "Gyönyörűen énekel."
+        },
+        {
+          "target": "He drives carefully.",
+          "known": "Óvatosan vezet."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ go to the gym on Mondays.",
+      "options": [
+        "usually",
+        "usual",
+        "am usually"
+      ],
+      "correct_index": 0,
+      "explanation": "Gyakorisági határozó a főige előtt."
+    },
+    {
+      "prompt": "He is ___ happy in the morning.",
+      "options": [
+        "always",
+        "always is",
+        "happily"
+      ],
+      "correct_index": 0,
+      "explanation": "'be' ige UTÁN áll a gyakorisági határozó."
+    },
+    {
+      "prompt": "She speaks English very ___.",
+      "options": [
+        "good",
+        "well",
+        "goodly"
+      ],
+      "correct_index": 1,
+      "explanation": "'good' rendhagyó módhatározója: 'well'."
+    },
+    {
+      "prompt": "They ___ eat breakfast at home.",
+      "options": [
+        "always",
+        "very",
+        "well"
+      ],
+      "correct_index": 0,
+      "explanation": "A gyakorisági határozó 'always' a főige előtt áll."
+    },
+    {
+      "prompt": "You ___ arrive late to work.",
+      "options": [
+        "never",
+        "not",
+        "bad"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'never' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "She ___ plays tennis on weekends.",
+      "options": [
+        "often",
+        "quickly",
+        "very"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'often' gyakorisági határozó a főige előtt áll."
+    },
+    {
+      "prompt": "We are ___ tired after the meeting.",
+      "options": [
+        "sometimes",
+        "usually",
+        "still"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'usually' gyakorisági határozó a 'be' ige után áll."
+    },
+    {
+      "prompt": "He is ___ interested in history.",
+      "options": [
+        "always",
+        "never",
+        "maybe"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'be' ige után a 'always' gyakorisági határozó följön."
+    },
+    {
+      "prompt": "The dog runs ___ through the park.",
+      "options": [
+        "quick",
+        "quickly",
+        "fast"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: quick → quickly."
+    },
+    {
+      "prompt": "She answered the question ___ and confidently.",
+      "options": [
+        "correct",
+        "correctly",
+        "true"
+      ],
+      "correct_index": 1,
+      "explanation": "Az -ly végzódéssel képzett módhatározó: correct → correctly."
+    },
+    {
+      "prompt": "The children are ___ quiet in the library.",
+      "options": [
+        "always",
+        "very",
+        "well"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'be' ige után a 'very' módhatározó használatos."
+    },
+    {
+      "prompt": "He drives the car ___ on the highway.",
+      "options": [
+        "careful",
+        "carefully",
+        "slow"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: careful → carefully."
+    },
+    {
+      "prompt": "I ___ understand the problem now.",
+      "options": [
+        "good",
+        "well",
+        "fast"
+      ],
+      "correct_index": 1,
+      "explanation": "'Well' a rendhagyó módhatározó, 'good' helyett használjuk."
+    },
+    {
+      "prompt": "We are ___ never late for class.",
+      "options": [
+        "always",
+        "usually",
+        "here"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'usually' helyesen áll a 'be' iga után."
+    },
+    {
+      "prompt": "They ___ visit their grandparents on Sundays.",
+      "options": [
+        "usually",
+        "very",
+        "good"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'usually' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "The music plays ___ in the concert hall.",
+      "options": [
+        "loud",
+        "loudly",
+        "soft"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: loud → loudly."
+    },
+    {
+      "prompt": "She is ___ happy with her new job.",
+      "options": [
+        "very",
+        "always",
+        "often"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll, nem gyakorisági."
+    },
+    {
+      "prompt": "You ___ make mistakes when you hurry.",
+      "options": [
+        "never",
+        "often",
+        "slowly"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'often' gyakorisági határozó a főige előtt áll."
+    },
+    {
+      "prompt": "The teacher explains the lesson ___.",
+      "options": [
+        "clear",
+        "clearly",
+        "good"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: clear → clearly."
+    },
+    {
+      "prompt": "They are ___ sick today.",
+      "options": [
+        "never",
+        "bad",
+        "not"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'not' a 'be' ige után áll."
+    },
+    {
+      "prompt": "He ___ listens to music while working.",
+      "options": [
+        "sometimes",
+        "very",
+        "loud"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'sometimes' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "The sun shines ___ through the window.",
+      "options": [
+        "bright",
+        "brightly",
+        "clear"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: bright → brightly."
+    },
+    {
+      "prompt": "I am ___ confident about the exam.",
+      "options": [
+        "very",
+        "often",
+        "never"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' ige után."
+    },
+    {
+      "prompt": "She ___ forgets her keys at home.",
+      "options": [
+        "always",
+        "very",
+        "quick"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'always' gyakorisági határozó a főige előtt áll."
+    },
+    {
+      "prompt": "The students work ___ on their projects.",
+      "options": [
+        "hard",
+        "hardly",
+        "good"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'hard' módhatározó azt fejezi ki, hogy kemény munkával dolgoznak."
+    },
+    {
+      "prompt": "We are ___ busy on Fridays.",
+      "options": [
+        "usually",
+        "sometimes",
+        "very"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'usually' gyakorisági határozó a 'be' iga után követi az adjektívumot."
+    },
+    {
+      "prompt": "He speaks French ___ after years of practice.",
+      "options": [
+        "good",
+        "well",
+        "fast"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'well' rendhagyó módhatározó, 'good' helyett használjuk."
+    },
+    {
+      "prompt": "They ___ arrive at the meeting on time.",
+      "options": [
+        "never",
+        "bad",
+        "slow"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'never' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "The car stops ___ at the red light.",
+      "options": [
+        "quick",
+        "quickly",
+        "good"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: quick → quickly."
+    },
+    {
+      "prompt": "I am ___ surprised by the news.",
+      "options": [
+        "very",
+        "often",
+        "always"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' ige után."
+    },
+    {
+      "prompt": "She ___ drinks coffee in the morning.",
+      "options": [
+        "always",
+        "very",
+        "well"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'always' gyakorisági határozó a főige előtt áll."
+    },
+    {
+      "prompt": "The team played ___ in yesterday's match.",
+      "options": [
+        "excellent",
+        "excellently",
+        "bad"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: excellent → excellently."
+    },
+    {
+      "prompt": "You are ___ welcome here.",
+      "options": [
+        "very",
+        "often",
+        "always"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' ige után."
+    },
+    {
+      "prompt": "He ___ complains about the weather.",
+      "options": [
+        "sometimes",
+        "good",
+        "fast"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'sometimes' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "The writer describes the scene ___.",
+      "options": [
+        "beautiful",
+        "beautifully",
+        "good"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: beautiful → beautifully."
+    },
+    {
+      "prompt": "We are ___ tired after the long walk.",
+      "options": [
+        "very",
+        "never",
+        "often"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' iga után."
+    },
+    {
+      "prompt": "They ___ go to the cinema on Saturdays.",
+      "options": [
+        "often",
+        "quick",
+        "well"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'often' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "She sings the song ___ and with emotion.",
+      "options": [
+        "beautiful",
+        "beautifully",
+        "soft"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: beautiful → beautifully."
+    },
+    {
+      "prompt": "I am ___ sure about my answer.",
+      "options": [
+        "very",
+        "always",
+        "often"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' iga után."
+    },
+    {
+      "prompt": "You ___ miss your family when travelling.",
+      "options": [
+        "sometimes",
+        "bad",
+        "quick"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'sometimes' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "The clock ticks ___ in the quiet room.",
+      "options": [
+        "loud",
+        "loudly",
+        "slow"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: loud → loudly."
+    },
+    {
+      "prompt": "He is ___ interested in sports.",
+      "options": [
+        "very",
+        "never",
+        "often"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' iga után."
+    },
+    {
+      "prompt": "They ___ eat out at restaurants.",
+      "options": [
+        "never",
+        "very",
+        "good"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'never' gyakorisági határozó a főige előtt áll."
+    },
+    {
+      "prompt": "She walks to school ___ every day.",
+      "options": [
+        "quick",
+        "quickly",
+        "fast"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: quick → quickly."
+    },
+    {
+      "prompt": "We are ___ satisfied with the service.",
+      "options": [
+        "very",
+        "always",
+        "sometimes"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' iga után."
+    },
+    {
+      "prompt": "He ___ reads books in the evening.",
+      "options": [
+        "usually",
+        "very",
+        "good"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'usually' gyakorisági határozó a főige előtt helyezkedik el."
+    },
+    {
+      "prompt": "The dancer moves ___ across the stage.",
+      "options": [
+        "graceful",
+        "gracefully",
+        "slow"
+      ],
+      "correct_index": 1,
+      "explanation": "A módhatározó -ly végződéssel: graceful → gracefully."
+    },
+    {
+      "prompt": "I am ___ nervous before the presentation.",
+      "options": [
+        "very",
+        "often",
+        "always"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'very' módhatározó az adjektívum előtt áll a 'be' iga után."
+    },
+    {
+      "prompt": "You ___ find mistakes in your first draft.",
+      "options": [
+        "always",
+        "good",
+        "fast"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'always' gyakorisági határozó a főige előtt áll."
+    },
+    {
+      "prompt": "She ___ eats lunch at her desk during work.",
+      "options": [
+        "usually",
+        "quickly",
+        "loudly"
+      ],
+      "correct_index": 0,
+      "explanation": "A gyakoriság határozó (usually) a főige előtt áll."
+    }
+  ]
+}

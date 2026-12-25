@@ -1,0 +1,240 @@
+[
+  {
+    "id": "genders",
+    "file": "01_genders.json",
+    "title": "En or et?",
+    "subtitle": "Every noun has a gender",
+    "level": "a1"
+  },
+  {
+    "id": "definite",
+    "file": "02_definite.json",
+    "title": "Hus, huset",
+    "subtitle": "\"The\" goes on the end",
+    "level": "a1"
+  },
+  {
+    "id": "pronouns",
+    "file": "03_pronouns.json",
+    "title": "Jeg, du, han ...",
+    "subtitle": "Persons, and the verb \"to be\"",
+    "level": "a1"
+  },
+  {
+    "id": "present",
+    "file": "04_present.json",
+    "title": "Jeg spiser",
+    "subtitle": "One ending for everybody",
+    "level": "a1"
+  },
+  {
+    "id": "object_pronouns",
+    "file": "05_object_pronouns.json",
+    "title": "Mig, dig, ham",
+    "subtitle": "Me, you, him",
+    "level": "a1"
+  },
+  {
+    "id": "negation",
+    "file": "06_negation.json",
+    "title": "Ikke",
+    "subtitle": "Saying no",
+    "level": "a1"
+  },
+  {
+    "id": "word_order",
+    "file": "07_word_order.json",
+    "title": "I dag spiser jeg",
+    "subtitle": "The verb comes second",
+    "level": "a1"
+  },
+  {
+    "id": "questions",
+    "file": "08_questions.json",
+    "title": "Bor du her?",
+    "subtitle": "Asking questions",
+    "level": "a1"
+  },
+  {
+    "id": "plurals",
+    "file": "09_plurals.json",
+    "title": "Biler, huse, børn",
+    "subtitle": "More than one",
+    "level": "a1"
+  },
+  {
+    "id": "possessives",
+    "file": "10_possessives.json",
+    "title": "Min, mit, mine",
+    "subtitle": "My, your, his",
+    "level": "a1"
+  },
+  {
+    "id": "adjectives",
+    "file": "11_adjectives.json",
+    "title": "Stor, stort, store",
+    "subtitle": "Words that describe",
+    "level": "a1"
+  },
+  {
+    "id": "modals",
+    "file": "12_modals.json",
+    "title": "Kan, skal, vil, må",
+    "subtitle": "Can, must, want, may",
+    "level": "a1"
+  },
+  {
+    "id": "places",
+    "file": "13_places.json",
+    "title": "Der er, i, på",
+    "subtitle": "Where things are",
+    "level": "a1"
+  },
+  {
+    "id": "past",
+    "file": "14_past.json",
+    "title": "Jeg boede, jeg spiste",
+    "subtitle": "The past of regular verbs",
+    "level": "a2"
+  },
+  {
+    "id": "irregular_past",
+    "file": "15_irregular_past.json",
+    "title": "Var, gik, kom",
+    "subtitle": "The past of irregular verbs",
+    "level": "a2"
+  },
+  {
+    "id": "perfect",
+    "file": "16_perfect.json",
+    "title": "Har spist, er gået",
+    "subtitle": "Have done",
+    "level": "a2"
+  },
+  {
+    "id": "double_definite",
+    "file": "17_double_definite.json",
+    "title": "Den store hund",
+    "subtitle": "\"The\" with an adjective",
+    "level": "a2"
+  },
+  {
+    "id": "comparison",
+    "file": "18_comparison.json",
+    "title": "Større, størst",
+    "subtitle": "Comparing things",
+    "level": "a2"
+  },
+  {
+    "id": "own_possessive",
+    "file": "19_own_possessive.json",
+    "title": "Sin eller hans?",
+    "subtitle": "His own or somebody else's",
+    "level": "a2"
+  },
+  {
+    "id": "reflexive",
+    "file": "20_reflexive.json",
+    "title": "Jeg glæder mig",
+    "subtitle": "Verbs with \"myself\"",
+    "level": "a2"
+  },
+  {
+    "id": "when",
+    "file": "21_when.json",
+    "title": "Når, da, hvis",
+    "subtitle": "When and if",
+    "level": "a2"
+  },
+  {
+    "id": "subordinate",
+    "file": "22_subordinate.json",
+    "title": "... at han ikke kommer",
+    "subtitle": "Word order after fordi, at, som",
+    "level": "a2"
+  },
+  {
+    "id": "time",
+    "file": "23_time.json",
+    "title": "I, om, for ... siden",
+    "subtitle": "Talking about time",
+    "level": "a2"
+  },
+  {
+    "id": "position",
+    "file": "24_position.json",
+    "title": "Ligger, står, sidder",
+    "subtitle": "Where things lie and stand",
+    "level": "a2"
+  },
+  {
+    "id": "like_want",
+    "file": "25_like_want.json",
+    "title": "Kan lide, gider, synes",
+    "subtitle": "Likes and opinions",
+    "level": "a2"
+  },
+  {
+    "id": "relative",
+    "file": "26_relative.json",
+    "title": "Som, der, hvor",
+    "subtitle": "Who, which, where",
+    "level": "b1"
+  },
+  {
+    "id": "passive",
+    "file": "27_passive.json",
+    "title": "Bliver bygget, sælges",
+    "subtitle": "The passive",
+    "level": "b1"
+  },
+  {
+    "id": "conditional",
+    "file": "28_conditional.json",
+    "title": "Hvis jeg havde tid",
+    "subtitle": "If and would",
+    "level": "b1"
+  },
+  {
+    "id": "past_perfect",
+    "file": "29_past_perfect.json",
+    "title": "Havde spist",
+    "subtitle": "Before the past",
+    "level": "b1"
+  },
+  {
+    "id": "infinitive",
+    "file": "30_infinitive.json",
+    "title": "At or no at?",
+    "subtitle": "The plain verb",
+    "level": "b1"
+  },
+  {
+    "id": "small_words",
+    "file": "31_small_words.json",
+    "title": "Jo, da, nok, vel, vist",
+    "subtitle": "The small words Danes love",
+    "level": "b1"
+  },
+  {
+    "id": "connectors",
+    "file": "32_connectors.json",
+    "title": "Selvom, derfor, alligevel",
+    "subtitle": "Joining your thoughts",
+    "level": "b1"
+  },
+  {
+    "id": "phrasal",
+    "file": "33_phrasal.json",
+    "title": "Slå op, finde på",
+    "subtitle": "Verbs with a small word",
+    "level": "b1"
+  },
+  {
+    "id": "emphasis",
+    "file": "34_emphasis.json",
+    "title": "Det er ham, der ...",
+    "subtitle": "Putting weight on a word",
+    "level": "b1"
+  }
+]

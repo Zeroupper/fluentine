@@ -45,13 +45,35 @@ class SrsRepository {
   }
 
   /// wordId -> number of times answered correctly on the first try (quality>=4:
-  /// clean correct or accent-only "almost"; excludes q=3 corrected-after-fail
-  /// and q=1 wrong). Used for the "learned" / "mastered" dashboard counts.
+  /// clean correct or accent-only "almost"; excludes q=1 wrong and the q=3
+  /// older versions logged for corrected-after-fail). Used for the "learned" /
+  /// "mastered" dashboard counts.
   Future<Map<int, int>> correctAnswerCounts() async {
     final rows = await db.rawQuery(
       'SELECT word_id, COUNT(*) c FROM review_log WHERE quality >= 4 GROUP BY word_id',
     );
     return {for (final r in rows) r['word_id'] as int: r['c'] as int};
+  }
+
+  /// '$wordId:$dirCode' -> how many sessions the card was missed in.
+  Future<Map<String, int>> missCounts() async {
+    final rows = await db.rawQuery(
+      'SELECT word_id, direction, COUNT(*) c FROM review_log '
+      'WHERE quality < 4 GROUP BY word_id, direction',
+    );
+    return {
+      for (final r in rows) '${r['word_id']}:${r['direction']}': r['c'] as int,
+    };
+  }
+
+  /// Words answered wrong on the first try, most recently missed first.
+  Future<List<int>> missedWordIds({required int limit}) async {
+    final rows = await db.rawQuery(
+      'SELECT word_id FROM review_log WHERE quality < 4 '
+      'GROUP BY word_id ORDER BY MAX(reviewed_at) DESC LIMIT ?',
+      [limit],
+    );
+    return [for (final r in rows) r['word_id'] as int];
   }
 
   /// When each distinct word was first answered cleanly — i.e. the moment it
@@ -74,19 +96,22 @@ class SrsRepository {
   }
 
   Future<void> save(ReviewState state, {int? quality, DateTime? reviewedAt}) async {
-    await db.insert(
-      'review_state',
-      state.toRow(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-    if (quality != null) {
-      await db.insert('review_log', {
-        'word_id': state.wordId,
-        'direction': state.direction.code,
-        'reviewed_at': (reviewedAt ?? DateTime.now()).millisecondsSinceEpoch,
-        'quality': quality,
-      });
-    }
+    // Both or neither: a state without its log entry would skew the stats.
+    await db.transaction((txn) async {
+      await txn.insert(
+        'review_state',
+        state.toRow(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      if (quality != null) {
+        await txn.insert('review_log', {
+          'word_id': state.wordId,
+          'direction': state.direction.code,
+          'reviewed_at': (reviewedAt ?? DateTime.now()).millisecondsSinceEpoch,
+          'quality': quality,
+        });
+      }
+    });
     revision.value++;
   }
 }

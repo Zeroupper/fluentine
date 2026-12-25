@@ -1,13 +1,21 @@
+import '../course.dart';
+
 /// Grade for a typed answer.
 enum Grade { correct, almost, wrong }
 
+/// [word] of the deck without what stands in front of it: "hund" for "en hund",
+/// "spise" for "at spise".
+String bare(String word) => word.replaceFirst(RegExp(r'^(en|et|at) '), '');
+
 /// Pure answer checking: normalized match against a list of accepted answers,
-/// with accent-only mismatches graded as [Grade.almost] (Hungarian accents are
-/// meaningful: kor / kór / kör differ).
+/// with accent-only mismatches graded as [Grade.almost] (accents are meaningful:
+/// kor / kór / kör differ).
 class AnswerChecker {
-  // Combining marks: acute U+0301, diaeresis U+0308, double acute U+030B.
+  // Combining marks: acute U+0301, diaeresis U+0308, ring U+030A, double acute
+  // U+030B.
   static const _acute = 0x0301;
   static const _diaeresis = 0x0308;
+  static const _ring = 0x030A;
   static const _dblAcute = 0x030B;
 
   /// Compose accented vowels typed as base letter + combining mark
@@ -16,14 +24,14 @@ class AnswerChecker {
   static String _composeAccents(String s) {
     const map = {
       'a301': 'á', 'e301': 'é', 'i301': 'í', 'o301': 'ó', 'u301': 'ú',
-      'o308': 'ö', 'u308': 'ü', 'o30b': 'ő', 'u30b': 'ű',
+      'o308': 'ö', 'u308': 'ü', 'o30b': 'ő', 'u30b': 'ű', 'a30a': 'å',
     };
     final runes = s.runes.toList();
     final out = StringBuffer();
     for (var i = 0; i < runes.length; i++) {
       if (i + 1 < runes.length) {
         final mark = runes[i + 1];
-        if (mark == _acute || mark == _diaeresis || mark == _dblAcute) {
+        if (const {_acute, _diaeresis, _ring, _dblAcute}.contains(mark)) {
           final key =
               '${String.fromCharCode(runes[i])}${mark.toRadixString(16)}';
           final composed = map[key];
@@ -40,29 +48,29 @@ class AnswerChecker {
   }
 
   /// Lowercase, compose accents, trim, collapse whitespace, strip terminal
-  /// punctuation, and drop an optional leading "to " (English verbs) or
-  /// "a "/"az " (Hungarian).
-  static String normalize(String input, {required bool targetIsHu}) {
+  /// punctuation, and drop what may be left out in front of a word.
+  static String normalize(String input, Language language) {
     var s = _composeAccents(input.toLowerCase()).trim();
     s = s.replaceAll(RegExp(r'\s+'), ' ');
     s = s.replaceAll(RegExp(r'[.!?,;:]+$'), '').trim();
-    if (targetIsHu) {
+    return switch (language) {
       // Case endings are written either way: "-ban" and "ban" are the same.
-      s = s.replaceFirst(RegExp(r'^-'), '');
-      if (s.startsWith('az ')) {
-        s = s.substring(3);
-      } else if (s.startsWith('a ')) {
-        s = s.substring(2);
-      }
-    } else if (s.startsWith('to ')) {
-      s = s.substring(3);
+      Language.hungarian => s.replaceFirst(RegExp(r'^(-|az |a )+'), ''),
+      Language.english => s.replaceFirst(RegExp(r'^(to|an?|the) '), ''),
+      // Without a Danish keyboard, the three letters are written like this.
+      Language.danish => s
+          .replaceFirst(RegExp(r'^at '), '')
+          .replaceAll('ae', 'æ')
+          .replaceAll('oe', 'ø')
+          .replaceAll('aa', 'å'),
     }
-    return s.trim();
+        .trim();
   }
 
   static const _accentMap = {
     'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ö': 'o',
     'ő': 'o', 'ú': 'u', 'ü': 'u', 'ű': 'u',
+    'æ': 'a', 'ø': 'o', 'å': 'a',
   };
 
   static String _fold(String s) {
@@ -74,16 +82,25 @@ class AnswerChecker {
     return b.toString().replaceAll(RegExp('[̀-ͯ]'), '');
   }
 
-  /// [accepted] are the correct answers in the target language.
+  /// [accepted] are the correct answers in [language]. A single slip
+  /// of the finger is only "almost", unless [isWord] says it is another word.
   static Grade check(String input, List<String> accepted,
-      {required bool targetIsHu}) {
-    final normInput = normalize(input, targetIsHu: targetIsHu);
+      {required Language language, bool Function(String)? isWord}) {
+    var normInput = normalize(input, language);
     if (normInput.isEmpty) return Grade.wrong;
-    final normAccepted =
-        accepted.map((a) => normalize(a, targetIsHu: targetIsHu)).toList();
+    var normAccepted = [for (final a in accepted) normalize(a, language)];
     if (normAccepted.contains(normInput)) return Grade.correct;
+    if (language == Language.danish) {
+      // "hund" will do for "en hund", but "et hund" is a slip.
+      final typed = normInput;
+      normInput = bare(typed);
+      normAccepted = normAccepted.map(bare).toList();
+      if (normAccepted.contains(normInput)) {
+        return typed == normInput ? Grade.correct : Grade.almost;
+      }
+    }
     // Accept either Hungarian verb form: infinitive (látni) or 3rd person (lát).
-    if (targetIsHu) {
+    if (language == Language.hungarian) {
       final stemInput = _verbStem(normInput);
       if (normAccepted.any((a) => _verbStem(a) == stemInput)) {
         return Grade.correct;
@@ -102,7 +119,33 @@ class AnswerChecker {
     }
     final foldInput = _fold(normInput);
     if (normAccepted.any((a) => _fold(a) == foldInput)) return Grade.almost;
+    if (isWord != null &&
+        !isWord(normInput) &&
+        normAccepted.any((a) => a.length >= 5 && _oneSlip(foldInput, _fold(a)))) {
+      return Grade.almost;
+    }
     return Grade.wrong;
+  }
+
+  /// Whether one letter added, missed, changed or swapped with its neighbour
+  /// turns [a] into [b].
+  static bool _oneSlip(String a, String b) {
+    if ((a.length - b.length).abs() > 1) return false;
+    var i = 0;
+    while (i < a.length && i < b.length && a[i] == b[i]) {
+      i++;
+    }
+    String from(String s, int at) => at >= s.length ? '' : s.substring(at);
+    if (a.length != b.length) {
+      return a.length > b.length
+          ? from(a, i + 1) == from(b, i)
+          : from(a, i) == from(b, i + 1);
+    }
+    return from(a, i + 1) == from(b, i + 1) ||
+        (i + 1 < a.length &&
+            a[i] == b[i + 1] &&
+            a[i + 1] == b[i] &&
+            from(a, i + 2) == from(b, i + 2));
   }
 
   /// Hungarian case endings, grouped by vowel harmony. Every form in a group is

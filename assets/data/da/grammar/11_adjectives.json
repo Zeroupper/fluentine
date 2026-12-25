@@ -1,0 +1,250 @@
+{
+  "id": "adjectives",
+  "title": "Stor, stort, store",
+  "subtitle": "Words that describe",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Three forms",
+      "body": "With an en-word the adjective is plain. With an et-word it adds -t. In the plural it adds -e.",
+      "examples": [
+        {
+          "target": "en stor bil",
+          "known": "a big car"
+        },
+        {
+          "target": "et stort hus",
+          "known": "a big house"
+        },
+        {
+          "target": "store biler",
+          "known": "big cars"
+        }
+      ]
+    },
+    {
+      "heading": "After \"er\" as well",
+      "body": "English never does this, Danish always does.",
+      "examples": [
+        {
+          "target": "Bilen er stor.",
+          "known": "The car is big."
+        },
+        {
+          "target": "Huset er stort.",
+          "known": "The house is big."
+        },
+        {
+          "target": "Bilerne er store.",
+          "known": "The cars are big."
+        }
+      ]
+    },
+    {
+      "heading": "Some take no -t",
+      "body": "Adjectives that end in -sk, like \"dansk\", stay as they are. Those that already end in -t, like \"sort\", get no second one.",
+      "examples": [
+        {
+          "target": "et dansk brev",
+          "known": "a Danish letter"
+        },
+        {
+          "target": "et sort bord",
+          "known": "a black table"
+        }
+      ]
+    },
+    {
+      "heading": "Lille and små",
+      "body": "\"Small\" is \"lille\" for one and \"små\" for several.",
+      "examples": [
+        {
+          "target": "et lille hus, to små huse",
+          "known": "a small house, two small houses"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "De har en ___ bil. (big)",
+      "options": [
+        "store",
+        "stor",
+        "stort"
+      ],
+      "correct_index": 1,
+      "explanation": "An en-word takes the plain form."
+    },
+    {
+      "prompt": "De har et ___ hus. (big)",
+      "options": [
+        "stort",
+        "stor",
+        "store"
+      ],
+      "correct_index": 0,
+      "explanation": "An et-word takes -t."
+    },
+    {
+      "prompt": "De har to ___ hunde. (big)",
+      "options": [
+        "stor",
+        "stort",
+        "store"
+      ],
+      "correct_index": 2,
+      "explanation": "Several things take -e."
+    },
+    {
+      "prompt": "Huset er ___. (old)",
+      "options": [
+        "gamle",
+        "gammelt",
+        "gammel"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et hus\" takes -t, after \"er\" as well."
+    },
+    {
+      "prompt": "Bilen er ___. (new)",
+      "options": [
+        "nyt",
+        "ny",
+        "nye"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En bil\" takes the plain form."
+    },
+    {
+      "prompt": "Blomsterne er ___. (red)",
+      "options": [
+        "røde",
+        "rød",
+        "rødt"
+      ],
+      "correct_index": 0,
+      "explanation": "Several things take -e."
+    },
+    {
+      "prompt": "Jeg vil have et ___ æble. (green)",
+      "options": [
+        "grønt",
+        "grøn",
+        "grønne"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et æble\" takes -t."
+    },
+    {
+      "prompt": "Vandet er ___. (cold)",
+      "options": [
+        "kold",
+        "kolde",
+        "koldt"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Vand\" is an et-word: koldt."
+    },
+    {
+      "prompt": "Kaffen er ___. (warm)",
+      "options": [
+        "varm",
+        "varmt",
+        "varme"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Kaffe\" is an en-word: varm."
+    },
+    {
+      "prompt": "Det er et ___ ord. (Danish)",
+      "options": [
+        "dansk",
+        "danske",
+        "danskt"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Dansk\" takes no -t."
+    },
+    {
+      "prompt": "Vi bor i et ___ hus. (small)",
+      "options": [
+        "små",
+        "lillet",
+        "lille"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Lille\" does not change for one thing."
+    },
+    {
+      "prompt": "De har tre ___ børn. (small)",
+      "options": [
+        "lille",
+        "små",
+        "lilleer"
+      ],
+      "correct_index": 1,
+      "explanation": "For several, \"small\" is \"små\"."
+    },
+    {
+      "prompt": "Vejret er ___ i dag. (good)",
+      "options": [
+        "godt",
+        "god",
+        "gode"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Vejr\" is an et-word: godt."
+    },
+    {
+      "prompt": "Børnene er ___. (tired)",
+      "options": [
+        "træt",
+        "trætte",
+        "trættet"
+      ],
+      "correct_index": 1,
+      "explanation": "Several people take -e, and the t is doubled."
+    },
+    {
+      "prompt": "Hun har en ___ kjole. (blue)",
+      "options": [
+        "blåt",
+        "blåe",
+        "blå"
+      ],
+      "correct_index": 2,
+      "explanation": "An en-word takes the plain form."
+    },
+    {
+      "prompt": "Det er et ___ bord. (black)",
+      "options": [
+        "sort",
+        "sorte",
+        "sortt"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Sort\" already ends in -t."
+    },
+    {
+      "prompt": "Bogen er ___. (good)",
+      "options": [
+        "godt",
+        "god",
+        "gode"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En bog\" takes the plain form."
+    },
+    {
+      "prompt": "Hun har ___ hår. (long)",
+      "options": [
+        "lang",
+        "lange",
+        "langt"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Hår\" is an et-word: langt."
+    }
+  ]
+}

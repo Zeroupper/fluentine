@@ -10,14 +10,14 @@ _SentenceError _$SentenceErrorFromJson(Map<String, dynamic> json) =>
     _SentenceError(
       original: json['original'] as String? ?? '',
       corrected: json['corrected'] as String? ?? '',
-      explanationHu: json['explanation_hu'] as String? ?? '',
+      explanation: json['explanation'] as String? ?? '',
     );
 
 Map<String, dynamic> _$SentenceErrorToJson(_SentenceError instance) =>
     <String, dynamic>{
       'original': instance.original,
       'corrected': instance.corrected,
-      'explanation_hu': instance.explanationHu,
+      'explanation': instance.explanation,
     };
 
 _SentenceEvaluation _$SentenceEvaluationFromJson(Map<String, dynamic> json) =>
@@ -30,7 +30,7 @@ _SentenceEvaluation _$SentenceEvaluationFromJson(Map<String, dynamic> json) =>
               ?.map((e) => SentenceError.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const <SentenceError>[],
-      explanationHu: json['explanation_hu'] as String? ?? '',
+      explanation: json['explanation'] as String? ?? '',
     );
 
 Map<String, dynamic> _$SentenceEvaluationToJson(_SentenceEvaluation instance) =>
@@ -39,5 +39,5 @@ Map<String, dynamic> _$SentenceEvaluationToJson(_SentenceEvaluation instance) =>
       'is_correct': instance.isCorrect,
       'corrected': instance.corrected,
       'errors': instance.errors.map((e) => e.toJson()).toList(),
-      'explanation_hu': instance.explanationHu,
+      'explanation': instance.explanation,
     };

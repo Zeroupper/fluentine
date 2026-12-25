@@ -6,9 +6,8 @@ import 'package:learn_app/services/session_builder.dart';
 void main() {
   VocabWord word(int id) => VocabWord(
         id: id,
-        en: 'w$id',
-        enAccepted: const [],
-        hu: const ['x'],
+        target: 'w$id',
+        known: const ['x'],
         level: CefrLevel.a1,
         pos: 'noun',
       );
@@ -18,7 +17,7 @@ void main() {
   test('new cards fill in asset order up to the session size', () {
     final q = SessionBuilder.build(
       words: words,
-      directions: [Direction.enToHu],
+      directions: [Direction.toKnown],
       dueStates: [],
       existingKeys: {},
       sessionSize: 5,
@@ -33,7 +32,7 @@ void main() {
       for (var i = 1; i <= 25; i++)
         ReviewState(
           wordId: i,
-          direction: Direction.enToHu,
+          direction: Direction.toKnown,
           dueAt: base.add(Duration(minutes: 25 - i)), // higher i = older
           intervalDays: 1,
           repetitions: 1,
@@ -41,7 +40,7 @@ void main() {
     ];
     final q = SessionBuilder.build(
       words: words,
-      directions: [Direction.enToHu],
+      directions: [Direction.toKnown],
       dueStates: due,
       existingKeys: {for (var i = 1; i <= 25; i++) '$i:en_hu'},
       sessionSize: 20,
@@ -53,14 +52,14 @@ void main() {
   test('mixed directions interleave', () {
     final q = SessionBuilder.build(
       words: words,
-      directions: [Direction.enToHu, Direction.huToEn],
+      directions: [Direction.toKnown, Direction.toTarget],
       dueStates: [],
       existingKeys: {},
       sessionSize: 4,
     );
     expect(q.length, 4);
-    expect(q[0].direction, Direction.enToHu);
-    expect(q[1].direction, Direction.huToEn);
+    expect(q[0].direction, Direction.toKnown);
+    expect(q[1].direction, Direction.toTarget);
   });
 
   test('due cards leave room for new ones inside the session size', () {
@@ -68,7 +67,7 @@ void main() {
       for (var i = 1; i <= 3; i++)
         ReviewState(
           wordId: i,
-          direction: Direction.enToHu,
+          direction: Direction.toKnown,
           dueAt: DateTime(2026, 1, 1),
           intervalDays: 1,
           repetitions: 1,
@@ -76,7 +75,7 @@ void main() {
     ];
     final q = SessionBuilder.build(
       words: words,
-      directions: [Direction.enToHu],
+      directions: [Direction.toKnown],
       dueStates: due,
       existingKeys: {for (var i = 1; i <= 3; i++) '$i:en_hu'},
       sessionSize: 8,

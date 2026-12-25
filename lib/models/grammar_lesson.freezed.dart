@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GrammarExample {
 
- String get en; String get hu;
+ String get target; String get known;
 /// Create a copy of GrammarExample
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $GrammarExampleCopyWith<GrammarExample> get copyWith => _$GrammarExampleCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarExample&&(identical(other.en, en) || other.en == en)&&(identical(other.hu, hu) || other.hu == hu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarExample&&(identical(other.target, target) || other.target == target)&&(identical(other.known, known) || other.known == known));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,en,hu);
+int get hashCode => Object.hash(runtimeType,target,known);
 
 @override
 String toString() {
-  return 'GrammarExample(en: $en, hu: $hu)';
+  return 'GrammarExample(target: $target, known: $known)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $GrammarExampleCopyWith<$Res>  {
   factory $GrammarExampleCopyWith(GrammarExample value, $Res Function(GrammarExample) _then) = _$GrammarExampleCopyWithImpl;
 @useResult
 $Res call({
- String en, String hu
+ String target, String known
 });
 
 
@@ -65,10 +65,10 @@ class _$GrammarExampleCopyWithImpl<$Res>
 
 /// Create a copy of GrammarExample
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? en = null,Object? hu = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? target = null,Object? known = null,}) {
   return _then(_self.copyWith(
-en: null == en ? _self.en : en // ignore: cast_nullable_to_non_nullable
-as String,hu: null == hu ? _self.hu : hu // ignore: cast_nullable_to_non_nullable
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as String,known: null == known ? _self.known : known // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -154,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String en,  String hu)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String target,  String known)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GrammarExample() when $default != null:
-return $default(_that.en,_that.hu);case _:
+return $default(_that.target,_that.known);case _:
   return orElse();
 
 }
@@ -175,10 +175,10 @@ return $default(_that.en,_that.hu);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String en,  String hu)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String target,  String known)  $default,) {final _that = this;
 switch (_that) {
 case _GrammarExample():
-return $default(_that.en,_that.hu);case _:
+return $default(_that.target,_that.known);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +195,10 @@ return $default(_that.en,_that.hu);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String en,  String hu)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String target,  String known)?  $default,) {final _that = this;
 switch (_that) {
 case _GrammarExample() when $default != null:
-return $default(_that.en,_that.hu);case _:
+return $default(_that.target,_that.known);case _:
   return null;
 
 }
@@ -210,11 +210,11 @@ return $default(_that.en,_that.hu);case _:
 @JsonSerializable()
 
 class _GrammarExample implements GrammarExample {
-  const _GrammarExample({required this.en, required this.hu});
+  const _GrammarExample({required this.target, required this.known});
   factory _GrammarExample.fromJson(Map<String, dynamic> json) => _$GrammarExampleFromJson(json);
 
-@override final  String en;
-@override final  String hu;
+@override final  String target;
+@override final  String known;
 
 /// Create a copy of GrammarExample
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +229,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarExample&&(identical(other.en, en) || other.en == en)&&(identical(other.hu, hu) || other.hu == hu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarExample&&(identical(other.target, target) || other.target == target)&&(identical(other.known, known) || other.known == known));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,en,hu);
+int get hashCode => Object.hash(runtimeType,target,known);
 
 @override
 String toString() {
-  return 'GrammarExample(en: $en, hu: $hu)';
+  return 'GrammarExample(target: $target, known: $known)';
 }
 
 
@@ -249,7 +249,7 @@ abstract mixin class _$GrammarExampleCopyWith<$Res> implements $GrammarExampleCo
   factory _$GrammarExampleCopyWith(_GrammarExample value, $Res Function(_GrammarExample) _then) = __$GrammarExampleCopyWithImpl;
 @override @useResult
 $Res call({
- String en, String hu
+ String target, String known
 });
 
 
@@ -266,10 +266,10 @@ class __$GrammarExampleCopyWithImpl<$Res>
 
 /// Create a copy of GrammarExample
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? en = null,Object? hu = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? target = null,Object? known = null,}) {
   return _then(_GrammarExample(
-en: null == en ? _self.en : en // ignore: cast_nullable_to_non_nullable
-as String,hu: null == hu ? _self.hu : hu // ignore: cast_nullable_to_non_nullable
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as String,known: null == known ? _self.known : known // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -281,7 +281,7 @@ as String,
 /// @nodoc
 mixin _$GrammarSection {
 
- String get headingHu; String get bodyHu; List<GrammarExample> get examples;
+ String get heading; String get body; List<GrammarExample> get examples;
 /// Create a copy of GrammarSection
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -294,16 +294,16 @@ $GrammarSectionCopyWith<GrammarSection> get copyWith => _$GrammarSectionCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarSection&&(identical(other.headingHu, headingHu) || other.headingHu == headingHu)&&(identical(other.bodyHu, bodyHu) || other.bodyHu == bodyHu)&&const DeepCollectionEquality().equals(other.examples, examples));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarSection&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.examples, examples));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,headingHu,bodyHu,const DeepCollectionEquality().hash(examples));
+int get hashCode => Object.hash(runtimeType,heading,body,const DeepCollectionEquality().hash(examples));
 
 @override
 String toString() {
-  return 'GrammarSection(headingHu: $headingHu, bodyHu: $bodyHu, examples: $examples)';
+  return 'GrammarSection(heading: $heading, body: $body, examples: $examples)';
 }
 
 
@@ -314,7 +314,7 @@ abstract mixin class $GrammarSectionCopyWith<$Res>  {
   factory $GrammarSectionCopyWith(GrammarSection value, $Res Function(GrammarSection) _then) = _$GrammarSectionCopyWithImpl;
 @useResult
 $Res call({
- String headingHu, String bodyHu, List<GrammarExample> examples
+ String heading, String body, List<GrammarExample> examples
 });
 
 
@@ -331,10 +331,10 @@ class _$GrammarSectionCopyWithImpl<$Res>
 
 /// Create a copy of GrammarSection
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? headingHu = null,Object? bodyHu = null,Object? examples = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? examples = null,}) {
   return _then(_self.copyWith(
-headingHu: null == headingHu ? _self.headingHu : headingHu // ignore: cast_nullable_to_non_nullable
-as String,bodyHu: null == bodyHu ? _self.bodyHu : bodyHu // ignore: cast_nullable_to_non_nullable
+heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
+as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,examples: null == examples ? _self.examples : examples // ignore: cast_nullable_to_non_nullable
 as List<GrammarExample>,
   ));
@@ -421,10 +421,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String headingHu,  String bodyHu,  List<GrammarExample> examples)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String heading,  String body,  List<GrammarExample> examples)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GrammarSection() when $default != null:
-return $default(_that.headingHu,_that.bodyHu,_that.examples);case _:
+return $default(_that.heading,_that.body,_that.examples);case _:
   return orElse();
 
 }
@@ -442,10 +442,10 @@ return $default(_that.headingHu,_that.bodyHu,_that.examples);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String headingHu,  String bodyHu,  List<GrammarExample> examples)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String heading,  String body,  List<GrammarExample> examples)  $default,) {final _that = this;
 switch (_that) {
 case _GrammarSection():
-return $default(_that.headingHu,_that.bodyHu,_that.examples);case _:
+return $default(_that.heading,_that.body,_that.examples);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -462,10 +462,10 @@ return $default(_that.headingHu,_that.bodyHu,_that.examples);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String headingHu,  String bodyHu,  List<GrammarExample> examples)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String heading,  String body,  List<GrammarExample> examples)?  $default,) {final _that = this;
 switch (_that) {
 case _GrammarSection() when $default != null:
-return $default(_that.headingHu,_that.bodyHu,_that.examples);case _:
+return $default(_that.heading,_that.body,_that.examples);case _:
   return null;
 
 }
@@ -477,11 +477,11 @@ return $default(_that.headingHu,_that.bodyHu,_that.examples);case _:
 @JsonSerializable()
 
 class _GrammarSection implements GrammarSection {
-  const _GrammarSection({required this.headingHu, required this.bodyHu, final  List<GrammarExample> examples = const <GrammarExample>[]}): _examples = examples;
+  const _GrammarSection({required this.heading, required this.body, final  List<GrammarExample> examples = const <GrammarExample>[]}): _examples = examples;
   factory _GrammarSection.fromJson(Map<String, dynamic> json) => _$GrammarSectionFromJson(json);
 
-@override final  String headingHu;
-@override final  String bodyHu;
+@override final  String heading;
+@override final  String body;
  final  List<GrammarExample> _examples;
 @override@JsonKey() List<GrammarExample> get examples {
   if (_examples is EqualUnmodifiableListView) return _examples;
@@ -503,16 +503,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarSection&&(identical(other.headingHu, headingHu) || other.headingHu == headingHu)&&(identical(other.bodyHu, bodyHu) || other.bodyHu == bodyHu)&&const DeepCollectionEquality().equals(other._examples, _examples));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarSection&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other._examples, _examples));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,headingHu,bodyHu,const DeepCollectionEquality().hash(_examples));
+int get hashCode => Object.hash(runtimeType,heading,body,const DeepCollectionEquality().hash(_examples));
 
 @override
 String toString() {
-  return 'GrammarSection(headingHu: $headingHu, bodyHu: $bodyHu, examples: $examples)';
+  return 'GrammarSection(heading: $heading, body: $body, examples: $examples)';
 }
 
 
@@ -523,7 +523,7 @@ abstract mixin class _$GrammarSectionCopyWith<$Res> implements $GrammarSectionCo
   factory _$GrammarSectionCopyWith(_GrammarSection value, $Res Function(_GrammarSection) _then) = __$GrammarSectionCopyWithImpl;
 @override @useResult
 $Res call({
- String headingHu, String bodyHu, List<GrammarExample> examples
+ String heading, String body, List<GrammarExample> examples
 });
 
 
@@ -540,10 +540,10 @@ class __$GrammarSectionCopyWithImpl<$Res>
 
 /// Create a copy of GrammarSection
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? headingHu = null,Object? bodyHu = null,Object? examples = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? examples = null,}) {
   return _then(_GrammarSection(
-headingHu: null == headingHu ? _self.headingHu : headingHu // ignore: cast_nullable_to_non_nullable
-as String,bodyHu: null == bodyHu ? _self.bodyHu : bodyHu // ignore: cast_nullable_to_non_nullable
+heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
+as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,examples: null == examples ? _self._examples : examples // ignore: cast_nullable_to_non_nullable
 as List<GrammarExample>,
   ));
@@ -556,7 +556,7 @@ as List<GrammarExample>,
 /// @nodoc
 mixin _$GrammarExercise {
 
- String get promptHu; List<String> get options; int get correctIndex; String get explanationHu;
+ String get prompt; List<String> get options; int get correctIndex; String get explanation;
 /// Create a copy of GrammarExercise
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -569,16 +569,16 @@ $GrammarExerciseCopyWith<GrammarExercise> get copyWith => _$GrammarExerciseCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarExercise&&(identical(other.promptHu, promptHu) || other.promptHu == promptHu)&&const DeepCollectionEquality().equals(other.options, options)&&(identical(other.correctIndex, correctIndex) || other.correctIndex == correctIndex)&&(identical(other.explanationHu, explanationHu) || other.explanationHu == explanationHu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarExercise&&(identical(other.prompt, prompt) || other.prompt == prompt)&&const DeepCollectionEquality().equals(other.options, options)&&(identical(other.correctIndex, correctIndex) || other.correctIndex == correctIndex)&&(identical(other.explanation, explanation) || other.explanation == explanation));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,promptHu,const DeepCollectionEquality().hash(options),correctIndex,explanationHu);
+int get hashCode => Object.hash(runtimeType,prompt,const DeepCollectionEquality().hash(options),correctIndex,explanation);
 
 @override
 String toString() {
-  return 'GrammarExercise(promptHu: $promptHu, options: $options, correctIndex: $correctIndex, explanationHu: $explanationHu)';
+  return 'GrammarExercise(prompt: $prompt, options: $options, correctIndex: $correctIndex, explanation: $explanation)';
 }
 
 
@@ -589,7 +589,7 @@ abstract mixin class $GrammarExerciseCopyWith<$Res>  {
   factory $GrammarExerciseCopyWith(GrammarExercise value, $Res Function(GrammarExercise) _then) = _$GrammarExerciseCopyWithImpl;
 @useResult
 $Res call({
- String promptHu, List<String> options, int correctIndex, String explanationHu
+ String prompt, List<String> options, int correctIndex, String explanation
 });
 
 
@@ -606,12 +606,12 @@ class _$GrammarExerciseCopyWithImpl<$Res>
 
 /// Create a copy of GrammarExercise
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? promptHu = null,Object? options = null,Object? correctIndex = null,Object? explanationHu = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? prompt = null,Object? options = null,Object? correctIndex = null,Object? explanation = null,}) {
   return _then(_self.copyWith(
-promptHu: null == promptHu ? _self.promptHu : promptHu // ignore: cast_nullable_to_non_nullable
+prompt: null == prompt ? _self.prompt : prompt // ignore: cast_nullable_to_non_nullable
 as String,options: null == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
 as List<String>,correctIndex: null == correctIndex ? _self.correctIndex : correctIndex // ignore: cast_nullable_to_non_nullable
-as int,explanationHu: null == explanationHu ? _self.explanationHu : explanationHu // ignore: cast_nullable_to_non_nullable
+as int,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -697,10 +697,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String promptHu,  List<String> options,  int correctIndex,  String explanationHu)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String prompt,  List<String> options,  int correctIndex,  String explanation)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GrammarExercise() when $default != null:
-return $default(_that.promptHu,_that.options,_that.correctIndex,_that.explanationHu);case _:
+return $default(_that.prompt,_that.options,_that.correctIndex,_that.explanation);case _:
   return orElse();
 
 }
@@ -718,10 +718,10 @@ return $default(_that.promptHu,_that.options,_that.correctIndex,_that.explanatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String promptHu,  List<String> options,  int correctIndex,  String explanationHu)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String prompt,  List<String> options,  int correctIndex,  String explanation)  $default,) {final _that = this;
 switch (_that) {
 case _GrammarExercise():
-return $default(_that.promptHu,_that.options,_that.correctIndex,_that.explanationHu);case _:
+return $default(_that.prompt,_that.options,_that.correctIndex,_that.explanation);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -738,10 +738,10 @@ return $default(_that.promptHu,_that.options,_that.correctIndex,_that.explanatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String promptHu,  List<String> options,  int correctIndex,  String explanationHu)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String prompt,  List<String> options,  int correctIndex,  String explanation)?  $default,) {final _that = this;
 switch (_that) {
 case _GrammarExercise() when $default != null:
-return $default(_that.promptHu,_that.options,_that.correctIndex,_that.explanationHu);case _:
+return $default(_that.prompt,_that.options,_that.correctIndex,_that.explanation);case _:
   return null;
 
 }
@@ -753,10 +753,10 @@ return $default(_that.promptHu,_that.options,_that.correctIndex,_that.explanatio
 @JsonSerializable()
 
 class _GrammarExercise implements GrammarExercise {
-  const _GrammarExercise({required this.promptHu, required final  List<String> options, required this.correctIndex, required this.explanationHu}): _options = options;
+  const _GrammarExercise({required this.prompt, required final  List<String> options, required this.correctIndex, required this.explanation}): _options = options;
   factory _GrammarExercise.fromJson(Map<String, dynamic> json) => _$GrammarExerciseFromJson(json);
 
-@override final  String promptHu;
+@override final  String prompt;
  final  List<String> _options;
 @override List<String> get options {
   if (_options is EqualUnmodifiableListView) return _options;
@@ -765,7 +765,7 @@ class _GrammarExercise implements GrammarExercise {
 }
 
 @override final  int correctIndex;
-@override final  String explanationHu;
+@override final  String explanation;
 
 /// Create a copy of GrammarExercise
 /// with the given fields replaced by the non-null parameter values.
@@ -780,16 +780,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarExercise&&(identical(other.promptHu, promptHu) || other.promptHu == promptHu)&&const DeepCollectionEquality().equals(other._options, _options)&&(identical(other.correctIndex, correctIndex) || other.correctIndex == correctIndex)&&(identical(other.explanationHu, explanationHu) || other.explanationHu == explanationHu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarExercise&&(identical(other.prompt, prompt) || other.prompt == prompt)&&const DeepCollectionEquality().equals(other._options, _options)&&(identical(other.correctIndex, correctIndex) || other.correctIndex == correctIndex)&&(identical(other.explanation, explanation) || other.explanation == explanation));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,promptHu,const DeepCollectionEquality().hash(_options),correctIndex,explanationHu);
+int get hashCode => Object.hash(runtimeType,prompt,const DeepCollectionEquality().hash(_options),correctIndex,explanation);
 
 @override
 String toString() {
-  return 'GrammarExercise(promptHu: $promptHu, options: $options, correctIndex: $correctIndex, explanationHu: $explanationHu)';
+  return 'GrammarExercise(prompt: $prompt, options: $options, correctIndex: $correctIndex, explanation: $explanation)';
 }
 
 
@@ -800,7 +800,7 @@ abstract mixin class _$GrammarExerciseCopyWith<$Res> implements $GrammarExercise
   factory _$GrammarExerciseCopyWith(_GrammarExercise value, $Res Function(_GrammarExercise) _then) = __$GrammarExerciseCopyWithImpl;
 @override @useResult
 $Res call({
- String promptHu, List<String> options, int correctIndex, String explanationHu
+ String prompt, List<String> options, int correctIndex, String explanation
 });
 
 
@@ -817,12 +817,12 @@ class __$GrammarExerciseCopyWithImpl<$Res>
 
 /// Create a copy of GrammarExercise
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? promptHu = null,Object? options = null,Object? correctIndex = null,Object? explanationHu = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? prompt = null,Object? options = null,Object? correctIndex = null,Object? explanation = null,}) {
   return _then(_GrammarExercise(
-promptHu: null == promptHu ? _self.promptHu : promptHu // ignore: cast_nullable_to_non_nullable
+prompt: null == prompt ? _self.prompt : prompt // ignore: cast_nullable_to_non_nullable
 as String,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
 as List<String>,correctIndex: null == correctIndex ? _self.correctIndex : correctIndex // ignore: cast_nullable_to_non_nullable
-as int,explanationHu: null == explanationHu ? _self.explanationHu : explanationHu // ignore: cast_nullable_to_non_nullable
+as int,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -834,7 +834,7 @@ as String,
 /// @nodoc
 mixin _$GrammarLessonMeta {
 
- String get id; String get file; String get titleHu; String get subtitleHu; CefrLevel get level;
+ String get id; String get file; String get title; String get subtitle; CefrLevel get level;
 /// Create a copy of GrammarLessonMeta
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -847,16 +847,16 @@ $GrammarLessonMetaCopyWith<GrammarLessonMeta> get copyWith => _$GrammarLessonMet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarLessonMeta&&(identical(other.id, id) || other.id == id)&&(identical(other.file, file) || other.file == file)&&(identical(other.titleHu, titleHu) || other.titleHu == titleHu)&&(identical(other.subtitleHu, subtitleHu) || other.subtitleHu == subtitleHu)&&(identical(other.level, level) || other.level == level));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarLessonMeta&&(identical(other.id, id) || other.id == id)&&(identical(other.file, file) || other.file == file)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.level, level) || other.level == level));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,file,titleHu,subtitleHu,level);
+int get hashCode => Object.hash(runtimeType,id,file,title,subtitle,level);
 
 @override
 String toString() {
-  return 'GrammarLessonMeta(id: $id, file: $file, titleHu: $titleHu, subtitleHu: $subtitleHu, level: $level)';
+  return 'GrammarLessonMeta(id: $id, file: $file, title: $title, subtitle: $subtitle, level: $level)';
 }
 
 
@@ -867,7 +867,7 @@ abstract mixin class $GrammarLessonMetaCopyWith<$Res>  {
   factory $GrammarLessonMetaCopyWith(GrammarLessonMeta value, $Res Function(GrammarLessonMeta) _then) = _$GrammarLessonMetaCopyWithImpl;
 @useResult
 $Res call({
- String id, String file, String titleHu, String subtitleHu, CefrLevel level
+ String id, String file, String title, String subtitle, CefrLevel level
 });
 
 
@@ -884,12 +884,12 @@ class _$GrammarLessonMetaCopyWithImpl<$Res>
 
 /// Create a copy of GrammarLessonMeta
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? file = null,Object? titleHu = null,Object? subtitleHu = null,Object? level = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? file = null,Object? title = null,Object? subtitle = null,Object? level = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,file: null == file ? _self.file : file // ignore: cast_nullable_to_non_nullable
-as String,titleHu: null == titleHu ? _self.titleHu : titleHu // ignore: cast_nullable_to_non_nullable
-as String,subtitleHu: null == subtitleHu ? _self.subtitleHu : subtitleHu // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as CefrLevel,
   ));
@@ -976,10 +976,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String file,  String titleHu,  String subtitleHu,  CefrLevel level)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String file,  String title,  String subtitle,  CefrLevel level)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GrammarLessonMeta() when $default != null:
-return $default(_that.id,_that.file,_that.titleHu,_that.subtitleHu,_that.level);case _:
+return $default(_that.id,_that.file,_that.title,_that.subtitle,_that.level);case _:
   return orElse();
 
 }
@@ -997,10 +997,10 @@ return $default(_that.id,_that.file,_that.titleHu,_that.subtitleHu,_that.level);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String file,  String titleHu,  String subtitleHu,  CefrLevel level)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String file,  String title,  String subtitle,  CefrLevel level)  $default,) {final _that = this;
 switch (_that) {
 case _GrammarLessonMeta():
-return $default(_that.id,_that.file,_that.titleHu,_that.subtitleHu,_that.level);case _:
+return $default(_that.id,_that.file,_that.title,_that.subtitle,_that.level);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1017,10 +1017,10 @@ return $default(_that.id,_that.file,_that.titleHu,_that.subtitleHu,_that.level);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String file,  String titleHu,  String subtitleHu,  CefrLevel level)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String file,  String title,  String subtitle,  CefrLevel level)?  $default,) {final _that = this;
 switch (_that) {
 case _GrammarLessonMeta() when $default != null:
-return $default(_that.id,_that.file,_that.titleHu,_that.subtitleHu,_that.level);case _:
+return $default(_that.id,_that.file,_that.title,_that.subtitle,_that.level);case _:
   return null;
 
 }
@@ -1032,13 +1032,13 @@ return $default(_that.id,_that.file,_that.titleHu,_that.subtitleHu,_that.level);
 @JsonSerializable()
 
 class _GrammarLessonMeta implements GrammarLessonMeta {
-  const _GrammarLessonMeta({required this.id, required this.file, required this.titleHu, required this.subtitleHu, required this.level});
+  const _GrammarLessonMeta({required this.id, required this.file, required this.title, required this.subtitle, required this.level});
   factory _GrammarLessonMeta.fromJson(Map<String, dynamic> json) => _$GrammarLessonMetaFromJson(json);
 
 @override final  String id;
 @override final  String file;
-@override final  String titleHu;
-@override final  String subtitleHu;
+@override final  String title;
+@override final  String subtitle;
 @override final  CefrLevel level;
 
 /// Create a copy of GrammarLessonMeta
@@ -1054,16 +1054,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarLessonMeta&&(identical(other.id, id) || other.id == id)&&(identical(other.file, file) || other.file == file)&&(identical(other.titleHu, titleHu) || other.titleHu == titleHu)&&(identical(other.subtitleHu, subtitleHu) || other.subtitleHu == subtitleHu)&&(identical(other.level, level) || other.level == level));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarLessonMeta&&(identical(other.id, id) || other.id == id)&&(identical(other.file, file) || other.file == file)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.level, level) || other.level == level));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,file,titleHu,subtitleHu,level);
+int get hashCode => Object.hash(runtimeType,id,file,title,subtitle,level);
 
 @override
 String toString() {
-  return 'GrammarLessonMeta(id: $id, file: $file, titleHu: $titleHu, subtitleHu: $subtitleHu, level: $level)';
+  return 'GrammarLessonMeta(id: $id, file: $file, title: $title, subtitle: $subtitle, level: $level)';
 }
 
 
@@ -1074,7 +1074,7 @@ abstract mixin class _$GrammarLessonMetaCopyWith<$Res> implements $GrammarLesson
   factory _$GrammarLessonMetaCopyWith(_GrammarLessonMeta value, $Res Function(_GrammarLessonMeta) _then) = __$GrammarLessonMetaCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String file, String titleHu, String subtitleHu, CefrLevel level
+ String id, String file, String title, String subtitle, CefrLevel level
 });
 
 
@@ -1091,12 +1091,12 @@ class __$GrammarLessonMetaCopyWithImpl<$Res>
 
 /// Create a copy of GrammarLessonMeta
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? file = null,Object? titleHu = null,Object? subtitleHu = null,Object? level = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? file = null,Object? title = null,Object? subtitle = null,Object? level = null,}) {
   return _then(_GrammarLessonMeta(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,file: null == file ? _self.file : file // ignore: cast_nullable_to_non_nullable
-as String,titleHu: null == titleHu ? _self.titleHu : titleHu // ignore: cast_nullable_to_non_nullable
-as String,subtitleHu: null == subtitleHu ? _self.subtitleHu : subtitleHu // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as CefrLevel,
   ));
@@ -1109,7 +1109,7 @@ as CefrLevel,
 /// @nodoc
 mixin _$GrammarLesson {
 
- String get id; String get titleHu; String get subtitleHu; CefrLevel get level; List<GrammarSection> get sections; List<GrammarExercise> get exercises;
+ String get id; String get title; String get subtitle; CefrLevel get level; List<GrammarSection> get sections; List<GrammarExercise> get exercises;
 /// Create a copy of GrammarLesson
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1122,16 +1122,16 @@ $GrammarLessonCopyWith<GrammarLesson> get copyWith => _$GrammarLessonCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.titleHu, titleHu) || other.titleHu == titleHu)&&(identical(other.subtitleHu, subtitleHu) || other.subtitleHu == subtitleHu)&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other.sections, sections)&&const DeepCollectionEquality().equals(other.exercises, exercises));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GrammarLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other.sections, sections)&&const DeepCollectionEquality().equals(other.exercises, exercises));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,titleHu,subtitleHu,level,const DeepCollectionEquality().hash(sections),const DeepCollectionEquality().hash(exercises));
+int get hashCode => Object.hash(runtimeType,id,title,subtitle,level,const DeepCollectionEquality().hash(sections),const DeepCollectionEquality().hash(exercises));
 
 @override
 String toString() {
-  return 'GrammarLesson(id: $id, titleHu: $titleHu, subtitleHu: $subtitleHu, level: $level, sections: $sections, exercises: $exercises)';
+  return 'GrammarLesson(id: $id, title: $title, subtitle: $subtitle, level: $level, sections: $sections, exercises: $exercises)';
 }
 
 
@@ -1142,7 +1142,7 @@ abstract mixin class $GrammarLessonCopyWith<$Res>  {
   factory $GrammarLessonCopyWith(GrammarLesson value, $Res Function(GrammarLesson) _then) = _$GrammarLessonCopyWithImpl;
 @useResult
 $Res call({
- String id, String titleHu, String subtitleHu, CefrLevel level, List<GrammarSection> sections, List<GrammarExercise> exercises
+ String id, String title, String subtitle, CefrLevel level, List<GrammarSection> sections, List<GrammarExercise> exercises
 });
 
 
@@ -1159,11 +1159,11 @@ class _$GrammarLessonCopyWithImpl<$Res>
 
 /// Create a copy of GrammarLesson
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? titleHu = null,Object? subtitleHu = null,Object? level = null,Object? sections = null,Object? exercises = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? subtitle = null,Object? level = null,Object? sections = null,Object? exercises = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,titleHu: null == titleHu ? _self.titleHu : titleHu // ignore: cast_nullable_to_non_nullable
-as String,subtitleHu: null == subtitleHu ? _self.subtitleHu : subtitleHu // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as CefrLevel,sections: null == sections ? _self.sections : sections // ignore: cast_nullable_to_non_nullable
 as List<GrammarSection>,exercises: null == exercises ? _self.exercises : exercises // ignore: cast_nullable_to_non_nullable
@@ -1252,10 +1252,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String titleHu,  String subtitleHu,  CefrLevel level,  List<GrammarSection> sections,  List<GrammarExercise> exercises)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String subtitle,  CefrLevel level,  List<GrammarSection> sections,  List<GrammarExercise> exercises)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GrammarLesson() when $default != null:
-return $default(_that.id,_that.titleHu,_that.subtitleHu,_that.level,_that.sections,_that.exercises);case _:
+return $default(_that.id,_that.title,_that.subtitle,_that.level,_that.sections,_that.exercises);case _:
   return orElse();
 
 }
@@ -1273,10 +1273,10 @@ return $default(_that.id,_that.titleHu,_that.subtitleHu,_that.level,_that.sectio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String titleHu,  String subtitleHu,  CefrLevel level,  List<GrammarSection> sections,  List<GrammarExercise> exercises)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String subtitle,  CefrLevel level,  List<GrammarSection> sections,  List<GrammarExercise> exercises)  $default,) {final _that = this;
 switch (_that) {
 case _GrammarLesson():
-return $default(_that.id,_that.titleHu,_that.subtitleHu,_that.level,_that.sections,_that.exercises);case _:
+return $default(_that.id,_that.title,_that.subtitle,_that.level,_that.sections,_that.exercises);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1293,10 +1293,10 @@ return $default(_that.id,_that.titleHu,_that.subtitleHu,_that.level,_that.sectio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String titleHu,  String subtitleHu,  CefrLevel level,  List<GrammarSection> sections,  List<GrammarExercise> exercises)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String subtitle,  CefrLevel level,  List<GrammarSection> sections,  List<GrammarExercise> exercises)?  $default,) {final _that = this;
 switch (_that) {
 case _GrammarLesson() when $default != null:
-return $default(_that.id,_that.titleHu,_that.subtitleHu,_that.level,_that.sections,_that.exercises);case _:
+return $default(_that.id,_that.title,_that.subtitle,_that.level,_that.sections,_that.exercises);case _:
   return null;
 
 }
@@ -1308,12 +1308,12 @@ return $default(_that.id,_that.titleHu,_that.subtitleHu,_that.level,_that.sectio
 @JsonSerializable()
 
 class _GrammarLesson implements GrammarLesson {
-  const _GrammarLesson({required this.id, required this.titleHu, required this.subtitleHu, required this.level, required final  List<GrammarSection> sections, required final  List<GrammarExercise> exercises}): _sections = sections,_exercises = exercises;
+  const _GrammarLesson({required this.id, required this.title, required this.subtitle, required this.level, required final  List<GrammarSection> sections, required final  List<GrammarExercise> exercises}): _sections = sections,_exercises = exercises;
   factory _GrammarLesson.fromJson(Map<String, dynamic> json) => _$GrammarLessonFromJson(json);
 
 @override final  String id;
-@override final  String titleHu;
-@override final  String subtitleHu;
+@override final  String title;
+@override final  String subtitle;
 @override final  CefrLevel level;
  final  List<GrammarSection> _sections;
 @override List<GrammarSection> get sections {
@@ -1343,16 +1343,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.titleHu, titleHu) || other.titleHu == titleHu)&&(identical(other.subtitleHu, subtitleHu) || other.subtitleHu == subtitleHu)&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other._sections, _sections)&&const DeepCollectionEquality().equals(other._exercises, _exercises));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GrammarLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other._sections, _sections)&&const DeepCollectionEquality().equals(other._exercises, _exercises));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,titleHu,subtitleHu,level,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_exercises));
+int get hashCode => Object.hash(runtimeType,id,title,subtitle,level,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_exercises));
 
 @override
 String toString() {
-  return 'GrammarLesson(id: $id, titleHu: $titleHu, subtitleHu: $subtitleHu, level: $level, sections: $sections, exercises: $exercises)';
+  return 'GrammarLesson(id: $id, title: $title, subtitle: $subtitle, level: $level, sections: $sections, exercises: $exercises)';
 }
 
 
@@ -1363,7 +1363,7 @@ abstract mixin class _$GrammarLessonCopyWith<$Res> implements $GrammarLessonCopy
   factory _$GrammarLessonCopyWith(_GrammarLesson value, $Res Function(_GrammarLesson) _then) = __$GrammarLessonCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String titleHu, String subtitleHu, CefrLevel level, List<GrammarSection> sections, List<GrammarExercise> exercises
+ String id, String title, String subtitle, CefrLevel level, List<GrammarSection> sections, List<GrammarExercise> exercises
 });
 
 
@@ -1380,11 +1380,11 @@ class __$GrammarLessonCopyWithImpl<$Res>
 
 /// Create a copy of GrammarLesson
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? titleHu = null,Object? subtitleHu = null,Object? level = null,Object? sections = null,Object? exercises = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? subtitle = null,Object? level = null,Object? sections = null,Object? exercises = null,}) {
   return _then(_GrammarLesson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,titleHu: null == titleHu ? _self.titleHu : titleHu // ignore: cast_nullable_to_non_nullable
-as String,subtitleHu: null == subtitleHu ? _self.subtitleHu : subtitleHu // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as CefrLevel,sections: null == sections ? _self._sections : sections // ignore: cast_nullable_to_non_nullable
 as List<GrammarSection>,exercises: null == exercises ? _self._exercises : exercises // ignore: cast_nullable_to_non_nullable

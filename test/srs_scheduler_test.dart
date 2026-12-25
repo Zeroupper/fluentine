@@ -5,7 +5,7 @@ import 'package:learn_app/services/srs_scheduler.dart';
 void main() {
   final now = DateTime(2026, 1, 1, 12);
   ReviewState fresh() =>
-      const ReviewState(wordId: 1, direction: Direction.enToHu);
+      const ReviewState(wordId: 1, direction: Direction.toKnown);
 
   test('interval progression 1 -> 6 -> EF-scaled', () {
     var s = SrsScheduler.applyReview(fresh(), 5, now);

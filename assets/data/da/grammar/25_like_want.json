@@ -1,0 +1,226 @@
+{
+  "id": "like_want",
+  "title": "Kan lide, gider, synes",
+  "subtitle": "Likes and opinions",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "To like is kan lide",
+      "body": "There is no single verb for \"to like\". Use \"kan lide\", and \"kan godt lide\" sounds friendlier.",
+      "examples": [
+        {
+          "target": "Jeg kan godt lide kaffe.",
+          "known": "I like coffee."
+        },
+        {
+          "target": "Hun kan ikke lide fisk.",
+          "known": "She doesn't like fish."
+        },
+        {
+          "target": "Kan du lide at danse?",
+          "known": "Do you like dancing?"
+        }
+      ]
+    },
+    {
+      "heading": "Gerne and hellere",
+      "body": "\"Gerne\" with a verb is \"like to\", \"hellere\" is \"rather\", \"helst\" is \"most of all\".",
+      "examples": [
+        {
+          "target": "Jeg vil gerne hjælpe.",
+          "known": "I would like to help."
+        },
+        {
+          "target": "Jeg vil hellere have te.",
+          "known": "I would rather have tea."
+        }
+      ]
+    },
+    {
+      "heading": "Gider",
+      "body": "\"At gide\" is to feel like it. It is common, but a bit casual.",
+      "examples": [
+        {
+          "target": "Jeg gider ikke.",
+          "known": "I can't be bothered."
+        }
+      ]
+    },
+    {
+      "heading": "Synes, tror, mener",
+      "body": "\"Synes\" is how you find something, \"tror\" is what you believe to be true, \"mener\" is a firm opinion.",
+      "examples": [
+        {
+          "target": "Jeg synes, filmen er god.",
+          "known": "I think the film is good. (I have seen it)"
+        },
+        {
+          "target": "Jeg tror, filmen er god.",
+          "known": "I think the film is good. (I guess)"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg kan godt ___ musik.",
+      "options": [
+        "like",
+        "lide",
+        "lider"
+      ],
+      "correct_index": 1,
+      "explanation": "\"To like\" is \"kan lide\"."
+    },
+    {
+      "prompt": "Hun ___ ikke lide fisk.",
+      "options": [
+        "gør",
+        "kan",
+        "er"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Doesn't like\" is \"kan ikke lide\"."
+    },
+    {
+      "prompt": "Kan du lide ___ svømme?",
+      "options": [
+        "at",
+        "og",
+        "til"
+      ],
+      "correct_index": 0,
+      "explanation": "Before a verb use \"at\"."
+    },
+    {
+      "prompt": "Jeg vil ___ have te end kaffe.",
+      "options": [
+        "gerne",
+        "helst",
+        "hellere"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Rather\" is \"hellere\"."
+    },
+    {
+      "prompt": "Jeg vil ___ have en kop kaffe, tak. (would like)",
+      "options": [
+        "gerne",
+        "godt lide",
+        "hellere"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Would like\" is \"vil gerne\"."
+    },
+    {
+      "prompt": "Jeg har smagt suppen. Jeg ___, den er god.",
+      "options": [
+        "ved",
+        "tror",
+        "synes"
+      ],
+      "correct_index": 2,
+      "explanation": "How you find it yourself: synes."
+    },
+    {
+      "prompt": "Hvor er Ole? – Jeg ___, han er hjemme.",
+      "options": [
+        "tror",
+        "kan lide",
+        "synes"
+      ],
+      "correct_index": 0,
+      "explanation": "You are guessing: tror."
+    },
+    {
+      "prompt": "\"I like you\" is ___.",
+      "options": [
+        "Jeg liker dig",
+        "Jeg lider dig",
+        "Jeg kan godt lide dig"
+      ],
+      "correct_index": 2,
+      "explanation": "\"To like\" is \"kan lide\"."
+    },
+    {
+      "prompt": "Jeg ___ ikke vaske op i dag.",
+      "options": [
+        "gerne",
+        "gider",
+        "synes"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Can't be bothered\" is \"gider ikke\"."
+    },
+    {
+      "prompt": "Hvad ___ du om min nye jakke? (opinion)",
+      "options": [
+        "synes",
+        "tror",
+        "ved"
+      ],
+      "correct_index": 0,
+      "explanation": "Asking how somebody finds it: synes."
+    },
+    {
+      "prompt": "Jeg ___, det bliver regn i morgen.",
+      "options": [
+        "kan lide",
+        "tror",
+        "synes"
+      ],
+      "correct_index": 1,
+      "explanation": "A guess about the future: tror."
+    },
+    {
+      "prompt": "___ du lide kage?",
+      "options": [
+        "Kan",
+        "Er",
+        "Gør"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Do you like\" is \"kan du lide\"."
+    },
+    {
+      "prompt": "Af alle farver kan jeg ___ lide blå.",
+      "options": [
+        "hellere",
+        "bedst",
+        "bedre"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Like best\" is \"bedst lide\"."
+    },
+    {
+      "prompt": "De kan lide ___ rejse.",
+      "options": [
+        "at",
+        "for",
+        "til"
+      ],
+      "correct_index": 0,
+      "explanation": "Before a verb use \"at\"."
+    },
+    {
+      "prompt": "Hvad vil du ___, te eller kaffe?",
+      "options": [
+        "hellere end",
+        "helst",
+        "gerne"
+      ],
+      "correct_index": 1,
+      "explanation": "The one you want most: helst."
+    },
+    {
+      "prompt": "Jeg ___, at alle skal hjælpe. (firm opinion)",
+      "options": [
+        "tror på",
+        "kan lide",
+        "mener"
+      ],
+      "correct_index": 2,
+      "explanation": "A firm opinion: mener."
+    }
+  ]
+}

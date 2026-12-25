@@ -13,7 +13,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-GRAMMAR = Path("assets/data/grammar")
+GRAMMAR = Path("assets/data/en/grammar")
 ENV = Path(".env")
 URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "anthropic/claude-haiku-4.5"
@@ -22,12 +22,12 @@ SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["exercises"],
     "properties": {"exercises": {"type": "array", "items": {
         "type": "object", "additionalProperties": False,
-        "required": ["prompt_hu", "options", "correct_index", "explanation_hu"],
+        "required": ["prompt", "options", "correct_index", "explanation"],
         "properties": {
-            "prompt_hu": {"type": "string"},
+            "prompt": {"type": "string"},
             "options": {"type": "array", "items": {"type": "string"}},
             "correct_index": {"type": "integer"},
-            "explanation_hu": {"type": "string"},
+            "explanation": {"type": "string"},
         }}}},
 }
 
@@ -75,9 +75,9 @@ def valid(ex):
     if not (isinstance(ex.get("options"), list) and 2 <= len(ex["options"]) <= 4
             and isinstance(ex.get("correct_index"), int)
             and 0 <= ex["correct_index"] < len(ex["options"])
-            and ex.get("prompt_hu") and ex.get("explanation_hu")):
+            and ex.get("prompt") and ex.get("explanation")):
         return False
-    p = ex["prompt_hu"]
+    p = ex["prompt"]
     if "___" not in p:
         return False  # must be a fill-in-the-blank
     if _is_hungarian(p) or any(_is_hungarian(o) for o in ex["options"]):
@@ -92,21 +92,21 @@ SYSTEM = (
     "Hungarian speakers. The learner reads an English sentence with one word "
     "missing and picks the correct English word.\n\n"
     "STRICT RULES:\n"
-    "- 'prompt_hu' is ONE English sentence containing exactly one blank written "
+    "- 'prompt' is ONE English sentence containing exactly one blank written "
     "as ___ . It is ENGLISH ONLY: no Hungarian, no instruction text, no "
     "parenthetical translation. This is a fill-in-the-blank, NOT a translation.\n"
     "- 'options' are 2-4 English words or short verb/article/pronoun forms that "
     "fit the blank. Never whole sentences. Exactly ONE is grammatically correct.\n"
     "- 'correct_index' is the 0-based index of the correct option.\n"
-    "- 'explanation_hu' is ONE short sentence in Hungarian saying why. This is the "
+    "- 'explanation' is ONE short sentence in Hungarian saying why. This is the "
     "ONLY Hungarian field.\n\n"
     "GOOD:\n"
-    '{"prompt_hu":"She is ___ engineer.","options":["a","an","the"],'
-    '"correct_index":1,"explanation_hu":"Magánhangzó-hanggal kezdődő szó előtt \'an\'."}\n'
-    '{"prompt_hu":"They ___ watching TV right now.","options":["is","are","am"],'
-    '"correct_index":1,"explanation_hu":"Többes szám 3. személyben \'are\'."}\n'
-    '{"prompt_hu":"This box is ___ than that one.","options":["heavy","heavier",'
-    '"heaviest"],"correct_index":1,"explanation_hu":"Két dolog összehasonlításakor középfok."}\n\n'
+    '{"prompt":"She is ___ engineer.","options":["a","an","the"],'
+    '"correct_index":1,"explanation":"Magánhangzó-hanggal kezdődő szó előtt \'an\'."}\n'
+    '{"prompt":"They ___ watching TV right now.","options":["is","are","am"],'
+    '"correct_index":1,"explanation":"Többes szám 3. személyben \'are\'."}\n'
+    '{"prompt":"This box is ___ than that one.","options":["heavy","heavier",'
+    '"heaviest"],"correct_index":1,"explanation":"Két dolog összehasonlításakor középfok."}\n\n'
     "BAD — never produce these:\n"
     "- Hungarian sentence in the prompt: \"Ez egy autó. ___\" (WRONG, prompt must be English).\n"
     "- Options that are whole sentences: [\"This is a car.\",\"This is an car.\"] (WRONG).\n"
@@ -123,22 +123,22 @@ def expand(k, meta, target, rebuild):
     if need <= 0:
         return meta["file"], len(have)
 
-    ctx = f"Lesson: {lesson['title_hu']} (CEFR {lesson['level'].upper()})\n\nRules:\n"
+    ctx = f"Lesson: {lesson['title']} (CEFR {lesson['level'].upper()})\n\nRules:\n"
     for s in lesson["sections"]:
-        ctx += f"- {s['heading_hu']}: {s['body_hu']}\n"
-    seen = {e["prompt_hu"] for e in have}
+        ctx += f"- {s['heading']}: {s['body']}\n"
+    seen = {e["prompt"] for e in have}
     # Keep generating until target, since the Hungarian-reject gate drops some.
     # ponytail: cap at 6 rounds so a bad model can't loop forever.
     for _ in range(6):
         if len(have) >= target:
             break
-        existing = "; ".join(e["prompt_hu"] for e in have)
+        existing = "; ".join(e["prompt"] for e in have)
         n = target - len(have)
         user = (f"{ctx}\nExisting exercises (do not repeat): {existing}\n\n"
                 f"Generate {n} new, different exercises for this lesson.")
         for e in call(k, SYSTEM, user, 8192):
-            if valid(e) and e["prompt_hu"] not in seen and len(have) < target:
-                seen.add(e["prompt_hu"])
+            if valid(e) and e["prompt"] not in seen and len(have) < target:
+                seen.add(e["prompt"])
                 have.append(e)
 
     lesson["exercises"] = have

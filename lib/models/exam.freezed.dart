@@ -294,7 +294,7 @@ as int,
 mixin _$ExamPart {
 
 // An unknown section name must not sink the whole exam.
-@JsonKey(unknownEnumValue: ExamSection.grammar) ExamSection get section; String get instructionsHu;/// Reading text, or the script read aloud for listening. Empty otherwise.
+@JsonKey(unknownEnumValue: ExamSection.grammar) ExamSection get section; String get instructions;/// Reading text, or the script read aloud for listening. Empty otherwise.
  String get passageTitle; String get passage; List<ExamQuestion> get questions;
 /// Create a copy of ExamPart
 /// with the given fields replaced by the non-null parameter values.
@@ -308,16 +308,16 @@ $ExamPartCopyWith<ExamPart> get copyWith => _$ExamPartCopyWithImpl<ExamPart>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamPart&&(identical(other.section, section) || other.section == section)&&(identical(other.instructionsHu, instructionsHu) || other.instructionsHu == instructionsHu)&&(identical(other.passageTitle, passageTitle) || other.passageTitle == passageTitle)&&(identical(other.passage, passage) || other.passage == passage)&&const DeepCollectionEquality().equals(other.questions, questions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamPart&&(identical(other.section, section) || other.section == section)&&(identical(other.instructions, instructions) || other.instructions == instructions)&&(identical(other.passageTitle, passageTitle) || other.passageTitle == passageTitle)&&(identical(other.passage, passage) || other.passage == passage)&&const DeepCollectionEquality().equals(other.questions, questions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,section,instructionsHu,passageTitle,passage,const DeepCollectionEquality().hash(questions));
+int get hashCode => Object.hash(runtimeType,section,instructions,passageTitle,passage,const DeepCollectionEquality().hash(questions));
 
 @override
 String toString() {
-  return 'ExamPart(section: $section, instructionsHu: $instructionsHu, passageTitle: $passageTitle, passage: $passage, questions: $questions)';
+  return 'ExamPart(section: $section, instructions: $instructions, passageTitle: $passageTitle, passage: $passage, questions: $questions)';
 }
 
 
@@ -328,7 +328,7 @@ abstract mixin class $ExamPartCopyWith<$Res>  {
   factory $ExamPartCopyWith(ExamPart value, $Res Function(ExamPart) _then) = _$ExamPartCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(unknownEnumValue: ExamSection.grammar) ExamSection section, String instructionsHu, String passageTitle, String passage, List<ExamQuestion> questions
+@JsonKey(unknownEnumValue: ExamSection.grammar) ExamSection section, String instructions, String passageTitle, String passage, List<ExamQuestion> questions
 });
 
 
@@ -345,10 +345,10 @@ class _$ExamPartCopyWithImpl<$Res>
 
 /// Create a copy of ExamPart
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? section = null,Object? instructionsHu = null,Object? passageTitle = null,Object? passage = null,Object? questions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? section = null,Object? instructions = null,Object? passageTitle = null,Object? passage = null,Object? questions = null,}) {
   return _then(_self.copyWith(
 section: null == section ? _self.section : section // ignore: cast_nullable_to_non_nullable
-as ExamSection,instructionsHu: null == instructionsHu ? _self.instructionsHu : instructionsHu // ignore: cast_nullable_to_non_nullable
+as ExamSection,instructions: null == instructions ? _self.instructions : instructions // ignore: cast_nullable_to_non_nullable
 as String,passageTitle: null == passageTitle ? _self.passageTitle : passageTitle // ignore: cast_nullable_to_non_nullable
 as String,passage: null == passage ? _self.passage : passage // ignore: cast_nullable_to_non_nullable
 as String,questions: null == questions ? _self.questions : questions // ignore: cast_nullable_to_non_nullable
@@ -437,10 +437,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: ExamSection.grammar)  ExamSection section,  String instructionsHu,  String passageTitle,  String passage,  List<ExamQuestion> questions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: ExamSection.grammar)  ExamSection section,  String instructions,  String passageTitle,  String passage,  List<ExamQuestion> questions)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExamPart() when $default != null:
-return $default(_that.section,_that.instructionsHu,_that.passageTitle,_that.passage,_that.questions);case _:
+return $default(_that.section,_that.instructions,_that.passageTitle,_that.passage,_that.questions);case _:
   return orElse();
 
 }
@@ -458,10 +458,10 @@ return $default(_that.section,_that.instructionsHu,_that.passageTitle,_that.pass
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: ExamSection.grammar)  ExamSection section,  String instructionsHu,  String passageTitle,  String passage,  List<ExamQuestion> questions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: ExamSection.grammar)  ExamSection section,  String instructions,  String passageTitle,  String passage,  List<ExamQuestion> questions)  $default,) {final _that = this;
 switch (_that) {
 case _ExamPart():
-return $default(_that.section,_that.instructionsHu,_that.passageTitle,_that.passage,_that.questions);case _:
+return $default(_that.section,_that.instructions,_that.passageTitle,_that.passage,_that.questions);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -478,10 +478,10 @@ return $default(_that.section,_that.instructionsHu,_that.passageTitle,_that.pass
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(unknownEnumValue: ExamSection.grammar)  ExamSection section,  String instructionsHu,  String passageTitle,  String passage,  List<ExamQuestion> questions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(unknownEnumValue: ExamSection.grammar)  ExamSection section,  String instructions,  String passageTitle,  String passage,  List<ExamQuestion> questions)?  $default,) {final _that = this;
 switch (_that) {
 case _ExamPart() when $default != null:
-return $default(_that.section,_that.instructionsHu,_that.passageTitle,_that.passage,_that.questions);case _:
+return $default(_that.section,_that.instructions,_that.passageTitle,_that.passage,_that.questions);case _:
   return null;
 
 }
@@ -493,12 +493,12 @@ return $default(_that.section,_that.instructionsHu,_that.passageTitle,_that.pass
 @JsonSerializable()
 
 class _ExamPart implements ExamPart {
-  const _ExamPart({@JsonKey(unknownEnumValue: ExamSection.grammar) this.section = ExamSection.grammar, this.instructionsHu = '', this.passageTitle = '', this.passage = '', final  List<ExamQuestion> questions = const <ExamQuestion>[]}): _questions = questions;
+  const _ExamPart({@JsonKey(unknownEnumValue: ExamSection.grammar) this.section = ExamSection.grammar, this.instructions = '', this.passageTitle = '', this.passage = '', final  List<ExamQuestion> questions = const <ExamQuestion>[]}): _questions = questions;
   factory _ExamPart.fromJson(Map<String, dynamic> json) => _$ExamPartFromJson(json);
 
 // An unknown section name must not sink the whole exam.
 @override@JsonKey(unknownEnumValue: ExamSection.grammar) final  ExamSection section;
-@override@JsonKey() final  String instructionsHu;
+@override@JsonKey() final  String instructions;
 /// Reading text, or the script read aloud for listening. Empty otherwise.
 @override@JsonKey() final  String passageTitle;
 @override@JsonKey() final  String passage;
@@ -523,16 +523,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamPart&&(identical(other.section, section) || other.section == section)&&(identical(other.instructionsHu, instructionsHu) || other.instructionsHu == instructionsHu)&&(identical(other.passageTitle, passageTitle) || other.passageTitle == passageTitle)&&(identical(other.passage, passage) || other.passage == passage)&&const DeepCollectionEquality().equals(other._questions, _questions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamPart&&(identical(other.section, section) || other.section == section)&&(identical(other.instructions, instructions) || other.instructions == instructions)&&(identical(other.passageTitle, passageTitle) || other.passageTitle == passageTitle)&&(identical(other.passage, passage) || other.passage == passage)&&const DeepCollectionEquality().equals(other._questions, _questions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,section,instructionsHu,passageTitle,passage,const DeepCollectionEquality().hash(_questions));
+int get hashCode => Object.hash(runtimeType,section,instructions,passageTitle,passage,const DeepCollectionEquality().hash(_questions));
 
 @override
 String toString() {
-  return 'ExamPart(section: $section, instructionsHu: $instructionsHu, passageTitle: $passageTitle, passage: $passage, questions: $questions)';
+  return 'ExamPart(section: $section, instructions: $instructions, passageTitle: $passageTitle, passage: $passage, questions: $questions)';
 }
 
 
@@ -543,7 +543,7 @@ abstract mixin class _$ExamPartCopyWith<$Res> implements $ExamPartCopyWith<$Res>
   factory _$ExamPartCopyWith(_ExamPart value, $Res Function(_ExamPart) _then) = __$ExamPartCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(unknownEnumValue: ExamSection.grammar) ExamSection section, String instructionsHu, String passageTitle, String passage, List<ExamQuestion> questions
+@JsonKey(unknownEnumValue: ExamSection.grammar) ExamSection section, String instructions, String passageTitle, String passage, List<ExamQuestion> questions
 });
 
 
@@ -560,10 +560,10 @@ class __$ExamPartCopyWithImpl<$Res>
 
 /// Create a copy of ExamPart
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? section = null,Object? instructionsHu = null,Object? passageTitle = null,Object? passage = null,Object? questions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? section = null,Object? instructions = null,Object? passageTitle = null,Object? passage = null,Object? questions = null,}) {
   return _then(_ExamPart(
 section: null == section ? _self.section : section // ignore: cast_nullable_to_non_nullable
-as ExamSection,instructionsHu: null == instructionsHu ? _self.instructionsHu : instructionsHu // ignore: cast_nullable_to_non_nullable
+as ExamSection,instructions: null == instructions ? _self.instructions : instructions // ignore: cast_nullable_to_non_nullable
 as String,passageTitle: null == passageTitle ? _self.passageTitle : passageTitle // ignore: cast_nullable_to_non_nullable
 as String,passage: null == passage ? _self.passage : passage // ignore: cast_nullable_to_non_nullable
 as String,questions: null == questions ? _self._questions : questions // ignore: cast_nullable_to_non_nullable
@@ -851,8 +851,8 @@ as List<ExamPart>,
 mixin _$QuestionMark {
 
  String get id;/// 0-100. Multiple choice lands on 0 or 100; writing is graded on the scale.
-@JsonKey(fromJson: _clampScore) int get score;/// Why it is wrong, in Hungarian. Empty when fully correct.
- String get explanationHu;/// The model answer, so the student can compare.
+@JsonKey(fromJson: _clampScore) int get score;/// Why it is wrong. Empty when fully correct.
+ String get explanation;/// The model answer, so the student can compare.
  String get expected;
 /// Create a copy of QuestionMark
 /// with the given fields replaced by the non-null parameter values.
@@ -866,16 +866,16 @@ $QuestionMarkCopyWith<QuestionMark> get copyWith => _$QuestionMarkCopyWithImpl<Q
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuestionMark&&(identical(other.id, id) || other.id == id)&&(identical(other.score, score) || other.score == score)&&(identical(other.explanationHu, explanationHu) || other.explanationHu == explanationHu)&&(identical(other.expected, expected) || other.expected == expected));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuestionMark&&(identical(other.id, id) || other.id == id)&&(identical(other.score, score) || other.score == score)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.expected, expected) || other.expected == expected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,score,explanationHu,expected);
+int get hashCode => Object.hash(runtimeType,id,score,explanation,expected);
 
 @override
 String toString() {
-  return 'QuestionMark(id: $id, score: $score, explanationHu: $explanationHu, expected: $expected)';
+  return 'QuestionMark(id: $id, score: $score, explanation: $explanation, expected: $expected)';
 }
 
 
@@ -886,7 +886,7 @@ abstract mixin class $QuestionMarkCopyWith<$Res>  {
   factory $QuestionMarkCopyWith(QuestionMark value, $Res Function(QuestionMark) _then) = _$QuestionMarkCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(fromJson: _clampScore) int score, String explanationHu, String expected
+ String id,@JsonKey(fromJson: _clampScore) int score, String explanation, String expected
 });
 
 
@@ -903,11 +903,11 @@ class _$QuestionMarkCopyWithImpl<$Res>
 
 /// Create a copy of QuestionMark
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? score = null,Object? explanationHu = null,Object? expected = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? score = null,Object? explanation = null,Object? expected = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
-as int,explanationHu: null == explanationHu ? _self.explanationHu : explanationHu // ignore: cast_nullable_to_non_nullable
+as int,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
 as String,expected: null == expected ? _self.expected : expected // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -994,10 +994,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(fromJson: _clampScore)  int score,  String explanationHu,  String expected)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(fromJson: _clampScore)  int score,  String explanation,  String expected)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _QuestionMark() when $default != null:
-return $default(_that.id,_that.score,_that.explanationHu,_that.expected);case _:
+return $default(_that.id,_that.score,_that.explanation,_that.expected);case _:
   return orElse();
 
 }
@@ -1015,10 +1015,10 @@ return $default(_that.id,_that.score,_that.explanationHu,_that.expected);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(fromJson: _clampScore)  int score,  String explanationHu,  String expected)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(fromJson: _clampScore)  int score,  String explanation,  String expected)  $default,) {final _that = this;
 switch (_that) {
 case _QuestionMark():
-return $default(_that.id,_that.score,_that.explanationHu,_that.expected);case _:
+return $default(_that.id,_that.score,_that.explanation,_that.expected);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1035,10 +1035,10 @@ return $default(_that.id,_that.score,_that.explanationHu,_that.expected);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(fromJson: _clampScore)  int score,  String explanationHu,  String expected)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(fromJson: _clampScore)  int score,  String explanation,  String expected)?  $default,) {final _that = this;
 switch (_that) {
 case _QuestionMark() when $default != null:
-return $default(_that.id,_that.score,_that.explanationHu,_that.expected);case _:
+return $default(_that.id,_that.score,_that.explanation,_that.expected);case _:
   return null;
 
 }
@@ -1050,14 +1050,14 @@ return $default(_that.id,_that.score,_that.explanationHu,_that.expected);case _:
 @JsonSerializable()
 
 class _QuestionMark extends QuestionMark {
-  const _QuestionMark({this.id = '', @JsonKey(fromJson: _clampScore) this.score = 0, this.explanationHu = '', this.expected = ''}): super._();
+  const _QuestionMark({this.id = '', @JsonKey(fromJson: _clampScore) this.score = 0, this.explanation = '', this.expected = ''}): super._();
   factory _QuestionMark.fromJson(Map<String, dynamic> json) => _$QuestionMarkFromJson(json);
 
 @override@JsonKey() final  String id;
 /// 0-100. Multiple choice lands on 0 or 100; writing is graded on the scale.
 @override@JsonKey(fromJson: _clampScore) final  int score;
-/// Why it is wrong, in Hungarian. Empty when fully correct.
-@override@JsonKey() final  String explanationHu;
+/// Why it is wrong. Empty when fully correct.
+@override@JsonKey() final  String explanation;
 /// The model answer, so the student can compare.
 @override@JsonKey() final  String expected;
 
@@ -1074,16 +1074,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuestionMark&&(identical(other.id, id) || other.id == id)&&(identical(other.score, score) || other.score == score)&&(identical(other.explanationHu, explanationHu) || other.explanationHu == explanationHu)&&(identical(other.expected, expected) || other.expected == expected));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuestionMark&&(identical(other.id, id) || other.id == id)&&(identical(other.score, score) || other.score == score)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.expected, expected) || other.expected == expected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,score,explanationHu,expected);
+int get hashCode => Object.hash(runtimeType,id,score,explanation,expected);
 
 @override
 String toString() {
-  return 'QuestionMark(id: $id, score: $score, explanationHu: $explanationHu, expected: $expected)';
+  return 'QuestionMark(id: $id, score: $score, explanation: $explanation, expected: $expected)';
 }
 
 
@@ -1094,7 +1094,7 @@ abstract mixin class _$QuestionMarkCopyWith<$Res> implements $QuestionMarkCopyWi
   factory _$QuestionMarkCopyWith(_QuestionMark value, $Res Function(_QuestionMark) _then) = __$QuestionMarkCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(fromJson: _clampScore) int score, String explanationHu, String expected
+ String id,@JsonKey(fromJson: _clampScore) int score, String explanation, String expected
 });
 
 
@@ -1111,11 +1111,11 @@ class __$QuestionMarkCopyWithImpl<$Res>
 
 /// Create a copy of QuestionMark
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? score = null,Object? explanationHu = null,Object? expected = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? score = null,Object? explanation = null,Object? expected = null,}) {
   return _then(_QuestionMark(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
-as int,explanationHu: null == explanationHu ? _self.explanationHu : explanationHu // ignore: cast_nullable_to_non_nullable
+as int,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
 as String,expected: null == expected ? _self.expected : expected // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -1387,7 +1387,7 @@ as int,
 /// @nodoc
 mixin _$ExamResult {
 
- String get level; List<SectionScore> get sections; List<QuestionMark> get marks; String get overallFeedbackHu;
+ String get level; List<SectionScore> get sections; List<QuestionMark> get marks; String get overallFeedback;
 /// Create a copy of ExamResult
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1398,16 +1398,16 @@ $ExamResultCopyWith<ExamResult> get copyWith => _$ExamResultCopyWithImpl<ExamRes
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamResult&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other.sections, sections)&&const DeepCollectionEquality().equals(other.marks, marks)&&(identical(other.overallFeedbackHu, overallFeedbackHu) || other.overallFeedbackHu == overallFeedbackHu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamResult&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other.sections, sections)&&const DeepCollectionEquality().equals(other.marks, marks)&&(identical(other.overallFeedback, overallFeedback) || other.overallFeedback == overallFeedback));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,level,const DeepCollectionEquality().hash(sections),const DeepCollectionEquality().hash(marks),overallFeedbackHu);
+int get hashCode => Object.hash(runtimeType,level,const DeepCollectionEquality().hash(sections),const DeepCollectionEquality().hash(marks),overallFeedback);
 
 @override
 String toString() {
-  return 'ExamResult(level: $level, sections: $sections, marks: $marks, overallFeedbackHu: $overallFeedbackHu)';
+  return 'ExamResult(level: $level, sections: $sections, marks: $marks, overallFeedback: $overallFeedback)';
 }
 
 
@@ -1418,7 +1418,7 @@ abstract mixin class $ExamResultCopyWith<$Res>  {
   factory $ExamResultCopyWith(ExamResult value, $Res Function(ExamResult) _then) = _$ExamResultCopyWithImpl;
 @useResult
 $Res call({
- String level, List<SectionScore> sections, List<QuestionMark> marks, String overallFeedbackHu
+ String level, List<SectionScore> sections, List<QuestionMark> marks, String overallFeedback
 });
 
 
@@ -1435,12 +1435,12 @@ class _$ExamResultCopyWithImpl<$Res>
 
 /// Create a copy of ExamResult
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? level = null,Object? sections = null,Object? marks = null,Object? overallFeedbackHu = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? level = null,Object? sections = null,Object? marks = null,Object? overallFeedback = null,}) {
   return _then(_self.copyWith(
 level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as String,sections: null == sections ? _self.sections : sections // ignore: cast_nullable_to_non_nullable
 as List<SectionScore>,marks: null == marks ? _self.marks : marks // ignore: cast_nullable_to_non_nullable
-as List<QuestionMark>,overallFeedbackHu: null == overallFeedbackHu ? _self.overallFeedbackHu : overallFeedbackHu // ignore: cast_nullable_to_non_nullable
+as List<QuestionMark>,overallFeedback: null == overallFeedback ? _self.overallFeedback : overallFeedback // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -1526,10 +1526,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String level,  List<SectionScore> sections,  List<QuestionMark> marks,  String overallFeedbackHu)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String level,  List<SectionScore> sections,  List<QuestionMark> marks,  String overallFeedback)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExamResult() when $default != null:
-return $default(_that.level,_that.sections,_that.marks,_that.overallFeedbackHu);case _:
+return $default(_that.level,_that.sections,_that.marks,_that.overallFeedback);case _:
   return orElse();
 
 }
@@ -1547,10 +1547,10 @@ return $default(_that.level,_that.sections,_that.marks,_that.overallFeedbackHu);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String level,  List<SectionScore> sections,  List<QuestionMark> marks,  String overallFeedbackHu)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String level,  List<SectionScore> sections,  List<QuestionMark> marks,  String overallFeedback)  $default,) {final _that = this;
 switch (_that) {
 case _ExamResult():
-return $default(_that.level,_that.sections,_that.marks,_that.overallFeedbackHu);case _:
+return $default(_that.level,_that.sections,_that.marks,_that.overallFeedback);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1567,10 +1567,10 @@ return $default(_that.level,_that.sections,_that.marks,_that.overallFeedbackHu);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String level,  List<SectionScore> sections,  List<QuestionMark> marks,  String overallFeedbackHu)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String level,  List<SectionScore> sections,  List<QuestionMark> marks,  String overallFeedback)?  $default,) {final _that = this;
 switch (_that) {
 case _ExamResult() when $default != null:
-return $default(_that.level,_that.sections,_that.marks,_that.overallFeedbackHu);case _:
+return $default(_that.level,_that.sections,_that.marks,_that.overallFeedback);case _:
   return null;
 
 }
@@ -1582,7 +1582,7 @@ return $default(_that.level,_that.sections,_that.marks,_that.overallFeedbackHu);
 
 
 class _ExamResult extends ExamResult {
-  const _ExamResult({required this.level, required final  List<SectionScore> sections, required final  List<QuestionMark> marks, required this.overallFeedbackHu}): _sections = sections,_marks = marks,super._();
+  const _ExamResult({required this.level, required final  List<SectionScore> sections, required final  List<QuestionMark> marks, required this.overallFeedback}): _sections = sections,_marks = marks,super._();
   
 
 @override final  String level;
@@ -1600,7 +1600,7 @@ class _ExamResult extends ExamResult {
   return EqualUnmodifiableListView(_marks);
 }
 
-@override final  String overallFeedbackHu;
+@override final  String overallFeedback;
 
 /// Create a copy of ExamResult
 /// with the given fields replaced by the non-null parameter values.
@@ -1612,16 +1612,16 @@ _$ExamResultCopyWith<_ExamResult> get copyWith => __$ExamResultCopyWithImpl<_Exa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamResult&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other._sections, _sections)&&const DeepCollectionEquality().equals(other._marks, _marks)&&(identical(other.overallFeedbackHu, overallFeedbackHu) || other.overallFeedbackHu == overallFeedbackHu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamResult&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other._sections, _sections)&&const DeepCollectionEquality().equals(other._marks, _marks)&&(identical(other.overallFeedback, overallFeedback) || other.overallFeedback == overallFeedback));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,level,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_marks),overallFeedbackHu);
+int get hashCode => Object.hash(runtimeType,level,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_marks),overallFeedback);
 
 @override
 String toString() {
-  return 'ExamResult(level: $level, sections: $sections, marks: $marks, overallFeedbackHu: $overallFeedbackHu)';
+  return 'ExamResult(level: $level, sections: $sections, marks: $marks, overallFeedback: $overallFeedback)';
 }
 
 
@@ -1632,7 +1632,7 @@ abstract mixin class _$ExamResultCopyWith<$Res> implements $ExamResultCopyWith<$
   factory _$ExamResultCopyWith(_ExamResult value, $Res Function(_ExamResult) _then) = __$ExamResultCopyWithImpl;
 @override @useResult
 $Res call({
- String level, List<SectionScore> sections, List<QuestionMark> marks, String overallFeedbackHu
+ String level, List<SectionScore> sections, List<QuestionMark> marks, String overallFeedback
 });
 
 
@@ -1649,12 +1649,12 @@ class __$ExamResultCopyWithImpl<$Res>
 
 /// Create a copy of ExamResult
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? level = null,Object? sections = null,Object? marks = null,Object? overallFeedbackHu = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? level = null,Object? sections = null,Object? marks = null,Object? overallFeedback = null,}) {
   return _then(_ExamResult(
 level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as String,sections: null == sections ? _self._sections : sections // ignore: cast_nullable_to_non_nullable
 as List<SectionScore>,marks: null == marks ? _self._marks : marks // ignore: cast_nullable_to_non_nullable
-as List<QuestionMark>,overallFeedbackHu: null == overallFeedbackHu ? _self.overallFeedbackHu : overallFeedbackHu // ignore: cast_nullable_to_non_nullable
+as List<QuestionMark>,overallFeedback: null == overallFeedback ? _self.overallFeedback : overallFeedback // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -1667,7 +1667,7 @@ as String,
 mixin _$ExamAttempt {
 
  DateTime get takenAt; Exam get exam;/// Question id -> the answer the student gave.
- Map<String, String> get answers; List<QuestionMark> get marks; String get feedbackHu;
+ Map<String, String> get answers; List<QuestionMark> get marks; String get feedback;
 /// Create a copy of ExamAttempt
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1680,16 +1680,16 @@ $ExamAttemptCopyWith<ExamAttempt> get copyWith => _$ExamAttemptCopyWithImpl<Exam
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamAttempt&&(identical(other.takenAt, takenAt) || other.takenAt == takenAt)&&(identical(other.exam, exam) || other.exam == exam)&&const DeepCollectionEquality().equals(other.answers, answers)&&const DeepCollectionEquality().equals(other.marks, marks)&&(identical(other.feedbackHu, feedbackHu) || other.feedbackHu == feedbackHu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamAttempt&&(identical(other.takenAt, takenAt) || other.takenAt == takenAt)&&(identical(other.exam, exam) || other.exam == exam)&&const DeepCollectionEquality().equals(other.answers, answers)&&const DeepCollectionEquality().equals(other.marks, marks)&&(identical(other.feedback, feedback) || other.feedback == feedback));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,takenAt,exam,const DeepCollectionEquality().hash(answers),const DeepCollectionEquality().hash(marks),feedbackHu);
+int get hashCode => Object.hash(runtimeType,takenAt,exam,const DeepCollectionEquality().hash(answers),const DeepCollectionEquality().hash(marks),feedback);
 
 @override
 String toString() {
-  return 'ExamAttempt(takenAt: $takenAt, exam: $exam, answers: $answers, marks: $marks, feedbackHu: $feedbackHu)';
+  return 'ExamAttempt(takenAt: $takenAt, exam: $exam, answers: $answers, marks: $marks, feedback: $feedback)';
 }
 
 
@@ -1700,7 +1700,7 @@ abstract mixin class $ExamAttemptCopyWith<$Res>  {
   factory $ExamAttemptCopyWith(ExamAttempt value, $Res Function(ExamAttempt) _then) = _$ExamAttemptCopyWithImpl;
 @useResult
 $Res call({
- DateTime takenAt, Exam exam, Map<String, String> answers, List<QuestionMark> marks, String feedbackHu
+ DateTime takenAt, Exam exam, Map<String, String> answers, List<QuestionMark> marks, String feedback
 });
 
 
@@ -1717,13 +1717,13 @@ class _$ExamAttemptCopyWithImpl<$Res>
 
 /// Create a copy of ExamAttempt
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? takenAt = null,Object? exam = null,Object? answers = null,Object? marks = null,Object? feedbackHu = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? takenAt = null,Object? exam = null,Object? answers = null,Object? marks = null,Object? feedback = null,}) {
   return _then(_self.copyWith(
 takenAt: null == takenAt ? _self.takenAt : takenAt // ignore: cast_nullable_to_non_nullable
 as DateTime,exam: null == exam ? _self.exam : exam // ignore: cast_nullable_to_non_nullable
 as Exam,answers: null == answers ? _self.answers : answers // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,marks: null == marks ? _self.marks : marks // ignore: cast_nullable_to_non_nullable
-as List<QuestionMark>,feedbackHu: null == feedbackHu ? _self.feedbackHu : feedbackHu // ignore: cast_nullable_to_non_nullable
+as List<QuestionMark>,feedback: null == feedback ? _self.feedback : feedback // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -1818,10 +1818,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime takenAt,  Exam exam,  Map<String, String> answers,  List<QuestionMark> marks,  String feedbackHu)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime takenAt,  Exam exam,  Map<String, String> answers,  List<QuestionMark> marks,  String feedback)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExamAttempt() when $default != null:
-return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedbackHu);case _:
+return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedback);case _:
   return orElse();
 
 }
@@ -1839,10 +1839,10 @@ return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedbac
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime takenAt,  Exam exam,  Map<String, String> answers,  List<QuestionMark> marks,  String feedbackHu)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime takenAt,  Exam exam,  Map<String, String> answers,  List<QuestionMark> marks,  String feedback)  $default,) {final _that = this;
 switch (_that) {
 case _ExamAttempt():
-return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedbackHu);case _:
+return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedback);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1859,10 +1859,10 @@ return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedbac
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime takenAt,  Exam exam,  Map<String, String> answers,  List<QuestionMark> marks,  String feedbackHu)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime takenAt,  Exam exam,  Map<String, String> answers,  List<QuestionMark> marks,  String feedback)?  $default,) {final _that = this;
 switch (_that) {
 case _ExamAttempt() when $default != null:
-return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedbackHu);case _:
+return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedback);case _:
   return null;
 
 }
@@ -1874,7 +1874,7 @@ return $default(_that.takenAt,_that.exam,_that.answers,_that.marks,_that.feedbac
 @JsonSerializable()
 
 class _ExamAttempt extends ExamAttempt {
-  const _ExamAttempt({required this.takenAt, required this.exam, final  Map<String, String> answers = const <String, String>{}, final  List<QuestionMark> marks = const <QuestionMark>[], this.feedbackHu = ''}): _answers = answers,_marks = marks,super._();
+  const _ExamAttempt({required this.takenAt, required this.exam, final  Map<String, String> answers = const <String, String>{}, final  List<QuestionMark> marks = const <QuestionMark>[], this.feedback = ''}): _answers = answers,_marks = marks,super._();
   factory _ExamAttempt.fromJson(Map<String, dynamic> json) => _$ExamAttemptFromJson(json);
 
 @override final  DateTime takenAt;
@@ -1895,7 +1895,7 @@ class _ExamAttempt extends ExamAttempt {
   return EqualUnmodifiableListView(_marks);
 }
 
-@override@JsonKey() final  String feedbackHu;
+@override@JsonKey() final  String feedback;
 
 /// Create a copy of ExamAttempt
 /// with the given fields replaced by the non-null parameter values.
@@ -1910,16 +1910,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamAttempt&&(identical(other.takenAt, takenAt) || other.takenAt == takenAt)&&(identical(other.exam, exam) || other.exam == exam)&&const DeepCollectionEquality().equals(other._answers, _answers)&&const DeepCollectionEquality().equals(other._marks, _marks)&&(identical(other.feedbackHu, feedbackHu) || other.feedbackHu == feedbackHu));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamAttempt&&(identical(other.takenAt, takenAt) || other.takenAt == takenAt)&&(identical(other.exam, exam) || other.exam == exam)&&const DeepCollectionEquality().equals(other._answers, _answers)&&const DeepCollectionEquality().equals(other._marks, _marks)&&(identical(other.feedback, feedback) || other.feedback == feedback));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,takenAt,exam,const DeepCollectionEquality().hash(_answers),const DeepCollectionEquality().hash(_marks),feedbackHu);
+int get hashCode => Object.hash(runtimeType,takenAt,exam,const DeepCollectionEquality().hash(_answers),const DeepCollectionEquality().hash(_marks),feedback);
 
 @override
 String toString() {
-  return 'ExamAttempt(takenAt: $takenAt, exam: $exam, answers: $answers, marks: $marks, feedbackHu: $feedbackHu)';
+  return 'ExamAttempt(takenAt: $takenAt, exam: $exam, answers: $answers, marks: $marks, feedback: $feedback)';
 }
 
 
@@ -1930,7 +1930,7 @@ abstract mixin class _$ExamAttemptCopyWith<$Res> implements $ExamAttemptCopyWith
   factory _$ExamAttemptCopyWith(_ExamAttempt value, $Res Function(_ExamAttempt) _then) = __$ExamAttemptCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime takenAt, Exam exam, Map<String, String> answers, List<QuestionMark> marks, String feedbackHu
+ DateTime takenAt, Exam exam, Map<String, String> answers, List<QuestionMark> marks, String feedback
 });
 
 
@@ -1947,13 +1947,13 @@ class __$ExamAttemptCopyWithImpl<$Res>
 
 /// Create a copy of ExamAttempt
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? takenAt = null,Object? exam = null,Object? answers = null,Object? marks = null,Object? feedbackHu = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? takenAt = null,Object? exam = null,Object? answers = null,Object? marks = null,Object? feedback = null,}) {
   return _then(_ExamAttempt(
 takenAt: null == takenAt ? _self.takenAt : takenAt // ignore: cast_nullable_to_non_nullable
 as DateTime,exam: null == exam ? _self.exam : exam // ignore: cast_nullable_to_non_nullable
 as Exam,answers: null == answers ? _self._answers : answers // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,marks: null == marks ? _self._marks : marks // ignore: cast_nullable_to_non_nullable
-as List<QuestionMark>,feedbackHu: null == feedbackHu ? _self.feedbackHu : feedbackHu // ignore: cast_nullable_to_non_nullable
+as List<QuestionMark>,feedback: null == feedback ? _self.feedback : feedback // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

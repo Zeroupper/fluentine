@@ -7,8 +7,10 @@ part 'grammar_lesson.g.dart';
 
 @freezed
 abstract class GrammarExample with _$GrammarExample {
-  const factory GrammarExample({required String en, required String hu}) =
-      _GrammarExample;
+  const factory GrammarExample({
+    required String target,
+    required String known,
+  }) = _GrammarExample;
 
   factory GrammarExample.fromJson(Map<String, dynamic> json) =>
       _$GrammarExampleFromJson(json);
@@ -17,8 +19,8 @@ abstract class GrammarExample with _$GrammarExample {
 @freezed
 abstract class GrammarSection with _$GrammarSection {
   const factory GrammarSection({
-    required String headingHu,
-    required String bodyHu,
+    required String heading,
+    required String body,
     @Default(<GrammarExample>[]) List<GrammarExample> examples,
   }) = _GrammarSection;
 
@@ -29,10 +31,10 @@ abstract class GrammarSection with _$GrammarSection {
 @freezed
 abstract class GrammarExercise with _$GrammarExercise {
   const factory GrammarExercise({
-    required String promptHu,
+    required String prompt,
     required List<String> options,
     required int correctIndex,
-    required String explanationHu,
+    required String explanation,
   }) = _GrammarExercise;
 
   factory GrammarExercise.fromJson(Map<String, dynamic> json) =>
@@ -45,8 +47,8 @@ abstract class GrammarLessonMeta with _$GrammarLessonMeta {
   const factory GrammarLessonMeta({
     required String id,
     required String file,
-    required String titleHu,
-    required String subtitleHu,
+    required String title,
+    required String subtitle,
     required CefrLevel level,
   }) = _GrammarLessonMeta;
 
@@ -58,8 +60,8 @@ abstract class GrammarLessonMeta with _$GrammarLessonMeta {
 abstract class GrammarLesson with _$GrammarLesson {
   const factory GrammarLesson({
     required String id,
-    required String titleHu,
-    required String subtitleHu,
+    required String title,
+    required String subtitle,
     required CefrLevel level,
     required List<GrammarSection> sections,
     required List<GrammarExercise> exercises,

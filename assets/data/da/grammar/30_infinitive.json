@@ -1,0 +1,226 @@
+{
+  "id": "infinitive",
+  "title": "At or no at?",
+  "subtitle": "The plain verb",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "With at",
+      "body": "After most verbs and all small words the plain verb takes \"at\".",
+      "examples": [
+        {
+          "target": "Jeg prøver at sove.",
+          "known": "I am trying to sleep."
+        },
+        {
+          "target": "Han gik uden at sige farvel.",
+          "known": "He left without saying goodbye."
+        },
+        {
+          "target": "Jeg glæder mig til at se dig.",
+          "known": "I look forward to seeing you."
+        }
+      ]
+    },
+    {
+      "heading": "Without at",
+      "body": "After kan, skal, vil, må, bør, after se, høre and lade, and normally after tør and gider.",
+      "examples": [
+        {
+          "target": "Jeg tør ikke springe.",
+          "known": "I don't dare to jump."
+        },
+        {
+          "target": "Jeg hørte hende synge.",
+          "known": "I heard her sing."
+        },
+        {
+          "target": "Lad mig hjælpe.",
+          "known": "Let me help."
+        }
+      ]
+    },
+    {
+      "heading": "In order to",
+      "body": "\"For at\" tells why.",
+      "examples": [
+        {
+          "target": "Jeg lærer dansk for at få et job.",
+          "known": "I am learning Danish to get a job."
+        }
+      ]
+    },
+    {
+      "heading": "No -ing",
+      "body": "Where English says \"swimming is fun\", Danish uses \"at\".",
+      "examples": [
+        {
+          "target": "At svømme er sundt.",
+          "known": "Swimming is healthy."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg prøver ___ lære dansk.",
+      "options": [
+        "at",
+        "for",
+        "til"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"prøve\" comes \"at\"."
+    },
+    {
+      "prompt": "Du bør ___ til lægen.",
+      "options": [
+        "går",
+        "gå",
+        "at gå"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"bør\" there is no \"at\"."
+    },
+    {
+      "prompt": "Han gik uden ___ farvel.",
+      "options": [
+        "at sige",
+        "sige",
+        "sigende"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"uden\" comes \"at\", not an -ing form."
+    },
+    {
+      "prompt": "Jeg er her ___ hjælpe dig.",
+      "options": [
+        "til",
+        "for at",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "\"In order to\" is \"for at\"."
+    },
+    {
+      "prompt": "Lad mig ___ det.",
+      "options": [
+        "at se",
+        "ser",
+        "se"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"lade\" there is no \"at\"."
+    },
+    {
+      "prompt": "Jeg hørte dem ___.",
+      "options": [
+        "grine",
+        "griner",
+        "at grine"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"høre\" there is no \"at\"."
+    },
+    {
+      "prompt": "___ er sundt. (running)",
+      "options": [
+        "At løbe",
+        "Løbende",
+        "Løber"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Running\" as a thing is \"at løbe\"."
+    },
+    {
+      "prompt": "Hun er god til ___.",
+      "options": [
+        "syngende",
+        "at synge",
+        "synge"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"til\" comes \"at\"."
+    },
+    {
+      "prompt": "Jeg tør ikke ___ det.",
+      "options": [
+        "siger",
+        "sagde",
+        "sige"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"tør\" comes the plain verb, normally without \"at\"."
+    },
+    {
+      "prompt": "Vi glæder os til ___ jer.",
+      "options": [
+        "møde",
+        "mødende",
+        "at møde"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Look forward to meeting\": til at møde."
+    },
+    {
+      "prompt": "Hun begyndte ___ græde.",
+      "options": [
+        "til",
+        "at",
+        "for at"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"begynde\" comes \"at\"."
+    },
+    {
+      "prompt": "Det er svært ___ forstå.",
+      "options": [
+        "at",
+        "for",
+        "til"
+      ],
+      "correct_index": 0,
+      "explanation": "After an adjective comes \"at\"."
+    },
+    {
+      "prompt": "Han arbejder meget ___ tjene penge.",
+      "options": [
+        "at",
+        "til at",
+        "for at"
+      ],
+      "correct_index": 2,
+      "explanation": "The purpose: for at."
+    },
+    {
+      "prompt": "Jeg gider ikke ___ i dag.",
+      "options": [
+        "lavede mad",
+        "laver mad",
+        "lave mad"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"gider\" comes the plain verb, normally without \"at\"."
+    },
+    {
+      "prompt": "Tak, fordi du kom, i stedet for ___ blive hjemme.",
+      "options": [
+        "at",
+        "og",
+        "til"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"i stedet for\" comes \"at\"."
+    },
+    {
+      "prompt": "Jeg så ham ___ over gaden.",
+      "options": [
+        "løb",
+        "at løbe",
+        "løbe"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"se\" there is no \"at\"."
+    }
+  ]
+}

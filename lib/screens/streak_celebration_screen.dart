@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../celebration_music.dart';
 import '../controllers/dashboard_controller.dart';
+import '../l10n/tr.dart';
 import '../widgets/lightning_route.dart';
 import '../widgets/thunderstorm.dart';
 
@@ -171,7 +172,7 @@ class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
                   const SizedBox(height: 8),
                   _StreakRollover(to: streak),
                   Text(
-                    streak == 1 ? 'day streak started!' : 'day streak!',
+                    streak == 1 ? tr('day streak started!') : tr('day streak!'),
                     style: const TextStyle(fontSize: 22, color: Colors.white),
                   ),
                   const SizedBox(height: 24),
@@ -179,8 +180,8 @@ class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
                     delay: const Duration(milliseconds: 1400),
                     child: Text(
                       streak == 1
-                          ? 'Nice start. Come back tomorrow! 💪'
-                          : 'Done for today. Keep it up! 💪',
+                          ? tr('Nice start. Come back tomorrow! 💪')
+                          : tr('Done for today. Keep it up! 💪'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -200,8 +201,8 @@ class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text(
-                          'Continue',
+                        child: Text(
+                          tr('Continue'),
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),

@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../controllers/study_controller.dart';
+import '../l10n/tr.dart';
+import 'feedback_card.dart';
 import 'feedback_style.dart';
 
-/// The colored result banner shown after checking an answer.
-/// Green = correct, amber = accent-only "almost", red = wrong.
+/// The verdict on a word: green for right, amber for a slip in spelling, red
+/// for wrong.
 class AnswerFeedbackBanner extends StatelessWidget {
   final StudyPhase phase;
   final StudyPrompt prompt;
   final String userAnswer;
-  final void Function(String english) onSpeak;
+  final void Function(String text) onSpeak;
   final VoidCallback onProceed;
 
   const AnswerFeedbackBanner({
@@ -23,90 +25,37 @@ class AnswerFeedbackBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (kind, title, icon) = switch (phase) {
-      StudyPhase.correct => (FeedbackKind.correct, 'Correct!', Icons.check_circle),
-      StudyPhase.almost => (FeedbackKind.almost, 'Almost!', Icons.info),
-      StudyPhase.wrong => (FeedbackKind.wrong, 'Incorrect', Icons.cancel),
-      _ => (FeedbackKind.neutral, '', Icons.help),
+    final wrong = phase == StudyPhase.wrong;
+    final (kind, title) = switch (phase) {
+      StudyPhase.correct => (FeedbackKind.correct, tr('Correct!')),
+      StudyPhase.almost => (FeedbackKind.almost, tr('Almost! Look closely')),
+      _ when userAnswer.trim().isEmpty => (FeedbackKind.wrong, tr('The answer is')),
+      _ => (FeedbackKind.wrong, tr('Incorrect')),
     };
-    final (:bg, :fg) = feedbackColors(context, kind);
-    final isWrong = phase == StudyPhase.wrong;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: bg,
-        border: Border(top: BorderSide(color: fg, width: 2)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(children: [
-            Icon(icon, color: fg),
-            const SizedBox(width: 8),
-            Text(title,
-                style: TextStyle(
-                    color: fg, fontSize: 18, fontWeight: FontWeight.bold)),
-          ]),
-          const SizedBox(height: 8),
-          if (phase == StudyPhase.almost)
-            Text('Correct answer: ${prompt.answerText}',
-                style: TextStyle(color: fg, fontWeight: FontWeight.bold)),
-          if (isWrong) ...[
-            Text(userAnswer,
-                style: TextStyle(
-                    color: fg,
-                    decoration: TextDecoration.lineThrough,
-                    decorationColor: fg)),
-            const SizedBox(height: 2),
-            Row(children: [
-              Flexible(
-                child: Text(prompt.answerText,
-                    style: TextStyle(color: fg, fontWeight: FontWeight.bold)),
-              ),
-              _speakButton(fg),
-            ]),
-          ],
-          if (phase == StudyPhase.correct)
-            Row(children: [
-              Flexible(
-                child: Text(prompt.answerText, style: TextStyle(color: fg)),
-              ),
-              _speakButton(fg),
-            ]),
-          if (prompt.word.exampleEn != null) ...[
-            const SizedBox(height: 8),
-            Row(children: [
-              Flexible(
-                child: Text(prompt.word.exampleEn!,
-                    style: TextStyle(color: fg, fontStyle: FontStyle.italic)),
-              ),
-              IconButton(
-                icon: Icon(Icons.volume_up, color: fg, size: 20),
-                onPressed: () => onSpeak(prompt.word.exampleEn!),
-              ),
-            ]),
-            if (prompt.word.exampleHu != null)
-              Text(prompt.word.exampleHu!,
-                  style: TextStyle(color: fg, fontStyle: FontStyle.italic)),
-          ],
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: onProceed,
-              child: Text(isWrong ? 'Got it' : 'Next'),
-            ),
-          ),
-        ],
-      ),
+    return FeedbackCard(
+      kind: kind,
+      title: title,
+      button: wrong ? tr('Got it') : tr('Next'),
+      onNext: onProceed,
+      children: [
+        if (wrong && userAnswer.trim().isNotEmpty)
+          Text(userAnswer,
+              style: const TextStyle(decoration: TextDecoration.lineThrough)),
+        _spoken(prompt.answerText, prompt.targetText, FontWeight.w800, 24),
+      ],
     );
   }
 
-  Widget _speakButton(Color fg) => IconButton(
-        icon: Icon(Icons.volume_up, color: fg, size: 20),
-        onPressed: () => onSpeak(prompt.englishText),
-      );
+  Widget _spoken(String text, String spoken, FontWeight weight, double size) =>
+      Row(children: [
+        Flexible(
+          child:
+              Text(text, style: TextStyle(fontWeight: weight, fontSize: size)),
+        ),
+        IconButton(
+          tooltip: tr('Listen'),
+          icon: const Icon(Icons.volume_up),
+          onPressed: () => onSpeak(spoken),
+        ),
+      ]);
 }

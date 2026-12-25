@@ -1,0 +1,212 @@
+{
+  "id": "past_perfect",
+  "title": "Havde spist",
+  "subtitle": "Before the past",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "Havde or var",
+      "body": "What happened even earlier: \"havde\" plus the verb, or \"var\" with going and becoming.",
+      "examples": [
+        {
+          "target": "Jeg havde spist, da han kom.",
+          "known": "I had eaten when he came."
+        },
+        {
+          "target": "Toget var kørt.",
+          "known": "The train had left."
+        }
+      ]
+    },
+    {
+      "heading": "Reported speech",
+      "body": "Tell what somebody said, and the verb moves one step back, as in English.",
+      "examples": [
+        {
+          "target": "\"Jeg er syg.\" – Hun sagde, at hun var syg.",
+          "known": "She said that she was ill."
+        },
+        {
+          "target": "\"Jeg har købt den.\" – Han sagde, at han havde købt den.",
+          "known": "He said that he had bought it."
+        }
+      ]
+    },
+    {
+      "heading": "Reported questions",
+      "body": "Use \"om\" for whether. The word order is that of a plain sentence.",
+      "examples": [
+        {
+          "target": "\"Kommer du?\" – Hun spurgte, om jeg kom.",
+          "known": "She asked whether I was coming."
+        },
+        {
+          "target": "\"Hvor bor du?\" – Han spurgte, hvor jeg boede.",
+          "known": "He asked where I lived."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Da vi kom, ___ filmen begyndt.",
+      "options": [
+        "havde været",
+        "var",
+        "blev"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Begynde\" is a change: var begyndt."
+    },
+    {
+      "prompt": "Jeg var træt, fordi jeg ___ sovet.",
+      "options": [
+        "ikke havde",
+        "havde ikke",
+        "ikke var"
+      ],
+      "correct_index": 0,
+      "explanation": "Earlier: havde sovet, with \"ikke\" before the verb."
+    },
+    {
+      "prompt": "Toget ___ kørt, da vi nåede stationen.",
+      "options": [
+        "var",
+        "havde",
+        "blev"
+      ],
+      "correct_index": 0,
+      "explanation": "It moved away: var kørt."
+    },
+    {
+      "prompt": "Hun sagde, at hun ___ træt. (was)",
+      "options": [
+        "er",
+        "var",
+        "bliver"
+      ],
+      "correct_index": 1,
+      "explanation": "One step back: er becomes var."
+    },
+    {
+      "prompt": "Han spurgte, ___ jeg ville med.",
+      "options": [
+        "om",
+        "hvis",
+        "at"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Whether\" is \"om\", not \"hvis\"."
+    },
+    {
+      "prompt": "Hun spurgte, hvor ___.",
+      "options": [
+        "jeg boede",
+        "boede jeg",
+        "jeg bor ikke"
+      ],
+      "correct_index": 0,
+      "explanation": "Inside a sentence the person comes before the verb."
+    },
+    {
+      "prompt": "Han sagde, at han ___ bogen. (had read)",
+      "options": [
+        "havde læst",
+        "var læst",
+        "har læst"
+      ],
+      "correct_index": 0,
+      "explanation": "One step back: har becomes havde."
+    },
+    {
+      "prompt": "Jeg ved ikke, ___ han kommer.",
+      "options": [
+        "om",
+        "når om",
+        "hvis"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Whether\" is \"om\"."
+    },
+    {
+      "prompt": "Efter at vi ___ spist, gik vi en tur.",
+      "options": [
+        "var",
+        "havde",
+        "har"
+      ],
+      "correct_index": 1,
+      "explanation": "Earlier than the walk: havde spist."
+    },
+    {
+      "prompt": "\"I asked if she was ill\" is ___.",
+      "options": [
+        "Jeg spurgte, hvis hun var syg",
+        "Jeg spurgte, om hun var syg",
+        "Jeg spurgte, om var hun syg"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Om\", then the person, then the verb."
+    },
+    {
+      "prompt": "Kan du sige mig, hvad klokken ___?",
+      "options": [
+        "er",
+        "er den",
+        "den er"
+      ],
+      "correct_index": 0,
+      "explanation": "\"What the time is\": hvad klokken er."
+    },
+    {
+      "prompt": "De ___ rejst, da jeg ringede.",
+      "options": [
+        "var",
+        "blev",
+        "havde"
+      ],
+      "correct_index": 0,
+      "explanation": "Leaving takes \"var\"."
+    },
+    {
+      "prompt": "Hun fortalte, at hun ___ i Kina. (had been)",
+      "options": [
+        "var været",
+        "har været",
+        "havde været"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Være\" takes \"havde\"."
+    },
+    {
+      "prompt": "Han ville vide, hvornår ___.",
+      "options": [
+        "kommer bussen",
+        "bussen kom",
+        "kom bussen"
+      ],
+      "correct_index": 1,
+      "explanation": "Inside a sentence the person or thing comes before the verb."
+    },
+    {
+      "prompt": "Jeg havde aldrig ___ sne før.",
+      "options": [
+        "set",
+        "ser",
+        "så"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"havde\" comes \"set\"."
+    },
+    {
+      "prompt": "Hun lovede, at hun ___ ringe. (would)",
+      "options": [
+        "vil",
+        "ville",
+        "ville at"
+      ],
+      "correct_index": 1,
+      "explanation": "One step back: vil becomes ville."
+    }
+  ]
+}

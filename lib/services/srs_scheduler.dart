@@ -2,8 +2,8 @@ import '../models/review_state.dart';
 
 /// Pure SM-2 scheduler. No I/O — trivially unit-testable.
 ///
-/// Quality is decided by the caller: 5 = correct first try, 4 = accent-only
-/// "almost", 3 = correct after an in-session failure, 1 = wrong.
+/// Quality is decided by the caller from the first attempt: 5 = correct,
+/// 4 = accent-only "almost", 1 = wrong.
 class SrsScheduler {
   static const double minEase = 1.3;
   static const Duration relapseDelay = Duration(minutes: 10);

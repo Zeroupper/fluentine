@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate ~500 read-aloud sentences (A1/A2/B1) for the speaking exercise.
 
-Outputs assets/data/speaking_sentences.json as an ordered list
+Outputs assets/data/en/speaking_sentences.json as an ordered list
 [{"level": "a1", "text": "..."}, ...] (all A1, then A2, then B1).
 Reads the key from .env.
 
@@ -14,7 +14,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-OUT = Path("assets/data/speaking_sentences.json")
+OUT = Path("assets/data/en/speaking_sentences.json")
 ENV = Path(".env")
 URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "anthropic/claude-haiku-4.5"

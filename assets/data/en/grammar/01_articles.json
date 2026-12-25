@@ -1,0 +1,564 @@
+{
+  "id": "articles",
+  "title": "Névelők: a / an / the",
+  "subtitle": "Mikor melyiket használjuk?",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Határozatlan névelő: a / an",
+      "body": "Az „a” és „an” a magyar „egy” névelőnek felel meg, és csak megszámlálható, egyes számú szó előtt áll. „an” áll magánhangzóval kezdődő szó előtt (a hangzás számít, nem a betű!), „a” minden más esetben.",
+      "examples": [
+        {
+          "target": "a dog",
+          "known": "egy kutya"
+        },
+        {
+          "target": "an apple",
+          "known": "egy alma"
+        },
+        {
+          "target": "an hour",
+          "known": "egy óra (a „h” néma)"
+        },
+        {
+          "target": "a university",
+          "known": "egy egyetem („juniversity”, j hanggal)"
+        }
+      ]
+    },
+    {
+      "heading": "Határozott névelő: the",
+      "body": "A „the” a magyar „a/az” névelőnek felel meg. Akkor használjuk, ha a hallgató tudja, melyik konkrét dologról van szó: már említettük, vagy egyértelmű. Egyes és többes számmal is állhat.",
+      "examples": [
+        {
+          "target": "the sun",
+          "known": "a nap (csak egy van)"
+        },
+        {
+          "target": "I have a car. The car is red.",
+          "known": "Van egy autóm. Az autó piros."
+        },
+        {
+          "target": "the books on the table",
+          "known": "a könyvek az asztalon"
+        }
+      ]
+    },
+    {
+      "heading": "Amikor nincs névelő",
+      "body": "Általános értelemben vett többes számú vagy megszámlálhatatlan főnév előtt gyakran nincs névelő.",
+      "examples": [
+        {
+          "target": "Dogs are friendly.",
+          "known": "A kutyák barátságosak. (általában)"
+        },
+        {
+          "target": "I like water.",
+          "known": "Szeretem a vizet."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I need ___ apple for my lunch.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an'."
+    },
+    {
+      "prompt": "He is ___ doctor at the hospital.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a'."
+    },
+    {
+      "prompt": "She saw ___ elephant at the zoo.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Elephant' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "I have ___ dog and ___ cat at home.",
+      "options": [
+        "a dog and a cat",
+        "an dog and an cat",
+        "a dog and an cat"
+      ],
+      "correct_index": 0,
+      "explanation": "Mindkét szó mássalhangzó-hanggal kezdődik, ezért mindkettő előtt 'a'."
+    },
+    {
+      "prompt": "There is ___ university near my house.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Az 'u' itt 'yu' (mássalhangzó-) hanggal kezdődik, ezért 'a university'."
+    },
+    {
+      "prompt": "The Nile is ___ long river in Africa.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő 'long' előtt 'a'."
+    },
+    {
+      "prompt": "Can you pass me ___ salt?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 2,
+      "explanation": "Konkrét, jelen lévő dologra utalunk (add ide a sót), ezért 'the'."
+    },
+    {
+      "prompt": "She is reading ___ book about history.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő 'book' előtt 'a'."
+    },
+    {
+      "prompt": "I saw ___ interesting movie yesterday.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Interesting' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "He works as ___ engineer.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Engineer' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "Where is ___ bathroom in this building?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 2,
+      "explanation": "Konkrét, ismert dologról van szó, ezért 'the'."
+    },
+    {
+      "prompt": "I bought ___ umbrella yesterday.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Umbrella' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "This is ___ nice garden.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'nice' mássalhangzó-hanggal kezdődik, ezért 'a'."
+    },
+    {
+      "prompt": "She has ___ orange cat.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Orange' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "Do you know ___ answer to this question?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 2,
+      "explanation": "Konkrét, ismert válaszról van szó, ezért 'the'."
+    },
+    {
+      "prompt": "I need ___ new laptop.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő 'new' előtt 'a'."
+    },
+    {
+      "prompt": "He gave me ___ idea for my project.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'idea' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "What is ___ capital of France?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 2,
+      "explanation": "Egy konkrét város, ezért 'the'."
+    },
+    {
+      "prompt": "I bought ___ ice cream at the shop.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'ice' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "She is ___ old friend of mine.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Old' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "There was ___ accident on the highway.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Accident' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "I like ___ flower from the garden.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes számú, mássalhangzó-hanggal kezdődő főnév előtt 'a'."
+    },
+    {
+      "prompt": "He is wearing ___ blue shirt.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő 'blue' előtt 'a'."
+    },
+    {
+      "prompt": "I saw ___ owl last night.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Owl' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "She bought ___ expensive dress for the party.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Expensive' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "Can you lend me ___ pen?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő 'pen' előtt 'a'."
+    },
+    {
+      "prompt": "I would like to become ___ artist.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Artist' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "That is ___ excellent idea!",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Excellent' magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "I saw ___ bird on the tree.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "'Bird' 'b' betűvel kezdődik, de 'b' mássalhangzó-hang, azonban itt az 'i' magánhangzóval kezdődő szó következik... nem, 'bird' mássalhangzó-hanggal kezdődik."
+    },
+    {
+      "prompt": "She drinks ___ coffee every morning.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Általános értelemben vett megszámlálhatatlan főnév előtt nincs névelő."
+    },
+    {
+      "prompt": "He is ___ honest man.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó ('honest') előtt 'an' áll."
+    },
+    {
+      "prompt": "I saw ___ movie you recommended last week.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 2,
+      "explanation": "Már említettük a filmet, ezért határozott névelő 'the' kell."
+    },
+    {
+      "prompt": "They are looking for ___ house in the city.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 0,
+      "explanation": "Először említett, általános szinguláris főnév előtt 'a' áll."
+    },
+    {
+      "prompt": "___ sun is very bright today.",
+      "options": [
+        "a",
+        "an",
+        "The"
+      ],
+      "correct_index": 2,
+      "explanation": "Egyedüli, ismert dolog előtt (a Nap) határozott névelő 'The' kell."
+    },
+    {
+      "prompt": "Do you play ___ instrument?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó ('instrument') előtt 'an' áll."
+    },
+    {
+      "prompt": "I need ___ help with this project.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Megszámlálhatatlan főnév előtt nincs névelő."
+    },
+    {
+      "prompt": "She is ___ university student.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó ('university') előtt 'a' áll, bár u-val kezdődik."
+    },
+    {
+      "prompt": "That is ___ interesting story.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó ('interesting') előtt 'an' áll."
+    },
+    {
+      "prompt": "I have ___ information about the meeting.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Az 'information' megszámlálhatatlan főnév, ezért általában nincs névelő."
+    },
+    {
+      "prompt": "He wants to buy ___ new car.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Egy nem meghatározott autóról van szó, ezért 'a' kell."
+    },
+    {
+      "prompt": "Can I have ___ glass of water, please?",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Egy konkrét pohár vizet kérünk, de még nem említett, ezért 'a' áll."
+    },
+    {
+      "prompt": "She likes to eat ___ vegetables.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Általános értelemben vett többes számú főnév előtt nincs névelő."
+    },
+    {
+      "prompt": "I found ___ lost wallet on the street.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó ('lost') előtt 'a' áll."
+    },
+    {
+      "prompt": "___ teacher is explaining ___ lesson to the students.",
+      "options": [
+        "The / the",
+        "A / a",
+        "The / a"
+      ],
+      "correct_index": 0,
+      "explanation": "Konkrét tanár és konkrét lecke, mindkettő előtt 'the' kell."
+    },
+    {
+      "prompt": "He has ___ allergy to nuts.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó ('allergy') előtt 'an' áll."
+    },
+    {
+      "prompt": "I bought ___ apple and ___ orange at the store.",
+      "options": [
+        "a / a",
+        "an / an",
+        "the / the"
+      ],
+      "correct_index": 1,
+      "explanation": "Mindkét főnév magánhangzó-hanggal kezdődik, ezért 'an'."
+    },
+    {
+      "prompt": "This is ___ one and only chance.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyedüli dologra utalva, de első említésként 'a' áll."
+    },
+    {
+      "prompt": "She worked at ___ office downtown.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó ('office') előtt 'a' áll."
+    },
+    {
+      "prompt": "I saw ___ accident and ___ police arrived quickly.",
+      "options": [
+        "a / the",
+        "an / the",
+        "the / the"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'accident' magánhangzóval kezdődik ('an'), a rendőrség konkrét és egyedi ('the')."
+    },
+    {
+      "prompt": "They are watching ___ stars in ___ sky.",
+      "options": [
+        "the / the",
+        "a / a",
+        "the / a"
+      ],
+      "correct_index": 0,
+      "explanation": "Mindkét ismert és konkrét dolog: az égbolt és annak csillagai, ezért mindkettő előtt 'the' kell."
+    }
+  ]
+}

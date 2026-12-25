@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learn_app/course.dart';
 import 'package:learn_app/services/answer_checker.dart';
 
 void main() {
   Grade huCheck(String input, List<String> accepted) =>
-      AnswerChecker.check(input, accepted, targetIsHu: true);
+      AnswerChecker.check(input, accepted, language: Language.hungarian);
   Grade enCheck(String input, List<String> accepted) =>
-      AnswerChecker.check(input, accepted, targetIsHu: false);
+      AnswerChecker.check(input, accepted, language: Language.english);
 
   test('case, whitespace and terminal punctuation are ignored', () {
     expect(huCheck('  VÍZ. ', ['víz']), Grade.correct);

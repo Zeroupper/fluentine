@@ -1,0 +1,234 @@
+{
+  "id": "double_definite",
+  "title": "Den store hund",
+  "subtitle": "\"The\" with an adjective",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "\"The\" comes back in front",
+      "body": "With an adjective, \"the\" is a separate word again: den, det or de. The noun then has no ending.",
+      "examples": [
+        {
+          "target": "hunden – den store hund",
+          "known": "the dog – the big dog"
+        },
+        {
+          "target": "huset – det store hus",
+          "known": "the house – the big house"
+        },
+        {
+          "target": "bilerne – de store biler",
+          "known": "the cars – the big cars"
+        }
+      ]
+    },
+    {
+      "heading": "The adjective takes -e",
+      "body": "After den, det, de it always ends in -e, for both genders. After min, din, Peters and so on as well.",
+      "examples": [
+        {
+          "target": "det røde hus",
+          "known": "the red house"
+        },
+        {
+          "target": "min nye bil",
+          "known": "my new car"
+        },
+        {
+          "target": "Peters gamle cykel",
+          "known": "Peter's old bike"
+        }
+      ]
+    },
+    {
+      "heading": "Den her and den der",
+      "body": "\"This\" is \"den her\" or \"det her\", \"that\" is \"den der\" or \"det der\". In writing you also see \"denne\" and \"dette\".",
+      "examples": [
+        {
+          "target": "den her bog",
+          "known": "this book"
+        },
+        {
+          "target": "det der hus",
+          "known": "that house"
+        },
+        {
+          "target": "de her sko",
+          "known": "these shoes"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "\"The big dog\" is ___.",
+      "options": [
+        "den store hund",
+        "store hunden",
+        "den store hunden"
+      ],
+      "correct_index": 0,
+      "explanation": "With \"den\" the noun has no ending."
+    },
+    {
+      "prompt": "\"The red house\" is ___.",
+      "options": [
+        "det røde huset",
+        "det røde hus",
+        "det rødt hus"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"det\" the adjective takes -e and the noun no ending."
+    },
+    {
+      "prompt": "\"The dog\" is ___.",
+      "options": [
+        "hunden",
+        "den hund",
+        "den hunden"
+      ],
+      "correct_index": 0,
+      "explanation": "Without an adjective \"the\" is the ending."
+    },
+    {
+      "prompt": "Jeg kan lide ___ gamle by.",
+      "options": [
+        "en",
+        "det",
+        "den"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En by\" takes \"den\"."
+    },
+    {
+      "prompt": "Hun bor i ___ hvide hus.",
+      "options": [
+        "de",
+        "det",
+        "den"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et hus\" takes \"det\"."
+    },
+    {
+      "prompt": "___ små børn sover.",
+      "options": [
+        "Den",
+        "De",
+        "Det"
+      ],
+      "correct_index": 1,
+      "explanation": "Several take \"de\"."
+    },
+    {
+      "prompt": "Min ___ bil er rød. (new)",
+      "options": [
+        "nye",
+        "nyt",
+        "ny"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"min\" the adjective takes -e."
+    },
+    {
+      "prompt": "Det ___ bord er dyrt. (big)",
+      "options": [
+        "stor",
+        "stort",
+        "store"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"det\" it is -e, not -t."
+    },
+    {
+      "prompt": "Et ___ bord er dyrt. (big)",
+      "options": [
+        "store",
+        "stor",
+        "stort"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"et\" it is -t."
+    },
+    {
+      "prompt": "Den gamle ___ sover.",
+      "options": [
+        "katten",
+        "katte",
+        "kat"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"den\" plus an adjective the noun has no ending."
+    },
+    {
+      "prompt": "Hvad koster ___ her jakke?",
+      "options": [
+        "de",
+        "den",
+        "det"
+      ],
+      "correct_index": 1,
+      "explanation": "\"En jakke\": den her jakke."
+    },
+    {
+      "prompt": "___ her hus er til salg.",
+      "options": [
+        "Det",
+        "Den",
+        "De"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et hus\": det her hus."
+    },
+    {
+      "prompt": "Jeg vil have ___ der sko.",
+      "options": [
+        "de",
+        "den",
+        "det"
+      ],
+      "correct_index": 0,
+      "explanation": "Several: de der sko."
+    },
+    {
+      "prompt": "Annas ___ hund er sød. (little)",
+      "options": [
+        "lille",
+        "lillen",
+        "små"
+      ],
+      "correct_index": 0,
+      "explanation": "One dog: lille."
+    },
+    {
+      "prompt": "\"The young woman\" is ___.",
+      "options": [
+        "den ung kvinde",
+        "den unge kvinden",
+        "den unge kvinde"
+      ],
+      "correct_index": 2,
+      "explanation": "-e on the adjective, no ending on the noun."
+    },
+    {
+      "prompt": "Jeg læser den ___ bog. (first)",
+      "options": [
+        "førsten",
+        "først",
+        "første"
+      ],
+      "correct_index": 2,
+      "explanation": "\"The first book\" is \"den første bog\"."
+    },
+    {
+      "prompt": "Vores ___ naboer er flinke. (new)",
+      "options": [
+        "nye",
+        "ny",
+        "nyt"
+      ],
+      "correct_index": 0,
+      "explanation": "After \"vores\", and in the plural, -e."
+    }
+  ]
+}

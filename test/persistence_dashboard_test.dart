@@ -24,9 +24,8 @@ void main() {
 
   const word = VocabWord(
     id: 1,
-    en: 'dog',
-    enAccepted: [],
-    hu: ['kutya'],
+    target: 'dog',
+    known: ['kutya'],
     level: CefrLevel.a1,
     pos: 'noun',
   );
@@ -38,7 +37,7 @@ void main() {
     final now = DateTime(2026, 7, 3, 10);
 
     final controller = StudyController.withRepo(
-      queue: const [SessionCard(1, Direction.enToHu)],
+      queue: const [SessionCard(1, Direction.toKnown)],
       lookup: (_) => word,
       srs: srs,
       clock: () => now,
@@ -59,6 +58,80 @@ void main() {
     expect(stats.learnedWords, 1);
     final a1 = stats.levels.firstWhere((l) => l.level == CefrLevel.a1);
     expect(a1.learned, 1);
+
+    await db.close();
+  });
+
+  test('missed words come latest first, without the ones never missed',
+      () async {
+    final db = await freshDb();
+    final srs = SrsRepository(db);
+    final reviews = [(1, 1), (2, 5), (3, 3), (1, 5), (4, 1)]; // word, quality
+    for (final (i, (word, quality)) in reviews.indexed) {
+      await srs.save(ReviewState(wordId: word, direction: Direction.toKnown),
+          quality: quality, reviewedAt: DateTime(2026, 7, 3, i));
+    }
+    expect(await srs.missedWordIds(limit: 20), [4, 3, 1]);
+    expect(await srs.missedWordIds(limit: 1), [4]);
+    await db.close();
+  });
+
+  test('practising the missed cards again saves nothing', () async {
+    final db = await freshDb();
+    final srs = SrsRepository(db);
+    final session = StudyController.withRepo(
+      queue: const [SessionCard(1, Direction.toKnown)],
+      lookup: (_) => word,
+      srs: srs,
+    );
+    for (final answer in ['macska', 'ló', 'kutya']) {
+      await session.check(answer);
+      await session.proceed();
+    }
+    expect(session.missed.single.answers, ['macska', 'ló']);
+    expect(await srs.missCounts(), {'1:en_hu': 1}); // one session, not two
+    final saved = await srs.allStates();
+
+    final practice = session.practiceMissed();
+    await practice.check('kutya');
+    await practice.proceed();
+    expect(practice.isFinished, isTrue);
+    expect(practice.missed, isEmpty);
+    expect(await srs.allStates(), saved);
+    expect(await srs.reviewTimes(), hasLength(1));
+    await db.close();
+  });
+
+  test('a forgotten card lapses even when it is recovered in the session',
+      () async {
+    final db = await freshDb();
+    final srs = SrsRepository(db);
+    final now = DateTime(2026, 7, 3, 10);
+    await srs.save(ReviewState(
+      wordId: 1,
+      direction: Direction.toKnown,
+      repetitions: 4,
+      intervalDays: 30,
+      dueAt: now,
+    ));
+    final controller = StudyController.withRepo(
+      queue: const [SessionCard(1, Direction.toKnown)],
+      lookup: (_) => word,
+      srs: srs,
+      clock: () => now,
+    );
+
+    await controller.check('macska');
+    final lapsed = await srs.stateFor(1, Direction.toKnown);
+    expect(lapsed.lapses, 1, reason: 'saved at once, so quitting keeps it');
+    expect(lapsed.intervalDays, 0);
+
+    await controller.proceed();
+    await controller.check('kutya');
+    await controller.proceed();
+    expect(controller.isFinished, isTrue);
+    expect(await srs.stateFor(1, Direction.toKnown), lapsed);
+    expect(await srs.reviewTimes(), hasLength(1));
 
     await db.close();
   });

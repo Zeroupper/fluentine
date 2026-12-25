@@ -51,6 +51,8 @@ void main() {
             localeId: 'hu_HU',
             autoListen: autoListen,
             onAutoListenChanged: (on) => micMode = on,
+            recognize: (heard) => heard == 'kutya' ? heard : null,
+            onRecognized: () {},
           ),
         ]),
       ),

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/dashboard_controller.dart';
+import '../course.dart';
 import '../data/api_key_store.dart';
 import '../data/settings_repository.dart';
+import '../l10n/tr.dart';
 import '../services/ai_service.dart';
+import '../start_app.dart';
 import '../text_scale.dart';
 import '../theme.dart';
 import '../widgets/lightning_route.dart';
@@ -61,11 +64,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(tr('Settings'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('OpenRouter API key',
+          const _CourseSetting(),
+          const Divider(height: 32),
+          Text(tr('OpenRouter API key'),
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
           const _ApiKeySetting(),
@@ -74,19 +79,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(height: 32),
           const _FontScaleSetting(),
           const Divider(height: 32),
-          Text('AI model', style: Theme.of(context).textTheme.titleMedium),
+          Text(tr('AI model'), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           TextField(
             controller: _model,
             onEditingComplete: _saveModel,
             onTapOutside: (_) => _saveModel(),
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              helperText: 'e.g. ${SettingsRepository.defaultModel}',
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              helperText: tr('e.g. {0}', [SettingsRepository.defaultModel]),
             ),
           ),
           const Divider(height: 32),
-          Text('Cards per session',
+          Text(tr('Cards per session'),
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           TextField(
@@ -94,17 +99,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
             keyboardType: TextInputType.number,
             onEditingComplete: _saveCap,
             onTapOutside: (_) => _saveCap(),
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              helperText: 'Number of cards in one session (due + new)',
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              helperText: tr('Number of cards in one session (due + new)'),
             ),
           ),
           const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.local_fire_department,
                 color: Colors.deepOrange),
-            title: const Text('View streak screen'),
-            subtitle: const Text('The celebration screen without the daily limit'),
+            title: Text(tr('View streak screen')),
+            subtitle: Text(tr('The celebration screen without the daily limit')),
             trailing: const Icon(Icons.chevron_right),
             contentPadding: EdgeInsets.zero,
             onTap: () {
@@ -119,7 +124,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('About and licences'),
+            title: Text(tr('About and licences')),
             trailing: const Icon(Icons.chevron_right),
             contentPadding: EdgeInsets.zero,
             onTap: () => Navigator.of(context).push(
@@ -158,7 +163,7 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
     } on AiException catch (e) {
       message = e.message;
     } catch (_) {
-      message = 'Something went wrong, try again.';
+      message = tr('Something went wrong, try again.');
     }
     if (!mounted) return;
     setState(() => _busy = false);
@@ -169,15 +174,15 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
   Future<void> _save() => _run(() async {
         await context.read<ApiKeyStore>().save(_input.text.trim());
         _input.clear();
-      }, 'API key saved.');
+      }, tr('API key saved.'));
 
   Future<void> _delete() =>
-      _run(context.read<ApiKeyStore>().delete, 'Saved API key deleted.');
+      _run(context.read<ApiKeyStore>().delete, tr('Saved API key deleted.'));
 
   Future<void> _test() => _run(
       () => context.read<AiService>().evaluateSentence(
           topic: 'test', level: 'a1', sentence: 'This is a test.'),
-      'Test passed! The key and model work.');
+      tr('Test passed! The key and model work.'));
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +197,7 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                apiKey.hasKey ? 'Your own key is saved.' : 'Not set.',
+                apiKey.hasKey ? tr('Your own key is saved.') : tr('Not set.'),
                 style: TextStyle(color: Colors.grey.shade700),
               ),
             ),
@@ -208,8 +213,8 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
             border: const OutlineInputBorder(),
             hintText: 'sk-or-…',
             helperText: apiKey.hasKey
-                ? 'Saving a new key replaces the old one.'
-                : 'Get a key at openrouter.ai/keys',
+                ? tr('Saving a new key replaces the old one.')
+                : tr('Get a key at openrouter.ai/keys'),
           ),
         ),
         const SizedBox(height: 8),
@@ -220,17 +225,17 @@ class _ApiKeySettingState extends State<_ApiKeySetting> {
               valueListenable: _input,
               builder: (_, input, _) => FilledButton(
                 onPressed: _busy || input.text.trim().isEmpty ? null : _save,
-                child: const Text('Save'),
+                child: Text(tr('Save')),
               ),
             ),
             OutlinedButton(
               onPressed: _busy || !apiKey.hasKey ? null : _test,
-              child: const Text('Test connection'),
+              child: Text(tr('Test connection')),
             ),
             if (apiKey.hasKey)
               TextButton(
                 onPressed: _busy ? null : _delete,
-                child: const Text('Delete'),
+                child: Text(tr('Delete')),
               ),
           ],
         ),
@@ -249,7 +254,7 @@ class _ThemeSetting extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Theme', style: Theme.of(context).textTheme.titleMedium),
+        Text(tr('Theme'), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 4),
         RadioGroup<AppTheme>(
           groupValue: choice.value,
@@ -281,9 +286,9 @@ class _FontScaleSetting extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Text size', style: Theme.of(context).textTheme.titleMedium),
+        Text(tr('Text size'), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 4),
-        const Text('Preview: text in the app will be this size.'),
+        Text(tr('Preview: text in the app will be this size.')),
         Row(
           children: [
             const Text('A', style: TextStyle(fontSize: 12)),
@@ -300,6 +305,48 @@ class _FontScaleSetting extends StatelessWidget {
             const Text('A', style: TextStyle(fontSize: 22)),
           ],
         ),
+      ],
+    );
+  }
+}
+
+/// What to learn. Switching opens the other course from its home screen.
+class _CourseSetting extends StatelessWidget {
+  const _CourseSetting();
+
+  Future<void> _choose(BuildContext context, Course course) async {
+    if (course == Course.current) return;
+    await context
+        .read<SettingsRepository>()
+        .set(SettingsRepository.keyCourse, course.name);
+    await startApp();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(tr('I want to learn'), style: text.titleMedium),
+        const SizedBox(height: 4),
+        Text(tr('Each language keeps its own progress.')),
+        const SizedBox(height: 8),
+        for (final course in Course.values)
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: Text(course.flag, style: text.headlineMedium),
+              title: Text(course.title, style: text.titleMedium),
+              trailing: course == Course.current
+                  ? Icon(Icons.check_circle,
+                      color: Theme.of(context).colorScheme.primary, size: 28)
+                  : null,
+              onTap: () => _choose(context, course),
+            ),
+          ),
       ],
     );
   }

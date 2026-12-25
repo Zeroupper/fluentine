@@ -1,0 +1,383 @@
+## past | Jeg boede, jeg spiste | The past of regular verbs
+# Two endings
+Regular verbs take -ede or -te. The ending is the same for every person. The -ede group is the bigger one.
+- at arbejde – arbejdede = to work – worked
+- at spise – spiste = to eat – ate
+# Which ending?
+You learn it with the verb, but verbs with one consonant after a long vowel often take -te: købe – købte, læse – læste, tale – talte, køre – kørte.
+- Jeg købte en jakke. = I bought a jacket.
+- Vi snakkede hele natten. = We talked all night.
+# No "did"
+Questions and "ikke" work just as in the present.
+- Boede du i Odense? = Did you live in Odense?
+- Hun svarede ikke. = She didn't answer.
+? I går ___ jeg til midnat. (worked) | arbejdede | arbejdte | arbejder | "Arbejde" takes -ede: arbejdede.
+? Vi ___ pizza i aftes. (ate) | spiste | spisede | spiser | "Spise" takes -te: spiste.
+? Hun ___ en ny cykel. (bought) | købte | købede | køber | "Købe" takes -te: købte.
+? De ___ i Odense i ti år. (lived) | boede | bote | bor | "Bo" takes -ede: boede.
+? Jeg ___ bogen på en dag. (read, past) | læste | læsede | læser | "Læse" takes -te: læste.
+? Han ___ på bussen. (waited) | ventede | vente | ventte | "Vente" takes -ede: ventede.
+? Vi ___ fodbold i weekenden. (played) | spillede | spilte | spiller | "Spille" takes -ede: spillede.
+? Hun ___ ikke. (answered) | svarede | svarte | svarer | "Svare" takes -ede: svarede.
+? Jeg ___ med min mor i går. (talked) | talte | talede | taler | "Tale" takes -te: talte.
+? ___ du til Aarhus i går? (drive) | Kørte | Kørede | Gjorde køre | There is no "did": the verb itself comes first.
+? "Did you call?" is ___. | Ringede du? | Gjorde du ringe? | Du ringede gjorde? | The verb in the past comes first.
+? Jeg ___ døren. (opened) | åbnede | åbnte | åbner | "Åbne" takes -ede: åbnede.
+? Børnene ___ i haven i går. (played) | legede | legte | leger | "Lege" takes -ede: legede.
+? Hun ___ mig for hjælpen. (thanked) | takkede | takte | takker | "Takke" takes -ede: takkede.
+? Vi ___ film hele aftenen. (showed) | viste | visede | viser | "Vise" takes -te: viste.
+? "She didn't pay" is ___. | Hun betalte ikke | Hun gjorde ikke betale | Hun ikke betalte | The verb in the past, then "ikke".
+
+## irregular_past | Var, gik, kom | The past of irregular verbs
+# The ones you need every day
+være – var, have – havde, gøre – gjorde, få – fik, gå – gik, komme – kom, se – så, sige – sagde, tage – tog, give – gav, blive – blev, vide – vidste.
+- Jeg var træt. = I was tired.
+- Vi gik hjem. = We went home.
+- Hun sagde nej. = She said no.
+# Like English
+Many change their vowel the way English does: drikke – drak (drank), synge – sang (sang), finde – fandt (found), sidde – sad (sat).
+- Han drak et glas vand. = He drank a glass of water.
+- Vi fandt nøglen. = We found the key.
+# The helpers
+kan – kunne, skal – skulle, vil – ville, må – måtte.
+- Jeg kunne ikke sove. = I couldn't sleep.
+- Vi skulle gå. = We had to go.
+? Jeg ___ syg i går. (was) | var | værede | er | "Være" becomes "var".
+? Hun ___ hjem klokken ti. (went) | gik | gåede | går | "Gå" becomes "gik".
+? Vi ___ en god film. (saw) | så | sede | ser | "Se" becomes "så".
+? Han ___ ikke noget. (said) | sagde | sigede | siger | "Sige" becomes "sagde".
+? De ___ for sent. (came) | kom | kommede | kommer | "Komme" becomes "kom".
+? Jeg ___ ikke tid. (had) | havde | havede | har | "Have" becomes "havde".
+? Hvad ___ du i weekenden? (did) | gjorde | gørede | gør | "Gøre" becomes "gjorde".
+? Hun ___ en gave. (got) | fik | fåede | får | "Få" becomes "fik".
+? Han ___ bussen til byen. (took) | tog | tagede | tager | "Tage" becomes "tog".
+? Vi ___ hende blomster. (gave) | gav | givede | giver | "Give" becomes "gav".
+? Hun ___ vred. (became) | blev | blivede | bliver | "Blive" becomes "blev".
+? Jeg ___ det ikke. (knew) | vidste | vedte | ved | "Vide" becomes "vidste".
+? Vi ___ for meget kaffe. (drank) | drak | drikkede | drikker | "Drikke" becomes "drak", like drank.
+? Jeg ___ ikke sove. (could) | kunne | kande | kan | "Kan" becomes "kunne".
+? Hun ___ til læge. (had to) | skulle | skalte | skal | "Skal" becomes "skulle".
+? De ___ i sofaen. (sat) | sad | siddede | sidder | "Sidde" becomes "sad".
+? Jeg ___ et brev. (wrote) | skrev | skrivede | skriver | "Skrive" becomes "skrev".
+? Han ___ godt i nat. (slept) | sov | sovede | sover | "Sove" becomes "sov".
+
+## perfect | Har spist, er gået | Have done
+# Har plus the verb
+Take "har" and the form that ends in -et or -t.
+- Jeg har arbejdet. = I have worked.
+- Hun har spist. = She has eaten.
+- Vi har set filmen. = We have seen the film.
+# Er with going and becoming
+When somebody has moved to another place, or something has changed, Danish says "er" instead of "har".
+- Hun er gået. = She has left.
+- De er kommet. = They have come.
+- Han er blevet gammel. = He has become old.
+# Past or perfect?
+With a finished time ("i går", "sidste år") use the past, as in English.
+- Jeg så hende i går. = I saw her yesterday.
+- Jeg har set hende før. = I have seen her before.
+? Jeg har ___. (eat) | spist | spiste | spiset | The form after "har" is "spist".
+? Hun har ___ hele dagen. (work) | arbejdet | arbejdede | arbejdt | "Arbejde" becomes "arbejdet".
+? Toget ___ kørt. | er | har | bliver | It has moved away, so use "er".
+? De ___ gået hjem. | er | har | blev | Going somewhere takes "er".
+? Vi ___ set filmen. | har | er | blev | Seeing is no movement: har.
+? Han ___ blevet syg. | er | har | bliver | "Blive" is a change and takes "er".
+? Jeg ___ købt en bil. | har | er | bliver | Buying takes "har".
+? Hun ___ kommet for sent. | er | har | gør | Coming takes "er".
+? Har du ___ brevet? (write) | skrevet | skrev | skrivet | "Skrive" becomes "skrevet".
+? Jeg har aldrig ___ i Norge. (be) | været | var | værede | "Være" becomes "været".
+? Hvad har du ___? (do) | gjort | gjorde | gøret | "Gøre" becomes "gjort".
+? Jeg ___ hende i går. (see) | så | har set | er set | "I går" is a finished time: use the past.
+? Vi ___ i Paris sidste år. (be) | var | har været | er været | "Sidste år" is a finished time: use the past.
+? Har I ___ nøglen? (find) | fundet | fandt | findet | "Finde" becomes "fundet".
+? Hun har ___ mig en gave. (give) | givet | gav | gaven | "Give" becomes "givet".
+? Han ___ rejst til Spanien. | er | har | blev | He has left for another place: er.
+? Jeg har ikke ___ det. (say) | sagt | sagde | siget | "Sige" becomes "sagt".
+
+## double_definite | Den store hund | "The" with an adjective
+# "The" comes back in front
+With an adjective, "the" is a separate word again: den, det or de. The noun then has no ending.
+- hunden – den store hund = the dog – the big dog
+- huset – det store hus = the house – the big house
+- bilerne – de store biler = the cars – the big cars
+# The adjective takes -e
+After den, det, de it always ends in -e, for both genders. After min, din, Peters and so on as well.
+- det røde hus = the red house
+- min nye bil = my new car
+- Peters gamle cykel = Peter's old bike
+# Den her and den der
+"This" is "den her" or "det her", "that" is "den der" or "det der". In writing you also see "denne" and "dette".
+- den her bog = this book
+- det der hus = that house
+- de her sko = these shoes
+? "The big dog" is ___. | den store hund | den store hunden | store hunden | With "den" the noun has no ending.
+? "The red house" is ___. | det røde hus | det rødt hus | det røde huset | After "det" the adjective takes -e and the noun no ending.
+? "The dog" is ___. | hunden | den hund | den hunden | Without an adjective "the" is the ending.
+? Jeg kan lide ___ gamle by. | den | det | en | "En by" takes "den".
+? Hun bor i ___ hvide hus. | det | den | de | "Et hus" takes "det".
+? ___ små børn sover. | De | Den | Det | Several take "de".
+? Min ___ bil er rød. (new) | nye | ny | nyt | After "min" the adjective takes -e.
+? Det ___ bord er dyrt. (big) | store | stort | stor | After "det" it is -e, not -t.
+? Et ___ bord er dyrt. (big) | stort | store | stor | After "et" it is -t.
+? Den gamle ___ sover. | kat | katten | katte | After "den" plus an adjective the noun has no ending.
+? Hvad koster ___ her jakke? | den | det | de | "En jakke": den her jakke.
+? ___ her hus er til salg. | Det | Den | De | "Et hus": det her hus.
+? Jeg vil have ___ der sko. | de | den | det | Several: de der sko.
+? Annas ___ hund er sød. (little) | lille | små | lillen | One dog: lille.
+? "The young woman" is ___. | den unge kvinde | den ung kvinde | den unge kvinden | -e on the adjective, no ending on the noun.
+? Jeg læser den ___ bog. (first) | første | først | førsten | "The first book" is "den første bog".
+? Vores ___ naboer er flinke. (new) | nye | ny | nyt | After "vores", and in the plural, -e.
+
+## comparison | Større, størst | Comparing things
+# -ere and -est
+Most adjectives take -ere and -est.
+- billig – billigere – billigst = cheap – cheaper – cheapest
+- varm – varmere – varmest = warm – warmer – warmest
+# Than is end
+- Min bil er ældre end din. = My car is older than yours.
+- Han er lige så høj som mig. = He is as tall as me.
+# Irregular ones
+god – bedre – bedst, dårlig – værre – værst, stor – større – størst, ung – yngre – yngst, gammel – ældre – ældst, lang – længere – længst, lille – mindre – mindst, mange – flere – flest, meget – mere – mest.
+- Hun er yngre end mig. = She is younger than me.
+- Det er den bedste film. = It is the best film.
+# Mere and mest
+Long words and words like "dansk" use mere and mest.
+- mere interessant, mest interessant = more interesting, most interesting
+? Min bror er ___ end mig. (old) | ældre | gammelere | mere gammel | "Gammel" becomes "ældre".
+? Bussen er ___ end toget. (cheap) | billigere | mere billig | billigst | Add -ere: billigere.
+? Hun er højere ___ mig. | end | som | en | "Than" is "end".
+? Han er lige så stor ___ sin far. | som | end | så | "As ... as" is "lige så ... som".
+? Kaffen her er ___. (good) | bedre | godere | mere god | "God" becomes "bedre".
+? Det er den ___ by i landet. (biggest) | største | større | storeste | "Stor" becomes "størst", and -e after "den".
+? Bogen er ___ end filmen. (interesting) | mere interessant | interessantere | mest interessant | Long words use "mere".
+? I dag er det ___ end i går. (warm) | varmere | mere varm | varmest | Add -ere: varmere.
+? Hun er den ___ i klassen. (youngest) | yngste | yngre | ungeste | "Ung" becomes "yngst", and -e after "den".
+? Mit hus er ___ end dit. (small) | mindre | lillere | småere | "Lille" becomes "mindre".
+? Vejret bliver ___. (worse) | værre | dårligst | mere dårlig | "Dårlig" becomes "værre".
+? Han har ___ penge end mig. (much) | flere | mest | meget | "Penge" is plural in Danish: flere penge.
+? Hvem har ___ bøger? (the most) | flest | mest | mange | The most of things you can count: flest.
+? Det tager ___ tid. (more) | mere | flere | mest | Time is not counted here: mere tid.
+? Vejen er ___ end jeg troede. (long) | længere | langere | mere lang | "Lang" becomes "længere".
+? Jeg kan ___ lide te. (best) | bedst | bedre | god | "Like best" is "bedst lide".
+
+## own_possessive | Sin eller hans? | His own or somebody else's
+# Two words for "his"
+English "his" is unclear. Danish has "sin" for his own and "hans" for another man's.
+- Peter elsker sin kone. = Peter loves his (own) wife.
+- Peter elsker hans kone. = Peter loves his (another man's) wife.
+# Sin, sit, sine
+It changes like "min": sin with en-words, sit with et-words, sine with several things.
+- Hun kører i sin bil. = She drives her (own) car.
+- Han sælger sit hus. = He sells his house.
+- Hun ringer til sine børn. = She calls her children.
+# Not in the subject, not with they
+"Sin" can't be part of the subject itself. And with "de" it is always "deres".
+- Hans kone er læge. = His wife is a doctor.
+- De elsker deres børn. = They love their children.
+? Peter vasker ___ bil. (his own) | sin | hans | sit | His own car: sin.
+? Anna besøger ___ mor. (her own) | sin | hendes | sit | Her own mother: sin.
+? Han sælger ___ hus. (his own) | sit | sin | hans | "Et hus" takes "sit".
+? Hun leger med ___ børn. (her own) | sine | sin | hendes | Several take "sine".
+? ___ kone hedder Mette. (his) | Hans | Sin | Sine | In the subject itself you can't use "sin".
+? De elsker ___ hund. (their own) | deres | sin | sine | With "de" it is always "deres".
+? Lars er vred, fordi Ole tog ___ cykel. (Lars's) | hans | sin | sit | The subject of "tog" is Ole, so Lars's bike is "hans".
+? Hun har glemt ___ taske. (her own) | sin | hendes | sit | Her own bag: sin.
+? Han elsker ___ arbejde. (his own) | sit | sin | hans | "Et arbejde" takes "sit".
+? Jeg elsker ___ arbejde. (my) | mit | sit | hans | "Sin" is only for he, she and it.
+? Peter og ___ bror bor sammen. | hans | sin | sine | It is part of the subject, so "hans".
+? Hun ringer til ___ venner. (her own) | sine | hendes | sin | Several take "sine".
+? Barnet leger med ___ bold. (its own) | sin | dens | sit | "En bold" takes "sin".
+? Vi elsker ___ børn. (our) | vores | sine | deres | "Sin" is only for he, she and it.
+? Morten kender Bo og ___ søster. (Bo's) | hans | sin | sit | The sister is Bo's, not the subject's: hans.
+? Hver mand tager ___ hat. (his own) | sin | hans | sine | His own hat: sin.
+
+## reflexive | Jeg glæder mig | Verbs with "myself"
+# More of them than in English
+Many Danish verbs need "mig", "dig", "sig" where English has nothing.
+- Jeg glæder mig. = I am looking forward to it.
+- Hun skynder sig. = She is hurrying.
+- Sæt dig ned! = Sit down!
+# The forms
+jeg – mig, du – dig, han/hun – sig, vi – os, I – jer, de – sig.
+- Han barberer sig. = He is shaving.
+- Vi keder os. = We are bored.
+# The common ones
+at glæde sig, at skynde sig, at sætte sig, at lægge sig, at kede sig, at more sig, at gifte sig, at føle sig, at vaske sig, at bekymre sig.
+- De skal giftes, og vi glæder os. = They are getting married, and we are looking forward to it.
+? Jeg glæder ___ til ferien. | mig | sig | min | With "jeg" it is "mig".
+? Hun keder ___. (she is bored) | sig | hende | mig | With "hun" it is "sig", not "hende".
+? Vi skynder ___. | os | sig | vi | With "vi" it is "os".
+? Sæt ___ ned, Peter! | dig | sig | du | To one person: dig.
+? De morede ___ til festen. (they had fun) | sig | dem | os | With "de" it is "sig", not "dem".
+? Skynd ___, børn! | jer | sig | dig | To several people: jer.
+? Han barberer ___ hver morgen. (himself) | sig | ham | hans | With "han" it is "sig".
+? Bekymrer du ___? | dig | sig | din | With "du" it is "dig".
+? "I look forward to seeing you" is ___. | Jeg glæder mig til at se dig | Jeg glæder til at se dig | Jeg ser frem at se dig | "Glæde sig til" needs "mig".
+? De gifter ___ i maj. (they get married) | sig | dem | deres | With "de" it is "sig".
+? Jeg føler ___ træt. | mig | sig | jeg | With "jeg" it is "mig".
+? Vi sætter ___ i sofaen. | os | sig | vores | With "vi" it is "os".
+? Hun lagde ___ i sengen. (she lay down) | sig | hende | mig | With "hun" it is "sig".
+? Hvorfor skynder I ___? | jer | sig | os | With "I" it is "jer".
+? Jeg skal ___ til festen. | glæde mig | glæde | glæder mig | After "skal" the plain verb, with "mig".
+? "He hurried home" is ___. | Han skyndte sig hjem | Han skyndte ham hjem | Han skyndte hjem | "Skynde sig" needs "sig".
+
+## when | Når, da, hvis | When and if
+# Two words for "when"
+"Da" is for one time in the past. "Når" is for the future and for everything that happens again and again.
+- Da jeg var barn, boede vi i Odense. = When I was a child, we lived in Odense.
+- Når jeg kommer hjem, spiser jeg. = When I get home, I eat.
+- Når det regnede, legede vi inde. = Whenever it rained, we played inside.
+# In questions: hvornår
+- Hvornår kommer du? = When are you coming?
+# Hvis is if
+Use "hvis" when it is not certain.
+- Hvis det regner, bliver vi hjemme. = If it rains, we stay at home.
+# The verb after it
+When a sentence starts with such a part, the main verb comes right after it.
+- Når du er klar, går vi. = When you are ready, we go.
+? ___ jeg var barn, havde vi en hund. | Da | Når | Hvornår | One period in the past: da.
+? ___ jeg kommer hjem, ringer jeg til dig. | Når | Da | Hvornår | In the future: når.
+? ___ kommer toget? | Hvornår | Når | Da | In a question "when" is "hvornår".
+? ___ det regner i morgen, bliver vi hjemme. | Hvis | Da | Hvornår | It is not certain: hvis.
+? ___ hun så ham, smilede hun. (once) | Da | Når | Hvis | One time in the past: da.
+? ___ jeg er træt, drikker jeg kaffe. (every time) | Når | Da | Hvornår | Again and again: når.
+? Da vi kom hjem, ___ vi mad. | lavede | vi lavede | har | The main verb comes right after the comma.
+? Hvis du er syg, ___ blive hjemme. | skal du | du skal | du | The main verb comes right after the comma.
+? Jeg blev glad, ___ du ringede i går. | da | når | hvis | One time in the past: da.
+? Jeg bliver glad, ___ du ringer. (every time) | når | da | hvornår | Again and again: når.
+? ___ du vil, kan du komme med. | Hvis | Da | Hvornår | It is not certain: hvis.
+? Ved du, ___ filmen begynder? | hvornår | når | da | A question inside a sentence: hvornår.
+? ___ jeg var ung, rejste jeg meget. | Da | Når | Hvis | One period in the past: da.
+? Når sommeren kommer, ___ til stranden. | tager vi | vi tager | vi | The main verb comes right after the comma.
+? Vi kan gå, ___ du er færdig. | når | da | hvornår | In the future: når.
+? ___ jeg havde penge, ville jeg rejse. | Hvis | Da | Når | It is only imagined: hvis.
+
+## subordinate | ... at han ikke kommer | Word order after fordi, at, som
+# Ikke moves
+In a main sentence "ikke" stands after the verb. After "at", "fordi", "hvis", "når", "som" it stands before the verb.
+- Han kommer ikke. = He isn't coming.
+- Jeg tror, at han ikke kommer. = I think that he isn't coming.
+- Hun er sur, fordi han ikke ringer. = She is angry because he doesn't call.
+# Other small words too
+Altid, aldrig, ofte, også and måske move in the same way.
+- Han kommer altid for sent. = He is always late.
+- Jeg ved, at han altid kommer for sent. = I know that he is always late.
+# At can be left out
+Like "that" in English.
+- Jeg tror, han er syg. = I think he is ill.
+# But og, men, for, så do not change anything
+- Jeg er træt, men jeg sover ikke. = I am tired, but I am not sleeping.
+? Jeg tror, at hun ___. | ikke kommer | kommer ikke | ikke komme | After "at" "ikke" stands before the verb.
+? Hun ___, for hun er syg. | kommer ikke | ikke kommer | ikke komme | In a main sentence "ikke" stands after the verb.
+? Jeg er sur, fordi du ___. | ikke ringede | ringede ikke | ikke ringe | After "fordi" "ikke" stands before the verb.
+? Hvis du ___ nu, kommer vi for sent. | ikke går | går ikke | ikke gå | After "hvis" "ikke" stands before the verb.
+? Jeg ved, at han ___ kaffe. | aldrig drikker | drikker aldrig | aldrig drikke | "Aldrig" moves in front of the verb.
+? Han ___ kaffe. | drikker aldrig | aldrig drikker | aldrig drikke | In a main sentence it stands after the verb.
+? Det er en mand, som ___ dansk. | ikke taler | taler ikke | ikke tale | After "som" "ikke" stands before the verb.
+? Jeg er træt, men jeg ___. | sover ikke | ikke sover | ikke sove | "Men" changes nothing.
+? Hun siger, at hun ___ arbejder om lørdagen. | altid | arbejder altid | om altid | "Altid" stands before the verb.
+? Vi bliver hjemme, fordi vi ___. | ikke har penge | har ikke penge | ikke penge har | After "fordi" "ikke" stands before the verb.
+? "I think that he can't swim" is ___. | Jeg tror, at han ikke kan svømme | Jeg tror, at han kan ikke svømme | Jeg tror ikke, at han ikke kan svømme | "Ikke" stands before "kan".
+? Når jeg ___ sove, læser jeg. | ikke kan | kan ikke | ikke kunne | After "når" "ikke" stands before the verb.
+? Jeg håber, at du ___. | også kommer | kommer også | også komme | "Også" stands before the verb.
+? Hun er glad, for hun ___ i morgen. | arbejder ikke | ikke arbejder | ikke arbejde | "For" changes nothing.
+? Jeg tror, ___ syg. (he is) | han er | er han | han være | "At" can be left out, the order stays.
+? Ved du, at de ___ gift? | ikke er | er ikke | ikke være | After "at" "ikke" stands before the verb.
+
+## time | I, om, for ... siden | Talking about time
+# The future
+Danish mostly uses the present, or "skal" for a plan.
+- Jeg kommer i morgen. = I am coming tomorrow.
+- Vi skal rejse på fredag. = We are going away on Friday.
+# How long, how soon, how long ago
+"I" is how long, "om" is how soon, "for ... siden" is how long ago.
+- Jeg boede der i to år. = I lived there for two years.
+- Toget går om ti minutter. = The train leaves in ten minutes.
+- Jeg så ham for en uge siden. = I saw him a week ago.
+# Days and parts of the day
+"I mandags" is last Monday, "på mandag" next Monday, "om mandagen" every Monday.
+- Vi mødtes i mandags. = We met last Monday.
+- Vi ses på mandag. = See you on Monday.
+- Om morgenen drikker jeg te. = In the morning I drink tea.
+? Bussen kommer ___ fem minutter. | om | i | for | How soon: om.
+? Jeg har boet her ___ tre år. | i | om | for | How long: i.
+? Hun ringede ___ en time ___. | for, siden | i, siden | om, før | How long ago: for ... siden.
+? Vi ses ___ fredag! | på | i | om | Next Friday: på fredag.
+? Jeg var i biografen ___. (last Friday) | i fredags | på fredag | om fredagen | Last Friday: i fredags.
+? ___ søndagen sover vi længe. (every Sunday) | Om | I | På | Every Sunday: om søndagen.
+? "I'm coming tomorrow" is ___. | Jeg kommer i morgen | Jeg vil komme på morgen | Jeg er kommer i morgen | The present is enough for the future.
+? Vi ___ giftes til sommer. (plan) | skal | er | har | A plan is "skal".
+? Han kommer tilbage ___ en uge. | om | i | for | How soon: om en uge.
+? De var gift ___ tyve år. | i | om | på | How long: i.
+? Jeg lærte at svømme for mange år ___. | siden | før | siden af | "Ago" is "for ... siden".
+? ___ vinteren er det mørkt. | Om | På | For | In the seasons in general: om vinteren.
+? Jeg vågner altid tidligt ___. | om morgenen | i morgen | på morgen | "In the morning" is "om morgenen"; "i morgen" is "tomorrow".
+? Vi rejser ___. (tomorrow) | i morgen | om morgenen | på morgen | "Tomorrow" is "i morgen".
+? Klokken er halv tre. That is ___. | 2:30 | 3:30 | 3:00 | "Halv tre" is half way to three!
+? Klokken er kvart over ti. That is ___. | 10:15 | 9:45 | 10:45 | "Kvart over" is a quarter past.
+
+## position | Ligger, står, sidder | Where things lie and stand
+# Things lie, stand or sit
+Where English says "is", Danish likes to say how: flat things lie (ligger), upright things stand (står), things that are fixed or people on chairs sit (sidder).
+- Bogen ligger på bordet. = The book is on the table.
+- Flasken står i køleskabet. = The bottle is in the fridge.
+- Nøglen sidder i døren. = The key is in the door.
+- Byen ligger ved havet. = The town is by the sea.
+# Putting them there
+at lægge (put flat), at stille (put upright), at sætte (set).
+- Jeg lægger bogen på bordet. = I put the book on the table.
+- Hun stiller flasken i køleskabet. = She puts the bottle in the fridge.
+# Moving and being
+Small words of place have a short form for movement and one with -e for being there: hjem – hjemme, ud – ude, ind – inde, op – oppe, ned – nede, hen – henne.
+- Jeg går hjem. = I am going home.
+- Jeg er hjemme. = I am at home.
+? Avisen ___ på gulvet. | ligger | står | sidder | Flat things lie: ligger.
+? Bilen ___ i garagen. | står | sidder | lægger | A car stands on its wheels: står.
+? Hun ___ på en stol. (sits) | sidder | står | ligger | On a chair you sit.
+? København ___ på Sjælland. | ligger | står | sidder | Towns lie: ligger.
+? Jeg ___ bogen på bordet. (put) | lægger | ligger | står | Putting something flat: lægger.
+? Jeg skal ___. (home) | hjem | hjemme | hjemmet | Movement: hjem.
+? Hun er ___. (at home) | hjemme | hjem | til hjem | Being there: hjemme.
+? Børnene leger ___ i haven. (out) | ude | ud | uden | Being there: ude.
+? Kom ___! (in) | ind | inde | i | Movement: ind.
+? Vi sidder ___ i stuen. (in) | inde | ind | inden | Being there: inde.
+? Katten er ___ i træet. (up) | oppe | op | over | Being there: oppe.
+? Gå ___ ad trappen! (down) | ned | nede | under | Movement: ned.
+? Glasset ___ på bordet. | står | ligger | sidder | Upright things stand: står.
+? Han ___ i sengen og sover. | ligger | lægger | står | In bed you lie: ligger. "Lægger" is putting.
+? Hun ___ vasen på hylden. (put) | stiller | står | ligger | Putting something upright: stiller.
+? Hvornår kommer du ___? (home) | hjem | hjemme | i hjem | Movement: hjem.
+
+## like_want | Kan lide, gider, synes | Likes and opinions
+# To like is kan lide
+There is no single verb for "to like". Use "kan lide", and "kan godt lide" sounds friendlier.
+- Jeg kan godt lide kaffe. = I like coffee.
+- Hun kan ikke lide fisk. = She doesn't like fish.
+- Kan du lide at danse? = Do you like dancing?
+# Gerne and hellere
+"Gerne" with a verb is "like to", "hellere" is "rather", "helst" is "most of all".
+- Jeg vil gerne hjælpe. = I would like to help.
+- Jeg vil hellere have te. = I would rather have tea.
+# Gider
+"At gide" is to feel like it. It is common, but a bit casual.
+- Jeg gider ikke. = I can't be bothered.
+# Synes, tror, mener
+"Synes" is how you find something, "tror" is what you believe to be true, "mener" is a firm opinion.
+- Jeg synes, filmen er god. = I think the film is good. (I have seen it)
+- Jeg tror, filmen er god. = I think the film is good. (I guess)
+? Jeg kan godt ___ musik. | lide | lider | like | "To like" is "kan lide".
+? Hun ___ ikke lide fisk. | kan | gør | er | "Doesn't like" is "kan ikke lide".
+? Kan du lide ___ svømme? | at | til | og | Before a verb use "at".
+? Jeg vil ___ have te end kaffe. | hellere | gerne | helst | "Rather" is "hellere".
+? Jeg vil ___ have en kop kaffe, tak. (would like) | gerne | hellere | godt lide | "Would like" is "vil gerne".
+? Jeg har smagt suppen. Jeg ___, den er god. | synes | tror | ved | How you find it yourself: synes.
+? Hvor er Ole? – Jeg ___, han er hjemme. | tror | synes | kan lide | You are guessing: tror.
+? "I like you" is ___. | Jeg kan godt lide dig | Jeg liker dig | Jeg lider dig | "To like" is "kan lide".
+? Jeg ___ ikke vaske op i dag. | gider | gerne | synes | "Can't be bothered" is "gider ikke".
+? Hvad ___ du om min nye jakke? (opinion) | synes | tror | ved | Asking how somebody finds it: synes.
+? Jeg ___, det bliver regn i morgen. | tror | synes | kan lide | A guess about the future: tror.
+? ___ du lide kage? | Kan | Gør | Er | "Do you like" is "kan du lide".
+? Af alle farver kan jeg ___ lide blå. | bedst | bedre | hellere | "Like best" is "bedst lide".
+? De kan lide ___ rejse. | at | til | for | Before a verb use "at".
+? Hvad vil du ___, te eller kaffe? | helst | gerne | hellere end | The one you want most: helst.
+? Jeg ___, at alle skal hjælpe. (firm opinion) | mener | tror på | kan lide | A firm opinion: mener.

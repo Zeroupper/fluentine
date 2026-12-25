@@ -1,45 +1,48 @@
 import 'package:flutter/material.dart';
 
+import '../course.dart';
+import '../l10n/tr.dart';
+
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About and licences')),
+      appBar: AppBar(title: Text(tr('About and licences'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('English for Hungarian speakers',
+          Text(Course.current.title,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
-          const Text(
-              'Personal language learning app for levels A1–B1: spaced-repetition '
-              'flashcards, grammar lessons and AI practice.'),
+          Text(
+              tr('Personal language learning app for levels A1–B1: spaced-repetition '
+              'flashcards, grammar lessons and AI practice.')),
           const Divider(height: 32),
-          Text('Data sources', style: Theme.of(context).textTheme.titleMedium),
+          Text(tr('Data sources'), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          const _Attribution(
-            title: 'CEFR-J Wordlist',
-            body: 'Word list and CEFR levels. © CEFR-J, CC BY-SA 4.0.',
-          ),
-          const _Attribution(
+          if (Course.current == Course.english)
+            _Attribution(
+              title: 'CEFR-J Wordlist',
+              body: tr('Word list and CEFR levels. © CEFR-J, CC BY-SA 4.0.'),
+            ),
+          _Attribution(
             title: 'Wiktionary',
-            body:
-                'Hungarian translations from a Wiktionary-based dictionary. Text: CC BY-SA 4.0, '
-                'Wikimedia Foundation and contributors.',
+            body: tr('Dictionary data for the words. Text: CC BY-SA 4.0, '
+                'Wikimedia Foundation and contributors.'),
           ),
-          const _Attribution(
+          _Attribution(
             title: 'wordfreq',
-            body: 'Frequency ranking for word selection. CC BY-SA 4.0.',
+            body: tr('Frequency ranking for word selection. CC BY-SA 4.0.'),
           ),
-          const _Attribution(
+          _Attribution(
             title: 'Google TTS (flutter_tts)',
-            body: 'Text-to-speech using the device speech engine.',
+            body: tr('Text-to-speech using the device speech engine.'),
           ),
-          const _Attribution(
+          _Attribution(
             title: 'OpenRouter',
-            body: 'AI writing feedback and text generation (with your own API key).',
+            body: tr('AI writing feedback and text generation (with your own API key).'),
           ),
         ],
       ),

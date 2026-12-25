@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:http/http.dart' as http;
+import 'package:learn_app/models/vocab_word.dart';
+import 'package:learn_app/level_choice.dart';
+import 'package:learn_app/data/answer_log.dart';
 import 'package:learn_app/data/app_database.dart';
 import 'package:learn_app/data/settings_repository.dart';
 import 'package:learn_app/models/exam.dart';
@@ -20,7 +23,7 @@ const _exam = {
   'parts': [
     {
       'section': 'grammar',
-      'instructions_hu': 'Válaszd ki a helyes alakot.',
+      'instructions': 'Válaszd ki a helyes alakot.',
       'passage_title': '',
       'passage': '',
       'questions': [
@@ -34,7 +37,7 @@ const _exam = {
     },
     {
       'section': 'reading',
-      'instructions_hu': 'Olvasd el.',
+      'instructions': 'Olvasd el.',
       'passage_title': 'The Park',
       'passage': 'Anna went to the park.',
       'questions': [
@@ -48,7 +51,7 @@ const _exam = {
     },
     {
       'section': 'reading',
-      'instructions_hu': 'Olvasd el.',
+      'instructions': 'Olvasd el.',
       'passage_title': 'The Shop',
       'passage': 'Bela bought bread.',
       'questions': [
@@ -62,7 +65,7 @@ const _exam = {
     },
     {
       'section': 'writing',
-      'instructions_hu': 'Írj néhány mondatot.',
+      'instructions': 'Írj néhány mondatot.',
       'passage_title': '',
       'passage': '',
       'questions': [
@@ -79,10 +82,10 @@ const _exam = {
 
 const _marks = {
   'marks': [
-    {'id': 'g1', 'score': 100, 'explanation_hu': '', 'expected': 'has'},
-    {'id': 'r1', 'score': 100, 'explanation_hu': '', 'expected': 'the park'},
-    {'id': 'r2', 'score': 0, 'explanation_hu': 'Kenyeret vett.', 'expected': 'bread'},
-    {'id': 'w1', 'score': 100, 'explanation_hu': '', 'expected': 'I woke up…'},
+    {'id': 'g1', 'score': 100, 'explanation': '', 'expected': 'has'},
+    {'id': 'r1', 'score': 100, 'explanation': '', 'expected': 'the park'},
+    {'id': 'r2', 'score': 0, 'explanation': 'Kenyeret vett.', 'expected': 'bread'},
+    {'id': 'w1', 'score': 100, 'explanation': '', 'expected': 'I woke up…'},
   ],
   'overall_feedback_hu': 'Szép munka.',
 };
@@ -125,6 +128,9 @@ void main() {
   Widget wrap(Widget child) => MultiProvider(
     providers: [
       Provider<TtsService>(create: (_) => TtsService()),
+      ChangeNotifierProvider(create: (_) => AnswerLog()),
+      ChangeNotifierProvider(
+          create: (_) => LevelChoice(settings, CefrLevel.a1)),
       Provider<SettingsRepository>.value(value: settings),
       Provider<AiService>(
         create: (_) => AiService(

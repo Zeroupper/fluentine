@@ -2,17 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import '../l10n/tr.dart';
+
 /// Mic button that dictates into [controller] in [localeId] (e.g. 'hu_HU').
 ///
 /// Built once per card. With [autoListen] it starts listening by itself;
 /// without it, or without speech recognition, [focusNode] is focused for typing.
 /// Renders nothing when the device has no speech recognition.
+///
+/// The moment [recognize] finds the answer in what was heard, that answer goes
+/// into the field and [onRecognized] runs. Anything else is only written down.
 class DictationButton extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final String localeId;
   final bool autoListen;
   final ValueChanged<bool> onAutoListenChanged;
+  final String? Function(String heard) recognize;
+  final VoidCallback onRecognized;
 
   const DictationButton({
     super.key,
@@ -21,6 +28,8 @@ class DictationButton extends StatefulWidget {
     required this.localeId,
     required this.autoListen,
     required this.onAutoListenChanged,
+    required this.recognize,
+    required this.onRecognized,
   });
 
   @override
@@ -120,10 +129,21 @@ class DictationButtonState extends State<DictationButton> {
 
   void _onResult(SpeechRecognitionResult r, int session) {
     if (session != _session || r.recognizedWords.isEmpty) return;
+    // The engine's second guess may be the word that was really said.
+    final answer = r.alternates
+        .map((a) => widget.recognize(a.recognizedWords))
+        .nonNulls
+        .firstOrNull;
+    final text = answer ?? r.recognizedWords;
     widget.controller.value = TextEditingValue(
-      text: r.recognizedWords,
-      selection: TextSelection.collapsed(offset: r.recognizedWords.length),
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
     );
+    if (answer != null) {
+      cancel();
+      widget.onRecognized();
+      return;
+    }
     if (_stt.isListening) _stt.changePauseFor(_pauseAfterSpeech);
   }
 
@@ -145,19 +165,24 @@ class DictationButtonState extends State<DictationButton> {
   Widget build(BuildContext context) {
     if (!_available) return const SizedBox.shrink();
     final colors = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(left: 12),
-      child: IconButton.filledTonal(
-        tooltip: _listening ? 'Stop' : 'Dictate',
-        icon: Icon(_listening ? Icons.mic : Icons.mic_none),
-        style: _listening
-            ? IconButton.styleFrom(
-                backgroundColor: colors.error,
-                foregroundColor: colors.onError,
-              )
-            : null,
-        onPressed: _toggle,
-      ),
+    return Column(
+      children: [
+        IconButton.filled(
+          tooltip: _listening ? tr('Stop') : tr('Speak'),
+          iconSize: 44,
+          padding: const EdgeInsets.all(20),
+          icon: Icon(_listening ? Icons.mic : Icons.mic_none),
+          style: IconButton.styleFrom(
+            backgroundColor:
+                _listening ? colors.error : colors.primaryContainer,
+            foregroundColor:
+                _listening ? colors.onError : colors.onPrimaryContainer,
+          ),
+          onPressed: _toggle,
+        ),
+        const SizedBox(height: 8),
+        Text(_listening ? tr('Listening… say it') : tr('Tap to say it')),
+      ],
     );
   }
 }

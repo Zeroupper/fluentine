@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learn_app/course.dart';
 import 'package:learn_app/controllers/study_controller.dart';
 import 'package:learn_app/data/vocab_repository.dart';
 import 'package:learn_app/models/review_state.dart';
@@ -8,9 +9,8 @@ import 'package:learn_app/services/answer_checker.dart';
 void main() {
   VocabWord w(int id, String en, List<String> hu) => VocabWord(
         id: id,
-        en: en,
-        enAccepted: const [],
-        hu: hu,
+        target: en,
+        known: hu,
         level: CefrLevel.a1,
         pos: 'adverb',
       );
@@ -21,28 +21,28 @@ void main() {
   final vocab = VocabRepository([just, only, w(3, 'dog', ['kutya'])]);
 
   test('words sharing a Hungarian meaning are mutual synonyms', () {
-    expect(vocab.englishSynonyms(just), containsAll(['just', 'only']));
-    expect(vocab.englishSynonyms(only), containsAll(['just', 'only']));
-    expect(vocab.englishSynonyms(w(3, 'dog', ['kutya'])), ['dog']);
+    expect(vocab.targetSynonyms(just), containsAll(['just', 'only']));
+    expect(vocab.targetSynonyms(only), containsAll(['just', 'only']));
+    expect(vocab.targetSynonyms(w(3, 'dog', ['kutya'])), ['dog']);
   });
 
   test('either English word is correct on a shared Hungarian prompt', () {
     for (final card in [just, only]) {
-      final p = StudyPrompt(card, Direction.huToEn,
-          englishSynonyms: vocab.englishSynonyms(card));
+      final p = StudyPrompt(card, Direction.toTarget,
+          targetSynonyms: vocab.targetSynonyms(card));
       expect(p.promptText, 'csak');
       for (final answer in ['just', 'only']) {
-        expect(AnswerChecker.check(answer, p.accepted, targetIsHu: false),
+        expect(AnswerChecker.check(answer, p.accepted, language: Language.english),
             Grade.correct,
-            reason: '"$answer" should be accepted for ${card.en}');
+            reason: '"$answer" should be accepted for ${card.target}');
       }
-      expect(AnswerChecker.check('dog', p.accepted, targetIsHu: false),
+      expect(AnswerChecker.check('dog', p.accepted, language: Language.english),
           Grade.wrong);
     }
   });
 
   test('without the deck index a prompt falls back to its own English', () {
-    final p = StudyPrompt(just, Direction.huToEn);
+    final p = StudyPrompt(just, Direction.toTarget);
     expect(p.accepted, ['just']);
   });
 }

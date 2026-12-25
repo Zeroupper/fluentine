@@ -1,0 +1,230 @@
+{
+  "id": "negation",
+  "title": "Ikke",
+  "subtitle": "Saying no",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "After the verb",
+      "body": "\"Ikke\" means \"not\" and stands after the verb. There is no \"don't\" or \"doesn't\".",
+      "examples": [
+        {
+          "target": "Jeg ryger ikke.",
+          "known": "I don't smoke."
+        },
+        {
+          "target": "Hun er ikke hjemme.",
+          "known": "She is not at home."
+        },
+        {
+          "target": "Vi har ikke tid.",
+          "known": "We don't have time."
+        }
+      ]
+    },
+    {
+      "heading": "With two verbs",
+      "body": "\"Ikke\" stands after the first one.",
+      "examples": [
+        {
+          "target": "Jeg kan ikke komme.",
+          "known": "I can't come."
+        },
+        {
+          "target": "Han vil ikke spise.",
+          "known": "He doesn't want to eat."
+        }
+      ]
+    },
+    {
+      "heading": "With \"me\", \"you\", \"it\"",
+      "body": "A short pronoun goes before \"ikke\".",
+      "examples": [
+        {
+          "target": "Jeg kender ham ikke.",
+          "known": "I don't know him."
+        },
+        {
+          "target": "Jeg ved det ikke.",
+          "known": "I don't know."
+        }
+      ]
+    },
+    {
+      "heading": "Ingen and ikke noget",
+      "body": "\"No\" with a noun is \"ingen\" or \"ikke nogen / ikke noget\".",
+      "examples": [
+        {
+          "target": "Jeg har ingen penge.",
+          "known": "I have no money."
+        },
+        {
+          "target": "Der er ikke noget mælk.",
+          "known": "There isn't any milk."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "\"I don't smoke\" is ___.",
+      "options": [
+        "Jeg gør ikke ryge",
+        "Jeg ikke ryger",
+        "Jeg ryger ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Ikke\" stands after the verb, and there is no \"do\"."
+    },
+    {
+      "prompt": "\"She is not here\" is ___.",
+      "options": [
+        "Hun her er ikke",
+        "Hun ikke er her",
+        "Hun er ikke her"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Ikke\" stands right after the verb."
+    },
+    {
+      "prompt": "\"I can't come\" is ___.",
+      "options": [
+        "Jeg kan ikke komme",
+        "Jeg ikke kan komme",
+        "Jeg kan komme ikke"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Ikke\" stands after the first verb."
+    },
+    {
+      "prompt": "\"I don't know him\" is ___.",
+      "options": [
+        "Jeg kender ham ikke",
+        "Jeg kender ikke ham",
+        "Jeg ikke kender ham"
+      ],
+      "correct_index": 0,
+      "explanation": "A short pronoun goes before \"ikke\"."
+    },
+    {
+      "prompt": "\"I don't know\" is ___.",
+      "options": [
+        "Jeg gør ikke vide",
+        "Jeg ikke ved det",
+        "Jeg ved det ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Det\" is needed, and it goes before \"ikke\"."
+    },
+    {
+      "prompt": "Vi har ___ tid.",
+      "options": [
+        "ikke",
+        "ingenting",
+        "nej"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Not\" is \"ikke\"; \"nej\" is only the answer \"no\"."
+    },
+    {
+      "prompt": "Jeg har ___ penge.",
+      "options": [
+        "intet",
+        "nej",
+        "ingen"
+      ],
+      "correct_index": 2,
+      "explanation": "\"No money\" is \"ingen penge\"."
+    },
+    {
+      "prompt": "Han ___ kød.",
+      "options": [
+        "spiser ikke",
+        "gør ikke spise",
+        "ikke spiser"
+      ],
+      "correct_index": 0,
+      "explanation": "Verb first, then \"ikke\"."
+    },
+    {
+      "prompt": "Vil du have kaffe? – ___, tak.",
+      "options": [
+        "Ingen",
+        "Nej",
+        "Ikke"
+      ],
+      "correct_index": 1,
+      "explanation": "The answer \"no\" is \"nej\"."
+    },
+    {
+      "prompt": "De ___ dansk.",
+      "options": [
+        "ikke taler",
+        "gør ikke tale",
+        "taler ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "Verb first, then \"ikke\"."
+    },
+    {
+      "prompt": "Jeg vil ___.",
+      "options": [
+        "nej sove",
+        "ikke sove",
+        "sove ikke"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Ikke\" stands between the two verbs."
+    },
+    {
+      "prompt": "Hun ser ___.",
+      "options": [
+        "ikke jeg",
+        "ikke mig",
+        "mig ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Mig\" is short, so it goes before \"ikke\"."
+    },
+    {
+      "prompt": "Butikken er ___ åben i dag.",
+      "options": [
+        "nej",
+        "ingen",
+        "ikke"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Not open\" is \"ikke åben\"."
+    },
+    {
+      "prompt": "Der er ___ hjemme.",
+      "options": [
+        "ingen",
+        "nej",
+        "ikke"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Nobody\" is \"ingen\"."
+    },
+    {
+      "prompt": "Vi ___ bil.",
+      "options": [
+        "ikke har",
+        "har ikke",
+        "gør ikke have"
+      ],
+      "correct_index": 1,
+      "explanation": "Verb first, then \"ikke\"."
+    },
+    {
+      "prompt": "Hun arbejder ___ om søndagen.",
+      "options": [
+        "nej",
+        "ikke",
+        "ingen"
+      ],
+      "correct_index": 1,
+      "explanation": "After the verb: arbejder ikke."
+    }
+  ]
+}

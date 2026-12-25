@@ -1,0 +1,228 @@
+{
+  "id": "genders",
+  "title": "En or et?",
+  "subtitle": "Every noun has a gender",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "Two words for \"a\"",
+      "body": "English has one \"a\". Danish has two: \"en\" and \"et\". Which one a noun takes is fixed, and you learn it together with the word: not \"hus\" but \"et hus\".",
+      "examples": [
+        {
+          "target": "en bil",
+          "known": "a car"
+        },
+        {
+          "target": "et hus",
+          "known": "a house"
+        },
+        {
+          "target": "en kvinde",
+          "known": "a woman"
+        },
+        {
+          "target": "et barn",
+          "known": "a child"
+        }
+      ]
+    },
+    {
+      "heading": "Which is more likely?",
+      "body": "About three nouns out of four take \"en\". People and animals are mostly \"en\", but \"et barn\", \"et menneske\" and \"et dyr\" are not. When you have to guess, guess \"en\".",
+      "examples": [
+        {
+          "target": "en lærer",
+          "known": "a teacher"
+        },
+        {
+          "target": "en hund",
+          "known": "a dog"
+        },
+        {
+          "target": "et menneske",
+          "known": "a person"
+        }
+      ]
+    },
+    {
+      "heading": "No \"a\" with jobs",
+      "body": "After \"to be\" and \"to become\", Danish drops the \"a\" in front of a job.",
+      "examples": [
+        {
+          "target": "Hun er læge.",
+          "known": "She is a doctor."
+        },
+        {
+          "target": "Han vil være kok.",
+          "known": "He wants to be a cook."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Jeg har ___ bil.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Bil\" is an en-word: en bil."
+    },
+    {
+      "prompt": "De bor i ___ hus.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Hus\" is an et-word: et hus."
+    },
+    {
+      "prompt": "Hun har ___ barn.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Barn\" is an et-word, although it is a person."
+    },
+    {
+      "prompt": "Vi har ___ hund.",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 0,
+      "explanation": "Most animals are en-words: en hund."
+    },
+    {
+      "prompt": "Jeg læser ___ bog.",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Bog\" is an en-word: en bog."
+    },
+    {
+      "prompt": "Han spiser ___ æble.",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Æble\" is an et-word: et æble."
+    },
+    {
+      "prompt": "Der står ___ bord i køkkenet.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Bord\" is an et-word: et bord."
+    },
+    {
+      "prompt": "Jeg sidder på ___ stol.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Stol\" is an en-word: en stol."
+    },
+    {
+      "prompt": "Må jeg få ___ glas vand?",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Glas\" is an et-word: et glas."
+    },
+    {
+      "prompt": "Vil du have ___ kop kaffe?",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Kop\" is an en-word: en kop."
+    },
+    {
+      "prompt": "Min søster er ___.",
+      "options": [
+        "læge",
+        "en læge",
+        "et læge"
+      ],
+      "correct_index": 0,
+      "explanation": "Danish has no article in front of a job."
+    },
+    {
+      "prompt": "Han er ___.",
+      "options": [
+        "lærer",
+        "en lærer",
+        "et lærer"
+      ],
+      "correct_index": 0,
+      "explanation": "Danish has no article in front of a job."
+    },
+    {
+      "prompt": "Hun skriver ___ brev.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Brev\" is an et-word: et brev."
+    },
+    {
+      "prompt": "Vi køber ___ billet.",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Billet\" is an en-word: en billet."
+    },
+    {
+      "prompt": "Er det ___ kat?",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Kat\" is an en-word: en kat."
+    },
+    {
+      "prompt": "Jeg har ___ spørgsmål.",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Spørgsmål\" is an et-word: et spørgsmål."
+    },
+    {
+      "prompt": "Der er ___ vindue i rummet.",
+      "options": [
+        "en",
+        "et"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Vindue\" is an et-word: et vindue."
+    },
+    {
+      "prompt": "Hun er ___ sød pige.",
+      "options": [
+        "et",
+        "en"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Pige\" is an en-word: en pige."
+    }
+  ]
+}

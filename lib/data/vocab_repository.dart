@@ -2,50 +2,64 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../course.dart';
 import '../models/vocab_word.dart';
+import '../services/answer_checker.dart';
 
 /// Loads the bundled vocabulary asset into memory once at startup.
 class VocabRepository {
   final List<VocabWord> words;
   final Map<int, VocabWord> _byId;
-  final Map<String, VocabWord> _byEn;
-  final Map<String, Set<String>> _byHu;
+  final Map<String, VocabWord> _byTarget;
+  final Map<String, Set<String>> _byKnown;
 
   VocabRepository(this.words)
       : _byId = {for (final w in words) w.id: w},
-        _byEn = {for (final w in words) w.en.toLowerCase(): w},
-        _byHu = _reverseIndex(words);
+        _byTarget = {
+          for (final w in words.reversed)
+            for (final form in w.forms) form.toLowerCase(): w,
+          for (final w in words.reversed) ...{
+            bare(w.target).toLowerCase(): w,
+            w.target.toLowerCase(): w,
+          },
+        },
+        _byKnown = _reverseIndex(words);
 
   static Map<String, Set<String>> _reverseIndex(List<VocabWord> words) {
     final index = <String, Set<String>>{};
     for (final w in words) {
-      for (final hu in w.hu) {
-        (index[hu.toLowerCase()] ??= <String>{}).add(w.en);
+      for (final meaning in w.known) {
+        (index[meaning.toLowerCase()] ??= <String>{}).add(w.target);
       }
     }
     return index;
   }
 
-  /// Every English word in the deck that shares a Hungarian meaning with
-  /// [word]. "csak" is both *just* and *only*, so either answer is right no
+  /// Every word in the deck that shares a meaning with [word]. "csak" is both *just* and *only*, so either answer is right no
   /// matter which card is on screen.
-  List<String> englishSynonyms(VocabWord word) => {
-        word.en,
-        ...word.enAccepted,
-        for (final hu in word.hu) ...?_byHu[hu.toLowerCase()],
+  List<String> targetSynonyms(VocabWord word) => {
+        word.target,
+        for (final meaning in word.known)
+          ...?_byKnown[meaning.toLowerCase()],
       }.toList();
 
-  static Future<VocabRepository> load() async {
-    final raw = await rootBundle.loadString('assets/data/vocabulary.json');
+  static Future<VocabRepository> load(Course course) async {
+    final raw = await rootBundle.loadString(course.asset('vocabulary.json'));
     final list = (jsonDecode(raw) as List)
         .map((e) => VocabWord.fromJson(e as Map<String, dynamic>))
         .toList();
     return VocabRepository(list);
   }
 
+  /// Whether [text] is a word of the deck, in either language.
+  bool knows(String text) =>
+      _byTarget.containsKey(text.toLowerCase()) ||
+      _byKnown.containsKey(text.toLowerCase());
+
   VocabWord? byId(int id) => _byId[id];
 
-  VocabWord? byEn(String en) => _byEn[en.toLowerCase()];
+  /// By any of its forms.
+  VocabWord? byTarget(String text) => _byTarget[text.toLowerCase()];
 
   List<VocabWord> byLevel(CefrLevel level) =>
       words.where((w) => w.level == level).toList();

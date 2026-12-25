@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/data/vocabulary.json fully offline (no API key).
+"""Build assets/data/en/vocabulary.json fully offline (no API key).
 
 Word selection + CEFR levels come from the CEFR-J Wordlist (CC BY-SA 4.0).
 Hungarian translations come from a Hungarian->English Wiktionary .mobi
@@ -31,7 +31,7 @@ from wordfreq import zipf_frequency
 
 CSV = Path("tool/cefrj-wordlist.csv")
 OVERRIDES = Path("tool/overrides.json")
-OUT = Path("assets/data/vocabulary.json")
+OUT = Path("assets/data/en/vocabulary.json")
 DEFAULT_MOBI = os.path.expanduser(
     "~/Downloads/Hungarian-English Wiktionary dictionary.mobi")
 KEEP_POS = {"noun", "verb", "adjective", "adverb"}
@@ -162,15 +162,15 @@ def main() -> int:
             if not hu:                      # skip words we can't translate
                 continue
             out.append({
-                "id": next_id, "en": hw, "en_accepted": [], "hu": hu,
-                "level": level, "pos": pos, "example_en": None, "example_hu": None,
+                "id": next_id, "target": hw, "known": hu,
+                "level": level, "pos": pos,
             })
             next_id += 1
             kept += 1
         print(f"  {level}: {kept} words (target {targets[level]})")
 
     assert len({w["id"] for w in out}) == len(out)
-    assert all(w["hu"] for w in out)
+    assert all(w["known"] for w in out)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2))
     print(f"Wrote {len(out)} words to {OUT}. Spot-check before shipping.")
     return 0

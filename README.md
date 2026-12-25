@@ -22,10 +22,11 @@ Flashcards and grammar work offline, without an API key.
 | You speak | You learn | Status |
 |---|---|---|
 | Hungarian | English (A1–B1) | Ready |
-| English | Danish | In progress |
+| English | Danish (A1–B1) | Ready, not yet reviewed by a native speaker |
 
-**Want another language? Add it.** A course is a set of JSON files under
-`assets/data/`: vocabulary, speaking sentences and grammar lessons. Open an
+**Want another language? Add it.** A course is a folder of JSON files under
+`assets/data/` (vocabulary, speaking sentences and grammar lessons), an entry in
+`lib/course.dart` and the menus in `lib/l10n/`. Open an
 issue to say which language you want, or send a pull request.
 
 ## What it costs
@@ -62,6 +63,14 @@ wordlist and a Wiktionary `.mobi` dictionary. Common words are hand-verified in
 ```bash
 pip install mobi beautifulsoup4 wordfreq
 python tool/build_vocab.py --mobi "path/to/Hungarian-English Wiktionary dictionary.mobi"
+```
+
+The Danish course is written by hand in `tool/da/`. Genders and word forms come
+from the [Danish Wiktionary extract](https://kaikki.org/dictionary/Danish/).
+
+```bash
+uv run --with wordfreq tool/da/build_vocab.py kaikki.org-dictionary-Danish.jsonl
+python tool/da/build_lessons.py
 ```
 
 ## License

@@ -1,0 +1,216 @@
+{
+  "id": "own_possessive",
+  "title": "Sin eller hans?",
+  "subtitle": "His own or somebody else's",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "Two words for \"his\"",
+      "body": "English \"his\" is unclear. Danish has \"sin\" for his own and \"hans\" for another man's.",
+      "examples": [
+        {
+          "target": "Peter elsker sin kone.",
+          "known": "Peter loves his (own) wife."
+        },
+        {
+          "target": "Peter elsker hans kone.",
+          "known": "Peter loves his (another man's) wife."
+        }
+      ]
+    },
+    {
+      "heading": "Sin, sit, sine",
+      "body": "It changes like \"min\": sin with en-words, sit with et-words, sine with several things.",
+      "examples": [
+        {
+          "target": "Hun kører i sin bil.",
+          "known": "She drives her (own) car."
+        },
+        {
+          "target": "Han sælger sit hus.",
+          "known": "He sells his house."
+        },
+        {
+          "target": "Hun ringer til sine børn.",
+          "known": "She calls her children."
+        }
+      ]
+    },
+    {
+      "heading": "Not in the subject, not with they",
+      "body": "\"Sin\" can't be part of the subject itself. And with \"de\" it is always \"deres\".",
+      "examples": [
+        {
+          "target": "Hans kone er læge.",
+          "known": "His wife is a doctor."
+        },
+        {
+          "target": "De elsker deres børn.",
+          "known": "They love their children."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Peter vasker ___ bil. (his own)",
+      "options": [
+        "hans",
+        "sin",
+        "sit"
+      ],
+      "correct_index": 1,
+      "explanation": "His own car: sin."
+    },
+    {
+      "prompt": "Anna besøger ___ mor. (her own)",
+      "options": [
+        "sit",
+        "hendes",
+        "sin"
+      ],
+      "correct_index": 2,
+      "explanation": "Her own mother: sin."
+    },
+    {
+      "prompt": "Han sælger ___ hus. (his own)",
+      "options": [
+        "hans",
+        "sit",
+        "sin"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Et hus\" takes \"sit\"."
+    },
+    {
+      "prompt": "Hun leger med ___ børn. (her own)",
+      "options": [
+        "sine",
+        "sin",
+        "hendes"
+      ],
+      "correct_index": 0,
+      "explanation": "Several take \"sine\"."
+    },
+    {
+      "prompt": "___ kone hedder Mette. (his)",
+      "options": [
+        "Sine",
+        "Hans",
+        "Sin"
+      ],
+      "correct_index": 1,
+      "explanation": "In the subject itself you can't use \"sin\"."
+    },
+    {
+      "prompt": "De elsker ___ hund. (their own)",
+      "options": [
+        "sine",
+        "sin",
+        "deres"
+      ],
+      "correct_index": 2,
+      "explanation": "With \"de\" it is always \"deres\"."
+    },
+    {
+      "prompt": "Lars er vred, fordi Ole tog ___ cykel. (Lars's)",
+      "options": [
+        "sit",
+        "sin",
+        "hans"
+      ],
+      "correct_index": 2,
+      "explanation": "The subject of \"tog\" is Ole, so Lars's bike is \"hans\"."
+    },
+    {
+      "prompt": "Hun har glemt ___ taske. (her own)",
+      "options": [
+        "sin",
+        "hendes",
+        "sit"
+      ],
+      "correct_index": 0,
+      "explanation": "Her own bag: sin."
+    },
+    {
+      "prompt": "Han elsker ___ arbejde. (his own)",
+      "options": [
+        "sit",
+        "sin",
+        "hans"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Et arbejde\" takes \"sit\"."
+    },
+    {
+      "prompt": "Jeg elsker ___ arbejde. (my)",
+      "options": [
+        "sit",
+        "mit",
+        "hans"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Sin\" is only for he, she and it."
+    },
+    {
+      "prompt": "Peter og ___ bror bor sammen.",
+      "options": [
+        "sin",
+        "hans",
+        "sine"
+      ],
+      "correct_index": 1,
+      "explanation": "It is part of the subject, so \"hans\"."
+    },
+    {
+      "prompt": "Hun ringer til ___ venner. (her own)",
+      "options": [
+        "sine",
+        "sin",
+        "hendes"
+      ],
+      "correct_index": 0,
+      "explanation": "Several take \"sine\"."
+    },
+    {
+      "prompt": "Barnet leger med ___ bold. (its own)",
+      "options": [
+        "dens",
+        "sit",
+        "sin"
+      ],
+      "correct_index": 2,
+      "explanation": "\"En bold\" takes \"sin\"."
+    },
+    {
+      "prompt": "Vi elsker ___ børn. (our)",
+      "options": [
+        "deres",
+        "sine",
+        "vores"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Sin\" is only for he, she and it."
+    },
+    {
+      "prompt": "Morten kender Bo og ___ søster. (Bo's)",
+      "options": [
+        "sit",
+        "hans",
+        "sin"
+      ],
+      "correct_index": 1,
+      "explanation": "The sister is Bo's, not the subject's: hans."
+    },
+    {
+      "prompt": "Hver mand tager ___ hat. (his own)",
+      "options": [
+        "sine",
+        "hans",
+        "sin"
+      ],
+      "correct_index": 2,
+      "explanation": "His own hat: sin."
+    }
+  ]
+}

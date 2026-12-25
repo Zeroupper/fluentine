@@ -1,0 +1,208 @@
+{
+  "id": "word_order",
+  "title": "I dag spiser jeg",
+  "subtitle": "The verb comes second",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "The verb is always number two",
+      "body": "In a normal sentence the verb is the second part. That is easy when you start with the person.",
+      "examples": [
+        {
+          "target": "Jeg spiser fisk i dag.",
+          "known": "I am eating fish today."
+        }
+      ]
+    },
+    {
+      "heading": "Starting with something else",
+      "body": "When you put the time or the place first, the verb stays second, so the person moves behind it. English does not do this.",
+      "examples": [
+        {
+          "target": "I dag spiser jeg fisk.",
+          "known": "Today I am eating fish."
+        },
+        {
+          "target": "Nu går vi.",
+          "known": "Now we are going."
+        },
+        {
+          "target": "I Danmark regner det ofte.",
+          "known": "In Denmark it often rains."
+        }
+      ]
+    },
+    {
+      "heading": "A part can be long",
+      "body": "\"Second\" means the second part, not the second word.",
+      "examples": [
+        {
+          "target": "Klokken otte om morgenen drikker hun kaffe.",
+          "known": "At eight in the morning she drinks coffee."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I dag ___ fisk.",
+      "options": [
+        "spiser vi",
+        "vi spiser",
+        "vi spise"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb is second, so \"vi\" goes behind it."
+    },
+    {
+      "prompt": "Nu ___ hjem.",
+      "options": [
+        "gå jeg",
+        "går jeg",
+        "jeg går"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"nu\" the verb comes first, then \"jeg\"."
+    },
+    {
+      "prompt": "I morgen ___ til London.",
+      "options": [
+        "hun rejse",
+        "hun rejser",
+        "rejser hun"
+      ],
+      "correct_index": 2,
+      "explanation": "The verb stays second: rejser hun."
+    },
+    {
+      "prompt": "Vi ___ på arbejde i dag.",
+      "options": [
+        "er",
+        "ikke",
+        "i dag er"
+      ],
+      "correct_index": 0,
+      "explanation": "The sentence starts with the person, then the verb."
+    },
+    {
+      "prompt": "Om sommeren ___ i havet.",
+      "options": [
+        "de svømmer",
+        "svømmer de",
+        "de svømme"
+      ],
+      "correct_index": 1,
+      "explanation": "After the time comes the verb."
+    },
+    {
+      "prompt": "\"Now I understand\" is ___.",
+      "options": [
+        "Nu jeg forstår",
+        "Jeg nu forstår",
+        "Nu forstår jeg"
+      ],
+      "correct_index": 2,
+      "explanation": "The verb must be second."
+    },
+    {
+      "prompt": "\"Today it is raining\" is ___.",
+      "options": [
+        "I dag regner det",
+        "I dag er det regner",
+        "I dag det regner"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb must be second."
+    },
+    {
+      "prompt": "Her ___.",
+      "options": [
+        "jeg bor",
+        "bor jeg",
+        "jeg bo"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"her\" comes the verb."
+    },
+    {
+      "prompt": "Om morgenen ___ te.",
+      "options": [
+        "drikke han",
+        "han drikker",
+        "drikker han"
+      ],
+      "correct_index": 2,
+      "explanation": "After the time comes the verb."
+    },
+    {
+      "prompt": "Klokken syv ___ op.",
+      "options": [
+        "står hun",
+        "stå hun",
+        "hun står"
+      ],
+      "correct_index": 0,
+      "explanation": "After the time comes the verb."
+    },
+    {
+      "prompt": "I Danmark ___ mange på cykel.",
+      "options": [
+        "kører",
+        "køre",
+        "de kører"
+      ],
+      "correct_index": 0,
+      "explanation": "The verb is second, then \"mange\"."
+    },
+    {
+      "prompt": "Bagefter ___ hjem.",
+      "options": [
+        "gå han",
+        "går han",
+        "han går"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"bagefter\" (afterwards) comes the verb."
+    },
+    {
+      "prompt": "På lørdag ___ fest.",
+      "options": [
+        "vi holder",
+        "holder vi",
+        "holde vi"
+      ],
+      "correct_index": 1,
+      "explanation": "After the day comes the verb."
+    },
+    {
+      "prompt": "\"In the evening we watch TV\" is ___.",
+      "options": [
+        "Om aftenen vi ser fjernsyn",
+        "Om aftenen ser vi fjernsyn",
+        "Vi om aftenen ser fjernsyn"
+      ],
+      "correct_index": 1,
+      "explanation": "The verb must be second."
+    },
+    {
+      "prompt": "Så ___ vi mad.",
+      "options": [
+        "lave",
+        "laver",
+        "vi laver"
+      ],
+      "correct_index": 1,
+      "explanation": "After \"så\" (then) comes the verb."
+    },
+    {
+      "prompt": "Hver dag ___ til skole.",
+      "options": [
+        "cykle hun",
+        "hun cykler",
+        "cykler hun"
+      ],
+      "correct_index": 2,
+      "explanation": "After the time comes the verb."
+    }
+  ]
+}

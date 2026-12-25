@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/dashboard_controller.dart';
+import '../l10n/tr.dart';
 import '../screens/settings_screen.dart';
 
 /// Common scaffold for the top-level screens: title on the left, streak and
@@ -30,26 +31,27 @@ class AppShell extends StatelessWidget {
             // Grey flame until the streak is actually alive.
             color: (stats?.streak ?? 0) > 0 ? Colors.deepOrange : Colors.grey,
             value: stats?.streak,
-            label: 'Streak (days)',
+            label: tr('Streak (days)'),
           ),
           _Counter(
             icon: Icons.menu_book,
             color: Colors.blue,
             value: stats?.learnedWords,
-            label: 'Words learned',
+            label: tr('Words learned'),
           ),
           _Counter(
             icon: Icons.favorite,
             color: (stats?.hearts ?? 0) > 0 ? Colors.red : Colors.grey,
             value: stats?.hearts,
             label: stats == null || stats.wordsToNextHeart == 0
-                ? 'Hearts — each missed day costs one'
-                : 'Hearts — words to the next one: ${stats.wordsToNextHeart}',
+                ? tr('Hearts — each missed day costs one')
+                : tr('Hearts — words to the next one: {0}',
+                    [stats.wordsToNextHeart]),
           ),
           if (showSettings)
             IconButton(
               icon: const Icon(Icons.settings_outlined),
-              tooltip: 'Settings',
+              tooltip: tr('Settings'),
               onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const SettingsScreen())),
             )

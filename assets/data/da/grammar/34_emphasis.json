@@ -1,0 +1,226 @@
+{
+  "id": "emphasis",
+  "title": "Det er ham, der ...",
+  "subtitle": "Putting weight on a word",
+  "level": "b1",
+  "sections": [
+    {
+      "heading": "It is him who ...",
+      "body": "Danes use \"det er ..., der/som\" far more than English does, to point at the important part.",
+      "examples": [
+        {
+          "target": "Det er mig, der laver mad.",
+          "known": "I am the one who cooks."
+        },
+        {
+          "target": "Det var i går, (at) det skete.",
+          "known": "It was yesterday that it happened."
+        }
+      ]
+    },
+    {
+      "heading": "Moving a word to the front",
+      "body": "Anything can go first, even the object. The verb still comes second.",
+      "examples": [
+        {
+          "target": "Fisk kan jeg ikke lide.",
+          "known": "Fish I don't like."
+        },
+        {
+          "target": "Ham kender jeg ikke.",
+          "known": "Him I don't know."
+        }
+      ]
+    },
+    {
+      "heading": "Det as a first word",
+      "body": "\"Det\" can stand for a whole thought.",
+      "examples": [
+        {
+          "target": "Er hun syg? – Det tror jeg.",
+          "known": "Is she ill? – I think so."
+        },
+        {
+          "target": "Kommer han? – Det håber jeg.",
+          "known": "Is he coming? – I hope so."
+        },
+        {
+          "target": "Det ved jeg ikke.",
+          "known": "I don't know."
+        }
+      ]
+    },
+    {
+      "heading": "Who did it? questions",
+      "body": "",
+      "examples": [
+        {
+          "target": "Hvem er det, der ringer?",
+          "known": "Who is it that is calling?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "Det er min søster, ___ bor i Norge.",
+      "options": [
+        "hvem",
+        "hvad",
+        "der"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Det er ..., der\": she is the subject."
+    },
+    {
+      "prompt": "Fisk ___ ikke lide.",
+      "options": [
+        "jeg kan",
+        "kan jeg",
+        "kan"
+      ],
+      "correct_index": 1,
+      "explanation": "The object is first, the verb still second."
+    },
+    {
+      "prompt": "Er han hjemme? – Det ___.",
+      "options": [
+        "tror jeg",
+        "jeg tror",
+        "tror"
+      ],
+      "correct_index": 0,
+      "explanation": "\"I think so\" is \"det tror jeg\"."
+    },
+    {
+      "prompt": "Kommer de? – Det ___. (I hope so)",
+      "options": [
+        "håber jeg",
+        "jeg håber",
+        "håbe jeg"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Det\" first, then the verb."
+    },
+    {
+      "prompt": "Ham ___ ikke.",
+      "options": [
+        "jeg kender",
+        "kender jeg",
+        "kende jeg"
+      ],
+      "correct_index": 1,
+      "explanation": "The object is first, the verb still second."
+    },
+    {
+      "prompt": "Det er ___, der har taget den. (me)",
+      "options": [
+        "min",
+        "mit",
+        "mig"
+      ],
+      "correct_index": 2,
+      "explanation": "After \"det er\" the usual form is \"mig\"."
+    },
+    {
+      "prompt": "Den film ___ set.",
+      "options": [
+        "jeg",
+        "jeg har",
+        "har jeg"
+      ],
+      "correct_index": 2,
+      "explanation": "The object is first, the verb still second."
+    },
+    {
+      "prompt": "Hvem er det, ___ banker på?",
+      "options": [
+        "hvem",
+        "hvor",
+        "der"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Who is it that\": der."
+    },
+    {
+      "prompt": "Det var i Paris, ___ mødtes.",
+      "options": [
+        "hvem vi",
+        "vi",
+        "der vi"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Det var i Paris, (at) vi mødtes.\""
+    },
+    {
+      "prompt": "Er det rigtigt? – Det ___ ikke. (I don't know)",
+      "options": [
+        "vide jeg",
+        "jeg ved",
+        "ved jeg"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Det ved jeg ikke.\""
+    },
+    {
+      "prompt": "Kaffe ___ hver morgen.",
+      "options": [
+        "hun drikker",
+        "drikker hun",
+        "drikke hun"
+      ],
+      "correct_index": 1,
+      "explanation": "The object is first, the verb still second."
+    },
+    {
+      "prompt": "Det er dig, ___ jeg elsker.",
+      "options": [
+        "som",
+        "hvem",
+        "der"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Jeg\" is the subject, so \"som\", or nothing."
+    },
+    {
+      "prompt": "\"Do you think so?\" is ___.",
+      "options": [
+        "Tror du så?",
+        "Tror du det?",
+        "Du tror så?"
+      ],
+      "correct_index": 1,
+      "explanation": "\"So\" is \"det\"."
+    },
+    {
+      "prompt": "Er du træt? – Ja, det ___. (I am)",
+      "options": [
+        "jeg er",
+        "gør jeg",
+        "er jeg"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Yes, I am\" is \"ja, det er jeg\"."
+    },
+    {
+      "prompt": "Taler du dansk? – Ja, det ___. (I do)",
+      "options": [
+        "gør jeg",
+        "er jeg",
+        "taler"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Yes, I do\" is \"ja, det gør jeg\"."
+    },
+    {
+      "prompt": "I går ___ først klokken to.",
+      "options": [
+        "hjem han kom",
+        "han kom hjem",
+        "kom han hjem"
+      ],
+      "correct_index": 2,
+      "explanation": "The time is first, the verb still second."
+    }
+  ]
+}

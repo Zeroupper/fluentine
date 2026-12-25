@@ -7,15 +7,18 @@ part of 'grammar_lesson.dart';
 // **************************************************************************
 
 _GrammarExample _$GrammarExampleFromJson(Map<String, dynamic> json) =>
-    _GrammarExample(en: json['en'] as String, hu: json['hu'] as String);
+    _GrammarExample(
+      target: json['target'] as String,
+      known: json['known'] as String,
+    );
 
 Map<String, dynamic> _$GrammarExampleToJson(_GrammarExample instance) =>
-    <String, dynamic>{'en': instance.en, 'hu': instance.hu};
+    <String, dynamic>{'target': instance.target, 'known': instance.known};
 
 _GrammarSection _$GrammarSectionFromJson(Map<String, dynamic> json) =>
     _GrammarSection(
-      headingHu: json['heading_hu'] as String,
-      bodyHu: json['body_hu'] as String,
+      heading: json['heading'] as String,
+      body: json['body'] as String,
       examples:
           (json['examples'] as List<dynamic>?)
               ?.map((e) => GrammarExample.fromJson(e as Map<String, dynamic>))
@@ -25,35 +28,35 @@ _GrammarSection _$GrammarSectionFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$GrammarSectionToJson(_GrammarSection instance) =>
     <String, dynamic>{
-      'heading_hu': instance.headingHu,
-      'body_hu': instance.bodyHu,
+      'heading': instance.heading,
+      'body': instance.body,
       'examples': instance.examples.map((e) => e.toJson()).toList(),
     };
 
 _GrammarExercise _$GrammarExerciseFromJson(Map<String, dynamic> json) =>
     _GrammarExercise(
-      promptHu: json['prompt_hu'] as String,
+      prompt: json['prompt'] as String,
       options: (json['options'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
       correctIndex: (json['correct_index'] as num).toInt(),
-      explanationHu: json['explanation_hu'] as String,
+      explanation: json['explanation'] as String,
     );
 
 Map<String, dynamic> _$GrammarExerciseToJson(_GrammarExercise instance) =>
     <String, dynamic>{
-      'prompt_hu': instance.promptHu,
+      'prompt': instance.prompt,
       'options': instance.options,
       'correct_index': instance.correctIndex,
-      'explanation_hu': instance.explanationHu,
+      'explanation': instance.explanation,
     };
 
 _GrammarLessonMeta _$GrammarLessonMetaFromJson(Map<String, dynamic> json) =>
     _GrammarLessonMeta(
       id: json['id'] as String,
       file: json['file'] as String,
-      titleHu: json['title_hu'] as String,
-      subtitleHu: json['subtitle_hu'] as String,
+      title: json['title'] as String,
+      subtitle: json['subtitle'] as String,
       level: $enumDecode(_$CefrLevelEnumMap, json['level']),
     );
 
@@ -61,8 +64,8 @@ Map<String, dynamic> _$GrammarLessonMetaToJson(_GrammarLessonMeta instance) =>
     <String, dynamic>{
       'id': instance.id,
       'file': instance.file,
-      'title_hu': instance.titleHu,
-      'subtitle_hu': instance.subtitleHu,
+      'title': instance.title,
+      'subtitle': instance.subtitle,
       'level': _$CefrLevelEnumMap[instance.level]!,
     };
 
@@ -75,8 +78,8 @@ const _$CefrLevelEnumMap = {
 _GrammarLesson _$GrammarLessonFromJson(Map<String, dynamic> json) =>
     _GrammarLesson(
       id: json['id'] as String,
-      titleHu: json['title_hu'] as String,
-      subtitleHu: json['subtitle_hu'] as String,
+      title: json['title'] as String,
+      subtitle: json['subtitle'] as String,
       level: $enumDecode(_$CefrLevelEnumMap, json['level']),
       sections: (json['sections'] as List<dynamic>)
           .map((e) => GrammarSection.fromJson(e as Map<String, dynamic>))
@@ -89,8 +92,8 @@ _GrammarLesson _$GrammarLessonFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$GrammarLessonToJson(_GrammarLesson instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'title_hu': instance.titleHu,
-      'subtitle_hu': instance.subtitleHu,
+      'title': instance.title,
+      'subtitle': instance.subtitle,
       'level': _$CefrLevelEnumMap[instance.level]!,
       'sections': instance.sections.map((e) => e.toJson()).toList(),
       'exercises': instance.exercises.map((e) => e.toJson()).toList(),

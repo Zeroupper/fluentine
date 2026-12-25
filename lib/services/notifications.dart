@@ -2,6 +2,9 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../course.dart';
+import '../l10n/tr.dart';
+
 /// Daily "keep the streak alive" reminder.
 const _hour = 19;
 const _minute = 0;
@@ -11,7 +14,7 @@ const _messages = [
   'One round of flashcards and today is done. ✅',
   'Language learning is about consistency. Don’t skip today! 🔥',
   'Five minutes now beats an hour “tomorrow”. ⏱️',
-  'Get one step closer to fluent English today. 🚀',
+  'Get one step closer to fluent {0} today. 🚀',
   'Your streak is waiting — come learn a little! 📚',
   'Small steps, big results. Start today’s round! 🌱',
 ];
@@ -58,7 +61,7 @@ Future<void> _schedule(DateTime? lastActivity) async {
       ?.requestNotificationsPermission();
 
   tzdata.initializeTimeZones();
-  // ponytail: app is Hungarian-only, so hardcode the zone instead of pulling
+  // ponytail: the learners live in this zone, so hardcode it instead of pulling
   // in flutter_timezone. Swap to the plugin if it ever ships elsewhere.
   tz.setLocalLocation(tz.getLocation('Europe/Budapest'));
 
@@ -69,14 +72,15 @@ Future<void> _schedule(DateTime? lastActivity) async {
   // rotates as long as the app gets opened now and then.
   await plugin.zonedSchedule(
     id: 0,
-    title: 'Don’t break your streak! 🔥',
-    body: _messages[when.day % _messages.length],
+    title: tr('Don’t break your streak! 🔥'),
+    body: tr(_messages[when.day % _messages.length],
+        [tr(Course.current.target.label)]),
     scheduledDate: when,
-    notificationDetails: const NotificationDetails(
+    notificationDetails: NotificationDetails(
       android: AndroidNotificationDetails(
         'daily_streak',
-        'Daily reminder',
-        channelDescription: 'Daily reminder to keep your learning streak',
+        tr('Daily reminder'),
+        channelDescription: tr('Daily reminder to keep your learning streak'),
       ),
     ),
     // ponytail: inexact avoids the SCHEDULE_EXACT_ALARM permission dance —

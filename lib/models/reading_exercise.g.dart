@@ -26,12 +26,12 @@ Map<String, dynamic> _$ReadingQuestionToJson(_ReadingQuestion instance) =>
 
 _GlossaryEntry _$GlossaryEntryFromJson(Map<String, dynamic> json) =>
     _GlossaryEntry(
-      en: json['en'] as String? ?? '',
-      hu: json['hu'] as String? ?? '',
+      target: json['target'] as String? ?? '',
+      known: json['known'] as String? ?? '',
     );
 
 Map<String, dynamic> _$GlossaryEntryToJson(_GlossaryEntry instance) =>
-    <String, dynamic>{'en': instance.en, 'hu': instance.hu};
+    <String, dynamic>{'target': instance.target, 'known': instance.known};
 
 _ReadingExercise _$ReadingExerciseFromJson(Map<String, dynamic> json) =>
     _ReadingExercise(

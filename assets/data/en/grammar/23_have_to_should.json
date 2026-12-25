@@ -1,0 +1,537 @@
+{
+  "id": "have_to_should",
+  "title": "Kötelezettség és tanács: have to / should",
+  "subtitle": "Kell / kellene",
+  "level": "a2",
+  "sections": [
+    {
+      "heading": "have to = kell (külső kötelezettség)",
+      "body": "A 'have to' szükségszerűséget, szabályt fejez ki. he/she/it után 'has to'. Tagadás: don't/doesn't have to = nem kell (nem kötelező).",
+      "examples": [
+        {
+          "target": "I have to work on Monday.",
+          "known": "Hétfőn dolgoznom kell."
+        },
+        {
+          "target": "She has to wear a uniform.",
+          "known": "Egyenruhát kell hordania."
+        }
+      ]
+    },
+    {
+      "heading": "should = kellene (tanács)",
+      "body": "A 'should' tanácsot, ajánlást ad. Utána alapalak 'to' nélkül. Tagadás: shouldn't.",
+      "examples": [
+        {
+          "target": "You should see a doctor.",
+          "known": "Orvoshoz kellene menned."
+        },
+        {
+          "target": "You shouldn't smoke.",
+          "known": "Nem kellene dohányoznod."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ to get up early tomorrow.",
+      "options": [
+        "have",
+        "has",
+        "should"
+      ],
+      "correct_index": 0,
+      "explanation": "'I' után 'have to'."
+    },
+    {
+      "prompt": "She ___ to wear glasses.",
+      "options": [
+        "have",
+        "has",
+        "should"
+      ],
+      "correct_index": 1,
+      "explanation": "he/she/it után 'has to'."
+    },
+    {
+      "prompt": "You ___ eat more vegetables.",
+      "options": [
+        "should",
+        "should to",
+        "shoulds"
+      ],
+      "correct_index": 0,
+      "explanation": "'Should' után alapalak 'to' nélkül."
+    },
+    {
+      "prompt": "He ___ have a passport to travel abroad.",
+      "options": [
+        "should",
+        "has to",
+        "must"
+      ],
+      "correct_index": 1,
+      "explanation": "Külső szabály: nemzetközi utazáshoz szükséges az útlevél."
+    },
+    {
+      "prompt": "You ___ be more careful with your money.",
+      "options": [
+        "have to",
+        "should",
+        "must"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács: a 'should' ajánlást ad."
+    },
+    {
+      "prompt": "Students ___ do their homework every day.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: az iskolában ez a szabály."
+    },
+    {
+      "prompt": "We ___ apologize for being late.",
+      "options": [
+        "have to",
+        "should",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács: udvarias ajánlás."
+    },
+    {
+      "prompt": "She ___ take medicine if she is sick.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács az egészségről."
+    },
+    {
+      "prompt": "They ___ pay their rent on time.",
+      "options": [
+        "should",
+        "have to",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: szerződéses szabály."
+    },
+    {
+      "prompt": "You ___ drink more water every day.",
+      "options": [
+        "has to",
+        "should",
+        "must"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács az egészséghez."
+    },
+    {
+      "prompt": "I ___ go to work at eight o'clock.",
+      "options": [
+        "should",
+        "have to",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: munkarend."
+    },
+    {
+      "prompt": "He ___ be kind to animals.",
+      "options": [
+        "has to",
+        "should",
+        "can"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a viselkedésről."
+    },
+    {
+      "prompt": "We ___ wear uniforms at school.",
+      "options": [
+        "should",
+        "have to",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Iskolai szabály: kötelezettség."
+    },
+    {
+      "prompt": "She ___ not spend all her money on clothes.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "You ___ wash your hands before eating.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács az egészséghez és higiéniához."
+    },
+    {
+      "prompt": "I ___ call my parents every week.",
+      "options": [
+        "should",
+        "have to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a családi kapcsolatok fenntartásáról."
+    },
+    {
+      "prompt": "The children ___ not stay up too late.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a gyerekeknek: 'shouldn't'."
+    },
+    {
+      "prompt": "Employees ___ follow company rules.",
+      "options": [
+        "should",
+        "have to",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: munkahelyi szabály."
+    },
+    {
+      "prompt": "You ___ check the weather before going out.",
+      "options": [
+        "has to",
+        "should",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a gyakorlati felkészüléshez."
+    },
+    {
+      "prompt": "He ___ wear a tie to the meeting.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: a 'should' szuggesztív."
+    },
+    {
+      "prompt": "We ___ pay taxes to the government.",
+      "options": [
+        "should",
+        "have to",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: törvényi szabály."
+    },
+    {
+      "prompt": "She ___ visit the doctor regularly.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács az egészség megőrzéséhez."
+    },
+    {
+      "prompt": "You ___ not ignore your friend's problems.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "I ___ arrive at the airport three hours early.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a repülőtérre érkezésről."
+    },
+    {
+      "prompt": "They ___ submit their project by Friday.",
+      "options": [
+        "should",
+        "have to",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: határidő."
+    },
+    {
+      "prompt": "He ___ exercise more to stay healthy.",
+      "options": [
+        "has to",
+        "should",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács az egészségről."
+    },
+    {
+      "prompt": "You ___ not forget your keys at home.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "Drivers ___ obey traffic lights.",
+      "options": [
+        "should",
+        "have to",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: közlekedési szabály."
+    },
+    {
+      "prompt": "She ___ tell the truth about what happened.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács az őszinte viselkedésről."
+    },
+    {
+      "prompt": "I ___ charge my phone battery tonight.",
+      "options": [
+        "has to",
+        "should",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a gyakorlati felkészüléshez."
+    },
+    {
+      "prompt": "You ___ not talk during the exam.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "The company ___ follow health and safety rules.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: jogszabály."
+    },
+    {
+      "prompt": "He ___ learn English to get a better job.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a karrierről."
+    },
+    {
+      "prompt": "We ___ save money for emergencies.",
+      "options": [
+        "has to",
+        "should",
+        "might"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a pénzügyi tervezésről."
+    },
+    {
+      "prompt": "You ___ not share your password with anyone.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "Patients ___ take their medication on time.",
+      "options": [
+        "should",
+        "have to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács az egészségről."
+    },
+    {
+      "prompt": "I ___ lock the door when I leave.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a biztonságról."
+    },
+    {
+      "prompt": "They ___ not waste water.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "She ___ practice piano every day to improve.",
+      "options": [
+        "has to",
+        "should",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a zenei fejlődésről."
+    },
+    {
+      "prompt": "You ___ read the instructions before using the machine.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a biztonságról."
+    },
+    {
+      "prompt": "He ___ not interrupt people when they are talking.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "Athletes ___ train regularly to stay fit.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: ha atléta vagy, ez szükséges."
+    },
+    {
+      "prompt": "I ___ apologize for my mistake.",
+      "options": [
+        "has to",
+        "should",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a helyes viselkedésről."
+    },
+    {
+      "prompt": "You ___ check your email regularly at work.",
+      "options": [
+        "should",
+        "has to",
+        "might"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a munkavégzésről."
+    },
+    {
+      "prompt": "She ___ not eat junk food all the time.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "Parents ___ help their children with homework.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács a szülői szerepről."
+    },
+    {
+      "prompt": "They ___ reduce their carbon footprint.",
+      "options": [
+        "has to",
+        "should",
+        "will"
+      ],
+      "correct_index": 1,
+      "explanation": "Tanács a környezetvédelemről."
+    },
+    {
+      "prompt": "You ___ not arrive late to important meetings.",
+      "options": [
+        "should",
+        "have to",
+        "can"
+      ],
+      "correct_index": 0,
+      "explanation": "Tanács: 'shouldn't' = nem kellene."
+    },
+    {
+      "prompt": "I ___ complete this project before tomorrow.",
+      "options": [
+        "should",
+        "has to",
+        "could"
+      ],
+      "correct_index": 1,
+      "explanation": "Kötelezettség: határidő."
+    },
+    {
+      "prompt": "Workers ___ follow safety procedures on the construction site.",
+      "options": [
+        "should",
+        "have to"
+      ],
+      "correct_index": 1,
+      "explanation": "A munkahely biztonsági szabályai külső kötelezettség, ezért 'have to' kell."
+    }
+  ]
+}

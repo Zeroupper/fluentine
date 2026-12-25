@@ -9,7 +9,12 @@ import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import '../course.dart';
+import '../data/answer_log.dart';
 import '../data/settings_repository.dart';
+import '../finish_exercise.dart';
+import '../l10n/tr.dart';
+import '../models/answer.dart';
 import '../models/vocab_word.dart';
 import '../services/tts_service.dart';
 
@@ -24,7 +29,7 @@ import '../services/tts_service.dart';
 List<String> _words(String s) {
   final n = s
       .toLowerCase()
-      .replaceAll(RegExp(r"[^a-z0-9'\s]"), '')
+      .replaceAll(RegExp(r"[^\p{L}0-9'\s]", unicode: true), '')
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
   return n.isEmpty ? const [] : n.split(' ');
@@ -164,6 +169,10 @@ class _SpeakingScreenState extends State<SpeakingScreen>
   /// Consecutive first-try successes. A miss or a skip puts it out.
   int _streak = 0;
 
+  /// Sentences said right since the screen opened.
+  int _said = 0;
+  static const _sentencesPerExercise = 5;
+
   /// Best streak ever, persisted, shown as the record to beat.
   int _bestStreak = 0;
 
@@ -207,7 +216,8 @@ class _SpeakingScreenState extends State<SpeakingScreen>
   /// Reads the sentence list and saved progress, then wakes the recogniser.
   Future<void> _load() async {
     final raw =
-        await rootBundle.loadString('assets/data/speaking_sentences.json');
+        await rootBundle
+        .loadString(Course.current.asset('speaking_sentences.json'));
     final byLevel = <CefrLevel, List<String>>{
       CefrLevel.a1: [],
       CefrLevel.a2: [],
@@ -259,8 +269,8 @@ class _SpeakingScreenState extends State<SpeakingScreen>
 
   // --- the listen cycle ---------------------------------------------------
   //
-  // One rule: the microphone stopping ends the attempt. Nothing else scores.
-  // Transcripts stream in and are only displayed; the moment the engine is no
+  // The attempt ends when every word was heard, or when the microphone stops:
+  // the moment the engine is no
   // longer listening — tapped off, silence timeout, or error — [_judge] runs
   // at once. The [_Phase.listening] check makes every later trigger a no-op,
   // so it is scored exactly once however many of them fire.
@@ -289,7 +299,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
     await _stt.listen(
       onResult: _onResult,
       listenOptions: SpeechListenOptions(
-        localeId: 'en_US',
+        localeId: Course.current.target.locale,
         // A 16-word sentence read by a learner runs well past the old 15s cap,
         // which is what used to cut people off mid-speech. The mic is
         // tap-to-stop, so this is only a safety net.
@@ -302,12 +312,16 @@ class _SpeakingScreenState extends State<SpeakingScreen>
     );
   }
 
-  /// A transcript, partial or final — displayed, never scored. A partial that
-  /// happens to match must not end the attempt while the learner is still
-  /// talking, and one that arrives after the verdict must not rewrite it.
+  /// A transcript, partial or final. Once every word is there the sentence is
+  /// right at once; anything less is only displayed. One that arrives after
+  /// the verdict must not rewrite it.
   void _onResult(SpeechRecognitionResult r) {
     if (!mounted || !_listening) return;
     setState(() => _heard = r.recognizedWords);
+    if (matchedWords(_heard, _target).every((m) => m)) {
+      _stt.cancel();
+      _judge();
+    }
   }
 
   /// The engine's own state changes — and the microphone going quiet is
@@ -331,7 +345,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
       // Permission or engine trouble: not the learner's fault, so no attempt
       // is spent and the mic simply goes back to idle.
       setState(() => _phase = _Phase.idle);
-      _snack('Speech recognition error (${e.errorMsg}).');
+      _snack(tr('Speech recognition error ({0}).', [e.errorMsg]));
     }
   }
 
@@ -343,6 +357,15 @@ class _SpeakingScreenState extends State<SpeakingScreen>
     // Read before the counter moves: only a sentence nailed without a single
     // failed try extends the streak.
     final nailed = _attempts == 0;
+    context.read<AnswerLog>().add(Answer(
+          skill: Skill.speaking,
+          topic: sentenceTopic(_target),
+          question: tr('Say it out loud'),
+          given: _heard,
+          correct: _target,
+          right: ok,
+          firstTry: nailed,
+        ));
     setState(() {
       _phase = ok ? _Phase.correct : _Phase.wrong;
       if (!ok) {
@@ -353,6 +376,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
     if (ok) {
       _tts.praise();
       if (nailed) _extendStreak();
+      if (++_said % _sentencesPerExercise == 0) finishExercise(context);
     } else if (_attempts >= _failToDrop) {
       _demote();
     }
@@ -371,7 +395,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
     });
     if (_streak % _promoteEvery == 0 && _nextLevel(_level) != null) {
       _levelUpPending = true;
-      _celebrate('🎉 LEVEL UP!\nNext: ${_nextLevel(_level)!.label}');
+      _celebrate(tr('🎉 LEVEL UP!\nNext: {0}', [_nextLevel(_level)!.label]));
     } else if (_streak >= 3) {
       _celebrate('🔥 $_streak');
     }
@@ -390,7 +414,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
       _phase = _Phase.idle;
     });
     _saveProgress();
-    _snack('That was tough — back to level ${pl.label}.');
+    _snack(tr('That was tough — back to level {0}.', [pl.label]));
   }
 
   /// Moves to the next sentence, applying any level-up earned on this one.
@@ -416,7 +440,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
   Future<void> _skip() async {
     setState(() => _streak = 0);
     await _next();
-    if (mounted) _snack('Skipped — streak reset.');
+    if (mounted) _snack(tr('Skipped — streak reset.'));
   }
 
   void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(
@@ -439,7 +463,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Speaking')),
+      appBar: AppBar(title: Text(tr('Speaking'))),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : Stack(children: [
@@ -451,15 +475,15 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                   _progress(),
                   const SizedBox(height: 16),
                   if (!_available)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(bottom: 16),
                       child: Text(
-                        'Speech recognition is unavailable. Allow microphone '
-                        'access and install Google speech recognition.',
+                        tr('Speech recognition is unavailable. Allow microphone '
+                        'access and install Google speech recognition.'),
                         style: TextStyle(color: Colors.red),
                       ),
                     ),
-                  Text('Say it out loud:',
+                  Text(tr('Say it out loud:'),
                       style: Theme.of(context).textTheme.bodyMedium),
                   const SizedBox(height: 8),
                   Card(
@@ -471,7 +495,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                           Expanded(child: _sentence()),
                           IconButton(
                             icon: const Icon(Icons.volume_up),
-                            tooltip: 'Listen',
+                            tooltip: tr('Listen'),
                             onPressed: () => _tts.speak(_target),
                           ),
                         ],
@@ -491,38 +515,38 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                   Center(
                     child: Text(
                       _listening
-                          ? 'Speak now… tap when you are done'
-                          : 'Tap the microphone',
+                          ? tr('Speak now… tap when you are done')
+                          : tr('Tap the microphone'),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
                   if (_heard.isNotEmpty) ...[
                     const SizedBox(height: 16),
-                    Text('I heard:',
+                    Text(tr('I heard:'),
                         style: Theme.of(context).textTheme.labelLarge),
                     Text('“$_heard”'),
                   ],
                   if (_phase == _Phase.correct) ...[
                     const SizedBox(height: 16),
-                    const _Banner(true, 'Correct! Well pronounced.'),
+                    _Banner(true, tr('Correct! Well pronounced.')),
                     const SizedBox(height: 24),
                     FilledButton.icon(
                       onPressed: _next,
                       icon: const Icon(Icons.skip_next),
-                      label: const Text('Next sentence'),
+                      label: Text(tr('Next sentence')),
                     ),
                   ],
                   if (_phase == _Phase.wrong) ...[
                     const SizedBox(height: 16),
                     _Banner(false,
-                        'Not a match. Try again. (Attempt $_attempts)'),
+                        tr('Not a match. Try again. (Attempt {0})', [_attempts])),
                   ],
                   if (_skipAvailable) ...[
                     const SizedBox(height: 24),
                     OutlinedButton.icon(
                       onPressed: _skip,
                       icon: const Icon(Icons.skip_next),
-                      label: const Text('Skip — lose the streak'),
+                      label: Text(tr('Skip — lose the streak')),
                     ),
                   ],
                 ],
@@ -548,7 +572,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
           Text(
             words[i],
             style: TextStyle(
-              fontSize: 22,
+              fontSize: 26,
               fontWeight: FontWeight.w600,
               color: i < matched.length && matched[i]
                   ? Colors.green.shade600
@@ -592,7 +616,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    s == 0 ? 'Start a streak!' : 'In a row: $s',
+                    s == 0 ? tr('Start a streak!') : tr('In a row: {0}', [s]),
                     style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -600,8 +624,8 @@ class _SpeakingScreenState extends State<SpeakingScreen>
                   ),
                   Text(
                     atTop
-                        ? 'Best: $_bestStreak · Top level 🏆'
-                        : 'Best: $_bestStreak · $toNext to level up',
+                        ? tr('Best: {0} · Top level 🏆', [_bestStreak])
+                        : tr('Best: {0} · {1} to level up', [_bestStreak, toNext]),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -675,7 +699,7 @@ class _SpeakingScreenState extends State<SpeakingScreen>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Progress — level ${_level.label}',
+                Text(tr('Progress — level {0}', [_level.label]),
                     style: Theme.of(context).textTheme.titleSmall),
                 Text('$overallDone / $overallTotal'),
               ],

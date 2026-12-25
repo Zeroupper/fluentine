@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../course.dart';
 import '../data/srs_repository.dart';
 import '../models/review_state.dart';
 import '../models/vocab_word.dart';
@@ -17,34 +18,49 @@ class StudyPrompt {
   final VocabWord word;
   final Direction direction;
 
-  /// Every English word that means the same thing, so a Hungarian prompt with
-  /// several English translations accepts any of them. Defaults to the card's
-  /// own English side when no deck-wide index is available.
-  final List<String>? englishSynonyms;
+  /// Every word that means the same thing, so a prompt with several
+  /// translations accepts any of them. Defaults to the card's own word when no
+  /// deck-wide index is available.
+  final List<String>? targetSynonyms;
 
-  const StudyPrompt(this.word, this.direction, {this.englishSynonyms});
+  const StudyPrompt(this.word, this.direction, {this.targetSynonyms});
 
-  bool get targetIsHu => direction == Direction.enToHu;
-  String get promptText => targetIsHu ? word.en : word.hu.first;
-  String get answerText => targetIsHu ? word.hu.join(', ') : word.en;
-  List<String> get accepted => targetIsHu
-      ? word.hu
-      : (englishSynonyms ?? [word.en, ...word.enAccepted]);
+  bool get _toKnown => direction == Direction.toKnown;
+  Language get answerLanguage =>
+      _toKnown ? Course.current.known : Course.current.target;
+  String get promptText => _toKnown ? word.target : word.known.first;
+  String get answerText => _toKnown ? word.known.join(', ') : word.target;
+  List<String> get accepted =>
+      _toKnown ? word.known : (targetSynonyms ?? [word.target]);
 
-  /// The English string to feed TTS (always the English side of the card).
-  String get englishText => word.en;
+  /// The side that is spoken: always the language being learnt.
+  String get targetText => word.target;
+
+  /// The right answer in [heard], if it is there: the whole of it, or its last
+  /// words, as in "um, dog" or "dog dog".
+  String? recognize(String heard) {
+    final words = heard.trim().split(RegExp(r'\s+'));
+    for (var i = 0; i < words.length; i++) {
+      final said = words.skip(i).join(' ');
+      if (AnswerChecker.check(said, accepted, language: answerLanguage) ==
+          Grade.correct) {
+        return said;
+      }
+    }
+    return null;
+  }
 }
 
-class _CardStatus {
-  final SessionCard card;
-  bool hasFailed = false;
-  bool resolved = false;
-  _CardStatus(this.card);
-}
+/// A card answered wrong in this session, with every wrong answer given.
+typedef MissedCard = ({
+  SessionCard card,
+  StudyPrompt prompt,
+  List<String> answers,
+});
 
 /// Duolingo-style study loop. Persists exactly one SM-2 review per card per
-/// session (quality decided by the first-attempt outcome and whether the card
-/// was ever failed in-session).
+/// session: the first attempt. Repeats of a failed card are practice only, as
+/// a word just read off the screen says nothing about remembering it.
 class StudyController extends ChangeNotifier {
   final List<SessionCard> _queue;
   final VocabWord Function(int id) _lookup;
@@ -52,16 +68,23 @@ class StudyController extends ChangeNotifier {
   final LoadState _loadState;
   final SaveReview _saveReview;
   final DateTime Function() _clock;
+  final bool Function(String)? _isWord;
+
+  /// Another round of words just seen: nothing is graded or saved.
+  final bool isPractice;
 
   // ponytail: callbacks (not a repo interface) keep this DB-free and unit-testable.
-  final Map<String, _CardStatus> _status = {};
+  final Set<String> _graded = {};
   final Set<String> _resolved = {};
+  final Map<SessionCard, List<String>> _wrongAnswers = {};
+
+  /// Distinct cards; the queue itself grows as failed ones are re-inserted.
+  final int totalCards;
 
   int _index = 0;
   StudyPhase _phase = StudyPhase.prompting;
   String _lastInput = '';
-  int _correct = 0;
-  int _wrong = 0;
+  bool _wasFirstTry = false;
 
   StudyController({
     required List<SessionCard> queue,
@@ -69,17 +92,17 @@ class StudyController extends ChangeNotifier {
     required LoadState loadState,
     required SaveReview saveReview,
     List<String> Function(VocabWord)? synonyms,
+    bool Function(String)? isWord,
     DateTime Function()? clock,
+    this.isPractice = false,
   })  : _queue = List.of(queue),
         _lookup = lookup, // ignore: prefer_initializing_formals
         _synonyms = synonyms, // ignore: prefer_initializing_formals
+        _isWord = isWord, // ignore: prefer_initializing_formals
         _loadState = loadState, // ignore: prefer_initializing_formals
         _saveReview = saveReview, // ignore: prefer_initializing_formals
-        _clock = clock ?? DateTime.now {
-    for (final c in _queue) {
-      _status.putIfAbsent(c.key, () => _CardStatus(c));
-    }
-  }
+        _clock = clock ?? DateTime.now,
+        totalCards = queue.toSet().length;
 
   /// Wires persistence to a real [SrsRepository].
   factory StudyController.withRepo({
@@ -87,12 +110,14 @@ class StudyController extends ChangeNotifier {
     required VocabWord Function(int id) lookup,
     required SrsRepository srs,
     List<String> Function(VocabWord)? synonyms,
+    bool Function(String)? isWord,
     DateTime Function()? clock,
   }) {
     return StudyController(
       queue: queue,
       lookup: lookup,
       synonyms: synonyms,
+      isWord: isWord,
       clock: clock,
       loadState: srs.stateFor,
       saveReview: (updated, quality) =>
@@ -103,42 +128,67 @@ class StudyController extends ChangeNotifier {
   StudyPhase get phase => _phase;
   bool get isFinished => _phase == StudyPhase.finished;
   String get lastInput => _lastInput;
-  int get correctCount => _correct;
-  int get wrongCount => _wrong;
-  int get totalCards => _status.length;
+  String get cardKey => _queue[_index].key;
+
+  /// Whether the last [check] was the one that counts for this card.
+  bool get wasFirstTry => _wasFirstTry;
+  List<MissedCard> get missed => [
+        for (final MapEntry(key: card, value: answers) in _wrongAnswers.entries)
+          (card: card, prompt: _promptFor(card), answers: answers),
+      ];
+
+  /// Another round of just the [missed] cards.
+  StudyController practiceMissed() => StudyController(
+        queue: _wrongAnswers.keys.toList(),
+        lookup: _lookup,
+        synonyms: _synonyms,
+        isWord: _isWord,
+        loadState: _loadState,
+        saveReview: _saveReview,
+        isPractice: true,
+      );
+
   double get progress =>
       totalCards == 0 ? 1 : _resolved.length / totalCards;
 
-  StudyPrompt? get prompt {
-    if (_index >= _queue.length) return null;
-    final c = _queue[_index];
+  StudyPrompt? get prompt =>
+      _index >= _queue.length ? null : _promptFor(_queue[_index]);
+
+  StudyPrompt _promptFor(SessionCard c) {
     final word = _lookup(c.wordId);
     return StudyPrompt(word, c.direction,
-        englishSynonyms: _synonyms?.call(word));
+        targetSynonyms: _synonyms?.call(word));
   }
 
   Future<void> check(String input) async {
     if (_phase != StudyPhase.prompting) return;
     final p = prompt;
     if (p == null) return;
-    final key = _queue[_index].key;
+    final card = _queue[_index];
     _lastInput = input;
     final grade =
-        AnswerChecker.check(input, p.accepted, targetIsHu: p.targetIsHu);
-
+        AnswerChecker.check(input, p.accepted,
+            language: p.answerLanguage, isWord: _isWord);
     if (grade == Grade.wrong) {
-      _status[key]!.hasFailed = true;
-      _wrong++;
-      _phase = StudyPhase.wrong;
+      (_wrongAnswers[card] ??= []).add(input.trim());
     } else {
-      final q = _status[key]!.hasFailed ? 3 : (grade == Grade.almost ? 4 : 5);
-      await _persist(_queue[_index], q);
-      _status[key]!.resolved = true;
-      _resolved.add(key);
-      _correct++;
-      _phase = grade == Grade.almost ? StudyPhase.almost : StudyPhase.correct;
+      _resolved.add(card.key);
     }
-    notifyListeners();
+    final (phase, quality) = switch (grade) {
+      Grade.correct => (StudyPhase.correct, 5),
+      Grade.almost => (StudyPhase.almost, 4),
+      Grade.wrong => (StudyPhase.wrong, 1),
+    };
+    _phase = phase;
+    _wasFirstTry = _graded.add(card.key) && !isPractice;
+    try {
+      if (_wasFirstTry) await _persist(card, quality);
+    } catch (_) {
+      _graded.remove(card.key); // so its next answer is saved instead
+      rethrow;
+    } finally {
+      notifyListeners(); // a failed save must not freeze the card on screen
+    }
   }
 
   /// Advance after a banner ("Next" for pass, "Got it" for wrong).
@@ -149,21 +199,10 @@ class StudyController extends ChangeNotifier {
       _queue.insert(pos, card);
     }
     _index++;
-    if (_index >= _queue.length) {
-      await _finish();
-    } else {
-      _phase = StudyPhase.prompting;
-    }
+    _phase = _index >= _queue.length
+        ? StudyPhase.finished
+        : StudyPhase.prompting;
     notifyListeners();
-  }
-
-  Future<void> _finish() async {
-    for (final s in _status.values) {
-      if (s.hasFailed && !s.resolved) {
-        await _persist(s.card, 1);
-      }
-    }
-    _phase = StudyPhase.finished;
   }
 
   Future<void> _persist(SessionCard card, int quality) async {

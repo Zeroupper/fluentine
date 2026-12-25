@@ -75,9 +75,10 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/data/vocabulary.json
-    - assets/data/speaking_sentences.json
-    - assets/data/grammar/
+    - assets/data/en/
+    - assets/data/en/grammar/
+    - assets/data/da/
+    - assets/data/da/grammar/
     - assets/animations/
     - assets/audio/
 

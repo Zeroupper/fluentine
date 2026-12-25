@@ -1,0 +1,560 @@
+{
+  "id": "to_be",
+  "title": "A „to be” ige (vagyok, vagy, van…)",
+  "subtitle": "am / is / are",
+  "level": "a1",
+  "sections": [
+    {
+      "heading": "A három alak",
+      "body": "A „to be” (lenni) ige a jelenben három alakot vesz fel: I → am, he/she/it → is, we/you/they → are. Magyarul a „van” gyakran elmarad, angolul viszont KÖTELEZŐ kitenni!",
+      "examples": [
+        {
+          "target": "I am tired.",
+          "known": "Fáradt vagyok."
+        },
+        {
+          "target": "She is a teacher.",
+          "known": "Ő tanár."
+        },
+        {
+          "target": "They are at home.",
+          "known": "Otthon vannak."
+        }
+      ]
+    },
+    {
+      "heading": "Rövid alakok és tagadás",
+      "body": "A beszélt nyelvben összevonjuk: I'm, you're, he's, she's, it's, we're, they're. Tagadáshoz a „not” szót tesszük az ige után: is not = isn't, are not = aren't.",
+      "examples": [
+        {
+          "target": "I'm happy.",
+          "known": "Boldog vagyok."
+        },
+        {
+          "target": "He isn't here.",
+          "known": "Ő nincs itt."
+        },
+        {
+          "target": "We aren't ready.",
+          "known": "Nem vagyunk készen."
+        }
+      ]
+    },
+    {
+      "heading": "Kérdés",
+      "body": "Kérdésnél az igét előrehozzuk az alany elé (nincs szükség segédigére).",
+      "examples": [
+        {
+          "target": "Are you a student?",
+          "known": "Diák vagy?"
+        },
+        {
+          "target": "Is she your sister?",
+          "known": "Ő a nővéred?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "I ___ a student.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "Az 'I' személyes névmás után az 'am' alakot használjuk."
+    },
+    {
+      "prompt": "He ___ a teacher.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "A he/she/it után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "They ___ happy.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "A többes szám 3. személyhez az 'are' tartozik."
+    },
+    {
+      "prompt": "She ___ from London.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 0,
+      "explanation": "A she után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "It ___ a beautiful day.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "Az it után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "We ___ in the park.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "A we után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "You ___ my friend.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "A you után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "I ___ not tired.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 2,
+      "explanation": "Tagadásnál is az 'am' használható az 'I' után."
+    },
+    {
+      "prompt": "He ___ not here.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "Tagadásnál is az 'is' használható a he után."
+    },
+    {
+      "prompt": "They ___ not students.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "Tagadásnál is az 'are' használható a they után."
+    },
+    {
+      "prompt": "___ you ready?",
+      "options": [
+        "Am",
+        "Are",
+        "Is"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben az igét előrehozzuk; you után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "___ he a doctor?",
+      "options": [
+        "Are",
+        "Is",
+        "Am"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben az igét előrehozzuk; he után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "___ they happy?",
+      "options": [
+        "Is",
+        "Are",
+        "Am"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben az igét előrehozzuk; they után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "___ I late?",
+      "options": [
+        "Are",
+        "Is",
+        "Am"
+      ],
+      "correct_index": 2,
+      "explanation": "Kérdésben az igét előrehozzuk; I után az 'am' alakot használjuk."
+    },
+    {
+      "prompt": "I'm ___ engineer.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an' szükséges."
+    },
+    {
+      "prompt": "She's ___ nurse.",
+      "options": [
+        "an",
+        "a",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a' szükséges."
+    },
+    {
+      "prompt": "We aren't ___ late.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Adjektívum után nem szükséges a névelő."
+    },
+    {
+      "prompt": "They are ___ happy today.",
+      "options": [
+        "the",
+        "a",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Adjektívum előtt nincs névelő."
+    },
+    {
+      "prompt": "You're ___ good student.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a' szükséges."
+    },
+    {
+      "prompt": "It isn't ___ problem.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "Mássalhangzó-hanggal kezdődő szó előtt 'a' szükséges."
+    },
+    {
+      "prompt": "___ my name Peter?",
+      "options": [
+        "Is",
+        "Are",
+        "Am"
+      ],
+      "correct_index": 0,
+      "explanation": "Egyes szám 3. személyű alany ('my name'), ezért 'Is'."
+    },
+    {
+      "prompt": "I ___ a student and she ___ a teacher.",
+      "options": [
+        "am, is",
+        "are, is",
+        "is, am"
+      ],
+      "correct_index": 0,
+      "explanation": "I után 'am', she után 'is' szükséges."
+    },
+    {
+      "prompt": "He ___ not a businessman.",
+      "options": [
+        "am",
+        "are",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "He után az 'is' alakot használjuk tagadásban is."
+    },
+    {
+      "prompt": "You ___ very kind.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "You után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "___ she from Germany?",
+      "options": [
+        "Am",
+        "Are",
+        "Is"
+      ],
+      "correct_index": 2,
+      "explanation": "Kérdésben az igét előrehozzuk; she után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "It ___ cold today.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "It után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "We ___ not busy.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "We után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "She and I ___ good friends.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "Az alany többes számú ('She and I' = we), ezért 'are'."
+    },
+    {
+      "prompt": "They ___ from France.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "They után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "She ___ very intelligent.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "She után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "___ you students?",
+      "options": [
+        "Is",
+        "Am",
+        "Are"
+      ],
+      "correct_index": 2,
+      "explanation": "Kérdésben az igét előrehozzuk; you után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "He isn't ___ pianist.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'pianist' mássalhangzó-hanggal kezdődik, ezért 'a'."
+    },
+    {
+      "prompt": "I ___ happy today.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 2,
+      "explanation": "I után az 'am' alakot használjuk."
+    },
+    {
+      "prompt": "You aren't ___ wrong.",
+      "options": [
+        "the",
+        "a",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Adjektívum után nem szükséges a névelő."
+    },
+    {
+      "prompt": "We're ___ friends.",
+      "options": [
+        "a",
+        "an",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Főnév többesszámában nem szükséges a névelő."
+    },
+    {
+      "prompt": "They ___ not angry.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "They után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "___ it a cat?",
+      "options": [
+        "Are",
+        "Am",
+        "Is"
+      ],
+      "correct_index": 2,
+      "explanation": "Kérdésben az igét előrehozzuk; it után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "She's ___ artist.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 1,
+      "explanation": "Magánhangzó-hanggal kezdődő szó előtt 'an' szükséges."
+    },
+    {
+      "prompt": "I'm not ___ doctor.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "correct_index": 0,
+      "explanation": "A 'doctor' mássalhangzó-hanggal kezdődik, ezért 'a'."
+    },
+    {
+      "prompt": "You ___ my colleague.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "You után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "He ___ not ___ teacher.",
+      "options": [
+        "is, a",
+        "is, an",
+        "are, a"
+      ],
+      "correct_index": 0,
+      "explanation": "He után 'is' szükséges, 'teacher' előtt 'a' szükséges."
+    },
+    {
+      "prompt": "We ___ from Spain.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "We után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "It ___ not ___ problem.",
+      "options": [
+        "is, a",
+        "is, an",
+        "are, a"
+      ],
+      "correct_index": 0,
+      "explanation": "It után 'is' szükséges, 'problem' előtt 'a' szükséges."
+    },
+    {
+      "prompt": "___ they from the United States?",
+      "options": [
+        "Is",
+        "Am",
+        "Are"
+      ],
+      "correct_index": 2,
+      "explanation": "Kérdésben az igét előrehozzuk; they után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "She ___ my sister.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "She után az 'is' alakot használjuk."
+    },
+    {
+      "prompt": "I am ___ student.",
+      "options": [
+        "the",
+        "an",
+        "a"
+      ],
+      "correct_index": 2,
+      "explanation": "A 'student' mássalhangzó-hanggal kezdődik, ezért 'a'."
+    },
+    {
+      "prompt": "They aren't ___ expensive.",
+      "options": [
+        "a",
+        "the",
+        "–"
+      ],
+      "correct_index": 2,
+      "explanation": "Adjektívum után nem szükséges a névelő."
+    },
+    {
+      "prompt": "You ___ very talented.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct_index": 2,
+      "explanation": "You után az 'are' alakot használjuk."
+    },
+    {
+      "prompt": "We ___ in the same class.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "A 'we' (mi) harmadik személyi többes, ezért 'are'."
+    },
+    {
+      "prompt": "___ you and your friend ready for the exam?",
+      "options": [
+        "Is",
+        "Are",
+        "Am"
+      ],
+      "correct_index": 1,
+      "explanation": "Kérdésben az igét előrehozzuk, és 'you' többes számhoz 'Are' kell."
+    }
+  ]
+}

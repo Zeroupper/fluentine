@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learn_app/models/exam.dart';
 import 'package:learn_app/services/exam_prompts.dart';
+import 'package:learn_app/services/syllabus.dart';
 
 void main() {
   ExamQuestion mc(String id) => ExamQuestion(
@@ -20,7 +21,7 @@ void main() {
           for (final s in ExamSection.values)
             ExamPart(
               section: s,
-              instructionsHu: 'csináld',
+              instructions: 'csináld',
               passageTitle: '',
               passage: '',
               questions: [
@@ -40,7 +41,7 @@ void main() {
             QuestionMark(
               id: q.id,
               score: scores[part.section] ?? 100,
-              explanationHu: '',
+              explanation: '',
               expected: 'b',
             ),
       ];
@@ -49,7 +50,7 @@ void main() {
       ExamResult.from(
         exam: exam,
         marks: marksWith(exam, scores),
-        overallFeedbackHu: 'ok',
+        overallFeedback: 'ok',
       );
 
   group('scoring', () {
@@ -69,11 +70,11 @@ void main() {
             QuestionMark(
               id: part.questions[i].id,
               score: part.section == ExamSection.grammar && i == 0 ? 0 : 100,
-              explanationHu: '',
+              explanation: '',
               expected: 'b',
             ),
       ];
-      final r = ExamResult.from(exam: exam, marks: marks, overallFeedbackHu: '');
+      final r = ExamResult.from(exam: exam, marks: marks, overallFeedback: '');
       final grammar =
           r.sections.firstWhere((s) => s.section == ExamSection.grammar);
       expect(grammar.percent, 75);
@@ -117,7 +118,7 @@ void main() {
       final partial = all.where((m) => m.id != 'grammar1').toList();
 
       final r = ExamResult.from(
-          exam: exam, marks: partial, overallFeedbackHu: '');
+          exam: exam, marks: partial, overallFeedback: '');
       final grammar =
           r.sections.firstWhere((s) => s.section == ExamSection.grammar);
       expect(grammar.percent, 75, reason: 'missing mark must score 0, not drop');
@@ -127,7 +128,7 @@ void main() {
       final r = ExamResult.from(
         exam: const Exam(level: 'a1', parts: []),
         marks: const [],
-        overallFeedbackHu: '',
+        overallFeedback: '',
       );
       expect(r.averagePercent, 0);
       expect(r.passed, isFalse);
@@ -168,7 +169,7 @@ void main() {
         'parts': [
           {
             'section': 'reading',
-            'instructions_hu': 'Olvasd el.',
+            'instructions': 'Olvasd el.',
             'passage_title': 'A Day Out',
             'passage': 'Anna went to the park.',
             'questions': [
@@ -197,7 +198,7 @@ void main() {
         exam: exam,
         answers: {for (final q in exam.allQuestions) q.id: 'b'},
         marks: marksWith(exam, {ExamSection.writing: 40}),
-        feedbackHu: 'Szép munka.',
+        feedback: 'Szép munka.',
       );
 
       final back = ExamAttempt.fromJson(attempt.toJson());
@@ -208,7 +209,7 @@ void main() {
       // The verdict is recomputed from the marks, not stored.
       expect(back.result.averagePercent, attempt.result.averagePercent);
       expect(back.result.failedSections.single.section, ExamSection.writing);
-      expect(back.result.overallFeedbackHu, 'Szép munka.');
+      expect(back.result.overallFeedback, 'Szép munka.');
     });
   });
 
@@ -227,15 +228,15 @@ void main() {
       test('$level prompts insist on English content, Hungarian help only', () {
         final p = examGenerationPrompt(level);
         expect(p, contains('ENGLISH'));
-        expect(p, contains('instructions_hu'));
+        expect(p, contains('instructions'));
         // The one Hungarian-only field must be called out as the exception.
-        expect(p, contains('ONLY field written in Hungarian'));
+        expect(p, contains('ONLY field written in HUNGARIAN'));
       });
 
       test('$level grading prompt demands a reason for every lost mark', () {
         final g = examGradingPrompt(level);
         expect(g, contains('HUNGARIAN'));
-        expect(g, contains('explanation_hu'));
+        expect(g, contains('explanation'));
         expect(g, contains(level.toUpperCase()));
         // Leniency is the stated policy, not strictness.
         expect(markingTolerance(level), contains('Ignore capitalisation'));

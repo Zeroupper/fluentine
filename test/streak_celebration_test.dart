@@ -19,9 +19,8 @@ void main() {
 
   const word = VocabWord(
     id: 1,
-    en: 'dog',
-    enAccepted: [],
-    hu: ['kutya'],
+    target: 'dog',
+    known: ['kutya'],
     level: CefrLevel.a1,
     pos: 'noun',
   );
@@ -39,7 +38,7 @@ void main() {
       final srs = SrsRepository(db);
       final settings = SettingsRepository(db);
       for (var i = 0; i < finishedToday; i++) {
-        await srs.save(ReviewState(wordId: 1, direction: Direction.enToHu),
+        await srs.save(ReviewState(wordId: 1, direction: Direction.toKnown),
             quality: 5);
         await settings.markSessionDone();
         // Markers are keyed by timestamp; keep them distinct.

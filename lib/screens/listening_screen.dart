@@ -1,15 +1,18 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
+import '../level_choice.dart';
+import '../models/answer.dart';
 import '../models/reading_exercise.dart';
 import '../services/ai_service.dart';
 import '../services/tts_service.dart';
-import '../widgets/mc_question_card.dart';
+import '../widgets/error_box.dart';
+import '../widgets/question_set.dart';
+import '../widgets/topic_and_level.dart';
+import 'reading_screen.dart';
 
-const _topics = ['Travel', 'Food', 'Work', 'Family', 'Hobbies', 'Nature', 'Sports'];
-const _levels = ['a1', 'a2', 'b1'];
+final _speeds = {0.30: tr('Slow'), 0.45: tr('Normal'), 0.60: tr('Fast')};
 
 class ListeningScreen extends StatefulWidget {
   const ListeningScreen({super.key});
@@ -19,15 +22,13 @@ class ListeningScreen extends StatefulWidget {
 }
 
 class _ListeningScreenState extends State<ListeningScreen> {
-  String _topic = _topics.first;
-  String _level = 'a1';
+  late final TtsService _tts;
+  String _topic = textTopics.first;
   bool _loading = false;
   String? _error;
   ReadingExercise? _result;
   bool _revealed = false;
-  Timer? _autoPlay;
-  double _rate = 0.45; // Lassú 0.30 · Normál 0.45 · Gyors 0.60
-  late final TtsService _tts;
+  double _rate = 0.45;
 
   @override
   void initState() {
@@ -37,7 +38,6 @@ class _ListeningScreenState extends State<ListeningScreen> {
 
   @override
   void dispose() {
-    _autoPlay?.cancel();
     _tts.stop();
     super.dispose();
   }
@@ -46,20 +46,14 @@ class _ListeningScreenState extends State<ListeningScreen> {
     setState(() {
       _loading = true;
       _error = null;
-      _result = null;
       _revealed = false;
     });
-    _autoPlay?.cancel();
     try {
-      final r = await context
-          .read<AiService>()
-          .generateReading(topic: _topic, level: _level);
+      final r = await context.read<AiService>().generateReading(
+          topic: _topic, level: context.read<LevelChoice>().value.name);
       if (!mounted) return;
       setState(() => _result = r);
-      // Start listening automatically after 3 seconds.
-      _autoPlay = Timer(const Duration(seconds: 3), () {
-        if (mounted) _tts.speak(r.text, rate: _rate);
-      });
+      _play();
     } on AiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -67,130 +61,88 @@ class _ListeningScreenState extends State<ListeningScreen> {
     }
   }
 
+  void _play() => _tts.speak(_result!.text, rate: _rate);
+
   @override
   Widget build(BuildContext context) {
+    final result = _result;
     return Scaffold(
-      appBar: AppBar(title: const Text('Listening')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('Topic'),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final t in _topics)
-                ChoiceChip(
-                  label: Text(t),
-                  selected: _topic == t,
-                  onSelected: (_) => setState(() => _topic = t),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const Text('Level'),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final l in _levels)
-                ChoiceChip(
-                  label: Text(l.toUpperCase()),
-                  selected: _level == l,
-                  onSelected: (_) => setState(() => _level = l),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: _loading ? null : _generate,
-            icon: _loading
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.headphones),
-            label: Text(_loading ? 'Generating…' : 'New exercise'),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 16),
-            Text(_error!, style: const TextStyle(color: Colors.red)),
-          ],
-          if (_result != null) _listening(_result!),
-        ],
+      appBar: AppBar(title: Text(tr('Listening'))),
+      // Not a ListView: that forgets the answers scrolled out of sight.
+      body: SingleChildScrollView(
+        key: ValueKey(result),
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: result == null ? _setup() : _listening(result),
+        ),
       ),
     );
   }
 
-  Widget _listening(ReadingExercise r) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 20),
-        Center(
-          child: Column(
-            children: [
-              IconButton.filled(
-                iconSize: 40,
-                onPressed: () => _tts.speak(r.text, rate: _rate),
-                icon: const Icon(Icons.volume_up),
-              ),
-              const SizedBox(height: 8),
-              Text('Listen, then answer the questions.',
-                  style: Theme.of(context).textTheme.bodySmall),
-              Text('(Playback starts in 3 seconds.)',
-                  style: Theme.of(context).textTheme.bodySmall),
-              const SizedBox(height: 12),
-              Text('Speed: ${_rate.toStringAsFixed(2)}',
-                  style: Theme.of(context).textTheme.bodySmall),
-              Row(
-                children: [
-                  const Icon(Icons.directions_walk, size: 18), // slow
-                  Expanded(
-                    child: Slider(
-                      value: _rate,
-                      min: 0.2,
-                      max: 1.0,
-                      divisions: 16, // 0.05 steps
-                      label: _rate.toStringAsFixed(2),
-                      onChanged: (v) => setState(() => _rate = v),
-                      onChangeEnd: (v) =>
-                          _tts.speak(r.text, rate: v), // preview at new speed
-                    ),
-                  ),
-                  const Icon(Icons.directions_run, size: 18), // fast
-                ],
-              ),
-            ],
-          ),
+  List<Widget> _setup() => [
+        TopicAndLevel(
+          topics: textTopics,
+          topic: _topic,
+          onTopic: (t) => setState(() => _topic = t),
         ),
-        const SizedBox(height: 20),
-        if (r.questions.isNotEmpty) ...[
-          Text('Questions', style: Theme.of(context).textTheme.titleLarge),
-          for (final q in r.questions) McQuestionCard(q),
+        BusyButton(
+          busy: _loading,
+          label: 'Start listening',
+          busyLabel: 'Writing your text…',
+          onPressed: _generate,
+        ),
+        if (_error case final error?) ...[
+          const SizedBox(height: 16),
+          ErrorBox(error),
         ],
+      ];
+
+  List<Widget> _listening(ReadingExercise r) {
+    final text = Theme.of(context).textTheme;
+    return [
+      Text(tr('Listen, then answer the questions.'), style: text.bodyLarge),
+      const SizedBox(height: 16),
+      FilledButton.icon(
+        onPressed: _play,
+        icon: const Icon(Icons.volume_up),
+        label: Text(tr('Listen again')),
+      ),
+      const SizedBox(height: 12),
+      SegmentedButton<double>(
+        showSelectedIcon: false,
+        segments: [
+          for (final MapEntry(key: rate, value: label) in _speeds.entries)
+            ButtonSegment(value: rate, label: Text(label)),
+        ],
+        selected: {_rate},
+        onSelectionChanged: (s) {
+          setState(() => _rate = s.first);
+          _play();
+        },
+      ),
+      QuestionSet(skill: Skill.listening, questions: r.questions),
+      const SizedBox(height: 24),
+      if (!_revealed)
+        OutlinedButton(
+          onPressed: () => setState(() => _revealed = true),
+          child: Text(tr('Show the text')),
+        )
+      else ...[
+        Text(r.title, style: text.titleLarge),
+        const SizedBox(height: 8),
+        Text(r.text, style: const TextStyle(fontSize: 20, height: 1.6)),
         const SizedBox(height: 12),
-        if (!_revealed)
-          OutlinedButton.icon(
-            onPressed: () => setState(() => _revealed = true),
-            icon: const Icon(Icons.visibility),
-            label: const Text('Reveal text'),
-          )
-        else ...[
-          Text(r.title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Text(r.text, style: const TextStyle(fontSize: 17, height: 1.5)),
-          if (r.glossary.isNotEmpty) ...[
-            const Divider(height: 24),
-            Text('Glossary', style: Theme.of(context).textTheme.titleSmall),
-            for (final g in r.glossary)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Text('${g.en} — ${g.hu}'),
-              ),
-          ],
-        ],
+        for (final g in r.glossary) Text('${g.target} – ${g.known}'),
       ],
-    );
+      const SizedBox(height: 12),
+      OutlinedButton(
+        onPressed: () {
+          _tts.stop();
+          setState(() => _result = null);
+        },
+        child: Text(tr('New exercise')),
+      ),
+    ];
   }
 }
