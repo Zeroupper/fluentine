@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Pressable, View, type ViewStyle } from "react-native";
+import { View, type ViewStyle } from "react-native";
 import { Fill, Row } from "./card";
 import { Icon, IconBadge, type IconName } from "./icon";
 import type { Hue } from "./palettes";
+import { Pressable } from "./pressable";
 import { Text } from "./text";
 import { useTheme } from "./theme";
 

@@ -1,6 +1,7 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { Icon, type IconName } from "./icon";
 import type { Hue } from "./palettes";
+import { Pressable } from "./pressable";
 import { Text } from "./text";
 import { raised, useTheme } from "./theme";
 

@@ -1,7 +1,8 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { Icon } from "../ui/icon";
+import { Pressable } from "../ui/pressable";
+import { Text } from "../ui/text";
 import { raised, useTheme } from "../ui/theme";
-import { Words } from "./words";
 
 type Props = {
   question: string;
@@ -19,9 +20,9 @@ export function ChoiceQuestion({ question, options, correctIndex, chosen, onChoo
   const answered = chosen !== undefined;
   return (
     <View style={{ gap: 10 }}>
-      <Words variant="heading" style={{ marginBottom: 6 }}>
+      <Text variant="heading" style={{ marginBottom: 6 }}>
         {question}
-      </Words>
+      </Text>
       {options.map((option, i) => {
         const verdict =
           answered && i === correctIndex ? "correct" : answered && i === chosen ? "wrong" : null;
@@ -46,14 +47,9 @@ export function ChoiceQuestion({ question, options, correctIndex, chosen, onChoo
               raised({ edge: tint?.text ?? theme.line }, pressed),
             ]}
           >
-            <Words
-              variant="label"
-              color={tint?.text}
-              style={{ flex: 1 }}
-              onPress={answered ? undefined : () => onChoose(i)}
-            >
+            <Text variant="label" color={tint?.text} style={{ flex: 1 }}>
               {option}
-            </Words>
+            </Text>
             {verdict && (
               <Icon name={verdict === "correct" ? "check" : "close"} color={tint?.text} />
             )}

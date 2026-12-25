@@ -1,13 +1,14 @@
 import { Tabs } from "expo-router/js-tabs";
-import { Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { skillIcons } from "../../components/skills";
 import { toast } from "../../device/dialogs";
 import { tr } from "../../languages/tr";
 import { useApp } from "../../state/app";
+import { showTouchedWord } from "../../state/shown-word";
 import { Row } from "../../ui/card";
 import { Icon, type IconName } from "../../ui/icon";
-import { fonts, Text } from "../../ui/text";
+import { Pressable } from "../../ui/pressable";
+import { HeldBy, Text } from "../../ui/text";
 import { useTheme } from "../../ui/theme";
 
 const tab = (title: string, icon: IconName) => ({
@@ -15,19 +16,31 @@ const tab = (title: string, icon: IconName) => ({
   tabBarIcon: ({ color }: { color: unknown }) => (
     <Icon name={icon} size={28} color={color as string} />
   ),
+  // At one size, so that all of them fit.
+  tabBarLabel: ({ color }: { color: unknown }) => (
+    <HeldBy value="button">
+      <Text
+        weight={800}
+        numberOfLines={1}
+        color={color as string}
+        style={{ fontSize: 13, lineHeight: 18 }}
+      >
+        {title}
+      </Text>
+    </HeldBy>
+  ),
 });
 
 export default function TabsLayout() {
   const theme = useTheme();
   return (
     <Tabs
+      screenListeners={{ tabLongPress: () => void showTouchedWord() }}
       screenOptions={{
         header: () => <Counters />,
         tabBarStyle: { backgroundColor: theme.card, borderTopWidth: 0 },
         tabBarActiveTintColor: theme.accent,
         tabBarInactiveTintColor: theme.onSurfaceVariant,
-        tabBarLabelStyle: { fontSize: 13, fontFamily: fonts[800] },
-        tabBarAllowFontScaling: false,
       }}
     >
       <Tabs.Screen name="index" options={tab(tr("Home"), "home")} />

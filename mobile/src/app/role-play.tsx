@@ -5,7 +5,6 @@ import { Line } from "../components/answer-card";
 import { RoundResult } from "../components/round-result";
 import { SentenceBuilder } from "../components/sentence-builder";
 import { useRequest } from "../components/use-request";
-import { Words } from "../components/words";
 import { topics } from "../core/answers";
 import { shuffle } from "../core/shuffle";
 import type { Word } from "../courses";
@@ -220,14 +219,16 @@ function TurnView({ turn, progress, firstTry, onWrong, onNext }: TurnProps) {
       )}
       <Card>
         <Row>
-          <Words variant="heading" style={{ flex: 1 }}>
+          <Text variant="heading" style={{ flex: 1 }}>
             {turn.question}
-          </Words>
+          </Text>
           <SpeakButton text={turn.question} />
         </Row>
       </Card>
       <Text variant="label">{tr("Answer in {0}:", language)}</Text>
-      <Text variant="title">{turn.meaning}</Text>
+      <Text variant="title" known>
+        {turn.meaning}
+      </Text>
       <SentenceBuilder
         tiles={tiles}
         picked={picked}
@@ -246,7 +247,7 @@ function TurnView({ turn, progress, firstTry, onWrong, onNext }: TurnProps) {
             setRight(null);
           }}
         >
-          <Words variant="heading">{answer}</Words>
+          <Text variant="heading">{answer}</Text>
         </FeedbackCard>
       )}
     </Screen>

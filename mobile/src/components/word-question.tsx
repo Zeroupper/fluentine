@@ -8,9 +8,8 @@ import { Button } from "../ui/button";
 import { Row } from "../ui/card";
 import { FeedbackCard } from "../ui/feedback";
 import { IconButton, SpeakButton } from "../ui/icon";
-import { Input, Text } from "../ui/text";
+import { HeldBy, Input, Text } from "../ui/text";
 import { DictationButton, type Dictation } from "./dictation";
-import { Words } from "./words";
 
 /** Whether the last word was spoken, so that the next one starts the same way. */
 let micMode = true;
@@ -32,8 +31,6 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
   const answered = useRef(false);
   const language = tr(prompt.answerLanguage.name);
   const inTarget = prompt.question === prompt.word.target;
-  // Holding it before the answer would give that away.
-  const Question = inTarget && feedback ? Words : Text;
 
   function submit(answer: string) {
     // The keyboard, the button and the microphone may all answer at once.
@@ -67,9 +64,11 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
         {tr("What is this in {0}?", language)}
       </Text>
       <Row gap={4} style={{ justifyContent: "center" }}>
-        <Question variant="word" center style={{ flexShrink: 1 }}>
-          {prompt.question}
-        </Question>
+        <HeldBy value={feedback ? "text" : "nobody"}>
+          <Text variant="word" center known={!inTarget} style={{ flexShrink: 1 }}>
+            {prompt.question}
+          </Text>
+        </HeldBy>
         {/* Only the language being learnt is spoken. */}
         {inTarget && (
           <IconButton name="volume-up" size={32} label={tr("Listen")} onPress={speakPrompt} />
@@ -121,7 +120,6 @@ type FeedbackProps = { prompt: Prompt; given: string; grade: Grade; onNext: () =
  * for wrong. */
 export function WordFeedback({ prompt, given, grade, onNext }: FeedbackProps) {
   const wrong = grade === "wrong";
-  const Answer = prompt.answer === prompt.word.target ? Words : Text;
   const title = {
     correct: tr("Correct!"),
     almost: tr("Almost! Look closely"),
@@ -138,9 +136,13 @@ export function WordFeedback({ prompt, given, grade, onNext }: FeedbackProps) {
         <Text style={{ textDecorationLine: "line-through" }}>{given}</Text>
       )}
       <Row gap={4}>
-        <Answer variant="headline" style={{ flexShrink: 1 }}>
+        <Text
+          variant="headline"
+          known={prompt.answer !== prompt.word.target}
+          style={{ flexShrink: 1 }}
+        >
           {prompt.answer}
-        </Answer>
+        </Text>
         <SpeakButton text={prompt.word.target} />
       </Row>
     </FeedbackCard>

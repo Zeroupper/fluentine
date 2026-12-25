@@ -11,7 +11,7 @@ import { ErrorBox } from "../ui/feedback";
 import { Icon } from "../ui/icon";
 import { Radio } from "../ui/radio";
 import { Screen } from "../ui/screen";
-import { Input, Text } from "../ui/text";
+import { HeldBy, Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { sectionLabel } from "./exam-result";
 
@@ -93,16 +93,18 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
         <View key={i} style={{ gap: 14 }}>
           {i > 0 && <Divider />}
           <PartIntro part={part} number={parts.length > 1 ? i + 1 : undefined} />
-          {part.questions.map((q) => (
-            <Question
-              key={q.id}
-              question={q}
-              // Numbered across the page, not per text.
-              number={questions.indexOf(q) + 1}
-              answer={answers[q.id] ?? ""}
-              onAnswer={(answer) => onAnswer(q.id, answer)}
-            />
-          ))}
+          <HeldBy value="nobody">
+            {part.questions.map((q) => (
+              <Question
+                key={q.id}
+                question={q}
+                // Numbered across the page, not per text.
+                number={questions.indexOf(q) + 1}
+                answer={answers[q.id] ?? ""}
+                onAnswer={(answer) => onAnswer(q.id, answer)}
+              />
+            ))}
+          </HeldBy>
         </View>
       ))}
     </Screen>
@@ -131,8 +133,10 @@ function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
           </Card>
         ) : (
           <Card style={{ gap: 8 }}>
-            {part.passage_title !== "" && <Text variant="title">{part.passage_title}</Text>}
-            <Text variant="large">{part.passage}</Text>
+            <HeldBy value="nobody">
+              {part.passage_title !== "" && <Text variant="title">{part.passage_title}</Text>}
+              <Text variant="large">{part.passage}</Text>
+            </HeldBy>
           </Card>
         ))}
     </View>

@@ -16,7 +16,6 @@ import { Text } from "../ui/text";
 import { ChoiceQuestion } from "./choice-question";
 import { SentenceBuilder } from "./sentence-builder";
 import { WordFeedback, WordQuestion } from "./word-question";
-import { Words } from "./words";
 
 /** What the learner did with a task. */
 type Result = { grade: Grade; question: string; given: string; correct: string; note?: string };
@@ -171,7 +170,9 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
         {meaning ? tr("Say this in {0}", tr(target.name)) : tr("Listen, then build the sentence")}
       </Text>
       {meaning ? (
-        <Text variant="heading">{meaning}</Text>
+        <Text variant="heading" known>
+          {meaning}
+        </Text>
       ) : (
         <Button
           hue="blue"
@@ -183,7 +184,7 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
       <SentenceBuilder tiles={tiles} picked={picked} onChange={result ? undefined : setPicked} />
       {result ? (
         <Verdict result={result} onNext={onNext}>
-          <Words variant="heading">{sentence}</Words>
+          <Text variant="heading">{sentence}</Text>
         </Verdict>
       ) : (
         <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />

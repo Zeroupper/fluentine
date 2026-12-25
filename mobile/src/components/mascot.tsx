@@ -102,13 +102,21 @@ function useClock(mood: Mood, playing: boolean) {
   return clock;
 }
 
-type Props = { mood: Mood; scarf: boolean; size: number; playing: boolean };
+type Props = {
+  mood: Mood;
+  scarf: boolean;
+  size: number;
+  playing: boolean;
+  /** Stands on something dark whatever the theme. */
+  onDark?: boolean;
+};
 
 /** A little panda, drawn in layers that each move on their own. */
-export function Mascot({ mood, scarf, size, playing }: Props) {
+export function Mascot({ mood, scarf, size, playing, onDark }: Props) {
   const clock = useClock(mood, playing);
   // The black parts must stand out from a dark screen too.
-  const black = useTheme().dark ? "#4a5070" : "#33364a";
+  const { dark } = useTheme();
+  const black = dark || onDark ? "#4a5070" : "#33364a";
   const move = moves[mood];
   const unit = size / canvas;
   const headY = mood === "sad" ? 6 : 0;

@@ -5,7 +5,6 @@ import { evaluateWriting, writingPrompt, type Evaluation } from "../ai/writing";
 import { AnswerCard } from "../components/answer-card";
 import { TopicPicker } from "../components/topic-picker";
 import { useRequest } from "../components/use-request";
-import { Words } from "../components/words";
 import type { Answer } from "../core/answers";
 import { stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
@@ -112,9 +111,9 @@ function WritingTask({ task, question, onNew }: TaskProps) {
     <>
       <Card>
         <Row>
-          <Words variant="heading" style={{ flex: 1 }}>
+          <Text variant="heading" style={{ flex: 1 }}>
             {question}
-          </Words>
+          </Text>
           <SpeakButton text={question} />
         </Row>
       </Card>
@@ -151,9 +150,9 @@ function Feedback(props: { evaluation: Evaluation; mistakes: Answer[] }) {
       <Card>
         <Text variant="small">{tr("Corrected")}</Text>
         <Row>
-          <Words variant="title" style={{ flex: 1 }}>
+          <Text variant="title" style={{ flex: 1 }}>
             {corrected}
-          </Words>
+          </Text>
           <SpeakButton text={corrected} />
         </Row>
       </Card>

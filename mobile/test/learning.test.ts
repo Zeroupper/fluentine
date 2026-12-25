@@ -155,5 +155,5 @@ test("a week runs from Monday to Sunday", () => {
 test("a held word is translated without its punctuation", () => {
   expect(translationIn(["van"])).toBe("van");
   expect([[], [""], [["van"]], { error: 429 }, null].map(translationIn)).toEqual(Array(5).fill(null));
-  expect(["“Hello,”", "it's", "___"].map(wordIn)).toEqual(["Hello", "it's", ""]);
+  expect(["“Hello,”", "it's", "___", "A1"].map(wordIn)).toEqual(["Hello", "it's", "", ""]);
 });

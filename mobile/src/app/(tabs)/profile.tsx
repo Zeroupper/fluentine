@@ -18,7 +18,7 @@ import { Row } from "../../ui/card";
 import { Group, ListRow } from "../../ui/list";
 import { Screen } from "../../ui/screen";
 import { Sheet } from "../../ui/sheet";
-import { Text } from "../../ui/text";
+import { HeldBy, Text } from "../../ui/text";
 import { useTheme } from "../../ui/theme";
 
 export default function Profile() {
@@ -166,9 +166,11 @@ function TextSizeSetting() {
         opacity: pressed ? 0.5 : 1,
       })}
     >
-      <Text weight={900} style={{ fontSize: size, lineHeight: size * 1.35 }}>
-        A
-      </Text>
+      <HeldBy value="nobody">
+        <Text weight={900} style={{ fontSize: size, lineHeight: size * 1.35 }}>
+          A
+        </Text>
+      </HeldBy>
     </Pressable>
   );
   return (

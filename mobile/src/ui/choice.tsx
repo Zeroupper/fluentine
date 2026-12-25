@@ -1,8 +1,9 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { levels, type Level } from "../core/level";
 import { tr } from "../languages/tr";
 import { setLevel, useApp } from "../state/app";
 import { Icon } from "./icon";
+import { Pressable } from "./pressable";
 import { Text } from "./text";
 import { raised, useTheme } from "./theme";
 

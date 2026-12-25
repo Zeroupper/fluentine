@@ -1,10 +1,9 @@
-import { Pressable } from "react-native";
 import type { GrammarSection } from "../courses";
 import { speak } from "../device/speech";
 import { Card, Fill, Row } from "../ui/card";
 import { Icon } from "../ui/icon";
+import { Pressable } from "../ui/pressable";
 import { Text } from "../ui/text";
-import { Words } from "./words";
 
 /** A grammar rule with its examples; tap one to hear it. */
 export const Rule = ({ section }: { section: GrammarSection }) => (
@@ -21,10 +20,10 @@ export const Rule = ({ section }: { section: GrammarSection }) => (
         <Row>
           <Icon name="volume-up" />
           <Fill>
-            <Words variant="large" onPress={() => speak(target)}>
-              {target}
-            </Words>
-            <Text variant="small">{known}</Text>
+            <Text variant="large">{target}</Text>
+            <Text variant="small" known>
+              {known}
+            </Text>
           </Fill>
         </Row>
       </Pressable>

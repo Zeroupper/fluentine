@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, PanResponder, View, type ViewInstance } from "react-native";
-import { Text } from "../ui/text";
+import { showWord } from "../state/shown-word";
+import { HeldBy, Text } from "../ui/text";
 import { raised, useTheme } from "../ui/theme";
-import { showWord } from "./words";
 
 type Props = {
   tiles: string[];
@@ -153,7 +153,9 @@ function Tile({ text, locked, onTap, onDrop }: TileProps) {
         transform: offset.getTranslateTransform(),
       }}
     >
-      <Text size={20} weight={800}>{text}</Text>
+      <HeldBy value="nobody">
+        <Text size={20} weight={800}>{text}</Text>
+      </HeldBy>
     </Animated.View>
   );
 }

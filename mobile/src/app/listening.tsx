@@ -4,7 +4,6 @@ import { readingExercise, type ReadingExercise } from "../ai/reading";
 import { QuestionSet } from "../components/question-set";
 import { textTopics, TopicPicker } from "../components/topic-picker";
 import { useRequest } from "../components/use-request";
-import { Words } from "../components/words";
 import { speak, speeds, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
@@ -54,8 +53,8 @@ export default function ListeningPractice() {
           <QuestionSet skill="listening" questions={exercise.questions} />
           {shown ? (
             <>
-              <Words variant="heading">{exercise.title}</Words>
-              <Words size={20}>{exercise.text}</Words>
+              <Text variant="heading">{exercise.title}</Text>
+              <Text size={20}>{exercise.text}</Text>
               {exercise.glossary.map(({ target, known }) => (
                 <Text key={target}>
                   {target} – {known}
