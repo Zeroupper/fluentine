@@ -1,12 +1,18 @@
 import type { GrammarLesson } from "../courses";
-import { topics } from "./answers";
+import { topics, type Skill } from "./answers";
 import type { Prompt } from "./prompt";
 import type { Card } from "./session";
 import { shuffle } from "./shuffle";
 
 /** What a wrong answer is logged under, and the card the first answer counts
  * for. */
-type Logged = { topic: string; item: string; card?: Card };
+type Logged = {
+  topic: string;
+  item: string;
+  card?: Card;
+  /** Where a round mixes several. */
+  skill?: Skill;
+};
 
 export type ChoiceTask = Logged & {
   kind: "choice";
@@ -26,8 +32,11 @@ export type WordTask = Logged & { kind: "word"; prompt: Prompt };
 /** Put together from its words, from `meaning` or, without one, by ear. */
 export type BuildTask = Logged & { kind: "build"; sentence: string; meaning: string };
 
+/** Read out loud. */
+export type SayTask = Logged & { kind: "say"; sentence: string };
+
 /** One question of a practice round. */
-export type Task = ChoiceTask | WordTask | BuildTask;
+export type Task = ChoiceTask | WordTask | BuildTask | SayTask;
 
 /** The words of a sentence without their punctuation. */
 export const sentenceTiles = (sentence: string): string[] =>

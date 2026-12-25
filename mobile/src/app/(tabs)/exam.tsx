@@ -64,7 +64,7 @@ export default function ExamTab() {
             icon="play-arrow"
             label={tr("Start exam")}
             onPress={() => {
-              startedExam.set(level);
+              startedExam.set({ level });
               router.push("/sit-exam");
             }}
           />
@@ -93,6 +93,7 @@ export default function ExamTab() {
                   <Icon name={result.passed ? "verified" : "replay"} color={tint.text} />
                   <Fill>
                     <Text>
+                      {attempt.exam.isWeekly && `${tr("Weekly test")} `}
                       {attempt.exam.level.toUpperCase()} — {result.average}%
                     </Text>
                     <Text variant="small">{shortDate(attempt.at)}</Text>

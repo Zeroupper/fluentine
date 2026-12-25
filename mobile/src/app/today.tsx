@@ -79,7 +79,7 @@ export default function Today() {
           onDone={(right) => {
             const learned = !isReplay && finishLesson(tasks, right, tutor);
             setResult({ right: right.length, learned });
-            finishExercise();
+            finishExercise("lesson");
           }}
         />
       </>

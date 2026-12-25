@@ -15,10 +15,12 @@ import { ProgressBar } from "../ui/progress";
 import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
+import { ImprovementCard, LevelAdvice } from "./improvement-card";
 import { TaskEnd } from "./task-end";
 import { Words } from "./words";
 
 const labels: Record<Section, string> = {
+  speaking: "Speaking",
   grammar: "Grammar",
   vocabulary: "Vocabulary",
   reading: "Reading",
@@ -32,18 +34,21 @@ export function ExamResult({ attempt, onAgain }: { attempt: ExamAttempt; onAgain
   const { verdicts } = useTheme();
   const { exam, answers, marks, feedback } = attempt;
   const { sections, average, failed, passed } = examResult(attempt);
-  const tint = verdicts[passed ? "correct" : "wrong"];
+  const { isWeekly } = exam;
+  const tint = verdicts[passed ? "correct" : isWeekly ? "almost" : "wrong"];
   const markOf = new Map(marks.map((m) => [m.id, m]));
   return (
     <Screen scrollKey="result">
       <Card color={tint.background} style={{ alignItems: "center", gap: 8 }}>
         <Icon name={passed ? "verified" : "replay"} size={48} color={tint.text} />
         <Text variant="title" color={tint.text} center>
-          {passed
-            ? tr("You passed! {0} level complete.", exam.level.toUpperCase())
-            : tr("Not passed yet — keep practising.")}
+          {isWeekly
+            ? tr("Your week at {0}: {1}%", exam.level.toUpperCase(), average)
+            : passed
+              ? tr("You passed! {0} level complete.", exam.level.toUpperCase())
+              : tr("Not passed yet — keep practising.")}
         </Text>
-        <Text color={tint.text}>{tr("Average: {0}%", average)}</Text>
+        {!isWeekly && <Text color={tint.text}>{tr("Average: {0}%", average)}</Text>}
       </Card>
       {feedback !== "" && (
         <Card style={{ gap: 8 }}>
@@ -67,7 +72,13 @@ export function ExamResult({ attempt, onAgain }: { attempt: ExamAttempt; onAgain
           </Row>
         );
       })}
-      {!passed && (
+      {isWeekly && (
+        <>
+          <LevelAdvice />
+          <ImprovementCard />
+        </>
+      )}
+      {!passed && !isWeekly && (
         <Text>
           {failed.length === 0
             ? tr("Your average is {0}%, you need {1}% to pass.", average, passAveragePercent)

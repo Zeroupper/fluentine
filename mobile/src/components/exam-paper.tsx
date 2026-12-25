@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { sections, type Exam, type ExamPart, type ExamQuestion } from "../core/exam";
 import { speak, stopSpeaking } from "../device/speech";
@@ -13,6 +13,8 @@ import { Bottom, Screen } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
 import { sectionLabel } from "./exam-result";
+import { MicButton } from "./mic-button";
+import { useSpeech } from "./use-speech";
 import { Words } from "./words";
 
 type Answers = Record<string, string>;
@@ -96,6 +98,7 @@ export function ExamPaper({ exam, answers, onAnswer, error, onSubmit }: Props) {
               question={q}
               // Numbered across the page, not per text.
               number={questions.indexOf(q) + 1}
+              isSpoken={part.section === "speaking"}
               answer={answers[q.id] ?? ""}
               onAnswer={(answer) => onAnswer(q.id, answer)}
             />
@@ -139,11 +142,12 @@ function PartIntro({ part, number }: { part: ExamPart; number?: number }) {
 type QuestionProps = {
   question: ExamQuestion;
   number: number;
+  isSpoken: boolean;
   answer: string;
   onAnswer: (answer: string) => void;
 };
 
-function Question({ question, number, answer, onAnswer }: QuestionProps) {
+function Question({ question, number, isSpoken, answer, onAnswer }: QuestionProps) {
   const language = tr(useApp((s) => s.course).target.name);
   return (
     <Card>
@@ -158,7 +162,8 @@ function Question({ question, number, answer, onAnswer }: QuestionProps) {
           onPress={() => onAnswer(option)}
         />
       ))}
-      {question.options.length === 0 && (
+      {isSpoken && <SpokenAnswer answer={answer} onAnswer={onAnswer} />}
+      {question.options.length === 0 && !isSpoken && (
         <Input
           multiline
           value={answer}
@@ -169,5 +174,29 @@ function Question({ question, number, answer, onAnswer }: QuestionProps) {
         />
       )}
     </Card>
+  );
+}
+
+/** What was heard is shown, so that it can be said again if it went wrong. */
+function SpokenAnswer({ answer, onAnswer }: Pick<QuestionProps, "answer" | "onAnswer">) {
+  const { heard, listening, available, toggle } = useSpeech("");
+  // Right away: the learner may go on before the microphone is off.
+  useEffect(() => {
+    if (heard) onAnswer(heard);
+    // Only something new that was heard changes the answer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [heard]);
+  return (
+    <View style={{ gap: 12 }}>
+      {answer !== "" && <Text variant="large">{`“${answer}”`}</Text>}
+      <MicButton listening={listening} disabled={!available} onPress={toggle} />
+      <Text variant="small" center>
+        {listening
+          ? tr("Speak now… tap when you are done")
+          : answer
+            ? tr("Tap to say it again")
+            : tr("Tap the microphone")}
+      </Text>
+    </View>
   );
 }

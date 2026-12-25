@@ -52,7 +52,7 @@ export default function Lesson() {
     setResults(done);
     setTasks(null);
     setIndex(next);
-    if (next === parts.length && done.length > 0) finishExercise();
+    if (next === parts.length && done.length > 0) finishExercise("lesson");
   }
 
   function again() {

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
 import { MicButton } from "../components/mic-button";
 import { leaveTask } from "../components/task-end";
+import { useSpeech } from "../components/use-speech";
 import { showWord, Words } from "../components/words";
 import { topics } from "../core/answers";
 import { levels } from "../core/level";
@@ -14,11 +15,9 @@ import {
   readSpeakingProgress,
   sentencesToPromote,
 } from "../core/speaking";
-import { spellNumbers } from "../core/numbers";
-import { addHeard, matchedWords, saidRight } from "../core/spoken";
+import { matchedWords, saidRight } from "../core/spoken";
 import { courseSetting, setCourseSetting } from "../data/settings";
 import { toast } from "../device/dialogs";
-import { canListen, listen, type Listening } from "../device/microphone";
 import { playVerdict } from "../device/sounds";
 import { praise, speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
@@ -45,27 +44,21 @@ export default function Speaking() {
     readSpeakingProgress(courseSetting(db, "speaking_progress")),
   );
   const [best, setBest] = useState(() => Number(courseSetting(db, "speaking_best")) || 0);
-  const [phase, setPhase] = useState<"idle" | "listening" | "correct" | "wrong">("idle");
-  const [heard, setHeard] = useState("");
+  const [phase, setPhase] = useState<"idle" | "correct" | "wrong">("idle");
   const [failures, setFailures] = useState(0);
   const [streak, setStreak] = useState(0);
   const [levelUp, setLevelUp] = useState(false);
-  const [available, setAvailable] = useState(true);
   const [celebration, setCelebration] = useState<string>();
-  const round = useRef<Listening>(null);
   const said = useRef(0);
 
   const { level } = progress;
   const pool = sentences.filter((s) => s.level === level);
   const target = pool[progress[level] % pool.length].text;
 
-  useEffect(() => {
-    canListen().then(setAvailable);
-    return () => {
-      round.current?.cancel();
-      stopSpeaking();
-    };
-  }, []);
+  const speech = useSpeech(target, judge);
+  const { heard, listening, available } = speech;
+
+  useEffect(() => stopSpeaking, []);
 
   function saveProgress(next: typeof progress) {
     setProgress(next);
@@ -74,38 +67,13 @@ export default function Speaking() {
 
   /** With the microphone off, or it would hear the right answer. */
   function example() {
-    if (phase === "listening") {
-      round.current?.cancel();
-      setHeard("");
-      setPhase("idle");
-    }
+    if (listening) speech.reset();
     speak(target);
   }
 
   function toggle() {
-    if (phase === "listening") return round.current?.stop();
-    stopSpeaking();
-    setHeard("");
-    setPhase("listening");
-    let segments: string[] = [];
-    let latest = "";
-    round.current = listen(course.target.locale, {
-      onHeard: ([best]) => {
-        segments = addHeard(segments, best);
-        latest = spellNumbers(segments.join(" "), course.target, target).trim();
-        setHeard(latest);
-        if (matchedWords(latest, target).every(Boolean)) {
-          round.current?.cancel();
-          judge(latest);
-        }
-      },
-      onEnd: (error) => {
-        if (!error) return judge(latest);
-        // Not the learner's fault, so it is no attempt.
-        setPhase("idle");
-        toast(tr("Speech recognition error ({0}).", error));
-      },
-    });
+    setPhase("idle");
+    speech.toggle();
   }
 
   function judge(heard: string) {
@@ -125,7 +93,7 @@ export default function Speaking() {
     if (right) {
       praise();
       if (firstTry) extendStreak();
-      if (++said.current % sentencesPerExercise === 0) finishExercise();
+      if (++said.current % sentencesPerExercise === 0) finishExercise("speaking");
       return;
     }
     setStreak(0);
@@ -156,12 +124,11 @@ export default function Speaking() {
 
   function startSentence() {
     setFailures(0);
-    setHeard("");
+    speech.reset();
     setPhase("idle");
   }
 
   function next() {
-    round.current?.cancel();
     stopSpeaking();
     saveProgress({
       ...progress,
@@ -178,7 +145,6 @@ export default function Speaking() {
     toast(tr("Skipped — streak reset."));
   }
 
-  const listening = phase === "listening";
   const matched = matchedWords(heard, target);
   return (
     <View style={{ flex: 1 }}>

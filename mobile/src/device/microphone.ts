@@ -1,11 +1,18 @@
 import { ExpoSpeechRecognitionModule as recognizer } from "expo-speech-recognition";
 
+let isRefused = false;
+
 /** Asks for the permission the first time. False when speech cannot be
  * recognized on this device. */
 export async function canListen(): Promise<boolean> {
   if (!recognizer.isRecognitionAvailable()) return false;
-  return (await recognizer.requestPermissionsAsync()).granted;
+  const { granted } = await recognizer.requestPermissionsAsync();
+  isRefused = !granted;
+  return granted;
 }
+
+/** As far as is known without asking. */
+export const micWorks = () => recognizer.isRecognitionAvailable() && !isRefused;
 
 type Options = {
   /** What may well be said. Without it a word as short as "a" is often heard as

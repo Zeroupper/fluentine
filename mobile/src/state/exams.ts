@@ -16,13 +16,15 @@ export const pastExams = (): PastExam[] =>
     }))
     .sort((a, b) => b.at - a.at);
 
-let started: Level | undefined;
+export type ExamChoice = { level: Level; isWeekly?: boolean };
+
+let started: ExamChoice | undefined;
 
 /** Kept here, not in the link to the exam: writing one costs money, so only
  * the start button may ask for it. */
 export const startedExam = {
   get: () => started,
-  set: (level?: Level) => {
-    started = level;
+  set: (choice?: ExamChoice) => {
+    started = choice;
   },
 };

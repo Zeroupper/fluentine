@@ -99,7 +99,7 @@ function WritingTask({ task, question }: TaskProps) {
     }));
     answers.forEach(logAnswer);
     setResult({ evaluation, mistakes: answers.filter((a) => !a.right) });
-    if (!checked) finishExercise();
+    if (!checked) finishExercise("writing");
     setChecked(true);
   }
 

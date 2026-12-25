@@ -1,18 +1,17 @@
 import { tutorLesson, type TutorLesson } from "../ai/tutor";
 import { isLearned, taskId, topics, type Answer } from "../core/answers";
 import { buildLesson } from "../core/lesson";
-import { promptFor } from "../core/prompt";
 import { openMistakes, quotableMistake, studentRecord } from "../core/record";
 import { cardKey, type Card } from "../core/session";
 import { shuffle } from "../core/shuffle";
-import type { ChoiceTask, Task, WordTask } from "../core/task";
+import type { Task, WordTask } from "../core/task";
 import { findWeakSpots } from "../core/weak-spots";
 import { reviewStates } from "../data/reviews";
 import { courseSetting, setCourseSetting } from "../data/settings";
-import { tr } from "../languages/tr";
 import { fixMistakes, useApp } from "./app";
-import { cardChoice, sessionCards } from "./cards";
+import { cardChoice, promptOf, sessionCards, wordChoice } from "./cards";
 import { grammarRound } from "./lesson";
+import { currentWeek } from "./week";
 
 const newWords = 3;
 const reviews = 4;
@@ -47,41 +46,13 @@ export function todayLesson(tutor?: TutorLesson): Task[] {
   const due = others.filter((c) => started.has(cardKey(c))).slice(0, reviews);
   const fresh = others.filter((c) => !started.has(cardKey(c))).slice(0, newWords);
 
-  const prompt = (c: Card) => promptFor(book.byId(c.wordId)!, c.direction, { course, book });
   const recall = (card: Card): WordTask => ({
     kind: "word",
     topic: topics.word + cardKey(card),
     item: "",
     card,
-    prompt: prompt(card),
+    prompt: promptOf(card),
   });
-  /** A new word is picked out of three before it is asked from memory. */
-  const meet = (card: Card): ChoiceTask => {
-    const { word, question, answer, accepted, answerLanguage } = prompt(card);
-    const others = shuffle(
-      book.words.filter(
-        (w) =>
-          w.level === word.level &&
-          w.pos === word.pos &&
-          !w.known.some((k) => word.known.includes(k)) &&
-          !accepted.includes(w.target),
-      ),
-    )
-      .slice(0, 2)
-      .map((w) => prompt({ wordId: w.id, direction: card.direction }).answer);
-    const options = shuffle([answer, ...others]);
-    return {
-      kind: "choice",
-      topic: topics.word + cardKey(card),
-      item: "",
-      instruction: tr("What is this in {0}?", tr(answerLanguage.name)),
-      question,
-      options,
-      correctIndex: options.indexOf(answer),
-      explanation: `${question} = ${answer}`,
-    };
-  };
-
   const right = new Set(answers.filter((a) => a.right).map((a) => `${a.topic} ${a.item}`));
   const next = grammar.find(
     (l) =>
@@ -111,7 +82,8 @@ export function todayLesson(tutor?: TutorLesson): Task[] {
 
   return [
     ...(tutor?.tasks ?? []),
-    ...fresh.map(meet),
+    // A new word is picked out of three before it is asked from memory.
+    ...fresh.map(wordChoice),
     ...shuffle<Task>([
       ...fresh.map(recall),
       ...due.map(recall),
@@ -133,7 +105,10 @@ export async function writeLesson(): Promise<WrittenLesson> {
   const { answers, level } = useApp.getState();
   const mistakes = openMistakes(answers).slice(0, mistakesToRead);
   const shown = mistakeToShow();
-  const lesson = await tutorLesson(studentRecord({ answers, mistakes, shown, level }, Date.now()));
+  const plan = currentWeek().review?.plan;
+  const lesson = await tutorLesson(
+    studentRecord({ answers, mistakes, shown, level, plan }, Date.now()),
+  );
   const fixes = [shown?.mistake, ...lesson.mistakes.map((i) => mistakes[i])].filter(
     (a) => a !== undefined,
   );

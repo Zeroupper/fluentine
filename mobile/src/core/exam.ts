@@ -1,7 +1,14 @@
 import { levels, type Level } from "./level";
 
 /** In the order they are sat. */
-export const sections = ["grammar", "vocabulary", "reading", "listening", "writing"] as const;
+export const sections = [
+  "speaking",
+  "grammar",
+  "vocabulary",
+  "reading",
+  "listening",
+  "writing",
+] as const;
 export type Section = (typeof sections)[number];
 
 /** No single section may fall below this. */
@@ -21,7 +28,12 @@ export type ExamPart = {
   questions: ExamQuestion[];
 };
 
-export type Exam = { level: Level; parts: ExamPart[] };
+export type Exam = {
+  level: Level;
+  parts: ExamPart[];
+  /** The short one that ends the week. It does not complete a level. */
+  isWeekly?: boolean;
+};
 
 export type Mark = {
   id: string;
@@ -70,6 +82,8 @@ export function examResult({ exam, marks }: ExamAttempt) {
 const mean = (numbers: number[]) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 
 export const passedLevels = (attempts: ExamAttempt[]): Level[] =>
-  levels.filter((level) => attempts.some((a) => a.exam.level === level && examResult(a).passed));
+  levels.filter((level) =>
+    attempts.some((a) => !a.exam.isWeekly && a.exam.level === level && examResult(a).passed),
+  );
 
 export const isRight = (mark: Mark) => mark.score >= 100;

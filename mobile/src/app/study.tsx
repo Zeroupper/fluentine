@@ -90,7 +90,7 @@ function Round({ cards, isPractice, onAgain }: RoundProps) {
     const next = nextCard(study);
     setStudy(next);
     setAsked(asked + 1);
-    if (next.queue.length === 0) finishExercise();
+    if (next.queue.length === 0) finishExercise("words");
   }
 
   return (

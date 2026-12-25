@@ -166,7 +166,7 @@ function Play({ play: { turns }, isReplay, onAgain }: PlayProps) {
       onNext={() => {
         stopSpeaking();
         setIndex(index + 1);
-        if (index + 1 === turns.length) finishExercise();
+        if (index + 1 === turns.length) finishExercise("rolePlay");
       }}
     />
   );

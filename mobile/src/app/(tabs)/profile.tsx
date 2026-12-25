@@ -39,6 +39,13 @@ export default function Profile() {
       <Group title={tr("Learning")}>
         <CourseSetting />
         <SessionSetting />
+        <ListRow
+          icon="speed"
+          hue="teal"
+          title={tr("Check my level")}
+          about={tr("A few questions, from easy to hard")}
+          onPress={() => router.push("/level-check")}
+        />
       </Group>
       <Group title={tr("AI tutor")}>
         <ListRow

@@ -10,21 +10,25 @@ const sizes = { grammar: 20, vocabulary: 20, reading: 5, listening: 5, writing: 
  * topic cannot sink the whole section. */
 const textCount = 2;
 
-const length: Record<Level, { reading: string; listening: string; writing: string }> = {
+type Length = { reading: string; listening: string; writing: string; speaking: string };
+const length: Record<Level, Length> = {
   a1: {
     reading: "70-100",
     listening: "50-70",
     writing: "each answerable in 2-3 very simple sentences",
+    speaking: "1-2 very simple sentences",
   },
   a2: {
     reading: "110-150",
     listening: "80-110",
     writing: "each answerable in 4-6 connected sentences",
+    speaking: "2-3 sentences",
   },
   b1: {
     reading: "160-220",
     listening: "120-160",
     writing: "each answerable in a short paragraph of 6-10 sentences",
+    speaking: "3-5 sentences",
   },
 };
 
@@ -62,6 +66,35 @@ understand, not whether the sentence is polished.
 - 0-30 for off-topic, empty, or unintelligible answers.
 - Ignore capitalisation and end punctuation entirely.`,
 };
+
+/** The short test at the end of a week. */
+export function weeklyPrompt(level: Level, canSpeak: boolean): string {
+  const { target, known, teaching } = names();
+  const lv = level.toUpperCase();
+  const parts = [
+    ...(canSpeak
+      ? [
+          `"speaking"  — 1 question the student answers OUT LOUD, in ${length[level].speaking}. "prompt": one concrete, personal question in ${target}, easy to understand. "passage" and "passage_title" are empty.`,
+        ]
+      : []),
+    `"reading"   — a passage + ${sizes.reading} multiple-choice questions. "passage": a ${target} text of ${length[level].reading} words, "passage_title": its short title.`,
+    `"listening" — a script + ${sizes.listening} multiple-choice questions. "passage": a natural spoken script of ${length[level].listening} words, READ ALOUD to the student, who never sees it: short sentences, no unusual names. "passage_title": a short title.`,
+    `"writing"   — 1 task with a concrete, personal subject, ${length[level].writing}. "passage" and "passage_title" are empty.`,
+  ];
+  return `You are the personal ${target} tutor of a ${known} speaker and write their short test for the end of the week, at CEFR ${lv} level.
+
+${teaching.syllabus[level]}
+
+Build exactly ${parts.length} entries in "parts", in this order:
+${parts.map((part, i) => `${i + 1}. ${part}`).join("\n")}
+
+You get the student's record. Let what they got wrong lately come up again in the texts and tasks, in new sentences, so the test shows whether it is learned. Do not mention the record. The two texts are about unrelated subjects.
+- "instructions" is the only field in ${known}: what to do in that part, in one short sentence. Everything else is in ${target}.
+- Multiple choice: four options, exactly one correct by the text. The questions test what the text says, not general knowledge; the wrong options are plausible for someone who misunderstood it. Vary the position of the correct option.
+- Speaking and writing: "options" is an empty array and "correct_index" is -1.
+- Give every question a unique "id". Set "level" to "${level}".
+Never go above ${lv}. Return JSON only, matching the schema exactly.`;
+}
 
 export function examPrompt(level: Level): string {
   const { target, known, teaching } = names();
@@ -152,6 +185,11 @@ MULTIPLE CHOICE:
 WRITING:
 - Use the scale above. Judge only against ${lv} expectations.
 
+SPEAKING:
+- The answer is what a speech recognizer wrote down. Use the same scale for
+  whether it answers the question and is said correctly, but never take marks
+  off for punctuation, capitals, spelling, or a single word that looks misheard.
+
 EXPLANATIONS — this is the most valuable part of the exam, so take care:
 - For every answer that is NOT full marks, "explanation" must say, in
   ${known}, exactly what is wrong and why the right answer is right. Name the
@@ -165,10 +203,10 @@ EXPLANATIONS — this is the most valuable part of the exam, so take care:
   full marks. Never leave it empty.
 
 "overall_feedback" is 3-5 sentences in ${known} and is the first thing the
-student reads. Look across the marks you just gave, compare how the five parts
+student reads. Look across the marks you just gave, compare how the parts
 went, and write it like a teacher handing back the paper:
-- Name, in ${known}, the ONE part — grammar, vocabulary, reading, listening or
-  writing — where the most marks were lost, and say concretely what to practise there.
+- Name, in ${known}, the ONE part — grammar, vocabulary, reading, listening,
+  writing or speaking — where the most marks were lost, and say concretely what to practise there.
   One priority, not a list of everything that went wrong.
 - Name the part they were strongest in, so they know what already works.
 - Match the tone to the result. A strong paper gets a short, plainly

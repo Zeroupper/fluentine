@@ -1,5 +1,6 @@
 import { taskId, topics, type Answer, type Skill } from "./answers";
 import { dayOf } from "./days";
+import type { Section } from "./exam";
 import type { Level } from "./level";
 import { firstTryScore } from "./weak-spots";
 
@@ -48,17 +49,18 @@ export const isAboutText = (a: Answer) => /^(exam:)?(reading|listening)$/.test(a
 
 export type MistakeArea = { skill: Skill; count: number };
 
-const examSkills: Record<string, Skill> = {
-  "exam:grammar": "grammar",
-  "exam:vocabulary": "words",
-  "exam:reading": "reading",
-  "exam:listening": "listening",
-  "exam:writing": "writing",
+export const sectionSkills: Record<Section, Skill> = {
+  speaking: "speaking",
+  grammar: "grammar",
+  vocabulary: "words",
+  reading: "reading",
+  listening: "listening",
+  writing: "writing",
 };
 
 /** What a mistake was in. Lessons and exams mix all of them. */
-function skillOf({ skill, topic }: Answer): Skill {
-  if (skill === "exam") return examSkills[topic] ?? skill;
+export function skillOf({ skill, topic }: Answer): Skill {
+  if (skill === "exam") return sectionSkills[topic.slice("exam:".length) as Section] ?? skill;
   if (skill !== "lesson") return skill;
   if (topic.startsWith(topics.word)) return "words";
   return topic.startsWith(topics.sentence) ? "speaking" : "grammar";
@@ -101,10 +103,15 @@ type Student = {
   /** The one the home page brought up. */
   shown?: Quote;
   level: Level;
+  /** What the tutor planned for this week. */
+  plan?: string;
 };
 
 /** How the learner has been doing, for the tutor to read. */
-export function studentRecord({ answers, mistakes, shown, level }: Student, now: number): string {
+export function studentRecord(
+  { answers, mistakes, shown, level, plan }: Student,
+  now: number,
+): string {
   const lines = (title: string, items: string[]) =>
     items.length === 0 ? "" : `${title}:\n${items.map((i) => `- ${i}`).join("\n")}`;
   const share = ({ right, total }: { right: number; total: number }) => `${right}/${total}`;
@@ -126,6 +133,7 @@ export function studentRecord({ answers, mistakes, shown, level }: Student, now:
 
   return [
     `Level: ${level.toUpperCase()}`,
+    plan ? `Your plan with the student for this week: ${plan}` : "",
     shown ? `Mistake the student was just shown: ${shown.given} | Correct: ${shown.correct}` : "",
     lines("Right on the first try, last 30 days", scores),
     lines(

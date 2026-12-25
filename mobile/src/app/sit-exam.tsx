@@ -7,13 +7,14 @@ import { ExamPaper } from "../components/exam-paper";
 import { ExamResult } from "../components/exam-result";
 import { useRequest } from "../components/use-request";
 import { isRight, type Exam, type ExamAttempt } from "../core/exam";
-import type { Level } from "../core/level";
 import { saveExam } from "../data/settings";
+import { canListen } from "../device/microphone";
 import { stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
-import { pastExams, startedExam } from "../state/exams";
+import { pastExams, startedExam, type ExamChoice } from "../state/exams";
 import { finishExercise } from "../state/exercise";
+import { learnerRecord } from "../state/week";
 import { Button } from "../ui/button";
 import { ErrorBox } from "../ui/feedback";
 import { Bottom, Screen } from "../ui/screen";
@@ -26,7 +27,7 @@ type Params = {
 
 export default function SitExam() {
   const { taken } = useLocalSearchParams<Params>();
-  const [level, setLevel] = useState(startedExam.get);
+  const [choice, setChoice] = useState(startedExam.get);
   const [exam, setExam] = useState<Exam>();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [attempt, setAttempt] = useState<ExamAttempt | undefined>(() =>
@@ -35,21 +36,28 @@ export default function SitExam() {
   const request = useRequest();
   useConfirmLeave(exam !== undefined);
 
-  const write = (of: Level) => request.run(() => writeExam(of), setExam);
+  const write = ({ level, isWeekly }: ExamChoice) =>
+    request.run(
+      async () =>
+        isWeekly
+          ? writeExam(level, { record: learnerRecord(), canSpeak: await canListen() })
+          : writeExam(level),
+      setExam,
+    );
   useEffect(() => {
     startedExam.set(undefined);
-    if (level) write(level);
+    if (choice) write(choice);
     return stopSpeaking;
     // Once, when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** With new questions: the answers to these have been shown. */
-  function again({ level }: Exam) {
-    setLevel(level);
+  function again({ level, isWeekly }: Exam) {
+    setChoice({ level, isWeekly });
     setAnswers({});
     setAttempt(undefined);
-    write(level);
+    write({ level, isWeekly });
   }
 
   async function submit(paper: Exam) {
@@ -80,18 +88,20 @@ export default function SitExam() {
         setAttempt(marked);
         saveExam(useApp.getState().db, marked.taken_at, JSON.stringify(marked));
         logMarks(marked);
-        finishExercise();
+        finishExercise("exam");
       },
     );
   }
 
-  if (!attempt && !level) return <Redirect href="/exam" />;
+  if (!attempt && !choice) return <Redirect href="/exam" />;
 
   const title = attempt
     ? tr("Result")
-    : exam
-      ? tr("{0} exam", exam.level.toUpperCase())
-      : tr("Level exam");
+    : choice?.isWeekly
+      ? tr("Weekly test")
+      : exam
+        ? tr("{0} exam", exam.level.toUpperCase())
+        : tr("Level exam");
   return (
     <>
       <Stack.Screen options={{ title }} />
@@ -109,17 +119,17 @@ export default function SitExam() {
         <Screen>
           <ErrorBox message={request.error} />
           <Bottom>
-            <Button label={tr("Try again")} onPress={() => write(level!)} />
+            <Button label={tr("Try again")} onPress={() => write(choice!)} />
           </Bottom>
         </Screen>
       ) : exam ? (
         <Busy
-          title={tr("Marking your exam…")}
+          title={choice?.isWeekly ? tr("Marking your test…") : tr("Marking your exam…")}
           about={tr("The AI is checking your answers and explaining the mistakes.")}
         />
       ) : (
         <Busy
-          title={tr("Creating your exam…")}
+          title={choice?.isWeekly ? tr("Creating your test…") : tr("Creating your exam…")}
           about={tr("The AI is writing the questions. This can take half a minute.")}
         />
       )}

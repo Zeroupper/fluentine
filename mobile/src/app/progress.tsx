@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerCard } from "../components/answer-card";
+import { ImprovementCard } from "../components/improvement-card";
 import { LevelProgress } from "../components/level-progress";
 import { skillIcons, skillLabel } from "../components/skills";
 import type { Skill } from "../core/answers";
@@ -36,6 +37,7 @@ export default function Progress() {
         ListEmptyComponent={<Text center>{tr("No mistakes yet.")}</Text>}
         ListHeaderComponent={
           <View style={{ gap: 14 }}>
+            <ImprovementCard />
             <WordsCard />
             <WeekCard />
             {wrong.length > 0 && (

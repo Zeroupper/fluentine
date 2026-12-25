@@ -33,7 +33,7 @@ export function QuestionSet({ skill, questions, isReplay, onAgain }: Props) {
       firstTry: !isReplay,
     });
     playVerdict(right);
-    if (Object.keys(next).length === questions.length) finishExercise();
+    if (Object.keys(next).length === questions.length) finishExercise(skill);
   }
 
   return (

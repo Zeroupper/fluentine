@@ -45,7 +45,7 @@ export default function GrammarLessonScreen() {
             setStep({ is: "result", right: right.length, total: step.tasks.length });
             const learned = isLearned(right.length, step.tasks.length);
             if (learned) fixMistakes((a) => a.topic === topics.grammar + lesson.id);
-            finishExercise(learned ? lesson.id : undefined);
+            finishExercise("grammar", learned ? lesson.id : undefined);
           }}
         />
       ) : (

@@ -3,17 +3,20 @@ import type { Level } from "../core/level";
 import { tr } from "../languages/tr";
 import { checkQuestions } from "./check-questions";
 import { AiError, chat, integer, list, object, oneOf, text } from "./chat";
-import { examPrompt, markingPrompt } from "./exam-prompts";
+import { examPrompt, markingPrompt, weeklyPrompt } from "./exam-prompts";
 
 // About sixty questions, or as many explanations, in a single answer.
 const wholePaper = { maxTokens: 16384, timeoutMs: 180_000 };
 
-export async function writeExam(level: Level): Promise<Exam> {
+/** What the test at the end of a week is made for. */
+export type Weekly = { record: string; canSpeak: boolean };
+
+export async function writeExam(level: Level, weekly?: Weekly): Promise<Exam> {
   const { parts } = await chat<Exam>({
     ...wholePaper,
     name: "exam",
-    system: examPrompt(level),
-    user: `Write the complete ${level.toUpperCase()} exam now.`,
+    system: weekly ? weeklyPrompt(level, weekly.canSpeak) : examPrompt(level),
+    user: weekly?.record ?? `Write the complete ${level.toUpperCase()} exam now.`,
     schema: object({
       level: text,
       parts: list(
@@ -35,6 +38,7 @@ export async function writeExam(level: Level): Promise<Exam> {
   let id = 0;
   return {
     level,
+    ...(weekly && { isWeekly: true }),
     parts: written.map((part) => ({
       ...part,
       questions: part.questions.map((q) => ({ ...q, id: String(++id) })),
@@ -44,7 +48,7 @@ export async function writeExam(level: Level): Promise<Exam> {
 
 /** Without the questions that have no single right answer. */
 async function fair(part: ExamPart): Promise<ExamPart> {
-  if (part.section === "writing") return part;
+  if (part.section === "writing" || part.section === "speaking") return part;
   const asked = part.questions.map((q) => ({ ...q, question: q.prompt }));
   const checked = await checkQuestions(asked, part.passage);
   return {

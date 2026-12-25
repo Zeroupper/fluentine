@@ -1,6 +1,10 @@
 import { router } from "expo-router";
 import type { Grade } from "../core/check-answer";
 import { levels, type Level } from "../core/level";
+import { topics } from "../core/answers";
+import { promptFor } from "../core/prompt";
+import { shuffle } from "../core/shuffle";
+import type { ChoiceTask } from "../core/task";
 import { buildSession, cardKey, type Card } from "../core/session";
 import { applyReview, directionOf, newState, quality, type Direction } from "../core/srs";
 import { reviewStates, saveReview } from "../data/reviews";
@@ -46,6 +50,40 @@ export function sessionCards(choice: CardChoice): Card[] {
     size: sessionSize(),
     now: Date.now(),
   });
+}
+
+export function promptOf({ wordId, direction }: Card) {
+  const { book, course } = useApp.getState();
+  return promptFor(book.byId(wordId)!, direction, { course, book });
+}
+
+/** Its meaning to pick out of three. */
+export function wordChoice(card: Card): ChoiceTask {
+  const { word, question, answer, accepted, answerLanguage } = promptOf(card);
+  const others = shuffle(
+    useApp
+      .getState()
+      .book.words.filter(
+        (w) =>
+          w.level === word.level &&
+          w.pos === word.pos &&
+          !w.known.some((k) => word.known.includes(k)) &&
+          !accepted.includes(w.target),
+      ),
+  )
+    .slice(0, 2)
+    .map((w) => promptOf({ wordId: w.id, direction: card.direction }).answer);
+  const options = shuffle([answer, ...others]);
+  return {
+    kind: "choice",
+    topic: topics.word + cardKey(card),
+    item: "",
+    instruction: tr("What is this in {0}?", tr(answerLanguage.name)),
+    question,
+    options,
+    correctIndex: options.indexOf(answer),
+    explanation: `${question} = ${answer}`,
+  };
 }
 
 const qualities = { correct: quality.correct, almost: quality.accentOnly, wrong: quality.wrong };

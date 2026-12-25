@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import type { Skill } from "../core/answers";
 import { checkAnswer, type Grade } from "../core/check-answer";
 import { shuffle } from "../core/shuffle";
-import { sentenceTiles, type BuildTask, type ChoiceTask, type Task } from "../core/task";
+import { matchedWords, saidRight } from "../core/spoken";
+import {
+  sentenceTiles,
+  type BuildTask,
+  type ChoiceTask,
+  type SayTask,
+  type Task,
+} from "../core/task";
 import { praise, speak, stopSpeaking } from "../device/speech";
 import { tr } from "../languages/tr";
 import { logAnswer, useApp } from "../state/app";
@@ -14,8 +21,11 @@ import { FeedbackCard } from "../ui/feedback";
 import { ProgressBar } from "../ui/progress";
 import { Bottom, Screen } from "../ui/screen";
 import { Text } from "../ui/text";
+import { useTheme } from "../ui/theme";
 import { ChoiceQuestion } from "./choice-question";
+import { MicButton } from "./mic-button";
 import { Correction, SentenceBuilder } from "./sentence-builder";
+import { useSpeech } from "./use-speech";
 import { WordFeedback, WordQuestion } from "./word-question";
 import { Words } from "./words";
 
@@ -27,13 +37,16 @@ type Props = {
   tasks: Task[];
   /** The answers are known, so nothing counts as a first try. */
   isReplay?: boolean;
+  /** To see what the learner knows: they can pass, and nothing comes back. */
+  isTest?: boolean;
   /** Gets the ones right first time. */
   onDone: (right: Task[]) => void;
 };
 
 /** Asks the tasks one at a time and logs every answer. One that goes wrong
  * comes back once at the end. */
-export function TaskRunner({ skill, tasks, isReplay = false, onDone }: Props) {
+export function TaskRunner(props: Props) {
+  const { skill, tasks, isReplay = false, isTest = false, onDone } = props;
   const [queue, setQueue] = useState(tasks);
   const [right, setRight] = useState<Task[]>([]);
   const [index, setIndex] = useState(0);
@@ -41,32 +54,40 @@ export function TaskRunner({ skill, tasks, isReplay = false, onDone }: Props) {
   const task = queue[index];
   const isRepeat = index >= tasks.length;
   const firstTry = !isRepeat && !isReplay;
+  /** The tasks answered and left. A second tap can come before the screen has
+   * changed. */
+  const answered = useRef(-1);
+  const left = useRef(-1);
 
   useEffect(() => stopSpeaking, []);
 
   function answer({ grade, note = "", ...given }: Result) {
+    if (answered.current === index) return;
+    answered.current = index;
     const isRight = grade !== "wrong";
     setResult({ grade, ...given });
     if (isRight) {
       if (!isRepeat) setRight([...right, task]);
       if (task.kind === "build") speak(task.sentence);
       else praise();
-    } else if (!isRepeat) {
+    } else if (!isRepeat && !isTest) {
       setQueue([...queue, task]);
     }
     const { topic, item, card } = task;
     if (card && firstTry) saveFirstTry(card, grade);
-    logAnswer({ skill, topic, item, note, ...given, right: isRight, firstTry });
+    logAnswer({ skill: task.skill ?? skill, topic, item, note, ...given, right: isRight, firstTry });
   }
 
   function next() {
+    if (left.current === index) return;
+    left.current = index;
     stopSpeaking();
     if (index + 1 === queue.length) return onDone(right);
     setIndex(index + 1);
     setResult(null);
   }
 
-  const props = { result, onAnswer: answer, onNext: next };
+  const shared = { result, isTest, onAnswer: answer, onNext: next };
   return (
     <Screen
       scrollKey={index}
@@ -83,9 +104,11 @@ export function TaskRunner({ skill, tasks, isReplay = false, onDone }: Props) {
     >
       {isRepeat && <Words variant="label">{tr("Once more")}</Words>}
       {task.kind === "choice" ? (
-        <Choice key={index} task={task} {...props} />
+        <Choice key={index} task={task} {...shared} />
       ) : task.kind === "build" ? (
-        <Build key={index} task={task} {...props} />
+        <Build key={index} task={task} {...shared} />
+      ) : task.kind === "say" ? (
+        <Say key={index} task={task} {...shared} />
       ) : (
         <WordQuestion
           key={index}
@@ -115,13 +138,24 @@ export function TaskRunner({ skill, tasks, isReplay = false, onDone }: Props) {
 type TaskProps<T> = {
   task: T;
   result: Result | null;
+  isTest: boolean;
   onAnswer: (result: Result) => void;
   onNext: () => void;
 };
 
-function Choice({ task, result, onAnswer, onNext }: TaskProps<ChoiceTask>) {
+function Choice({ task, result, isTest, onAnswer, onNext }: TaskProps<ChoiceTask>) {
   const [chosen, setChosen] = useState<number>();
   const { question, options, correctIndex, explanation } = task;
+  const choose = (i: number) => {
+    setChosen(i);
+    onAnswer({
+      grade: i === correctIndex ? "correct" : "wrong",
+      question,
+      given: options[i] ?? "",
+      correct: options[correctIndex],
+      note: explanation,
+    });
+  };
   return (
     <>
       {task.instruction && <Words variant="large">{task.instruction}</Words>}
@@ -130,20 +164,12 @@ function Choice({ task, result, onAnswer, onNext }: TaskProps<ChoiceTask>) {
         options={options}
         correctIndex={correctIndex}
         chosen={chosen}
-        onChoose={(i) => {
-          setChosen(i);
-          onAnswer({
-            grade: i === correctIndex ? "correct" : "wrong",
-            question,
-            given: options[i],
-            correct: options[correctIndex],
-            note: explanation,
-          });
-        }}
+        onChoose={choose}
       />
+      {isTest && !result && <Pass onPress={() => choose(unknown)} />}
       {result && (
         <Verdict result={result} onNext={onNext}>
-          {chosen !== undefined && chosen !== correctIndex && task.why && (
+          {chosen !== undefined && options[chosen] && chosen !== correctIndex && task.why && (
             <Reason option={options[chosen]} why={task.why[chosen]} />
           )}
           {task.why ? (
@@ -157,6 +183,15 @@ function Choice({ task, result, onAnswer, onNext }: TaskProps<ChoiceTask>) {
   );
 }
 
+/** The choice of someone who does not know. */
+const unknown = -1;
+
+const Pass = ({ onPress }: { onPress: () => void }) => (
+  <Bottom>
+    <Button kind="outlined" label={tr("I don't know")} onPress={onPress} />
+  </Bottom>
+);
+
 const Reason = ({ option, why }: { option: string; why: string }) => (
   <View>
     <Text weight={900}>{option}</Text>
@@ -164,7 +199,7 @@ const Reason = ({ option, why }: { option: string; why: string }) => (
   </View>
 );
 
-function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
+function Build({ task, result, isTest, onAnswer, onNext }: TaskProps<BuildTask>) {
   const { sentence, meaning } = task;
   const [tiles] = useState(() => shuffle(sentenceTiles(sentence)));
   const [picked, setPicked] = useState<number[]>([]);
@@ -213,6 +248,65 @@ function Build({ task, result, onAnswer, onNext }: TaskProps<BuildTask>) {
       ) : (
         <Bottom>
           <Button label={tr("Check")} disabled={picked.length === 0} onPress={check} />
+          {isTest && picked.length === 0 && (
+            <Button kind="outlined" label={tr("I don't know")} onPress={check} />
+          )}
+        </Bottom>
+      )}
+    </>
+  );
+}
+
+/** Recognition mishears, so the first miss is free. */
+const triesToSay = 2;
+
+function Say({ task: { sentence }, result, onAnswer, onNext }: TaskProps<SayTask>) {
+  const { verdicts } = useTheme();
+  const [misses, setMisses] = useState(0);
+  const { heard, listening, available, toggle } = useSpeech(sentence, (said) => {
+    if (!said) return;
+    const right = saidRight(said, sentence);
+    if (!right && misses + 1 < triesToSay) return setMisses(misses + 1);
+    onAnswer({
+      grade: right ? "correct" : "wrong",
+      question: tr("Say it out loud"),
+      given: said,
+      correct: sentence,
+    });
+  });
+  const matched = matchedWords(heard, sentence);
+  return (
+    <>
+      <Words variant="large">{tr("Say it out loud:")}</Words>
+      <Text size={26} weight={800}>
+        {sentence.split(/\s+/).map((word, i) => (
+          <Text
+            key={i}
+            size={26}
+            weight={800}
+            color={matched[i] ? verdicts.correct.text : undefined}
+          >
+            {word}{" "}
+          </Text>
+        ))}
+      </Text>
+      {heard !== "" && <Text>{`${tr("I heard:")} “${heard}”`}</Text>}
+      {result ? (
+        <Verdict result={result} onNext={onNext}>
+          <Text weight={800}>{sentence}</Text>
+        </Verdict>
+      ) : (
+        <Bottom>
+          {misses > 0 && !listening && (
+            <Text center>{tr("Not a match. Try again. (Attempt {0})", misses)}</Text>
+          )}
+          <MicButton listening={listening} disabled={!available} onPress={toggle} />
+          <Text variant="small" center>
+            {listening ? tr("Speak now… tap when you are done") : tr("Tap the microphone")}
+          </Text>
+          {!listening && (
+            <Button kind="text" label={tr("I can’t speak now")} onPress={onNext} />
+          )}
         </Bottom>
       )}
     </>

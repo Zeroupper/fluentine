@@ -1,16 +1,18 @@
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { AddKey } from "../../components/add-key";
 import { Buddy } from "../../components/buddy";
 import { ProgressCard } from "../../components/progress-card";
 import { skillLabel } from "../../components/skills";
 import { TroubleCard } from "../../components/trouble-card";
-import { dayOf } from "../../core/days";
+import { plannedLabel, startPlanned, WeekCard } from "../../components/week-card";
 import { mistakeAreas } from "../../core/record";
 import { tr } from "../../languages/tr";
 import { refreshProgress, useApp } from "../../state/app";
-import { lastLesson, mistakeToShow, todayLesson } from "../../state/today";
+import { isNew } from "../../state/checks";
+import { mistakeToShow, todayLesson } from "../../state/today";
+import { weekPlan } from "../../state/week";
 import { Button } from "../../ui/button";
 import { Bottom, Screen } from "../../ui/screen";
 
@@ -21,13 +23,15 @@ function read() {
   return {
     areas: mistakeAreas(answers, Date.now() - twoWeeks),
     mistake: mistakeToShow(hasKey ? undefined : todayLesson()),
-    last: lastLesson(),
+    plan: weekPlan(),
   };
 }
 
 /** What goes wrong, how far the learner is, and one thing to do about it. */
 export default function Home() {
-  const [{ areas, mistake, last }, setNext] = useState(read);
+  const [{ areas, mistake, plan }, setNext] = useState(read);
+  const { week, planned, isDone } = plan;
+  const isAsked = useRef(false);
   const hasKey = useApp((s) => s.hasKey);
   // The day may have changed since, and with it what is due.
   useFocusEffect(
@@ -37,18 +41,21 @@ export default function Home() {
         setNext(read());
       };
       refresh();
+      // Once, so that going back does not lead there again.
+      if (!isAsked.current && isNew()) router.push("/level-check");
+      isAsked.current = true;
       const opened = AppState.addEventListener("change", (state) => {
         if (state === "active") refresh();
       });
       return () => opened.remove();
     }, []),
   );
-  const done = last !== undefined && dayOf(last.endedAt) === dayOf(Date.now());
   return (
     <Screen>
+      <WeekCard plan={plan} />
       <Buddy
         news={
-          !done && areas.length > 0
+          !isDone && areas.length > 0
             ? tr("{0} gives you the most trouble. Let’s work on it!", skillLabel(areas[0].skill))
             : undefined
         }
@@ -58,8 +65,19 @@ export default function Home() {
       {!hasKey && <AddKey about={tr("Your lessons are then written from your own mistakes")} />}
       <Bottom>
         <Button
-          label={done ? tr("One more lesson") : tr("Start lesson")}
-          onPress={() => router.push("/today")}
+          label={
+            !week.seen
+              ? tr("See my plan for the week")
+              : isDone
+                ? tr("One more lesson")
+                : planned.skill === "lesson"
+                  ? tr("Start lesson")
+                  : tr("Start: {0}", plannedLabel(planned.skill))
+          }
+          onPress={() => {
+            if (!week.seen) router.push("/week");
+            else startPlanned(isDone ? "lesson" : planned.skill);
+          }}
         />
       </Bottom>
     </Screen>

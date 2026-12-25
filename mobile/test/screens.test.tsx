@@ -14,8 +14,10 @@ import { saveExam } from "../src/data/settings";
 import { playVerdict } from "../src/device/sounds";
 import { speak } from "../src/device/speech";
 import { tr } from "../src/languages/tr";
-import { logAnswer, restoreProgress, switchCourse, useApp } from "../src/state/app";
+import { logAnswer, restoreProgress, setLevel, switchCourse, useApp } from "../src/state/app";
 import { cardChoice, sessionCards, writeCards } from "../src/state/cards";
+import { allChecks } from "../src/state/checks";
+import { currentWeek, writeReview } from "../src/state/week";
 import { finishLesson, writeLesson } from "../src/state/today";
 
 jest.mock("lottie-react-native", () => "LottieView");
@@ -28,7 +30,11 @@ jest.mock("../src/device/speech", () => ({
   speeds: { slow: 0.6, normal: 0.9, fast: 1.2 },
 }));
 jest.mock("../src/device/sounds", () => ({ playVerdict: jest.fn() }));
-jest.mock("../src/device/microphone", () => ({ canListen: async () => false, listen: jest.fn() }));
+jest.mock("../src/device/microphone", () => ({
+  canListen: async () => false,
+  micWorks: () => true,
+  listen: jest.fn(),
+}));
 jest.mock("../src/ai/exam", () => ({ writeExam: jest.fn(), markExam: jest.fn() }));
 jest.mock("../src/ai/tutor", () => ({
   tutorLesson: async () => ({
@@ -47,6 +53,16 @@ jest.mock("../src/ai/tutor", () => ({
         explanation: "want to",
       },
     ],
+  }),
+}));
+jest.mock("../src/ai/review", () => ({
+  weekReview: async () => ({
+    summary: "A good week.",
+    better: "Words: A1 60% to A1 80%.",
+    missing: "Small words.",
+    plan: "Listening.",
+    tip: "Say it out loud.",
+    focus: ["listening", "speaking"],
   }),
 }));
 jest.mock("expo-secure-store", () => ({
@@ -78,6 +94,8 @@ const routes = [
   "/advanced",
   "/about",
   "/streak",
+  "/week",
+  "/level-check",
 ];
 
 describe.each(courses.map((c) => c.id))("%s", (id) => {
@@ -86,6 +104,8 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     const saved = process.env.FLUTTER_BACKUP;
     if (id === "english" && saved) restoreProgress(course, readFileSync(saved));
     else switchCourse(course);
+    // Someone who has been here before.
+    setLevel("a1");
   });
 
   test.each(routes)("%s opens", async (route) => {
@@ -271,7 +291,7 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     expect(screen.getByText("Well done.")).toBeTruthy();
     jest.mocked(writeExam).mockClear().mockRejectedValueOnce(new Error("offline"));
     await press("Try again");
-    expect(writeExam).toHaveBeenCalledWith("a1");
+    expect(jest.mocked(writeExam).mock.lastCall![0]).toBe("a1");
     expect(screen.getByText(tr("Something went wrong, try again."))).toBeTruthy();
   });
 
@@ -372,6 +392,71 @@ describe.each(courses.map((c) => c.id))("%s", (id) => {
     );
     await act(async () => fireEvent.press(screen.getByText(tr("I don't know"))));
     expect(playVerdict).toHaveBeenLastCalledWith(false);
+  });
+});
+
+describe("someone new", () => {
+  const english = courses[0];
+  const press = (label: string) =>
+    act(async () => fireEvent.press(screen.getAllByText(tr(label)).at(-1)!));
+
+  beforeEach(() => {
+    switchCourse(english);
+    for (const table of ["settings", "answer_log", "review_log", "review_state"]) {
+      useApp.getState().db.runSync(`DELETE FROM ${table}`);
+    }
+    switchCourse(english);
+  });
+
+  test("is asked how good they are, and gets a plan", async () => {
+    await open("/");
+    expect(screen).toHavePathname("/level-check");
+    await press("Start");
+    const { answers } = useApp.getState();
+    while (screen.queryByText(tr("I don't know"))) {
+      await press("I don't know");
+      await press("Next");
+    }
+    // A miss is not asked again, and nothing harder follows.
+    expect(useApp.getState().answers.length - answers.length).toBe(8);
+    expect(useApp.getState().level).toBe("a1");
+    expect(allChecks()).toHaveLength(1);
+    expect(allChecks()[0].scores).toEqual({ words: 0, grammar: 0, listening: 0 });
+    act(() => {
+      if (screen.queryByText("A good week.") === null) router.back(); // The streak is on top.
+    });
+    expect(screen.getByText("A good week.")).toBeTruthy();
+    expect(currentWeek()).toMatchObject({ seen: true, review: { summary: "A good week." } });
+    act(() => router.back());
+    expect(screen).toHavePathname("/");
+  });
+
+  test("can go back without being asked again, and choose the other course", async () => {
+    await open("/");
+    await act(async () => fireEvent.press(screen.getByText(new RegExp(courses[1].title))));
+    expect(useApp.getState().course.id).toBe(courses[1].id);
+    switchCourse(english);
+    await open("/");
+    act(() => router.back());
+    expect(screen).toHavePathname("/");
+  });
+
+  test("gets no second plan when the course changes during the review", async () => {
+    const review = writeReview();
+    switchCourse(courses[1]);
+    useApp.getState().db.runSync("DELETE FROM settings");
+    await review;
+    expect(currentWeek().review).toBeUndefined();
+  });
+
+  test("can say they are a beginner", async () => {
+    await open("/");
+    await press("I’m a complete beginner");
+    expect(allChecks()).toEqual([expect.objectContaining({ level: "a1", scores: {} })]);
+    // Saying so is no exercise.
+    expect(useApp.getState().stats.exercisesToday).toBe(0);
+    await open("/");
+    expect(screen).toHavePathname("/");
   });
 });
 
