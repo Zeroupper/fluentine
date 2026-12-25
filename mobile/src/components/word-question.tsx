@@ -107,6 +107,7 @@ export function WordQuestion({ prompt, onSubmit, feedback }: Props) {
           <DictationButton
             ref={mic}
             locale={prompt.answerLanguage.locale}
+            expected={prompt.accepted}
             isAuto={() => micMode && !input.current?.isFocused()}
             onAutoChange={(auto) => (micMode = auto)}
             onHeard={hear}

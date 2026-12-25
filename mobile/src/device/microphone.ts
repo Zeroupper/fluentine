@@ -7,7 +7,10 @@ export async function canListen(): Promise<boolean> {
   return (await recognizer.requestPermissionsAsync()).granted;
 }
 
-type Handlers = {
+type Options = {
+  /** What may well be said. Without it a word as short as "a" is often heard as
+   * nothing at all. */
+  expected?: string[];
   /** Every guess at what was said so far, the best first. */
   onHeard: (guesses: string[]) => void;
   /** The microphone is off. `error` is set when that is not the speaker's
@@ -19,7 +22,7 @@ type Handlers = {
 const pauseMs = 2500;
 
 /** Listens until the speaker falls silent. */
-export function listen(locale: string, { onHeard, onEnd }: Handlers) {
+export function listen(locale: string, { expected, onHeard, onEnd }: Options) {
   let started = false;
   let error: string | undefined;
   const subscriptions = [
@@ -44,6 +47,7 @@ export function listen(locale: string, { onHeard, onEnd }: Handlers) {
     lang: locale,
     interimResults: true,
     maxAlternatives: 5,
+    contextualStrings: expected,
     androidIntentOptions: {
       EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: pauseMs,
       EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: pauseMs,

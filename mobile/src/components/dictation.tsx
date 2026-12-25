@@ -14,6 +14,8 @@ export type Dictation = { start: () => void; cancel: () => void };
 type Props = {
   ref: Ref<Dictation>;
   locale: string;
+  /** The answers to listen for. */
+  expected: string[];
   /** Whether to start by itself, asked once it can. */
   isAuto: () => boolean;
   onAutoChange: (auto: boolean) => void;
@@ -25,7 +27,7 @@ type Props = {
 
 /** A microphone button. Renders nothing when speech cannot be recognized. */
 export function DictationButton(props: Props) {
-  const { ref, locale, isAuto, onAutoChange, onHeard, onUnavailable } = props;
+  const { ref, locale, expected, isAuto, onAutoChange, onHeard, onUnavailable } = props;
   const [available, setAvailable] = useState(false);
   const [listening, setListening] = useState(false);
   const round = useRef<Listening>(null);
@@ -36,6 +38,7 @@ export function DictationButton(props: Props) {
     heard.current = false;
     setListening(true);
     round.current = listen(locale, {
+      expected,
       onHeard: (guesses) => {
         heard.current = true;
         onHeard(guesses);
