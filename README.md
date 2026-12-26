@@ -1,6 +1,6 @@
-<img src="mobile/assets/icon.png" width="96" alt="Fluentine icon">
+<img src="mobile/assets/icon.png" width="96" alt="OpenPanda icon">
 
-# Fluentine
+# OpenPanda
 
 **An open source, personalized AI language tutor for everyone.**
 
@@ -48,7 +48,7 @@ storage and is never built into the APK.
 ## Install
 
 Android 7 or newer: download the APK from
-[Releases](https://github.com/Zeroupper/fluentine/releases).
+[Releases](https://github.com/Zeroupper/openpanda/releases).
 
 ## Development
 

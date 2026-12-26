@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Fluentine",
-    "slug": "fluentine",
-    "scheme": "fluentine",
-    "version": "2.1.0",
+    "name": "OpenPanda",
+    "slug": "openpanda",
+    "scheme": "openpanda",
+    "version": "3.0.0",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -11,16 +11,16 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "app.fluentine",
+      "bundleIdentifier": "io.github.zeroupper.openpanda",
       "supportsTablet": true,
       "infoPlist": {
-        "NSSpeechRecognitionUsageDescription": "Fluentine turns what you say into text to check it.",
-        "NSMicrophoneUsageDescription": "Fluentine listens when you practise speaking or dictate an answer."
+        "NSSpeechRecognitionUsageDescription": "OpenPanda turns what you say into text to check it.",
+        "NSMicrophoneUsageDescription": "OpenPanda listens when you practise speaking or dictate an answer."
       }
     },
     "android": {
-      "package": "app.fluentine",
-      "versionCode": 11,
+      "package": "io.github.zeroupper.openpanda",
+      "versionCode": 12,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -35,8 +35,6 @@
         "monochromeImage": "./assets/panda-mono.png"
       },
       "permissions": [
-        "android.permission.MODIFY_AUDIO_SETTINGS",
-        "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.RECORD_AUDIO"
       ]
@@ -63,8 +61,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Fluentine listens when you practise speaking or dictate an answer.",
-          "speechRecognitionPermission": "Fluentine turns what you say into text to check it."
+          "microphonePermission": "OpenPanda listens when you practise speaking or dictate an answer.",
+          "speechRecognitionPermission": "OpenPanda turns what you say into text to check it."
         }
       ],
       [
@@ -91,12 +89,12 @@
         }
       },
       "eas": {
-        "projectId": "dce7f72d-30f2-4626-a064-f0a989dd9a77"
+        "projectId": "3b632afc-a4da-4946-84ff-aa2fb3fe5ae9"
       }
     },
     "owner": "zeroupper",
     "updates": {
-      "url": "https://u.expo.dev/dce7f72d-30f2-4626-a064-f0a989dd9a77",
+      "url": "https://u.expo.dev/3b632afc-a4da-4946-84ff-aa2fb3fe5ae9",
       "requestHeaders": {
         "expo-channel-name": "production"
       }

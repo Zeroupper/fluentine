@@ -6,7 +6,7 @@ import { backup } from "../data/database";
 /** Hands the progress in a course over as a file, to save or send. */
 export async function shareProgress(course: Course) {
   const day = new Date().toISOString().slice(0, 10);
-  const file = new File(Paths.cache, `fluentine-${course.id}-${day}.db`);
+  const file = new File(Paths.cache, `openpanda-${course.id}-${day}.db`);
   file.create({ overwrite: true });
   file.write(backup(course));
   await shareAsync(file.uri, { mimeType: "application/octet-stream" });

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 /** The part of expo-sqlite the app uses, on Node's own SQLite. */
-export const defaultDatabaseDirectory = mkdtempSync(join(tmpdir(), "fluentine-"));
+export const defaultDatabaseDirectory = mkdtempSync(join(tmpdir(), "openpanda-"));
 let copies = 0;
 
 class Database {

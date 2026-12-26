@@ -31,7 +31,7 @@ test.each([
   ["/lesson", { isUpdatePending: true }, false, 0],
 ])("on %s with %j: shown %s, restarts %i times", async (path, state, shown, times) => {
   await show(path, state);
-  expect(screen.queryByText("Updating Fluentine…") !== null).toBe(shown);
+  expect(screen.queryByText("Updating OpenPanda…") !== null).toBe(shown);
   expect(reloadAsync).toHaveBeenCalledTimes(times);
 });
 

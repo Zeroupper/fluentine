@@ -40,7 +40,7 @@ export function UpdateSheet() {
   if (closed || !home || !(isDownloading || isUpdatePending)) return null;
   return (
     <Sheet onClose={() => setClosed(true)}>
-      <Text variant="heading">{tr("Updating Fluentine…")}</Text>
+      <Text variant="heading">{tr("Updating OpenPanda…")}</Text>
       <Text>{tr("The app restarts by itself in a moment.")}</Text>
       <ProgressBar value={isUpdatePending ? 1 : downloadProgress} />
     </Sheet>

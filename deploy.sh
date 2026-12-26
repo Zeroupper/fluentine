@@ -23,9 +23,9 @@ echo "✓ $APK"
 
 "$ADB" get-state >/dev/null 2>&1 || { echo "No phone connected."; exit; }
 if "$ADB" install -r "$APK"; then
-  "$ADB" shell am start -n app.fluentine/.MainActivity
+  "$ADB" shell am start -n io.github.zeroupper.openpanda/.MainActivity
 else
   # MIUI/HyperOS blocks installs over adb.
-  "$ADB" push "$APK" /sdcard/Download/fluentine.apk
-  echo "✓ On the phone: Files → Downloads → fluentine.apk"
+  "$ADB" push "$APK" /sdcard/Download/openpanda.apk
+  echo "✓ On the phone: Files → Downloads → openpanda.apk"
 fi
