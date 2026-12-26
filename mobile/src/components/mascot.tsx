@@ -156,15 +156,15 @@ type Props = {
 /** A little panda, drawn in layers that each move on their own. */
 export function Mascot({ pose, scarf, size, playing }: Props) {
   const clock = useClock(pose, playing);
+  const sideways = pose === "falling" || pose === "flat";
   // The black parts must stand out from a dark screen too.
-  const night = useTheme().dark ? "#4a5070" : "#33364a";
+  const night = useTheme().dark && !sideways ? "#4a5070" : "#33364a";
   const black = pose === "blazing" ? "#a8330c" : night;
   const move = moves[pose];
   const unit = size / canvas;
   const headY = pose === "sad" || pose === "pointing" ? 6 : 0;
   // Close enough for the paws to meet.
   const shoulder = pose === "clapping" ? 28 : 36;
-  const sideways = pose === "falling" || pose === "flat";
   return (
     // Its turning layers reach far outside it and would catch taps meant for others.
     <View pointerEvents="none" style={{ width: size, height: size }}>

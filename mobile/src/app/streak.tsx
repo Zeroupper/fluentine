@@ -33,7 +33,7 @@ const beat = { splat: 850, leap: 1250, charge: 1620, boom: 2300, land: 3050, sta
 const lastMs = 5000;
 
 /** No colour at all until the blast. */
-const grey = "#e6e7eb";
+const grey = "#686c76";
 const orange = "#ff8a00";
 
 /** Shown after the first exercise of the day. A full week gets a bigger party. */
@@ -78,7 +78,7 @@ export default function Streak() {
   ]);
   return (
     <View style={{ flex: 1, backgroundColor: grey, overflow: "hidden" }} onLayout={measure}>
-      <StatusBar style={reached("boom") ? "light" : "dark"} />
+      <StatusBar style="light" />
       {place && <Flood clock={clock} middle={place.middle} />}
       <View
         style={{
@@ -447,7 +447,7 @@ function Count({ to, clock }: { to: number; clock: Animated.Value }) {
         style={{
           position: "absolute",
           alignSelf: "center",
-          color: "#b9bcc4",
+          color: "#8d919b",
           opacity: ramp(clock, [boom - 100, 1], [boom, 0]),
         }}
       />
