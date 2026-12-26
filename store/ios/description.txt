@@ -1,0 +1,25 @@
+OpenPanda is a free, open source language tutor that learns from your mistakes. No subscription, no ads, no account.
+
+COURSES
+• English for Hungarian speakers (A1–B1)
+• Danish for English speakers (A1–B1)
+
+WORKS OFFLINE, FREE
+• 2,000 flashcards per course, repeated just before you forget them
+• Grammar lessons with exercises, and an explanation when you get one wrong
+• Speaking practice: say a sentence and see which words were understood
+• A level check, a weekly plan and a daily streak
+
+WITH THE AI TUTOR
+• Lessons written from your own recent mistakes
+• Spoken conversations: at a restaurant, at the doctor, in a job interview
+• Role-play, writing with corrections, reading and listening at your level
+• A full level exam, marked and explained
+
+HOW THE AI TUTOR IS PAID FOR
+The AI tutor runs on your own OpenRouter key. You get it from OpenRouter and pay them for what you use; OpenPanda takes nothing. Without a key, flashcards, grammar and speaking still work.
+
+PRIVATE
+Your progress stays on your phone. There is no OpenPanda server and no tracking. What you write and say in AI exercises goes to OpenRouter only if you add a key.
+
+The code is open: github.com/Zeroupper/openpanda

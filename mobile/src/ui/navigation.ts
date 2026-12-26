@@ -8,5 +8,6 @@ export function useHeaderStyle() {
     headerTintColor: theme.onSurface,
     headerTitleStyle: { fontSize: 24, fontFamily: fonts[900] },
     headerShadowVisible: false,
+    headerBackButtonDisplayMode: "minimal",
   } as const;
 }

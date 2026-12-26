@@ -1,0 +1,13 @@
+OpenPanda needs no account.
+
+The app opens in the course "English for Hungarian speakers": the menus are in English, the explanations in Hungarian. The other course, "Danish, from English", is under Profile > Language. There the menus are in Danish, the language being learnt, and explanations are in English.
+
+Works without a key: flashcards, grammar lessons, speaking, level check.
+
+The AI tutor (conversation, role-play, writing, reading, listening, exams) uses the learner's own OpenRouter key. To test it: Profile > OpenRouter key > paste the key below > Agree and save.
+
+KEY: {{KEY}}
+
+The app sells nothing and has no in-app purchases. The key gives access to the learner's own account at a third-party API. That screen says what is sent to OpenRouter and the AI model, and nothing is sent before the learner agrees and saves a key.
+
+The microphone is used only for speaking exercises and dictated answers.
