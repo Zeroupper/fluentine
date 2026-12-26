@@ -24,13 +24,13 @@ import { Icon } from "../ui/icon";
 import { fonts, Text } from "../ui/text";
 
 const flame = require("../../assets/animations/flame.json");
-const charge = require("../../assets/animations/charge.json");
+const unlit = require("../../assets/animations/unlit.json");
 const ignite = require("../../assets/animations/ignite.json");
 
-/** When things happen, in ms: the panda splats on the button, leaps off it,
- * curls into a ball of energy, bursts into fire and lands on the number. */
-const beat = { splat: 850, leap: 1250, charge: 1620, boom: 2300, land: 3050, stamp: 4000 };
-const lastMs = 5000;
+/** When things happen, in ms: the panda splats on the button, gets up with a fist
+ * in the air, twists up into the flame, sets it on fire and lands on the number. */
+const beat = { splat: 850, rise: 1400, launch: 2100, boom: 2650, land: 3400, stamp: 4350 };
+const lastMs = 5400;
 
 /** No colour at all until the blast. */
 const grey = "#686c76";
@@ -71,10 +71,10 @@ export default function Streak() {
     [beat.splat + 70, 12],
     [beat.splat + 180, -4],
     [beat.splat + 280, 0],
-    [beat.leap, 0],
-    [beat.leap + 100, 10],
-    [beat.leap + 170, -8],
-    [beat.leap + 300, 0],
+    [beat.launch - 160, 0],
+    [beat.launch - 40, 10],
+    [beat.launch + 60, -8],
+    [beat.launch + 200, 0],
   ]);
   return (
     <View style={{ flex: 1, backgroundColor: grey, overflow: "hidden" }} onLayout={measure}>
@@ -138,6 +138,7 @@ export default function Streak() {
 
 const hits: Partial<Record<keyof typeof beat, Haptics.ImpactFeedbackStyle>> = {
   splat: Haptics.ImpactFeedbackStyle.Heavy,
+  launch: Haptics.ImpactFeedbackStyle.Medium,
   boom: Haptics.ImpactFeedbackStyle.Heavy,
   land: Haptics.ImpactFeedbackStyle.Heavy,
   stamp: Haptics.ImpactFeedbackStyle.Light,
@@ -183,7 +184,7 @@ function track(clock: Animated.Value, keys: [ms: number, value: number, ease?: E
   const points = keys.flatMap(([ms, value, ease], i) => {
     if (!ease || i === 0) return [[ms, value]];
     const [fromMs, from] = keys[i - 1];
-    return Array.from({ length: 16 }, (_, k) => (k + 1) / 16).map((t) => [
+    return Array.from({ length: 32 }, (_, k) => (k + 1) / 32).map((t) => [
       fromMs + (ms - fromMs) * t,
       from + (value - from) * ease(t),
     ]);
@@ -226,13 +227,9 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
   const hover = -size * 0.2;
   /** There is some air under the panda in its picture. */
   const onButton = drop + size * 0.09;
-  const { splat, leap, boom, land } = beat;
-  const charging = useRef<LottieView>(null);
+  const { splat, rise, launch, boom, land } = beat;
   const blast = useRef<LottieView>(null);
-  const [charged, burst] = [reached("charge"), reached("boom")];
-  useEffect(() => {
-    if (charged) charging.current?.play();
-  }, [charged]);
+  const burst = reached("boom");
   useEffect(() => {
     if (burst) blast.current?.play();
   }, [burst]);
@@ -240,25 +237,26 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
   const y = track(clock, [
     [150, -height * 0.7],
     [splat, onButton, speedUp],
-    [leap + 100, onButton],
-    [beat.charge + 80, hover, slowDown],
-    [boom, hover],
+    [launch, onButton],
+    [boom, hover, speedUp],
     [boom + 200, hover * 1.6, slowDown],
     [land - 170, hover * 1.7],
     [land, 0, speedUp],
   ]);
-  // Squashed by the button, crouching for the leap, huge in the blast and
-  // squashed again by the number.
+  // Squashed by the button, up on its feet, crouching for the launch, long in
+  // the air, huge in the blast and squashed again by the number.
   const scaleX = track(clock, [
     [splat, 1],
     [splat + 60, 1.16],
     [splat + 170, 0.96],
     [splat + 280, 1],
-    [leap, 1],
-    [leap + 90, 1.18],
-    [leap + 170, 0.82],
-    [beat.charge, 1],
-    [boom, 1],
+    [rise - 90, 1],
+    [rise, 1.2],
+    [rise + 450, 1, spring],
+    [launch - 160, 1],
+    [launch - 40, 1.18],
+    [launch + 80, 0.84],
+    [boom, 0.88],
     [boom + 260, 1.4, slowDown],
     [land - 170, 1.3],
     [land - 20, 0.92],
@@ -270,34 +268,57 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
     [splat + 60, 0.7],
     [splat + 170, 1.07],
     [splat + 280, 1],
-    [leap, 1],
-    [leap + 90, 0.66],
-    [leap + 170, 1.25],
-    [beat.charge, 1],
-    [boom, 1],
+    [rise - 90, 1],
+    [rise, 0.6],
+    [rise + 450, 1, spring],
+    [launch - 160, 1],
+    [launch - 40, 0.72],
+    [launch + 80, 1.22],
+    [boom, 1.15],
     [boom + 260, 1.4, slowDown],
     [land - 170, 1.3],
     [land - 20, 1.15],
     [land + 50, 0.7],
     [land + 700, 1, spring],
   ]);
-  const turn = degrees(clock, [
+  /** Two turns around its own axis, seen from the front. */
+  const twist = track(clock, [
+    [launch - 40, 1],
+    [boom, 0, (t) => 1 - Math.cos(4 * Math.PI * t)],
+  ]);
+  /** Falls head first, and leans until the fist points straight up. */
+  const lean = degrees(clock, [
     [150, -50],
     [splat, 0],
-    [leap + 100, 0],
-    [boom - 100, 1080],
+    [launch - 40, 0],
+    [launch + 120, 22],
+    [land - 170, 22],
+    [land, 0],
   ]);
-  /** Into the ball and out of it. */
-  const curl = track(clock, [
-    [beat.charge, 1],
-    [boom - 250, 0.3],
-    [boom, 0.3],
-    [boom + 200, 1, slowDown],
-  ]);
-  const pose = burst ? "blazing" : reached("leap") || !reached("splat") ? "falling" : "flat";
+  const pose = burst
+    ? "blazing"
+    : reached("rise")
+      ? "heroic"
+      : reached("splat")
+        ? "flat"
+        : "falling";
   return (
-    <View ref={ref} collapsable={false} pointerEvents="none" style={{ height: size, width: size }}>
+    <View
+      ref={ref}
+      collapsable={false}
+      pointerEvents="none"
+      // It flies in front of the number.
+      style={{ height: size, width: size, zIndex: 1 }}
+    >
       <Confetti thrown={reached("land")} forever={party} />
+      <Animated.View
+        style={[
+          around(size * 2.3, size, 0.28),
+          { opacity: ramp(clock, [boom, 1], [boom + 60, 0]) },
+        ]}
+      >
+        <LottieView source={unlit} style={{ flex: 1 }} />
+      </Animated.View>
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -318,20 +339,53 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
         >
           <LottieView source={flame} autoPlay style={{ flex: 1 }} />
         </Animated.View>
-        <Animated.View
-          style={{ transformOrigin: "50% 56%", transform: [{ rotate: turn }, { scale: curl }] }}
-        >
-          <Mascot pose={pose} scarf={scarf} size={size} playing />
+        <SpeedLines clock={clock} size={size} />
+        {/* Two views, as Android skews one that does both. */}
+        <Animated.View style={{ transform: [{ scaleX: twist }] }}>
+          <Animated.View style={{ transformOrigin: "50% 56%", transform: [{ rotate: lean }] }}>
+            <Mascot pose={pose} scarf={scarf} size={size} playing />
+          </Animated.View>
         </Animated.View>
       </Animated.View>
-      <LottieView
-        ref={charging}
-        source={charge}
-        loop={false}
-        style={around(size * 2.2, size, 0.14)}
-      />
       <LottieView ref={blast} source={ignite} loop={false} style={around(size * 3, size, 0.14)} />
     </View>
+  );
+}
+
+/** Trail below the panda as it flies. */
+function SpeedLines({ clock, size }: { clock: Animated.Value; size: number }) {
+  const { launch, boom } = beat;
+  return (
+    <Animated.View
+      style={{
+        position: "absolute",
+        top: size * 0.95,
+        width: size,
+        flexDirection: "row",
+        justifyContent: "center",
+        gap: size * 0.09,
+        transformOrigin: "top",
+        opacity: track(clock, [
+          [launch + 160, 0],
+          [launch + 260, 0.8],
+          [boom - 60, 0.8],
+          [boom, 0],
+        ]),
+        transform: [{ scaleY: ramp(clock, [launch + 160, 0.1], [boom, 1]) }],
+      }}
+    >
+      {[0.45, 0.8, 1, 0.7, 0.5].map((length, i) => (
+        <View
+          key={i}
+          style={{
+            width: 5,
+            height: size * length,
+            borderRadius: 3,
+            backgroundColor: "#ffffff",
+          }}
+        />
+      ))}
+    </Animated.View>
   );
 }
 

@@ -1,6 +1,6 @@
 // Draws the animations of the streak screen: `node tool/flame.mjs`.
-// charge.json gathers energy into a ball, ignite.json is the blast that follows
-// and flame.json burns in a loop. Their colours are for on top of orange.
+// unlit.json is the flame before it burns, ignite.json the blast that lights it
+// and flame.json burns in a loop, in colours for on top of orange.
 import { writeFileSync } from "node:fs";
 
 const size = 600;
@@ -129,7 +129,7 @@ function outline(points, { width, height, y, phase, sway }, t) {
   };
 }
 
-function tongue(ind, points, shape, colors) {
+function tongue(ind, points, shape, colors, still = false) {
   const step = 3;
   const keys = Array.from({ length: loop / step + 1 }, (_, i) => ({
     t: i * step,
@@ -137,7 +137,7 @@ function tongue(ind, points, shape, colors) {
     i: { x: 1, y: 1 },
     o: { x: 0, y: 0 },
   }));
-  const path = { ty: "sh", ks: { a: 1, k: keys } };
+  const path = { ty: "sh", ks: still ? fixed(outline(points, shape, 0)) : { a: 1, k: keys } };
   const paint = gradient(
     colors.map((c, i) => [i / (colors.length - 1), c]),
     [middle, shape.y - shape.height],
@@ -222,6 +222,15 @@ const halo = layer(
 
 file("flame", loop, [...embers, ...licks, ...body, halo]);
 
+const [inner, outer] = [
+  { width: 72, height: 165, y: ground - 22, phase: 0.3, sway: 20 },
+  { width: 134, height: 310, y: ground, phase: 0, sway: 26 },
+];
+file("unlit", loop, [
+  tongue(1, drop, inner, ["#a6aab3", "#a6aab3"], true),
+  tongue(2, tongues, outer, ["#8d919b", "#8d919b"], true),
+]);
+
 // ---- The burst ----
 
 ind = 1;
@@ -293,55 +302,3 @@ const flash = layer(
 );
 
 file("ignite", burst, [...sparks, ...streaks, ring(4, 560, 26, "#ffd84a"), ring(11, 420, 12, "#ffffff"), flash]);
-
-// ---- The charge ----
-
-ind = 1;
-const center = [middle, middle];
-const full = 41;
-
-const gathered = Array.from({ length: 26 }, () => {
-  const [angle, start, d] = [random(0, 2 * Math.PI), random(0, 20), random(8, 18)];
-  const at = (far) => [center[0] + Math.cos(angle) * far, center[1] + Math.sin(angle) * far];
-  const end = start + random(14, 20);
-  return layer(
-    ind++,
-    [circle(d), fill(random(0, 1) > 0.5 ? "#ffffff" : "#ffe14a")],
-    {
-      p: moving([0, 0.4, 0.7, 0.9, 1].map((t) => [mix(start, end, t), at(280 - 250 * t ** 2.2)])),
-      s: moving([[start, [0, 0]], [mix(start, end, 0.4), [100, 100]], [end, [60, 60]]]),
-    },
-    start,
-    end,
-  );
-});
-
-/** Grows in shivers and pulls itself together just before the blast. */
-const ball = (d, hex, wobble) =>
-  layer(
-    ind++,
-    [circle(d), fill(hex)],
-    {
-      p: center,
-      s: moving(
-        Array.from({ length: full }, (_, i) => {
-          const t = i / (full - 1);
-          const grown = t < 0.85 ? 100 * (t / 0.85) ** 0.7 : mix(100, 62, (t - 0.85) / 0.15);
-          const shiver = wobble * t * wave(i / 5);
-          return [i, [grown + shiver, grown - shiver]];
-        }),
-      ),
-    },
-    0,
-    full,
-  );
-
-const shine = layer(
-  ind++,
-  glow(250, [[0, "#fff3b0", 0.9], [0.5, "#ffe14a", 0.4], [1, "#ffb347", 0]]),
-  { p: center, s: moving([[0, [0, 0]], [34, [100, 100]], [full, [60, 60]]]) },
-  0,
-  full,
-);
-
-file("charge", full + 10, [...gathered, ball(130, "#ffffff", 9), ball(190, "#ffe14a", 7), shine]);
