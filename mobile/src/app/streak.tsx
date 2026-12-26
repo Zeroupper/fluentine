@@ -2,7 +2,7 @@ import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import LottieView from "lottie-react-native";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Animated, Easing, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Confetti } from "../components/confetti";
@@ -45,7 +45,7 @@ export default function Streak() {
       >
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 8 }}>
           <Fire lit={landed} />
-          <Rollover to={streak} start={landed} />
+          <Count to={streak} start={landed} />
           <Text variant="heading" color="#ffffff" center>
             {streak === 1 ? tr("day streak started!") : tr("day streak!")}
           </Text>
@@ -169,29 +169,49 @@ function Splat({ fall, landed, forever, children }: SplatProps) {
   );
 }
 
-/** Flares up above the number, smaller on a small screen. */
+const flame = require("../../assets/animations/flame.json");
+const ignite = require("../../assets/animations/ignite.json");
+
+/** An ember that ducks and then flares up above the number, smaller on a small
+ * screen. Its light and sparks reach far outside it. */
 function Fire({ lit }: { lit: boolean }) {
-  const { run } = useRun(500, { start: lit });
+  const { run: glow } = useRun(400);
+  const { run: flare } = useRun(1000, { easing: Easing.linear, start: lit });
+  // Loaded before it is needed, or it would come late.
+  const burst = useRef<LottieView>(null);
+  useEffect(() => {
+    if (lit) burst.current?.play();
+  }, [lit]);
+  const at = (outputRange: number[]) =>
+    flare.interpolate({ inputRange: [0, 0.08, 0.28, 0.46, 0.68, 1], outputRange });
   return (
-    <Animated.View
-      style={{
-        flexShrink: 1,
-        width: 190,
-        height: 190,
-        marginBottom: -20,
-        opacity: run,
-        transformOrigin: "50% 100%",
-        transform: [{ scale: run }],
-      }}
+    <View
+      pointerEvents="none"
+      style={{ flexShrink: 1, height: 250, aspectRatio: 1, alignItems: "center" }}
     >
-      <LottieView
-        source={require("../../assets/animations/fire.json")}
-        autoPlay
-        style={{ width: "100%", height: "100%" }}
-      />
-    </Animated.View>
+      <Animated.View
+        style={[
+          reach,
+          {
+            opacity: glow,
+            transformOrigin: "50% 80%",
+            transform: [
+              { scaleX: at([0.2, 0.24, 0.8, 1.14, 0.96, 1]) },
+              { scaleY: at([0.2, 0.1, 1.28, 0.88, 1.05, 1]) },
+            ],
+          },
+        ]}
+      >
+        <LottieView source={flame} autoPlay style={{ flex: 1 }} />
+      </Animated.View>
+      <LottieView ref={burst} source={ignite} loop={false} style={[reach, { bottom: "-60%" }]} />
+    </View>
   );
 }
+
+/** The flame stands at 80% of the height of its drawing; the burst is in the
+ * middle of its own. */
+const reach = { position: "absolute", bottom: "-34%", width: "170%", height: "170%" } as const;
 
 function FadeIn({ delay, children }: { delay: number; children: ReactNode }) {
   const { run } = useRun(400, { delay });
@@ -200,38 +220,54 @@ function FadeIn({ delay, children }: { delay: number; children: ReactNode }) {
 
 const digitHeight = 100;
 
-/** Yesterday's number gives way to today's, like an odometer. */
-function Rollover({ to, start }: { to: number; start: boolean }) {
-  const { run } = useRun(700, { start });
-  const translateY = run.interpolate({ inputRange: [0, 1], outputRange: [0, -digitHeight] });
-  const yesterday = run.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
+/** The blast blows yesterday's number away and today's punches in. */
+function Count({ to, start }: { to: number; start: boolean }) {
+  const { run } = useRun(900, { easing: Easing.linear, start });
+  const at = (outputRange: number[]) =>
+    run.interpolate({ inputRange: [0, 0.12, 0.24, 0.4, 0.56, 0.74, 1], outputRange });
   return (
-    <View
-      accessible
-      accessibilityLabel={String(to)}
-      style={{ height: digitHeight, overflow: "hidden" }}
-    >
-      <Animated.View style={{ transform: [{ translateY }] }}>
-        <Digits value={to - 1} opacity={yesterday} />
-        <Digits value={to} opacity={run} />
-      </Animated.View>
+    <View accessible accessibilityLabel={String(to)} style={{ height: digitHeight }}>
+      <Digits
+        value={to - 1}
+        style={{
+          position: "absolute",
+          alignSelf: "center",
+          opacity: at([1, 0.7, 0, 0, 0, 0, 0]),
+          transform: [{ scale: at([1, 0.8, 0.4, 0.4, 0.4, 0.4, 0.4]) }],
+        }}
+      />
+      <Digits
+        value={to}
+        style={{
+          opacity: at([0, 0, 1, 1, 1, 1, 1]),
+          transform: [{ scale: at([0.2, 0.2, 0.7, 1.45, 0.88, 1.06, 1]) }],
+        }}
+      />
     </View>
   );
 }
 
-const Digits = (props: { value: number; opacity: Animated.AnimatedInterpolation<number> }) => (
+type DigitsProps = { value: number; style: ComponentProps<typeof Animated.Text>["style"] };
+
+const Digits = ({ value, style }: DigitsProps) => (
   <Animated.Text
     allowFontScaling={false}
-    style={{
-      height: digitHeight,
-      lineHeight: digitHeight,
-      fontSize: 88,
-      fontFamily: fonts[900],
-      textAlign: "center",
-      color: "#ffffff",
-      opacity: props.opacity,
-    }}
+    style={[
+      {
+        height: digitHeight,
+        lineHeight: digitHeight,
+        // Room for the glow.
+        paddingHorizontal: 30,
+        fontSize: 96,
+        fontFamily: fonts[900],
+        textAlign: "center",
+        color: "#ffffff",
+        textShadowColor: "#ff7a2b",
+        textShadowRadius: 22,
+      },
+      style,
+    ]}
   >
-    {props.value}
+    {value}
   </Animated.Text>
 );

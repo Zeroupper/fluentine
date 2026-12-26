@@ -23,7 +23,16 @@ import { goals, saveGoals } from "../src/state/goals";
 import { currentWeek, writeReview } from "../src/state/week";
 import { finishLesson, writeLesson } from "../src/state/today";
 
-jest.mock("lottie-react-native", () => "LottieView");
+jest.mock(
+  "lottie-react-native",
+  () =>
+    class extends jest.requireActual("react").Component {
+      play() {}
+      render() {
+        return null;
+      }
+    },
+);
 jest.mock("../src/device/celebration", () => ({ celebrate: () => () => {} }));
 jest.mock("../src/device/reminders", () => ({ scheduleReminders: async () => {} }));
 jest.mock("../src/device/speech", () => ({
