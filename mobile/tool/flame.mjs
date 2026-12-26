@@ -1,6 +1,6 @@
 // Draws the animations of the streak screen: `node tool/flame.mjs`.
-// unlit.json is the flame before it burns, ignite.json the blast that lights it
-// and flame.json burns in a loop, in colours for on top of orange.
+// ignite.json is the blast that lights the fire and flame.json burns in a loop, in
+// colours for on top of orange.
 import { writeFileSync } from "node:fs";
 
 const size = 600;
@@ -129,7 +129,7 @@ function outline(points, { width, height, y, phase, sway }, t) {
   };
 }
 
-function tongue(ind, points, shape, colors, still = false) {
+function tongue(ind, points, shape, colors) {
   const step = 3;
   const keys = Array.from({ length: loop / step + 1 }, (_, i) => ({
     t: i * step,
@@ -137,7 +137,7 @@ function tongue(ind, points, shape, colors, still = false) {
     i: { x: 1, y: 1 },
     o: { x: 0, y: 0 },
   }));
-  const path = { ty: "sh", ks: still ? fixed(outline(points, shape, 0)) : { a: 1, k: keys } };
+  const path = { ty: "sh", ks: { a: 1, k: keys } };
   const paint = gradient(
     colors.map((c, i) => [i / (colors.length - 1), c]),
     [middle, shape.y - shape.height],
@@ -221,15 +221,6 @@ const halo = layer(
 );
 
 file("flame", loop, [...embers, ...licks, ...body, halo]);
-
-const [inner, outer] = [
-  { width: 72, height: 165, y: ground - 22, phase: 0.3, sway: 20 },
-  { width: 134, height: 310, y: ground, phase: 0, sway: 26 },
-];
-file("unlit", loop, [
-  tongue(1, drop, inner, ["#a6aab3", "#a6aab3"], true),
-  tongue(2, tongues, outer, ["#8d919b", "#8d919b"], true),
-]);
 
 // ---- The burst ----
 

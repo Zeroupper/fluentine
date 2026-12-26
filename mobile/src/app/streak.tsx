@@ -12,8 +12,9 @@ import {
   type HostInstance,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Defs, Path, RadialGradient, Stop } from "react-native-svg";
+import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Stop } from "react-native-svg";
 import { Confetti } from "../components/confetti";
+import { HeroPanda } from "../components/hero-panda";
 import { Mascot } from "../components/mascot";
 import { scarfWords } from "../core/mascot";
 import { celebrate } from "../device/celebration";
@@ -24,13 +25,22 @@ import { Icon } from "../ui/icon";
 import { fonts, Text } from "../ui/text";
 
 const flame = require("../../assets/animations/flame.json");
-const unlit = require("../../assets/animations/unlit.json");
 const ignite = require("../../assets/animations/ignite.json");
 
-/** When things happen, in ms: the panda splats on the button, gets up with a fist
- * in the air, twists up into the flame, sets it on fire and lands on the number. */
-const beat = { splat: 850, rise: 1400, launch: 2100, boom: 2650, land: 3400, stamp: 4350 };
-const lastMs = 5400;
+/** When things happen, in ms: the panda splats on the button, gets up as a hero,
+ * puts a fist in the air, twists up to the top, stops there, bursts into fire and
+ * lands on the number. */
+const beat = {
+  splat: 850,
+  rise: 1350,
+  fist: 1620,
+  launch: 2150,
+  top: 2800,
+  boom: 3050,
+  land: 3800,
+  stamp: 4700,
+};
+const lastMs = 5800;
 
 /** No colour at all until the blast. */
 const grey = "#686c76";
@@ -138,6 +148,7 @@ export default function Streak() {
 
 const hits: Partial<Record<keyof typeof beat, Haptics.ImpactFeedbackStyle>> = {
   splat: Haptics.ImpactFeedbackStyle.Heavy,
+  fist: Haptics.ImpactFeedbackStyle.Light,
   launch: Haptics.ImpactFeedbackStyle.Medium,
   boom: Haptics.ImpactFeedbackStyle.Heavy,
   land: Haptics.ImpactFeedbackStyle.Heavy,
@@ -201,13 +212,6 @@ type Moment = [ms: number, value: number];
 const ramp = (clock: Animated.Value, from: Moment, [ms, value]: Moment, ease?: Ease) =>
   track(clock, [from, [ms, value, ease]]);
 
-const degrees = (clock: Animated.Value, keys: [ms: number, turn: number][]) =>
-  clock.interpolate({
-    inputRange: keys.map(([ms]) => ms),
-    outputRange: keys.map(([, turn]) => `${turn}deg`),
-    extrapolate: "clamp",
-  });
-
 type StageProps = {
   ref: Ref<HostInstance>;
   clock: Animated.Value;
@@ -227,7 +231,7 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
   const hover = -size * 0.2;
   /** There is some air under the panda in its picture. */
   const onButton = drop + size * 0.09;
-  const { splat, rise, launch, boom, land } = beat;
+  const { splat, rise, fist, launch, top, boom, land } = beat;
   const blast = useRef<LottieView>(null);
   const burst = reached("boom");
   useEffect(() => {
@@ -238,25 +242,32 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
     [150, -height * 0.7],
     [splat, onButton, speedUp],
     [launch, onButton],
-    [boom, hover, speedUp],
+    [top, hover, slowDown],
+    [boom, hover],
     [boom + 200, hover * 1.6, slowDown],
     [land - 170, hover * 1.7],
     [land, 0, speedUp],
   ]);
-  // Squashed by the button, up on its feet, crouching for the launch, long in
-  // the air, huge in the blast and squashed again by the number.
+  // Squashed by the button, up on its feet, stretching with the fist, crouching
+  // for the launch, long in the air, tense at the top, huge in the blast and
+  // squashed again by the number.
   const scaleX = track(clock, [
     [splat, 1],
     [splat + 60, 1.16],
     [splat + 170, 0.96],
     [splat + 280, 1],
     [rise - 90, 1],
-    [rise, 1.2],
-    [rise + 450, 1, spring],
-    [launch - 160, 1],
-    [launch - 40, 1.18],
-    [launch + 80, 0.84],
-    [boom, 0.88],
+    [rise, 1.22],
+    [rise + 260, 1, spring],
+    [fist + 70, 0.93],
+    [fist + 260, 1],
+    [launch - 220, 1],
+    [launch - 60, 1.2],
+    [launch + 60, 0.8],
+    [top - 150, 0.94],
+    [top, 1],
+    [boom - 40, 0.86],
+    [boom, 0.86],
     [boom + 260, 1.4, slowDown],
     [land - 170, 1.3],
     [land - 20, 0.92],
@@ -269,39 +280,34 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
     [splat + 170, 1.07],
     [splat + 280, 1],
     [rise - 90, 1],
-    [rise, 0.6],
-    [rise + 450, 1, spring],
-    [launch - 160, 1],
-    [launch - 40, 0.72],
-    [launch + 80, 1.22],
-    [boom, 1.15],
+    [rise, 0.58],
+    [rise + 260, 1, spring],
+    [fist + 70, 1.1],
+    [fist + 260, 1],
+    [launch - 220, 1],
+    [launch - 60, 0.7],
+    [launch + 60, 1.25],
+    [top - 150, 1.08],
+    [top, 1],
+    [boom - 40, 0.86],
+    [boom, 0.86],
     [boom + 260, 1.4, slowDown],
     [land - 170, 1.3],
     [land - 20, 1.15],
     [land + 50, 0.7],
     [land + 700, 1, spring],
   ]);
-  /** Two turns around its own axis, seen from the front. */
-  const twist = track(clock, [
-    [launch - 40, 1],
-    [boom, 0, (t) => 1 - Math.cos(4 * Math.PI * t)],
-  ]);
-  /** Falls head first, and leans until the fist points straight up. */
-  const lean = degrees(clock, [
-    [150, -50],
-    [splat, 0],
-    [launch - 40, 0],
-    [launch + 120, 22],
-    [land - 170, 22],
+  const tumble = clock.interpolate({
+    inputRange: [150, splat],
+    outputRange: ["-50deg", "0deg"],
+    extrapolate: "clamp",
+  });
+  const flight = track(clock, [
+    [launch - 60, 0],
+    [launch + 60, 1],
+    [land - 100, 1],
     [land, 0],
   ]);
-  const pose = burst
-    ? "blazing"
-    : reached("rise")
-      ? "heroic"
-      : reached("splat")
-        ? "flat"
-        : "falling";
   return (
     <View
       ref={ref}
@@ -311,14 +317,7 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
       style={{ height: size, width: size, zIndex: 1 }}
     >
       <Confetti thrown={reached("land")} forever={party} />
-      <Animated.View
-        style={[
-          around(size * 2.3, size, 0.28),
-          { opacity: ramp(clock, [boom, 1], [boom + 60, 0]) },
-        ]}
-      >
-        <LottieView source={unlit} style={{ flex: 1 }} />
-      </Animated.View>
+      <Dust clock={clock} size={size} y={onButton} />
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -339,54 +338,196 @@ function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
         >
           <LottieView source={flame} autoPlay style={{ flex: 1 }} />
         </Animated.View>
-        <SpeedLines clock={clock} size={size} />
-        {/* Two views, as Android skews one that does both. */}
-        <Animated.View style={{ transform: [{ scaleX: twist }] }}>
-          <Animated.View style={{ transformOrigin: "50% 56%", transform: [{ rotate: lean }] }}>
-            <Mascot pose={pose} scarf={scarf} size={size} playing />
+        <Glow clock={clock} size={size} />
+        <Wind clock={clock} />
+        {reached("rise") ? (
+          <HeroPanda
+            size={size}
+            spin={ramp(clock, [launch - 130, 0], [top, 3], slowDown)}
+            fist={ramp(clock, [fist, 0], [fist + 420, 1], spring)}
+            flight={flight}
+            fire={burst}
+          />
+        ) : (
+          <Animated.View style={{ transformOrigin: "50% 56%", transform: [{ rotate: tumble }] }}>
+            <Mascot
+              pose={reached("splat") ? "flat" : "falling"}
+              scarf={scarf}
+              size={size}
+              playing
+            />
           </Animated.View>
-        </Animated.View>
+        )}
+        <Whirl clock={clock} />
       </Animated.View>
       <LottieView ref={blast} source={ignite} loop={false} style={around(size * 3, size, 0.14)} />
     </View>
   );
 }
 
-/** Trail below the panda as it flies. */
-function SpeedLines({ clock, size }: { clock: Animated.Value; size: number }) {
-  const { launch, boom } = beat;
+/** The first light, just before the blast. */
+function Glow({ clock, size }: { clock: Animated.Value; size: number }) {
+  const { top, boom } = beat;
+  return (
+    <Animated.View
+      style={[
+        around(size * 1.9, size, 0),
+        {
+          opacity: track(clock, [
+            [top - 60, 0],
+            [boom, 1],
+            [boom + 200, 0],
+          ]),
+          transform: [{ scale: ramp(clock, [top - 60, 0.4], [boom, 1.1], speedUp) }],
+        },
+      ]}
+    >
+      <Svg width="100%" height="100%" viewBox="0 0 100 100">
+        <Defs>
+          <RadialGradient id="glow" cx="50" cy="50" r="50" gradientUnits="userSpaceOnUse">
+            <Stop offset="0" stopColor="#fff3b0" stopOpacity={1} />
+            <Stop offset="0.5" stopColor="#ffb31f" stopOpacity={0.6} />
+            <Stop offset="1" stopColor="#ff8a00" stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Circle cx={50} cy={50} r={50} fill="url(#glow)" />
+      </Svg>
+    </Animated.View>
+  );
+}
+
+const gusts = [
+  [52, 0.55],
+  [74, 0.85],
+  [100, 1],
+  [127, 0.75],
+  [149, 0.5],
+];
+
+/** Thins out below the panda as it flies. */
+function Wind({ clock }: { clock: Animated.Value }) {
+  const { launch, top } = beat;
   return (
     <Animated.View
       style={{
         position: "absolute",
-        top: size * 0.95,
-        width: size,
-        flexDirection: "row",
-        justifyContent: "center",
-        gap: size * 0.09,
+        top: "98%",
+        width: "100%",
+        height: "110%",
         transformOrigin: "top",
         opacity: track(clock, [
-          [launch + 160, 0],
-          [launch + 260, 0.8],
-          [boom - 60, 0.8],
-          [boom, 0],
+          [launch + 60, 0],
+          [launch + 120, 0.7],
+          [top - 260, 0.7],
+          [top - 60, 0],
         ]),
-        transform: [{ scaleY: ramp(clock, [launch + 160, 0.1], [boom, 1]) }],
+        transform: [
+          {
+            scaleY: track(clock, [
+              [launch + 60, 0.2],
+              [launch + 240, 1],
+              [top - 60, 0.3],
+            ]),
+          },
+        ],
       }}
     >
-      {[0.45, 0.8, 1, 0.7, 0.5].map((length, i) => (
-        <View
-          key={i}
-          style={{
-            width: 5,
-            height: size * length,
-            borderRadius: 3,
-            backgroundColor: "#ffffff",
-          }}
-        />
-      ))}
+      <Svg width="100%" height="100%" viewBox="0 0 200 220">
+        <Defs>
+          <LinearGradient id="gust" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#ffffff" stopOpacity={0.9} />
+            <Stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+          </LinearGradient>
+        </Defs>
+        {gusts.map(([x, length]) => (
+          <Path
+            key={x}
+            d={`M${x - 5} 5A5 5 0 0 1 ${x + 5} 5L${x} ${210 * length}Z`}
+            fill="url(#gust)"
+          />
+        ))}
+      </Svg>
     </Animated.View>
   );
+}
+
+/** Swooshes around the panda as it twists. */
+function Whirl({ clock }: { clock: Animated.Value }) {
+  const { launch, top } = beat;
+  return [62, 108, 152].map((y, i) => {
+    const start = launch - 60 + 70 * i;
+    const left = i === 1 ? 16 : 28;
+    return (
+      <Animated.View
+        key={y}
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            opacity: track(clock, [
+              [start, 0],
+              [start + 60, 0.9],
+              [top - 330 + 40 * i, 0.9],
+              [top - 150 + 40 * i, 0],
+            ]),
+            transform: [
+              { rotate: i === 1 ? "9deg" : "-9deg" },
+              {
+                scaleX: track(clock, [
+                  [start, 0.4],
+                  [start + 120, 1.05],
+                  [top, 0.85],
+                ]),
+              },
+            ],
+          },
+        ]}
+      >
+        <Svg width="100%" height="100%" viewBox="0 0 200 200">
+          <Path
+            d={`M${left} ${y}Q100 ${y + 44} ${200 - left} ${y}Q100 ${y + 30} ${left} ${y}Z`}
+            fill="#ffffff"
+          />
+        </Svg>
+      </Animated.View>
+    );
+  });
+}
+
+const puffs = [-1, -0.62, -0.3, 0.3, 0.62, 1];
+
+/** Blown off the button by the launch. */
+function Dust({ clock, size, y }: { clock: Animated.Value; size: number; y: number }) {
+  const { launch } = beat;
+  return puffs.map((x) => {
+    const side = size * (0.3 - 0.12 * Math.abs(x));
+    const end = launch + 480;
+    return (
+      <Animated.View
+        key={x}
+        style={{
+          position: "absolute",
+          left: (size - side) / 2,
+          top: size * 0.92 + y - side / 2,
+          width: side,
+          height: side,
+          borderRadius: side / 2,
+          backgroundColor: "#c9ccd4",
+          opacity: ramp(clock, [launch, 0], [launch + 30, 0.8]),
+          transform: [
+            { translateX: ramp(clock, [launch, 0.2 * x * size], [end, 0.75 * x * size], slowDown) },
+            { translateY: ramp(clock, [launch, 0], [end, -size * 0.12], slowDown) },
+            {
+              scale: track(clock, [
+                [launch, 0.3],
+                [launch + 120, 1],
+                [end, 0],
+              ]),
+            },
+          ],
+        }}
+      />
+    );
+  });
 }
 
 /** A square of `side` around the middle of one of `size`, `up` by a part of it. */

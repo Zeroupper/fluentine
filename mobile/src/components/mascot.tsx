@@ -5,12 +5,8 @@ import type { Mood } from "../core/mascot";
 import { useTheme } from "../ui/theme";
 
 /** `flat` is knocked out, lying on its side; `pointing` is at what it stands on;
- * `heroic` has a fist in the air, and so has `blazing`, which is on fire. */
-export type Pose = Mood | "pointing" | "falling" | "flat" | "clapping" | "heroic" | "blazing";
-
-/** Before the fire, without colour. */
-const cold: Pose[] = ["falling", "flat", "heroic"];
-const withFist: Pose[] = ["heroic", "blazing"];
+ * `falling` and `flat` are without colour. */
+export type Pose = Mood | "pointing" | "falling" | "flat" | "clapping";
 
 /** Everything is drawn on a square of this size. */
 const canvas = 200;
@@ -63,13 +59,6 @@ const flop =
   (t) =>
     from * Math.exp(-35 * t) * Math.cos(45 * t);
 
-const fistUp = 155;
-/** Shoots up from hanging, a bit too far. */
-const raise: Motion = (t) => {
-  const p = Math.max(0, t - 0.035) * 36;
-  return fistUp - (fistUp - 10) * Math.exp(-2.6 * p) * Math.cos(2.4 * p);
-};
-
 const moves: Record<Pose, Moves> = {
   waving: {
     y: still,
@@ -109,13 +98,6 @@ const moves: Record<Pose, Moves> = {
     stretch: wave(10, 0.02, 1),
     leftArm: clap,
     rightArm: clap,
-  },
-  heroic: { y: still, stretch: () => 1, leftArm: raise, rightArm: () => 35 },
-  blazing: {
-    y: (t) => -3 * Math.abs(Math.sin(2 * Math.PI * 4 * t)),
-    stretch: wave(8, 0.015, 1),
-    leftArm: wave(4, 4, fistUp),
-    rightArm: wave(4, 6, 40),
   },
 };
 
@@ -169,10 +151,8 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
   const clock = useClock(pose, playing);
   const sideways = pose === "falling" || pose === "flat";
   // The black parts must stand out from a dark screen too.
-  const night = useTheme().dark && !cold.includes(pose) ? "#4a5070" : "#33364a";
-  const black = pose === "blazing" ? "#a8330c" : night;
+  const black = useTheme().dark && !sideways ? "#4a5070" : "#33364a";
   const move = moves[pose];
-  const fist = withFist.includes(pose);
   const unit = size / canvas;
   const headY = pose === "sad" || pose === "pointing" ? 6 : 0;
   // Close enough for the paws to meet.
@@ -242,21 +222,15 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
               />
               <Ellipse cx={76} cy={174} rx={16} ry={11} fill={black} />
               <Ellipse cx={124} cy={174} rx={16} ry={11} fill={black} />
-              {scarf && <Scarf faded={cold.includes(pose)} />}
+              {scarf && <Scarf />}
             </Layer>
             <View style={[StyleSheet.absoluteFill, { transform: [{ translateY: unit * headY }] }]}>
               <Layer>
                 <Head pose={pose} black={black} />
               </Layer>
-              {pose === "blazing" ? (
-                <Layer>
-                  <Sunglasses />
-                </Layer>
-              ) : (
-                <Layer origin={[100, 86]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
-                  <Eyes pose={pose} black={black} />
-                </Layer>
-              )}
+              <Layer origin={[100, 86]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
+                <Eyes pose={pose} black={black} />
+              </Layer>
               {pose === "sad" && (
                 <Layer
                   style={{
@@ -277,26 +251,13 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
                     {
                       rotate: turning(
                         clock,
-                        (t) =>
-                          -side * (side < 0 ? move.leftArm : move.rightArm)(t) -
-                          (side < 0 && fist ? 180 : 0),
+                        (t) => -side * (side < 0 ? move.leftArm : move.rightArm)(t),
                       ),
-                    },
-                    // As short as the other arm until it is up.
-                    {
-                      scaleY:
-                        side < 0 && fist
-                          ? along(clock, (t) => 0.3 + (0.7 * move.leftArm(t)) / fistUp)
-                          : 1,
                     },
                   ],
                 }}
               >
-                {side < 0 && fist ? (
-                  <Fist color={black} />
-                ) : (
-                  <Ellipse cx={100 + side * shoulder} cy={153} rx={9.5} ry={17} fill={black} />
-                )}
+                <Ellipse cx={100 + side * shoulder} cy={153} rx={9.5} ry={17} fill={black} />
               </Layer>
             ))}
           </>
@@ -328,7 +289,7 @@ type LayerProps = {
   children: ReactNode;
 };
 
-const Layer = ({ origin: around = [100, 100], style, children }: LayerProps) => (
+export const Layer = ({ origin: around = [100, 100], style, children }: LayerProps) => (
   <Animated.View
     style={[StyleSheet.absoluteFill, { transformOrigin: origin(...around) }, style as object]}
   >
@@ -347,13 +308,11 @@ const mouths: Record<Pose, string> = {
   sad: "M94 112Q100 105 106 112",
   sleepy: "M97 110A3 3 0 0 0 103 110A3 3 0 0 0 97 110Z",
   pointing: "M94 106Q100 113 106 106",
-  heroic: "M91 105Q100 116 109 105",
   falling: "M92 113A8 9 0 0 0 108 113A8 9 0 0 0 92 113Z",
   flat: "M91 110Q94 105 97 109Q100 113 103 109Q106 105 109 110",
   clapping: "M91 105H109Q108 119 100 119Q92 119 91 105Z",
-  blazing: "M88 107H112Q110 122 100 122Q90 122 88 107Z",
 };
-const open: Pose[] = ["excited", "falling", "clapping", "blazing"];
+const open: Pose[] = ["excited", "falling", "clapping"];
 
 const SideBody = ({ pose, black, scarf }: { pose: Pose; black: string; scarf: boolean }) => (
   <>
@@ -378,7 +337,7 @@ const SideLeg = ({ black }: { black: string }) => (
 );
 
 const Head = ({ pose, black }: { pose: Pose; black: string }) => {
-  const cheek = cold.includes(pose) ? pale : pink;
+  const cheek = pose === "falling" || pose === "flat" ? pale : pink;
   const tongue = pose === "falling" ? "#8a8e98" : "#f0577a";
   return (
     <>
@@ -441,28 +400,9 @@ const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
     ];
   });
 
-/** Drawn upwards, as it would hang out of the canvas. */
-const Fist = ({ color }: { color: string }) => (
+const Scarf = () => (
   <>
-    <Path d="M53 140Q50 90 55 62H73Q78 90 75 140A11 11 0 0 1 53 140Z" fill={color} />
-    <Circle cx={64} cy={56} r={16} fill={color} />
-  </>
-);
-
-const Sunglasses = () => (
-  <>
-    <Path
-      d="M44 72Q100 66 156 72L154 80Q150 104 128 104Q108 104 104 84Q100 80 96 84Q92 104 72 104Q50 104 46 80Z"
-      fill="#3a1408"
-    />
-    <Path d="M58 78L72 77L62 96Q56 90 55 82Z" fill="#ffffff" opacity={0.85} />
-    <Path d="M114 78L128 77L118 96Q112 90 111 82Z" fill="#ffffff" opacity={0.85} />
-  </>
-);
-
-const Scarf = ({ faded }: { faded: boolean }) => (
-  <>
-    <Rect x={110} y={134} width={13} height={30} rx={5} fill={faded ? "#858993" : "#c4203f"} />
-    <Path d="M68 126Q100 142 132 126V137Q100 152 68 137Z" fill={faded ? "#9a9ea8" : "#ec3b5c"} />
+    <Rect x={110} y={134} width={13} height={30} rx={5} fill="#c4203f" />
+    <Path d="M68 126Q100 142 132 126V137Q100 152 68 137Z" fill="#ec3b5c" />
   </>
 );
