@@ -15,7 +15,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Defs, Path, RadialGradient, Stop } from "react-native-svg";
 import { Confetti } from "../components/confetti";
 import { Mascot } from "../components/mascot";
-import { StarrySky } from "../components/starry-sky";
 import { scarfWords } from "../core/mascot";
 import { celebrate } from "../device/celebration";
 import { tr } from "../languages/tr";
@@ -33,6 +32,8 @@ const ignite = require("../../assets/animations/ignite.json");
 const beat = { splat: 850, leap: 1250, charge: 1620, boom: 2300, land: 3050, stamp: 4000 };
 const lastMs = 5000;
 
+/** No colour at all until the blast. */
+const grey = "#e6e7eb";
 const orange = "#ff8a00";
 
 /** Shown after the first exercise of the day. A full week gets a bigger party. */
@@ -76,9 +77,8 @@ export default function Streak() {
     [beat.leap + 300, 0],
   ]);
   return (
-    <View style={{ flex: 1, backgroundColor: "#2a2f66", overflow: "hidden" }} onLayout={measure}>
-      <StatusBar style="light" />
-      <StarrySky />
+    <View style={{ flex: 1, backgroundColor: grey, overflow: "hidden" }} onLayout={measure}>
+      <StatusBar style={reached("boom") ? "light" : "dark"} />
       {place && <Flood clock={clock} middle={place.middle} />}
       <View
         style={{
@@ -354,7 +354,7 @@ const rays = Array.from({ length: 12 }, (_, i) => {
   return `M100 100L${a}L${b}Z`;
 }).join("");
 
-/** The blast turns the night orange, with slowly turning rays of light. */
+/** The blast turns the grey orange, with slowly turning rays of light. */
 function Flood({ clock, middle }: { clock: Animated.Value; middle: number }) {
   const { height } = useWindowDimensions();
   const { boom } = beat;
@@ -437,7 +437,7 @@ const Appear = ({ clock, at, children }: AppearProps) => (
 
 const digitHeight = 100;
 
-/** Yesterday's number waits in the dark; the panda stamps today's. */
+/** Yesterday's number waits in grey; the panda stamps today's. */
 function Count({ to, clock }: { to: number; clock: Animated.Value }) {
   const { boom, land } = beat;
   return (
@@ -447,12 +447,17 @@ function Count({ to, clock }: { to: number; clock: Animated.Value }) {
         style={{
           position: "absolute",
           alignSelf: "center",
-          opacity: ramp(clock, [boom - 100, 0.35], [boom, 0]),
+          color: "#b9bcc4",
+          opacity: ramp(clock, [boom - 100, 1], [boom, 0]),
         }}
       />
       <Digits
         value={to}
         style={{
+          color: "#ffffff",
+          textShadowColor: "#b84a00",
+          textShadowOffset: { width: 0, height: 5 },
+          textShadowRadius: 1,
           opacity: ramp(clock, [land, 0], [land + 30, 1]),
           transform: [
             {
@@ -483,10 +488,6 @@ const Digits = ({ value, style }: DigitsProps) => (
         fontSize: value > 999 ? 76 : 100,
         fontFamily: fonts[900],
         textAlign: "center",
-        color: "#ffffff",
-        textShadowColor: "#b84a00",
-        textShadowOffset: { width: 0, height: 5 },
-        textShadowRadius: 1,
       },
       style,
     ]}

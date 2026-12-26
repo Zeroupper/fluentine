@@ -5,7 +5,8 @@ import type { Mood } from "../core/mascot";
 import { useTheme } from "../ui/theme";
 
 /** `flat` is knocked out, lying on its side; `pointing` is at what it stands on;
- * `blazing` has turned into fire. */
+ * `blazing` has turned into fire. `falling` and `flat` come before that, and are
+ * without colour. */
 export type Pose = Mood | "pointing" | "falling" | "flat" | "clapping" | "blazing";
 
 /** Everything is drawn on a square of this size. */
@@ -16,6 +17,7 @@ const ground = 185;
 const white = "#ffffff";
 const edge = "#dfe5f1";
 const pink = "#ffb3c1";
+const pale = "#d3d6dd";
 
 /** Where something is at a moment of the cycle, from 0 to 1. A cycle ends as it
  * starts. */
@@ -331,7 +333,7 @@ const SideBody = ({ pose, black, scarf }: { pose: Pose; black: string; scarf: bo
   <>
     <Circle cx={180} cy={108} r={9} fill={white} stroke={edge} strokeWidth={2.5} />
     <Ellipse cx={132} cy={116} rx={50} ry={29} fill={white} stroke={edge} strokeWidth={2.5} />
-    {scarf && <Path d="M92 92Q106 118 90 142L104 144Q122 118 106 90Z" fill="#ec3b5c" />}
+    {scarf && <Path d="M92 92Q106 118 90 142L104 144Q122 118 106 90Z" fill="#9a9ea8" />}
     <G transform="translate(58 106) rotate(-40) scale(0.8) translate(-100 -86)">
       <Head pose={pose} black={black} />
       <Eyes pose={pose} black={black} />
@@ -342,30 +344,34 @@ const SideBody = ({ pose, black, scarf }: { pose: Pose; black: string; scarf: bo
 const SideLeg = ({ black }: { black: string }) => (
   <G transform="rotate(8 160 137)">
     <Ellipse cx={160} cy={137} rx={17} ry={24} fill={black} />
-    <Ellipse cx={162} cy={149} rx={7} ry={6} fill={pink} />
-    <Circle cx={154} cy={156} r={2.4} fill={pink} />
-    <Circle cx={161} cy={158} r={2.4} fill={pink} />
-    <Circle cx={168} cy={156} r={2.4} fill={pink} />
+    <Ellipse cx={162} cy={149} rx={7} ry={6} fill={pale} />
+    <Circle cx={154} cy={156} r={2.4} fill={pale} />
+    <Circle cx={161} cy={158} r={2.4} fill={pale} />
+    <Circle cx={168} cy={156} r={2.4} fill={pale} />
   </G>
 );
 
-const Head = ({ pose, black }: { pose: Pose; black: string }) => (
-  <>
-    <Circle cx={58} cy={50} r={16} fill={black} />
-    <Circle cx={142} cy={50} r={16} fill={black} />
-    <Ellipse cx={100} cy={86} rx={58} ry={46} fill={white} stroke={edge} strokeWidth={2.5} />
-    <Circle cx={53} cy={104} r={7} fill={pink} />
-    <Circle cx={147} cy={104} r={7} fill={pink} />
-    <Ellipse cx={100} cy={97} rx={5.5} ry={3.8} fill="#33364a" />
-    <Path
-      d={mouths[pose]}
-      {...line}
-      fill={open.includes(pose) ? "#f0577a" : pose === "sleepy" ? "#33364a" : "none"}
-      stroke="#33364a"
-      strokeWidth={3.2}
-    />
-  </>
-);
+const Head = ({ pose, black }: { pose: Pose; black: string }) => {
+  const cheek = pose === "falling" || pose === "flat" ? pale : pink;
+  const tongue = pose === "falling" ? "#8a8e98" : "#f0577a";
+  return (
+    <>
+      <Circle cx={58} cy={50} r={16} fill={black} />
+      <Circle cx={142} cy={50} r={16} fill={black} />
+      <Ellipse cx={100} cy={86} rx={58} ry={46} fill={white} stroke={edge} strokeWidth={2.5} />
+      <Circle cx={53} cy={104} r={7} fill={cheek} />
+      <Circle cx={147} cy={104} r={7} fill={cheek} />
+      <Ellipse cx={100} cy={97} rx={5.5} ry={3.8} fill="#33364a" />
+      <Path
+        d={mouths[pose]}
+        {...line}
+        fill={open.includes(pose) ? tongue : pose === "sleepy" ? "#33364a" : "none"}
+        stroke="#33364a"
+        strokeWidth={3.2}
+      />
+    </>
+  );
+};
 
 /** The patches are the eyes, with a dot of light or closed. */
 const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
