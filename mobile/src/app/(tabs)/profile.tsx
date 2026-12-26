@@ -5,7 +5,7 @@ import { confirm } from "../../components/confirm";
 import { courses } from "../../courses";
 import { setAppSetting } from "../../data/settings";
 import { toast } from "../../device/dialogs";
-import { pickProgress, shareProgress } from "../../device/progress-file";
+import { pickProgress, saveProgress, shareProgress } from "../../device/progress-file";
 import { tr } from "../../languages/tr";
 import {
   restoreProgress,
@@ -204,6 +204,10 @@ function TextSizeSetting() {
 function BackupSetting() {
   const course = useApp((s) => s.course);
 
+  async function save() {
+    if (await saveProgress(course)) toast(tr("Saved"));
+  }
+
   async function restore() {
     const file = await pickProgress();
     if (!file) return;
@@ -230,6 +234,12 @@ function BackupSetting() {
         icon="save-alt"
         hue="blue"
         title={tr("Save to a file")}
+        onPress={() => run(save)}
+      />
+      <ListRow
+        icon="share"
+        hue="blue"
+        title={tr("Send the file")}
         onPress={() => run(() => shareProgress(course))}
       />
       <ListRow
