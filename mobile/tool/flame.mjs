@@ -1,5 +1,6 @@
 // Draws the animations of the streak screen: `node tool/flame.mjs`.
-// flame.json burns in a loop, ignite.json is the burst that lights it.
+// charge.json gathers energy into a ball, ignite.json is the blast that follows
+// and flame.json burns in a loop. Their colours are for on top of orange.
 import { writeFileSync } from "node:fs";
 
 const size = 600;
@@ -154,7 +155,7 @@ let ind = 1;
 
 const embers = Array.from({ length: 22 }, () => {
   const [life, x, high, wide] = [random(70, 130), random(-85, 85), random(260, 430), random(8, 26)];
-  const [d, phase, color] = [random(6, 13), random(0, 1), ["#ffd84a", "#ff9d1f", "#ff6a2b"]];
+  const [d, phase, color] = [random(6, 13), random(0, 1), ["#ffffff", "#fff3b0", "#ffe14a"]];
   const hue = color[Math.floor(random(0, 3))];
   return again(random(0, loop), life, (start) => {
     const at = Array.from({ length: 9 }, (_, i) => i / 8);
@@ -185,7 +186,7 @@ const licks = [
     const shape = { c: true, v: [[0, 20], [-14, 2], [3, -34], [14, 2]], i: [[8, 0], [0, 10], [-3, 12], [0, -10]], o: [[-8, 0], [0, -10], [3, 12], [0, 10]] };
     return layer(
       ind++,
-      [{ ty: "sh", ks: fixed(shape) }, fill("#ff6a2b")],
+      [{ ty: "sh", ks: fixed(shape) }, fill("#ffdc2e")],
       {
         p: moving([[from, [middle + x, ground - y]], [from + 42, [middle + x * 1.15 + 14, ground - y - 105]]]),
         s: moving([[from, [0, 0]], [from + 10, [100 * scale, 120 * scale]], [from + 42, [0, 0]]]),
@@ -198,14 +199,14 @@ const licks = [
 );
 
 const body = [
-  tongue(ind++, drop, { width: 50, height: 120, y: ground - 10, phase: 0.6, sway: 13 }, ["#ffe98f", "#fffbe6"]),
-  tongue(ind++, tongues, { width: 84, height: 205, y: ground - 5, phase: 0.3, sway: 20 }, ["#ffb01f", "#ffd84a", "#ffe98f"]),
-  tongue(ind++, tongues, { width: 134, height: 310, y: ground, phase: 0, sway: 26 }, ["#ff3b30", "#ff6a1f", "#ff9d1f"]),
+  tongue(ind++, drop, { width: 50, height: 120, y: ground - 10, phase: 0.6, sway: 13 }, ["#ffffff", "#ffffff"]),
+  tongue(ind++, tongues, { width: 84, height: 205, y: ground - 5, phase: 0.3, sway: 20 }, ["#ffee85", "#fff6bd"]),
+  tongue(ind++, tongues, { width: 134, height: 310, y: ground, phase: 0, sway: 26 }, ["#ffd21a", "#ffe14a"]),
 ];
 
 const halo = layer(
   ind++,
-  glow(290, [[0, "#ffb347", 0.75], [0.35, "#ff7a2b", 0.38], [0.7, "#ff5a3c", 0.1], [1, "#ff5a3c", 0]]),
+  glow(290, [[0, "#fff3b0", 0.8], [0.4, "#ffe14a", 0.4], [0.7, "#ffd21a", 0.12], [1, "#ffd21a", 0]]),
   {
     p: [middle, ground - 170],
     s: moving(
@@ -232,7 +233,7 @@ const sparks = Array.from({ length: 34 }, (_, i) => {
   const at = Array.from({ length: 11 }, (_, k) => k / 10);
   return layer(
     ind++,
-    [circle(d), fill(["#ffffff", "#ffd84a", "#ff9d1f", "#ff6a2b"][i % 4])],
+    [circle(d), fill(["#ffffff", "#ffe14a", "#fff3b0", "#ff4b1f"][i % 4])],
     {
       p: moving(
         at.map((t) => {
@@ -284,11 +285,63 @@ const flash = layer(
   glow(280, [[0, "#ffffff", 1], [0.3, "#fff1b8", 0.85], [0.65, "#ffb347", 0.3], [1, "#ff7a2b", 0]]),
   {
     p: heart,
-    s: moving([[2, [10, 10]], [12, [105, 105]], [30, [90, 90]]], ease),
-    o: moving([[2, 100], [12, 95], [30, 0]]),
+    s: moving([[1, [40, 40]], [9, [110, 110]], [30, [95, 95]]], ease),
+    o: moving([[1, 100], [12, 95], [30, 0]]),
   },
-  2,
+  1, // The first frame shows while it waits, so it stays empty.
   30,
 );
 
 file("ignite", burst, [...sparks, ...streaks, ring(4, 560, 26, "#ffd84a"), ring(11, 420, 12, "#ffffff"), flash]);
+
+// ---- The charge ----
+
+ind = 1;
+const center = [middle, middle];
+const full = 41;
+
+const gathered = Array.from({ length: 26 }, () => {
+  const [angle, start, d] = [random(0, 2 * Math.PI), random(0, 20), random(8, 18)];
+  const at = (far) => [center[0] + Math.cos(angle) * far, center[1] + Math.sin(angle) * far];
+  const end = start + random(14, 20);
+  return layer(
+    ind++,
+    [circle(d), fill(random(0, 1) > 0.5 ? "#ffffff" : "#ffe14a")],
+    {
+      p: moving([0, 0.4, 0.7, 0.9, 1].map((t) => [mix(start, end, t), at(280 - 250 * t ** 2.2)])),
+      s: moving([[start, [0, 0]], [mix(start, end, 0.4), [100, 100]], [end, [60, 60]]]),
+    },
+    start,
+    end,
+  );
+});
+
+/** Grows in shivers and pulls itself together just before the blast. */
+const ball = (d, hex, wobble) =>
+  layer(
+    ind++,
+    [circle(d), fill(hex)],
+    {
+      p: center,
+      s: moving(
+        Array.from({ length: full }, (_, i) => {
+          const t = i / (full - 1);
+          const grown = t < 0.85 ? 100 * (t / 0.85) ** 0.7 : mix(100, 62, (t - 0.85) / 0.15);
+          const shiver = wobble * t * wave(i / 5);
+          return [i, [grown + shiver, grown - shiver]];
+        }),
+      ),
+    },
+    0,
+    full,
+  );
+
+const shine = layer(
+  ind++,
+  glow(250, [[0, "#fff3b0", 0.9], [0.5, "#ffe14a", 0.4], [1, "#ffb347", 0]]),
+  { p: center, s: moving([[0, [0, 0]], [34, [100, 100]], [full, [60, 60]]]) },
+  0,
+  full,
+);
+
+file("charge", full + 10, [...gathered, ball(130, "#ffffff", 9), ball(190, "#ffe14a", 7), shine]);

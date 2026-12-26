@@ -2,9 +2,17 @@ import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import LottieView from "lottie-react-native";
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { Animated, Easing, useWindowDimensions, View } from "react-native";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref } from "react";
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type HostInstance,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Svg, { Defs, Path, RadialGradient, Stop } from "react-native-svg";
 import { Confetti } from "../components/confetti";
 import { Mascot } from "../components/mascot";
 import { StarrySky } from "../components/starry-sky";
@@ -13,7 +21,19 @@ import { celebrate } from "../device/celebration";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
 import { Button } from "../ui/button";
+import { Icon } from "../ui/icon";
 import { fonts, Text } from "../ui/text";
+
+const flame = require("../../assets/animations/flame.json");
+const charge = require("../../assets/animations/charge.json");
+const ignite = require("../../assets/animations/ignite.json");
+
+/** When things happen, in ms: the panda splats on the button, leaps off it,
+ * curls into a ball of energy, bursts into fire and lands on the number. */
+const beat = { splat: 850, leap: 1250, charge: 1620, boom: 2300, land: 3050, stamp: 4000 };
+const lastMs = 5000;
+
+const orange = "#ff8a00";
 
 /** Shown after the first exercise of the day. A full week gets a bigger party. */
 export default function Streak() {
@@ -23,34 +43,79 @@ export default function Streak() {
   );
   const weeks = streak % 7 === 0 ? streak / 7 : 0;
   const insets = useSafeAreaInsets();
-  // The panda lands on the button, which sets off everything else.
-  const { run: fall, done: landed } = useRun(800, { delay: 400, easing: easeIn });
+  const stage = useRef<HostInstance>(null);
+  const button = useRef<HostInstance>(null);
+  /** The middle of the stage, and how far below it the button is. */
+  const [place, setPlace] = useState<{ middle: number; drop: number }>();
+  const { clock, reached } = useBeats(place !== undefined);
   useEffect(celebrate, []);
-  useEffect(() => {
-    if (landed) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-  }, [landed]);
 
+  function measure() {
+    stage.current?.measureInWindow((_x, top, _width, height) =>
+      button.current?.measureInWindow((_, y) =>
+        setPlace((known) => known ?? { middle: top + height / 2, drop: y - top - height }),
+      ),
+    );
+  }
+
+  const shake = track(clock, [
+    [beat.land, 0],
+    [beat.land + 40, 10],
+    [beat.land + 100, -6],
+    [beat.land + 170, 4],
+    [beat.land + 250, 0],
+  ]);
+  const dip = track(clock, [
+    [beat.splat, 0],
+    [beat.splat + 70, 12],
+    [beat.splat + 180, -4],
+    [beat.splat + 280, 0],
+    [beat.leap, 0],
+    [beat.leap + 100, 10],
+    [beat.leap + 170, -8],
+    [beat.leap + 300, 0],
+  ]);
   return (
-    <View style={{ flex: 1, backgroundColor: "#2a2f66" }}>
+    <View style={{ flex: 1, backgroundColor: "#2a2f66", overflow: "hidden" }} onLayout={measure}>
       <StatusBar style="light" />
       <StarrySky />
+      {place && <Flood clock={clock} middle={place.middle} />}
       <View
         style={{
           flex: 1,
-          alignItems: "center",
-          padding: 32,
-          paddingTop: 32 + insets.top,
-          paddingBottom: 32 + insets.bottom,
+          padding: 24,
+          paddingTop: 24 + insets.top,
+          paddingBottom: 24 + insets.bottom,
         }}
       >
-        <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 8 }}>
-          <Fire lit={landed} />
-          <Count to={streak} start={landed} />
-          <Text variant="heading" color="#ffffff" center>
-            {streak === 1 ? tr("day streak started!") : tr("day streak!")}
-          </Text>
-          <FadeIn delay={1600}>
-            <Text color="#ffe0b2" center>
+        <Animated.View
+          style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+            transform: [{ translateY: shake }],
+          }}
+        >
+          <Stage
+            ref={stage}
+            clock={clock}
+            reached={reached}
+            drop={place?.drop ?? 0}
+            dip={dip}
+            party={weeks > 0}
+          />
+          <Count to={streak} clock={clock} />
+          <Appear clock={clock} at={beat.land + 200}>
+            <Text variant="headline" color="#ffffff" center>
+              {streak === 1 ? tr("day streak started!") : tr("day streak!")}
+            </Text>
+          </Appear>
+          <Appear clock={clock} at={beat.land + 450}>
+            <Week streak={streak} clock={clock} />
+          </Appear>
+          <Appear clock={clock} at={beat.stamp + 250}>
+            <Text variant="title" color="#ffffff" center>
               {streak === 1
                 ? tr("Nice start. Come back tomorrow! 💪")
                 : weeks === 1
@@ -59,172 +124,322 @@ export default function Streak() {
                     ? tr("{0} whole weeks! You’re on fire! 🎉", weeks)
                     : tr("Done for today. Keep it up! 💪")}
             </Text>
-          </FadeIn>
-        </View>
-        <Splat fall={fall} landed={landed} forever={weeks > 0}>
-          <Button label={tr("Continue")} onPress={() => router.back()} />
-        </Splat>
+          </Appear>
+        </Animated.View>
+        <Animated.View style={{ zIndex: -1, transform: [{ translateY: dip }] }}>
+          <View ref={button} collapsable={false}>
+            <Button kind="white" label={tr("Continue")} onPress={() => router.back()} />
+          </View>
+        </Animated.View>
       </View>
     </View>
   );
 }
 
-const easeOut = Easing.out(Easing.cubic);
-const easeIn = Easing.in(Easing.quad);
-
-/** Runs from 0 to 1, once. */
-function useRun(duration: number, { delay = 0, easing = easeOut, start = true } = {}) {
-  const [run] = useState(() => new Animated.Value(0));
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (!start) return;
-    const animation = Animated.timing(run, {
-      toValue: 1,
-      duration,
-      delay,
-      easing,
-      useNativeDriver: true,
-    });
-    animation.start(({ finished }) => setDone(finished));
-    return () => animation.stop();
-  }, [run, duration, delay, easing, start]);
-  return { run, done };
-}
-
-const pandaSize = 190;
-
-type SplatProps = {
-  fall: Animated.Value;
-  landed: boolean;
-  /** The confetti keeps coming. */
-  forever: boolean;
-  children: ReactNode;
+const hits: Partial<Record<keyof typeof beat, Haptics.ImpactFeedbackStyle>> = {
+  splat: Haptics.ImpactFeedbackStyle.Heavy,
+  boom: Haptics.ImpactFeedbackStyle.Heavy,
+  land: Haptics.ImpactFeedbackStyle.Heavy,
+  stamp: Haptics.ImpactFeedbackStyle.Light,
 };
 
-/** The panda falls from the sky and flops on its side over what is below it.
- * Then it gets up and claps, as if nothing happened. */
-function Splat({ fall, landed, forever, children }: SplatProps) {
-  const { height } = useWindowDimensions();
-  const scarf = useApp((s) => s.stats.learned >= scarfWords);
-  const { run: lie, done: rested } = useRun(1600, { easing: Easing.linear, start: landed });
-  const { run: push, done: pushed } = useRun(250, { start: rested });
-  const { run: rise } = useRun(450, { easing: Easing.linear, start: pushed });
-  const at = (run: Animated.Value, inputRange: number[], outputRange: number[]) =>
-    run.interpolate({ inputRange, outputRange });
-
-  const bounce = [0, 0.07, 0.17, 0.28, 1];
-  const turn = (run: Animated.Value, from: number, to: number) =>
-    run.interpolate({ inputRange: [0, 1], outputRange: [`${from}deg`, `${to}deg`] });
-  // Falls, bounces, pushes itself up and springs to sitting. It changes to
-  // sitting while squashed, where the eye does not catch it.
-  const transform = !landed
-    ? [{ translateY: at(fall, [0, 1], [-height, 0]) }, { rotate: turn(fall, -50, 0) }]
-    : !rested
-      ? [
-          { translateY: at(lie, bounce, [0, 0, -14, 0, 0]) },
-          { scaleX: at(lie, bounce, [1.04, 1.14, 0.97, 1.01, 1]) },
-          { scaleY: at(lie, bounce, [0.92, 0.75, 1.06, 0.98, 1]) },
-        ]
-      : !pushed
-        ? [
-            { rotate: turn(push, 0, 14) },
-            { scaleX: at(push, [0, 1], [1, 0.85]) },
-            { scaleY: at(push, [0, 1], [1, 0.7]) },
-          ]
-        : [
-            { scaleX: at(rise, [0, 0.4, 0.7, 1], [1.1, 0.93, 1.02, 1]) },
-            { scaleY: at(rise, [0, 0.4, 0.7, 1], [0.7, 1.12, 0.96, 1]) },
-          ];
-  const dip = at(lie, bounce, [0, 12, -4, 0, 0]);
-  return (
-    <Animated.View style={{ alignSelf: "stretch", transform: [{ translateY: dip }] }}>
-      <View
-        pointerEvents="none"
-        style={{
-          alignSelf: "center",
-          // There is nothing above its ears and below its feet.
-          marginTop: -pandaSize * 0.15,
-          marginBottom: -pandaSize * 0.12,
-          zIndex: 1,
-        }}
-      >
-        <Confetti thrown={landed} forever={forever} />
-        <Animated.View
-          style={{
-            // Squashes against the button, tumbles around its middle.
-            transformOrigin: landed ? "50% 88%" : "50% 56%",
-            transform,
-          }}
-        >
-          <Mascot
-            pose={!landed ? "falling" : pushed ? "clapping" : "flat"}
-            scarf={scarf}
-            size={pandaSize}
-            playing
-          />
-        </Animated.View>
-      </View>
-      {children}
-    </Animated.View>
-  );
+/** Everything moves by the one `clock`, in ms. `reached` is for what cannot. */
+function useBeats(start: boolean) {
+  const [clock] = useState(() => new Animated.Value(0));
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    const run = Animated.timing(clock, {
+      toValue: lastMs,
+      duration: lastMs,
+      easing: Easing.linear,
+      useNativeDriver: true,
+    });
+    run.start();
+    const timers = Object.entries(beat).map(([name, ms]) =>
+      setTimeout(() => {
+        setNow(ms);
+        const hit = hits[name as keyof typeof beat];
+        if (hit) Haptics.impactAsync(hit);
+      }, ms),
+    );
+    return () => {
+      run.stop();
+      timers.forEach(clearTimeout);
+    };
+  }, [clock, start]);
+  return { clock, reached: (name: keyof typeof beat) => now >= beat[name] };
 }
 
-const flame = require("../../assets/animations/flame.json");
-const ignite = require("../../assets/animations/ignite.json");
+type Ease = (t: number) => number;
+const speedUp: Ease = (t) => t * t;
+const slowDown: Ease = (t) => 1 - (1 - t) ** 3;
+/** Shoots past the end and swings back to it. */
+const spring: Ease = (t) => 1 - Math.exp(-6 * t) * Math.cos(13 * t);
 
-/** An ember that ducks and then flares up above the number, smaller on a small
- * screen. Its light and sparks reach far outside it. */
-function Fire({ lit }: { lit: boolean }) {
-  const { run: glow } = useRun(400);
-  const { run: flare } = useRun(1000, { easing: Easing.linear, start: lit });
-  // Loaded before it is needed, or it would come late.
-  const burst = useRef<LottieView>(null);
+/** `keys` are at a time in ms, with how to get there. The native side only
+ * knows straight lines, so a curve becomes many short ones. */
+function track(clock: Animated.Value, keys: [ms: number, value: number, ease?: Ease][]) {
+  const points = keys.flatMap(([ms, value, ease], i) => {
+    if (!ease || i === 0) return [[ms, value]];
+    const [fromMs, from] = keys[i - 1];
+    return Array.from({ length: 16 }, (_, k) => (k + 1) / 16).map((t) => [
+      fromMs + (ms - fromMs) * t,
+      from + (value - from) * ease(t),
+    ]);
+  });
+  return clock.interpolate({
+    inputRange: points.map(([ms]) => ms),
+    outputRange: points.map(([, value]) => value),
+    extrapolate: "clamp",
+  });
+}
+
+type Moment = [ms: number, value: number];
+
+const ramp = (clock: Animated.Value, from: Moment, [ms, value]: Moment, ease?: Ease) =>
+  track(clock, [from, [ms, value, ease]]);
+
+const degrees = (clock: Animated.Value, keys: [ms: number, turn: number][]) =>
+  clock.interpolate({
+    inputRange: keys.map(([ms]) => ms),
+    outputRange: keys.map(([, turn]) => `${turn}deg`),
+    extrapolate: "clamp",
+  });
+
+type StageProps = {
+  ref: Ref<HostInstance>;
+  clock: Animated.Value;
+  reached: (name: keyof typeof beat) => boolean;
+  drop: number;
+  /** How the button gives way under the panda. */
+  dip: Animated.AnimatedInterpolation<number>;
+  /** The confetti keeps coming. */
+  party: boolean;
+};
+
+/** Where the panda turns into fire. */
+function Stage({ ref, clock, reached, drop, dip, party }: StageProps) {
+  const { height } = useWindowDimensions();
+  const scarf = useApp((s) => s.stats.learned >= scarfWords);
+  const size = Math.min(230, height * 0.25);
+  const hover = -size * 0.2;
+  /** There is some air under the panda in its picture. */
+  const onButton = drop + size * 0.09;
+  const { splat, leap, boom, land } = beat;
+  const charging = useRef<LottieView>(null);
+  const blast = useRef<LottieView>(null);
+  const [charged, burst] = [reached("charge"), reached("boom")];
   useEffect(() => {
-    if (lit) burst.current?.play();
-  }, [lit]);
-  const at = (outputRange: number[]) =>
-    flare.interpolate({ inputRange: [0, 0.08, 0.28, 0.46, 0.68, 1], outputRange });
+    if (charged) charging.current?.play();
+  }, [charged]);
+  useEffect(() => {
+    if (burst) blast.current?.play();
+  }, [burst]);
+
+  const y = track(clock, [
+    [150, -height * 0.7],
+    [splat, onButton, speedUp],
+    [leap + 100, onButton],
+    [beat.charge + 80, hover, slowDown],
+    [boom, hover],
+    [boom + 200, hover * 1.6, slowDown],
+    [land - 170, hover * 1.7],
+    [land, 0, speedUp],
+  ]);
+  // Squashed by the button, crouching for the leap, huge in the blast and
+  // squashed again by the number.
+  const scaleX = track(clock, [
+    [splat, 1],
+    [splat + 60, 1.16],
+    [splat + 170, 0.96],
+    [splat + 280, 1],
+    [leap, 1],
+    [leap + 90, 1.18],
+    [leap + 170, 0.82],
+    [beat.charge, 1],
+    [boom, 1],
+    [boom + 260, 1.4, slowDown],
+    [land - 170, 1.3],
+    [land - 20, 0.92],
+    [land + 50, 1.28],
+    [land + 700, 1, spring],
+  ]);
+  const scaleY = track(clock, [
+    [splat, 1],
+    [splat + 60, 0.7],
+    [splat + 170, 1.07],
+    [splat + 280, 1],
+    [leap, 1],
+    [leap + 90, 0.66],
+    [leap + 170, 1.25],
+    [beat.charge, 1],
+    [boom, 1],
+    [boom + 260, 1.4, slowDown],
+    [land - 170, 1.3],
+    [land - 20, 1.15],
+    [land + 50, 0.7],
+    [land + 700, 1, spring],
+  ]);
+  const turn = degrees(clock, [
+    [150, -50],
+    [splat, 0],
+    [leap + 100, 0],
+    [boom - 100, 1080],
+  ]);
+  /** Into the ball and out of it. */
+  const curl = track(clock, [
+    [beat.charge, 1],
+    [boom - 250, 0.3],
+    [boom, 0.3],
+    [boom + 200, 1, slowDown],
+  ]);
+  const pose = burst ? "blazing" : reached("leap") || !reached("splat") ? "falling" : "flat";
   return (
-    <View
-      pointerEvents="none"
-      style={{ flexShrink: 1, height: 250, aspectRatio: 1, alignItems: "center" }}
-    >
+    <View ref={ref} collapsable={false} pointerEvents="none" style={{ height: size, width: size }}>
+      <Confetti thrown={reached("land")} forever={party} />
       <Animated.View
         style={[
-          reach,
+          StyleSheet.absoluteFill,
           {
-            opacity: glow,
-            transformOrigin: "50% 80%",
-            transform: [
-              { scaleX: at([0.2, 0.24, 0.8, 1.14, 0.96, 1]) },
-              { scaleY: at([0.2, 0.1, 1.28, 0.88, 1.05, 1]) },
-            ],
+            transformOrigin: "50% 92%",
+            transform: [{ translateY: Animated.add(y, dip) }, { scaleX }, { scaleY }],
           },
         ]}
       >
-        <LottieView source={flame} autoPlay style={{ flex: 1 }} />
+        <Animated.View
+          style={[
+            around(size * 2.3, size, 0.28),
+            {
+              transformOrigin: "50% 80%",
+              transform: [{ scale: ramp(clock, [boom, 0], [boom + 260, 1], slowDown) }],
+            },
+          ]}
+        >
+          <LottieView source={flame} autoPlay style={{ flex: 1 }} />
+        </Animated.View>
+        <Animated.View
+          style={{ transformOrigin: "50% 56%", transform: [{ rotate: turn }, { scale: curl }] }}
+        >
+          <Mascot pose={pose} scarf={scarf} size={size} playing />
+        </Animated.View>
       </Animated.View>
-      <LottieView ref={burst} source={ignite} loop={false} style={[reach, { bottom: "-60%" }]} />
+      <LottieView
+        ref={charging}
+        source={charge}
+        loop={false}
+        style={around(size * 2.2, size, 0.14)}
+      />
+      <LottieView ref={blast} source={ignite} loop={false} style={around(size * 3, size, 0.14)} />
     </View>
   );
 }
 
-/** The flame stands at 80% of the height of its drawing; the burst is in the
- * middle of its own. */
-const reach = { position: "absolute", bottom: "-34%", width: "170%", height: "170%" } as const;
+/** A square of `side` around the middle of one of `size`, `up` by a part of it. */
+const around = (side: number, size: number, up: number) =>
+  ({
+    position: "absolute",
+    width: side,
+    height: side,
+    left: (size - side) / 2,
+    top: (size - side) / 2 - up * size,
+  }) as const;
 
-function FadeIn({ delay, children }: { delay: number; children: ReactNode }) {
-  const { run } = useRun(400, { delay });
-  return <Animated.View style={{ alignSelf: "stretch", opacity: run }}>{children}</Animated.View>;
+const dot = 100;
+/** Small and scaled up, as Android keeps a bitmap of it. */
+const raysSize = 400;
+const rays = Array.from({ length: 12 }, (_, i) => {
+  const at = (turn: number) => [turn * 30, turn * 30 + 15].map((d) => (d * Math.PI) / 180);
+  const [a, b] = at(i).map((r) => `${100 + 100 * Math.cos(r)} ${100 + 100 * Math.sin(r)}`);
+  return `M100 100L${a}L${b}Z`;
+}).join("");
+
+/** The blast turns the night orange, with slowly turning rays of light. */
+function Flood({ clock, middle }: { clock: Animated.Value; middle: number }) {
+  const { height } = useWindowDimensions();
+  const { boom } = beat;
+  const [spin] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.timing(spin, {
+        toValue: 1,
+        duration: 40_000,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [spin]);
+  const cover = (2.4 * height) / dot;
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: "absolute",
+        top: middle,
+        width: "100%",
+        height: 0,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Animated.View
+        style={{
+          position: "absolute",
+          width: dot,
+          height: dot,
+          borderRadius: dot / 2,
+          backgroundColor: orange,
+          opacity: ramp(clock, [boom, 0], [boom + 20, 1]),
+          transform: [{ scale: ramp(clock, [boom, 0.5], [boom + 240, cover], speedUp) }],
+        }}
+      />
+      <Animated.View
+        style={{
+          position: "absolute",
+          width: raysSize,
+          height: raysSize,
+          opacity: ramp(clock, [boom + 150, 0], [boom + 600, 1]),
+          transform: [
+            { rotate: spin.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) },
+            { scale: (2 * height) / raysSize },
+          ],
+        }}
+      >
+        <Svg width="100%" height="100%" viewBox="0 0 200 200">
+          <Defs>
+            <RadialGradient id="light" cx="100" cy="100" r="60" gradientUnits="userSpaceOnUse">
+              <Stop offset="0" stopColor="#ffd84a" stopOpacity={0.7} />
+              <Stop offset="1" stopColor="#ffb31f" stopOpacity={0.15} />
+            </RadialGradient>
+          </Defs>
+          <Path d={rays} fill="url(#light)" />
+        </Svg>
+      </Animated.View>
+    </View>
+  );
 }
+
+type AppearProps = { clock: Animated.Value; at: number; children: ReactNode };
+
+/** Slides up into its place. */
+const Appear = ({ clock, at, children }: AppearProps) => (
+  <Animated.View
+    style={{
+      opacity: ramp(clock, [at, 0], [at + 200, 1]),
+      transform: [{ translateY: ramp(clock, [at, 30], [at + 500, 0], spring) }],
+    }}
+  >
+    {children}
+  </Animated.View>
+);
 
 const digitHeight = 100;
 
-/** The blast blows yesterday's number away and today's punches in. */
-function Count({ to, start }: { to: number; start: boolean }) {
-  const { run } = useRun(900, { easing: Easing.linear, start });
-  const at = (outputRange: number[]) =>
-    run.interpolate({ inputRange: [0, 0.12, 0.24, 0.4, 0.56, 0.74, 1], outputRange });
+/** Yesterday's number waits in the dark; the panda stamps today's. */
+function Count({ to, clock }: { to: number; clock: Animated.Value }) {
+  const { boom, land } = beat;
   return (
     <View accessible accessibilityLabel={String(to)} style={{ height: digitHeight }}>
       <Digits
@@ -232,15 +447,22 @@ function Count({ to, start }: { to: number; start: boolean }) {
         style={{
           position: "absolute",
           alignSelf: "center",
-          opacity: at([1, 0.7, 0, 0, 0, 0, 0]),
-          transform: [{ scale: at([1, 0.8, 0.4, 0.4, 0.4, 0.4, 0.4]) }],
+          opacity: ramp(clock, [boom - 100, 0.35], [boom, 0]),
         }}
       />
       <Digits
         value={to}
         style={{
-          opacity: at([0, 0, 1, 1, 1, 1, 1]),
-          transform: [{ scale: at([0.2, 0.2, 0.7, 1.45, 0.88, 1.06, 1]) }],
+          opacity: ramp(clock, [land, 0], [land + 30, 1]),
+          transform: [
+            {
+              scale: track(clock, [
+                [land, 0.3],
+                [land + 130, 1.4],
+                [land + 750, 1, spring],
+              ]),
+            },
+          ],
         }}
       />
     </View>
@@ -256,14 +478,15 @@ const Digits = ({ value, style }: DigitsProps) => (
       {
         height: digitHeight,
         lineHeight: digitHeight,
-        // Room for the glow.
-        paddingHorizontal: 30,
-        fontSize: 96,
+        // Room for the shadow.
+        paddingHorizontal: 20,
+        fontSize: value > 999 ? 76 : 100,
         fontFamily: fonts[900],
         textAlign: "center",
         color: "#ffffff",
-        textShadowColor: "#ff7a2b",
-        textShadowRadius: 22,
+        textShadowColor: "#b84a00",
+        textShadowOffset: { width: 0, height: 5 },
+        textShadowRadius: 1,
       },
       style,
     ]}
@@ -271,3 +494,59 @@ const Digits = ({ value, style }: DigitsProps) => (
     {value}
   </Animated.Text>
 );
+
+const slot = 36;
+
+/** The seven days up to the next full week, with a stamp for each one done. */
+function Week({ streak, clock }: { streak: number; clock: Animated.Value }) {
+  const today = (streak - 1) % 7;
+  const { stamp } = beat;
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${today + 1} / 7`}
+      style={{ flexDirection: "row", gap: 6, marginVertical: 10 }}
+    >
+      {Array.from({ length: 7 }, (_, i) => (
+        <View key={i} style={[circle, { backgroundColor: "#b84a0066" }]}>
+          <Text variant="label" color="#ffffffb0">
+            {streak - today + i}
+          </Text>
+          {i <= today && (
+            <Animated.View
+              style={[
+                circle,
+                {
+                  position: "absolute",
+                  backgroundColor: i === today ? "#ffffff" : "#ffd84a",
+                },
+                i === today && {
+                  opacity: ramp(clock, [stamp - 150, 0], [stamp - 60, 1]),
+                  transform: [
+                    {
+                      scale: track(clock, [
+                        [stamp - 150, 3],
+                        [stamp, 0.8],
+                        [stamp + 600, 1, spring],
+                      ]),
+                    },
+                  ],
+                },
+              ]}
+            >
+              <Icon name="check" size={24} color="#d95f00" />
+            </Animated.View>
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const circle = {
+  width: slot,
+  height: slot,
+  borderRadius: slot / 2,
+  alignItems: "center",
+  justifyContent: "center",
+} as const;

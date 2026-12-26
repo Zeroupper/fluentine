@@ -4,8 +4,9 @@ import Svg, { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
 import type { Mood } from "../core/mascot";
 import { useTheme } from "../ui/theme";
 
-/** `flat` is knocked out, lying on its side; `pointing` is at what it stands on. */
-export type Pose = Mood | "pointing" | "falling" | "flat" | "clapping";
+/** `flat` is knocked out, lying on its side; `pointing` is at what it stands on;
+ * `blazing` has turned into fire. */
+export type Pose = Mood | "pointing" | "falling" | "flat" | "clapping" | "blazing";
 
 /** Everything is drawn on a square of this size. */
 const canvas = 200;
@@ -97,6 +98,12 @@ const moves: Record<Pose, Moves> = {
     leftArm: clap,
     rightArm: clap,
   },
+  blazing: {
+    y: (t) => -3 * Math.abs(Math.sin(2 * Math.PI * 4 * t)),
+    stretch: wave(8, 0.015, 1),
+    leftArm: wave(4, 12, 135),
+    rightArm: wave(4, -12, 135),
+  },
 };
 
 const samples = Array.from({ length: 121 }, (_, i) => i / 120);
@@ -148,7 +155,8 @@ type Props = {
 export function Mascot({ pose, scarf, size, playing }: Props) {
   const clock = useClock(pose, playing);
   // The black parts must stand out from a dark screen too.
-  const black = useTheme().dark ? "#4a5070" : "#33364a";
+  const night = useTheme().dark ? "#4a5070" : "#33364a";
+  const black = pose === "blazing" ? "#a8330c" : night;
   const move = moves[pose];
   const unit = size / canvas;
   const headY = pose === "sad" || pose === "pointing" ? 6 : 0;
@@ -226,9 +234,15 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
               <Layer>
                 <Head pose={pose} black={black} />
               </Layer>
-              <Layer origin={[100, 86]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
-                <Eyes pose={pose} black={black} />
-              </Layer>
+              {pose === "blazing" ? (
+                <Layer>
+                  <Sunglasses />
+                </Layer>
+              ) : (
+                <Layer origin={[100, 86]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
+                  <Eyes pose={pose} black={black} />
+                </Layer>
+              )}
               {pose === "sad" && (
                 <Layer
                   style={{
@@ -309,8 +323,9 @@ const mouths: Record<Pose, string> = {
   falling: "M92 113A8 9 0 0 0 108 113A8 9 0 0 0 92 113Z",
   flat: "M91 110Q94 105 97 109Q100 113 103 109Q106 105 109 110",
   clapping: "M91 105H109Q108 119 100 119Q92 119 91 105Z",
+  blazing: "M88 107H112Q110 122 100 122Q90 122 88 107Z",
 };
-const open: Pose[] = ["excited", "falling", "clapping"];
+const open: Pose[] = ["excited", "falling", "clapping", "blazing"];
 
 const SideBody = ({ pose, black, scarf }: { pose: Pose; black: string; scarf: boolean }) => (
   <>
@@ -393,6 +408,17 @@ const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
       ),
     ];
   });
+
+const Sunglasses = () => (
+  <>
+    <Path
+      d="M44 72Q100 66 156 72L154 80Q150 104 128 104Q108 104 104 84Q100 80 96 84Q92 104 72 104Q50 104 46 80Z"
+      fill="#3a1408"
+    />
+    <Path d="M58 78L72 77L62 96Q56 90 55 82Z" fill="#ffffff" opacity={0.85} />
+    <Path d="M114 78L128 77L118 96Q112 90 111 82Z" fill="#ffffff" opacity={0.85} />
+  </>
+);
 
 const Scarf = () => (
   <>
