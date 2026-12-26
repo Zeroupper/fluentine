@@ -3,7 +3,7 @@
     "name": "OpenPanda",
     "slug": "openpanda",
     "scheme": "openpanda",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -20,7 +20,7 @@
     },
     "android": {
       "package": "io.github.zeroupper.openpanda",
-      "versionCode": 12,
+      "versionCode": 13,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
