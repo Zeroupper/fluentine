@@ -1,4 +1,5 @@
 import * as Speech from "expo-speech";
+import { Platform } from "react-native";
 import { currentCourse } from "../courses";
 import { tr } from "../languages/tr";
 
@@ -33,10 +34,10 @@ export function speak(
   { rate = speeds.normal, onDone }: { rate?: number; onDone?: () => void } = {},
 ) {
   Speech.stop();
-  // Without the region: on Android expo-speech takes "en" but not "en-US", and
-  // then uses the voice of the phone's own language.
+  // On Android expo-speech takes "en" but not "en-US", and then uses the voice of
+  // the phone's own language.
   const { locale } = currentCourse().target;
-  const [language] = locale.split("-");
+  const language = Platform.OS === "android" ? locale.split("-")[0] : locale;
   const voice = voiceFor(text, locale);
   Speech.speak(text, { language, ...(voice && { voice }), rate, onDone, onError: onDone });
 }

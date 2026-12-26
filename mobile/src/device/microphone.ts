@@ -55,6 +55,12 @@ export function listen(locale: string, { expected, onHeard, onEnd }: Options) {
     interimResults: true,
     maxAlternatives: 5,
     contextualStrings: expected,
+    // The default mode leaves everything played afterwards quiet.
+    iosCategory: {
+      category: "playAndRecord",
+      categoryOptions: ["defaultToSpeaker", "allowBluetooth"],
+      mode: "default",
+    },
     androidIntentOptions: {
       EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: pauseMs,
       EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: pauseMs,

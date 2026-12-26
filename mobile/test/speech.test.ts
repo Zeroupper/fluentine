@@ -1,4 +1,5 @@
 import * as Speech from "expo-speech";
+import { Platform } from "react-native";
 import { courses, setCurrentCourse } from "../src/courses";
 import { speak } from "../src/device/speech";
 
@@ -17,9 +18,12 @@ jest.mock("expo-speech", () => ({
 }));
 
 test.each([
-  ["english", "en"],
-  ["danish", "da"],
-])("%s is said in its own voice", (id, language) => {
+  ["english", "android", "en"],
+  ["danish", "android", "da"],
+  ["english", "ios", "en-US"],
+  ["danish", "ios", "da-DK"],
+] as const)("%s is said in its own voice on %s", (id, os, language) => {
+  jest.replaceProperty(Platform, "OS", os);
   setCurrentCourse(courses.find((c) => c.id === id)!);
   speak("hi");
   expect(Speech.speak).toHaveBeenLastCalledWith("hi", expect.objectContaining({ language }));

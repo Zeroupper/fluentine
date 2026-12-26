@@ -12,6 +12,9 @@ const documents =
     ? "content://com.android.externalstorage.documents/document/primary%3ADocuments"
     : undefined;
 
+/** Of the folder picker on Android and on iOS. */
+const cancelled = ["ERR_PICKER_CANCELLED", "ERR_FILE_PICKING_CANCELLED"];
+
 const fileName = (course: Course) =>
   `openpanda-${course.id}-${new Date().toISOString().slice(0, 10)}.db`;
 
@@ -19,7 +22,7 @@ const fileName = (course: Course) =>
  * pick none. */
 export async function saveProgress(course: Course) {
   const folder = await Directory.pickDirectoryAsync(documents).catch((e) => {
-    if (e.code === "ERR_PICKER_CANCELLED") return undefined;
+    if (cancelled.includes(e.code)) return undefined;
     throw e;
   });
   if (!folder) return false;

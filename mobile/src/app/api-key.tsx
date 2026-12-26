@@ -12,6 +12,7 @@ import { Icon } from "../ui/icon";
 import { Bottom, Screen } from "../ui/screen";
 import { Input, Text } from "../ui/text";
 import { useTheme } from "../ui/theme";
+import { privacyPolicy } from "./about";
 
 const test = () => evaluateWriting({ topic: "test", level: "a1" }, "", "This is a test.");
 
@@ -93,9 +94,19 @@ export default function ApiKey() {
             autoCorrect={false}
             autoCapitalize="none"
           />
+          <Text variant="small">
+            {tr(
+              "To correct and answer you, the AI tutor sends what you write and say in its exercises, with your level, goals and mistakes, to OpenRouter and the AI model it runs. Without a key nothing is sent there.",
+            )}
+          </Text>
+          <Button
+            kind="text"
+            label={tr("Privacy policy")}
+            onPress={() => Linking.openURL(privacyPolicy)}
+          />
           <Bottom>
             <Button
-              label={tr("Save")}
+              label={tr("Agree and save")}
               disabled={text.trim() === ""}
               busy={busy}
               onPress={() => run(save, tr("API key saved."))}

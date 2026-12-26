@@ -19,7 +19,7 @@ test("progress is saved in the picked folder, under the name of its course", asy
 });
 
 test("picking no folder is not a failure, but any other error is", async () => {
-  pick.mockRejectedValueOnce({ code: "ERR_PICKER_CANCELLED" });
+  pick.mockRejectedValueOnce({ code: "ERR_FILE_PICKING_CANCELLED" });
   expect(await saveProgress(courses[1])).toBe(false);
   pick.mockRejectedValueOnce(new Error("no picker"));
   await expect(saveProgress(courses[1])).rejects.toThrow("no picker");

@@ -1,10 +1,13 @@
 import { Stack } from "expo-router";
-import { View } from "react-native";
+import { Linking, View } from "react-native";
 import { tr } from "../languages/tr";
 import { useApp } from "../state/app";
+import { Button } from "../ui/button";
 import { Divider } from "../ui/card";
 import { Screen } from "../ui/screen";
 import { Text } from "../ui/text";
+
+export const privacyPolicy = "https://github.com/Zeroupper/openpanda/blob/main/PRIVACY.md";
 
 export default function About() {
   const course = useApp((s) => s.course);
@@ -17,6 +20,12 @@ export default function About() {
           "Personal language learning app for levels A1–B1: spaced-repetition flashcards, grammar lessons and AI practice.",
         )}
       </Text>
+      <Button
+        kind="outlined"
+        icon="open-in-new"
+        label={tr("Privacy policy")}
+        onPress={() => Linking.openURL(privacyPolicy)}
+      />
       <Divider />
       <Text variant="title">{tr("Data sources")}</Text>
       {course.id === "english" && (

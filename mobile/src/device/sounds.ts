@@ -1,4 +1,8 @@
-import { createAudioPlayer, type AudioPlayer } from "expo-audio";
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-audio";
+import { Platform } from "react-native";
+
+// An iPhone on silent would leave the listening exercises without a sound.
+if (Platform.OS === "ios") setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
 
 const sources = {
   correct: require("../../assets/audio/correct.mp3"),
