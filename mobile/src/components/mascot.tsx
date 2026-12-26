@@ -18,6 +18,12 @@ const edge = "#dfe5f1";
 const pink = "#ffb3c1";
 const pale = "#d3d6dd";
 
+/** The head as in `assets/icon.svg`, wide at the cheeks. */
+export const headShape =
+  "M100 34C130 34 150 50 157 76C166 108 146 142 100 142C54 142 34 108 43 76C50 50 70 34 100 34Z";
+/** Fits it on the neck. */
+const onNeck = "translate(100 134) scale(0.94) translate(-100 -142)";
+
 /** Where something is at a moment of the cycle, from 0 to 1. A cycle ends as it
  * starts. */
 type Motion = (t: number) => number;
@@ -228,7 +234,7 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
               <Layer>
                 <Head pose={pose} black={black} />
               </Layer>
-              <Layer origin={[100, 86]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
+              <Layer origin={[100, 76]} style={{ transform: [{ scaleY: along(clock, blink) }] }}>
                 <Eyes pose={pose} black={black} />
               </Layer>
               {pose === "sad" && (
@@ -238,7 +244,7 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
                     transform: [{ translateY: along(clock, (t) => unit * 26 * t * t) }],
                   }}
                 >
-                  <Path d="M131 102Q137 111 131 114Q125 111 131 102Z" fill="#5cc3ff" />
+                  <Path d="M131 95Q137 104 131 107Q125 104 131 95Z" fill="#5cc3ff" />
                 </Layer>
               )}
             </View>
@@ -273,7 +279,7 @@ export function Mascot({ pose, scarf, size, playing }: Props) {
             ],
           }}
         >
-          <Path d="M158 42H169L158 55H169" {...line} stroke="#8b9be0" strokeWidth={4} />
+          <Path d="M168 34H179L168 47H179" {...line} stroke="#8b9be0" strokeWidth={4} />
         </Layer>
       )}
     </View>
@@ -319,7 +325,7 @@ const SideBody = ({ pose, black, scarf }: { pose: Pose; black: string; scarf: bo
     <Circle cx={180} cy={108} r={9} fill={white} stroke={edge} strokeWidth={2.5} />
     <Ellipse cx={132} cy={116} rx={50} ry={29} fill={white} stroke={edge} strokeWidth={2.5} />
     {scarf && <Path d="M92 92Q106 118 90 142L104 144Q122 118 106 90Z" fill="#9a9ea8" />}
-    <G transform="translate(58 106) rotate(-40) scale(0.8) translate(-100 -86)">
+    <G transform="translate(64 106) rotate(-40) scale(0.78) translate(-100 -86)">
       <Head pose={pose} black={black} />
       <Eyes pose={pose} black={black} />
     </G>
@@ -340,13 +346,13 @@ const Head = ({ pose, black }: { pose: Pose; black: string }) => {
   const cheek = pose === "falling" || pose === "flat" ? pale : pink;
   const tongue = pose === "falling" ? "#8a8e98" : "#f0577a";
   return (
-    <>
-      <Circle cx={58} cy={50} r={16} fill={black} />
-      <Circle cx={142} cy={50} r={16} fill={black} />
-      <Ellipse cx={100} cy={86} rx={58} ry={46} fill={white} stroke={edge} strokeWidth={2.5} />
-      <Circle cx={53} cy={104} r={7} fill={cheek} />
-      <Circle cx={147} cy={104} r={7} fill={cheek} />
-      <Ellipse cx={100} cy={97} rx={5.5} ry={3.8} fill="#33364a" />
+    <G transform={onNeck}>
+      <Circle cx={55} cy={45} r={20} fill={black} />
+      <Circle cx={145} cy={45} r={20} fill={black} />
+      <Path d={headShape} fill={white} stroke={edge} strokeWidth={2.5} />
+      <Circle cx={55} cy={109} r={8.5} fill={cheek} />
+      <Circle cx={145} cy={109} r={8.5} fill={cheek} />
+      <Ellipse cx={100} cy={95} rx={8.5} ry={5.5} fill="#33364a" />
       <Path
         d={mouths[pose]}
         {...line}
@@ -354,15 +360,15 @@ const Head = ({ pose, black }: { pose: Pose; black: string }) => {
         stroke="#33364a"
         strokeWidth={3.2}
       />
-    </>
+    </G>
   );
 };
 
 /** The patches are the eyes, with a dot of light or closed. */
-const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
-  [-1, 1].map((side) => {
-    const x = 100 + side * 27;
-    const tilt = -side * (pose === "sad" || pose === "worried" ? 38 : 18);
+const Eyes = ({ pose, black }: { pose: Pose; black: string }) => {
+  const eyes = [-1, 1].map((side) => {
+    const x = 100 + side * 26;
+    const tilt = -side * (pose === "sad" || pose === "worried" ? 48 : 32);
     const closed = {
       excited: "M-6 2Q0 -7 6 2",
       clapping: "M-6 2Q0 -7 6 2",
@@ -373,11 +379,11 @@ const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
       <Ellipse
         key={`patch${side}`}
         cx={x}
-        cy={86}
-        rx={13}
-        ry={16}
+        cy={80}
+        rx={16}
+        ry={20}
         fill={black}
-        transform={`rotate(${tilt} ${x} 86)`}
+        transform={`rotate(${tilt} ${x} 80)`}
       />,
       closed ? (
         <Path
@@ -386,19 +392,21 @@ const Eyes = ({ pose, black }: { pose: Pose; black: string }) =>
           {...line}
           stroke={white}
           strokeWidth={3.5}
-          transform={`translate(${x} 86)`}
+          transform={`translate(${x} 80)`}
         />
       ) : (
         <Circle
           key={side}
           cx={pose === "pointing" ? x + 4 : x - side * 2}
-          cy={pose === "pointing" ? 91 : 82}
-          r={4.6}
+          cy={pose === "pointing" ? 86 : 76}
+          r={6}
           fill={white}
         />
       ),
     ];
   });
+  return <G transform={onNeck}>{eyes}</G>;
+};
 
 const Scarf = () => (
   <>

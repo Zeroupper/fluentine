@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Animated, Easing, StyleSheet, View } from "react-native";
 import { Circle, Ellipse, Path } from "react-native-svg";
-import { Layer } from "./mascot";
+import { headShape, Layer } from "./mascot";
 
 type Value = Animated.AnimatedInterpolation<number>;
 
@@ -164,12 +164,12 @@ export function HeroPanda({ size, spin, fist, flight, fire }: Props) {
       </Layer>
       <View style={[StyleSheet.absoluteFill, styles.head]}>
         {[-1, 1].map((side) => (
-          <Layer key={`ear${side}`} style={{ transform: [{ translateX: beside(side, 42) }] }}>
-            <Circle cx={100} cy={50} r={16} fill={black} />
+          <Layer key={`ear${side}`} style={{ transform: [{ translateX: beside(side, 45) }] }}>
+            <Circle cx={100} cy={45} r={20} fill={black} />
           </Layer>
         ))}
         <Layer>
-          <Ellipse cx={100} cy={86} rx={58} ry={46} fill={white} stroke={edge} strokeWidth={2.5} />
+          <Path d={headShape} fill={white} stroke={edge} strokeWidth={2.5} />
         </Layer>
         {/* It looks up to where it flies. */}
         <Animated.View
@@ -180,7 +180,7 @@ export function HeroPanda({ size, spin, fist, flight, fire }: Props) {
         >
           {[-1, 1].map((side) => (
             <Layer key={`cheek${side}`} style={on(50, side * 66)}>
-              <Circle cx={100} cy={104} r={7} fill={fire ? "#ffb3c1" : "#d3d6dd"} />
+              <Circle cx={100} cy={109} r={8.5} fill={fire ? "#ffb3c1" : "#d3d6dd"} />
             </Layer>
           ))}
           {!fire &&
@@ -188,21 +188,21 @@ export function HeroPanda({ size, spin, fist, flight, fire }: Props) {
               <Layer key={`eye${side}`} style={on(50, side * 33)}>
                 <Ellipse
                   cx={100}
-                  cy={86}
-                  rx={14}
-                  ry={16}
+                  cy={80}
+                  rx={16}
+                  ry={20}
                   fill={black}
-                  transform={`rotate(${side * -18} 100 86)`}
+                  transform={`rotate(${side * -32} 100 80)`}
                 />
                 <Path
                   d="M-7.5 -5L7 0.5A7.5 7.5 0 0 1 -7.5 -5Z"
                   fill={white}
-                  transform={`translate(${100 - side * 2} 85) scale(${-side} 1)`}
+                  transform={`translate(${100 - side * 2} 79) scale(${-side} 1)`}
                 />
               </Layer>
             ))}
           <Layer style={on(50, 0)}>
-            <Ellipse cx={100} cy={98} rx={5.5} ry={3.8} fill="#33364a" />
+            <Ellipse cx={100} cy={95} rx={8.5} ry={5.5} fill="#33364a" />
             <Path
               d={fire ? "M87 107Q100 111 114 105Q113 123 101 123Q89 122 87 107Z" : mouth}
               fill={fire ? "#f0577a" : "none"}
@@ -222,18 +222,18 @@ export function HeroPanda({ size, spin, fist, flight, fire }: Props) {
 const mouth = "M90 107Q102 116 111 104";
 
 const styles = StyleSheet.create({
-  // Out of the way of the arm.
-  head: { transformOrigin: "50% 64%", transform: [{ rotate: "11deg" }] },
+  // On the neck, and out of the way of the arm.
+  head: { transformOrigin: "50% 67%", transform: [{ rotate: "11deg" }, { scale: 0.94 }] },
 });
 
 const Sunglasses = () => (
   <>
     <Path
-      d="M44 72Q100 66 156 72L154 80Q150 104 128 104Q108 104 104 84Q100 80 96 84Q92 104 72 104Q50 104 46 80Z"
+      d="M44 66Q100 60 156 66L154 74Q150 98 128 98Q108 98 104 78Q100 74 96 78Q92 98 72 98Q50 98 46 74Z"
       fill="#3a1408"
     />
-    <Path d="M58 78L72 77L62 96Q56 90 55 82Z" fill="#ffffff" opacity={0.85} />
-    <Path d="M114 78L128 77L118 96Q112 90 111 82Z" fill="#ffffff" opacity={0.85} />
+    <Path d="M58 72L72 71L62 90Q56 84 55 76Z" fill="#ffffff" opacity={0.85} />
+    <Path d="M114 72L128 71L118 90Q112 84 111 76Z" fill="#ffffff" opacity={0.85} />
   </>
 );
 
