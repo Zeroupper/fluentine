@@ -29,7 +29,7 @@ const ignite = require("../../assets/animations/ignite.json");
 
 /** When things happen, in ms: the panda splats on the button, gets up as a hero,
  * puts a fist in the air, twists up to the top, stops there, bursts into fire and
- * lands on the number. */
+ * lands on the number. The sound is mixed to the same times: tool/streak-sound. */
 const beat = {
   splat: 850,
   rise: 1350,
@@ -58,8 +58,10 @@ export default function Streak() {
   const button = useRef<HostInstance>(null);
   /** The middle of the stage, and how far below it the button is. */
   const [place, setPlace] = useState<{ middle: number; drop: number }>();
-  const { clock, reached } = useBeats(place !== undefined);
-  useEffect(celebrate, []);
+  const started = place !== undefined;
+  const { clock, reached } = useBeats(started);
+  const party = weeks > 0;
+  useEffect(() => (started ? celebrate(party) : undefined), [started, party]);
 
   function measure() {
     stage.current?.measureInWindow((_x, top, _width, height) =>
@@ -113,7 +115,7 @@ export default function Streak() {
             reached={reached}
             drop={place?.drop ?? 0}
             dip={dip}
-            party={weeks > 0}
+            party={party}
           />
           <Count to={streak} clock={clock} />
           <Appear clock={clock} at={beat.land + 200}>
